@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#0B0C0B}canvas{display:block}</style></head><body>
+<canvas id="c" width="1600" height="900"></canvas><script src="_base.js"></script><script>
+seed=41;
+bg('#11141B','#0B0C0B');
+ascii(.2,560);
+// road in perspective
+x.fillStyle='#1A1E26';x.beginPath();x.moveTo(560,812);x.lineTo(1040,812);x.lineTo(830,330);x.lineTo(770,330);x.closePath();x.fill();
+x.fillStyle='#E9A84A';for(let i=0;i<7;i++){const t=i/7,t2=(i+.5)/7;const y1=330+Math.pow(t,1.6)*482,y2=330+Math.pow(t2,1.6)*482;const w1=3+t*10,w2=3+t2*10;x.beginPath();x.moveTo(800-w1,y1);x.lineTo(800+w1,y1);x.lineTo(800+w2,y2);x.lineTo(800-w2,y2);x.fill();}
+// horizon glow
+const hg=x.createRadialGradient(800,330,10,800,330,420);hg.addColorStop(0,'rgba(31,191,98,.28)');hg.addColorStop(1,'rgba(31,191,98,0)');x.fillStyle=hg;x.fillRect(300,100,1000,460);
+// loop of chips (AI building AI) on the left
+const cx=330,cy=400,R=170;
+x.strokeStyle='#3A4150';x.lineWidth=8;x.beginPath();x.arc(cx,cy,R,0.25,Math.PI*2-0.25);x.stroke();
+x.fillStyle='#3A4150';x.beginPath();x.moveTo(cx+R*Math.cos(-0.25)-22,cy+R*Math.sin(-0.25)-18);x.lineTo(cx+R*Math.cos(-0.25)+22,cy+R*Math.sin(-0.25)-8);x.lineTo(cx+R*Math.cos(-0.25)+2,cy+R*Math.sin(-0.25)+24);x.fill();
+function chip(px,py,s,col,lab){x.fillStyle=col;rr(px-s/2,py-s/2,s,s,10);x.fill();x.strokeStyle=col;x.lineWidth=4;for(let i=-1;i<=1;i++){const o=i*s/4;x.beginPath();x.moveTo(px+o,py-s/2);x.lineTo(px+o,py-s/2-14);x.moveTo(px+o,py+s/2);x.lineTo(px+o,py+s/2+14);x.moveTo(px-s/2,py+o);x.lineTo(px-s/2-14,py+o);x.moveTo(px+s/2,py+o);x.lineTo(px+s/2+14,py+o);x.stroke();}
+ x.fillStyle='#0B0C0B';x.font='700 26px monospace';x.textAlign='center';x.fillText(lab,px,py+9);x.textAlign='left';}
+chip(cx,cy-R,80,'#8A92A3','v1');
+chip(cx-R*0.87,cy+R*0.5,92,'#B5BCC8','v2');
+chip(cx+R*0.87,cy+R*0.5,104,'#1FBF62','v3');
+// pause bars on the loop
+x.fillStyle='#F5F5F2';x.fillRect(cx-R*0.87+70-50,cy-50-40,14,56);x.fillRect(cx-R*0.87+70-28,cy-50-40,14,56);
+// speed limit sign on the right
+const sx=1250,sy=360;
+x.fillStyle='#5A6170';x.fillRect(sx-9,sy+120,18,330);
+x.fillStyle='#F5F5F2';x.beginPath();x.arc(sx,sy,150,0,7);x.fill();
+x.strokeStyle='#D8433A';x.lineWidth=30;x.beginPath();x.arc(sx,sy,132,0,7);x.stroke();
+x.fillStyle='#111';x.font='800 120px monospace';x.textAlign='center';x.fillText('AI',sx,sy+42);x.textAlign='left';
+x.fillStyle='#8A92A3';x.font='700 28px monospace';x.fillText('NOV → JAN',sx-82,sy+200);
+glitch(9,70);
+vignette();
+tag('PAUZA · AUDIT · AŽ POTOM ĎALŠÍ MODEL');
+</script></body></html>

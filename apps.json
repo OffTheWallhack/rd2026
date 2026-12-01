@@ -391,6 +391,41 @@
       }
     },
     {
+      "id": "pochopil",
+      "name": "si/pochopil",
+      "short": "si/pochopil",
+      "group": "media",
+      "url": "pochopil/",
+      "icon": "pochopil/ikony/icon-192.png",
+      "desc": {
+        "sk": "Zložité témy vysvetlené jednoducho – financie, veda, zdravie.",
+        "en": "Complex topics explained simply – finance, science, health."
+      },
+      "visibility": "public",
+      "embed": true,
+      "away": true,
+      "win": [
+        900,
+        720
+      ],
+      "sitemap": {
+        "priority": 0.6
+      },
+      "status": "new",
+      "linky": {
+        "section": "nove",
+        "order": 35,
+        "banner": "g-pochopil.webp",
+        "h": 176,
+        "dark": true,
+        "shade": "linear-gradient(180deg,rgba(10,19,30,.15) 0%,rgba(10,19,30,0) 40%,rgba(10,19,30,.85) 100%)",
+        "kicker": "FINANCIE · VEDA · ZDRAVIE",
+        "title": "si/pochopil",
+        "line": "zložité veci vysvetlené jednoducho",
+        "gc": "pochopil"
+      }
+    },
+    {
       "id": "led",
       "name": "LED IT ROLL",
       "short": "LED IT ROLL",

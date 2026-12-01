@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="si/pochopil – zložité témy vysvetlené jednoducho: financie a trhy, veda a výskum, zdravie a šport. Každá téma začína otázkou.">
+<meta property="og:title" content="si/pochopil">
+<meta property="og:description" content="Zložité témy vysvetlené jednoducho. Každá začína otázkou.">
+<link rel="canonical" href="https://durica.si/pochopil/">
+<link rel="icon" href="ikony/icon-192.png">
+<link rel="apple-touch-icon" href="ikony/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="si/pochopil">
+<title>si/pochopil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: pokojný osobný zošit, jasné vysvetlenia bez žargónu
+   IDEA: vytlačená vedecká tabuľa – každá téma je jedna doska s obrázkom a poznámkami
+   PICTURE: hojdačka cena ↔ výnos dlhopisu, ktorú si posúvaš sliderom
+   COLOUR and TYPE: biela, atrament, karmín + pruská modrá; Literata
+   LAYOUT: zoznam tém hore, potom témy pod sebou, jeden stĺpec textu */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#e8eaf0);--mut:light-dark(#5b6170,#9aa1b2);--line:light-dark(#e3e5ea,#262b35);--red:light-dark(#c1121f,#ff5a66);--blue:light-dark(#0b4f8a,#6fb2ff);--soft:light-dark(#f5f6f8,#161a22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Literata,Georgia,serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:760px;margin:0 auto}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;font-weight:600;margin:0 0 8px;text-wrap:balance}
+h2{font-size:clamp(28px,5vw,40px);line-height:1.08;font-weight:600;margin:0 0 6px;text-wrap:balance}
+h3{font-size:21px;line-height:1.25;margin:36px 0 8px;font-weight:600}
+p{margin:0 0 14px}
+.mut{color:var(--mut);font-size:15px}
+header{border-bottom:1px solid var(--line)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding:0;list-style:none}
+.toc a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:15px}
+.toc a:hover,.toc a:focus-visible{border-color:var(--blue);outline:none}
+article{border-bottom:1px solid var(--line)}
+article[hidden]{display:none}
+.q{font-size:clamp(20px,3.6vw,26px);line-height:1.3;font-style:italic;margin:0 0 10px;padding-left:16px;border-left:3px solid var(--red)}
+.q::before{content:"Otázka";display:block;font-style:normal;font-size:13px;color:var(--mut);margin-bottom:2px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tags button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.tags button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tags button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.toc a small{color:var(--mut);margin-left:6px;font-size:13px}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--blue);text-decoration:none;margin-left:6px}
+.sum{background:var(--soft);border-radius:14px;padding:18px 20px;margin:22px 0}
+.sum b{color:var(--red)}
+.board{display:grid;gap:16px;margin:26px 0;padding:18px;border:1px solid var(--line);border-radius:16px}
+.fig{position:relative;min-height:240px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.ctl{display:grid;gap:6px}
+.ctl label{font-size:15px;color:var(--mut)}
+input[type=range]{width:100%;height:44px;accent-color:var(--blue)}
+input[type=range]:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.out div{background:var(--soft);border-radius:12px;padding:12px 14px}
+.out small{display:block;color:var(--mut);font-size:13px}
+.out strong{font-size:clamp(24px,5vw,32px);white-space:nowrap}
+.bars{display:grid;gap:12px;margin:18px 0}
+.bar .t{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.bar .t span:last-child{white-space:nowrap;font-weight:600}
+.bar .tr{height:14px;background:var(--soft);border-radius:7px;overflow:hidden;margin-top:4px}
+.bar .f{height:100%;border-radius:7px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0 18px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:400}
+td.n{white-space:nowrap;font-weight:600}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.flow .st{flex:1 1 130px;background:var(--soft);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.35}
+.flow .st small{display:block;color:var(--mut);font-size:13px}
+.flow .hot{background:var(--red);color:#fff}.flow .hot small{color:#fff}
+.flow .ar{color:var(--mut);font-size:20px}
+@media(max-width:600px){.flow{flex-direction:column;align-items:stretch}.flow .ar{text-align:center;transform:rotate(90deg)}}
+dl{margin:0}dt{font-weight:600;margin-top:12px}dd{margin:2px 0 0}
+.src{font-size:14px;color:var(--mut)}.src a{color:var(--blue)}
+footer{color:var(--mut);font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-weight:400}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band"><div class="wrap">
+  <h1>si/pochopil</h1>
+  <p class="mut">Zošit vecí, ktorým som chcel porozumieť. Každá téma začína otázkou, ktorá ju spustila. Nové pribúdajú hore.</p>
+  <div class="tags" id="tags" role="group" aria-label="Filtrovať podľa témy"></div>
+  <ul class="toc" id="toc"></ul>
+</div></header>
+
+<!-- ===== TÉMA 3 ===== -->
+<article class="band" id="kreatin-oblicky" data-title="Kreatín a obličky" data-date="1. 12. 2026" data-tags="zdravie">
+<div class="wrap">
+  <p class="q">Je pravda, že kreatín ničí obličky?</p>
+  <p class="mut meta"></p>
+  <h2>Kreatín a obličky: škodí, alebo len klame krvný test?</h2>
+
+  <div class="sum">
+    <p><b>V skratke:</b> Pri zdravých ľuďoch a bežnej dávke (3–5 g denne) výskum <strong>nenašiel poškodenie obličiek</strong>. Kreatín však zvyšuje v krvi hodnotu <strong>kreatinínu</strong> – a práve podľa neho lekári posudzujú obličky. Výsledok potom môže <strong>vyzerať horšie, než naozaj je</strong>.</p>
+    <p style="margin:0">Pozor treba dávať, ak už máš s obličkami problém, ak berieš veľké dávky, málo piješ, alebo kreatín kombinuješ s ďalšími rizikovými vecami.</p>
+  </div>
+
+  <h3>Kreatín vs. kreatinín – dve rôzne veci</h3>
+  <p><strong>Kreatín</strong> je látka vo svaloch, ktorá im dáva rýchlu energiu. Telo si ho robí samo a je aj v mäse a rybách. Ako doplnok patrí medzi najviac preskúmané – štúdií sú stovky.</p>
+  <p><strong>Kreatinín</strong> je odpad, ktorý z kreatínu vzniká. Obličky ho vylučujú do moču. Lekár ho meria v krvi: keď je ho veľa, znamená to zvyčajne, že obličky nestíhajú čistiť.</p>
+
+  <div class="board">
+    <div class="flow">
+      <div class="st"><small>1</small>Piješ kreatín</div>
+      <div class="ar">→</div>
+      <div class="st"><small>2</small>Časť sa sama mení na kreatinín</div>
+      <div class="ar">→</div>
+      <div class="st"><small>3</small>V krvi je viac kreatinínu</div>
+      <div class="ar">→</div>
+      <div class="st hot"><small>4</small>Test ukáže „slabšie obličky“</div>
+    </div>
+    <p class="mut" style="margin:0">Obličky môžu fungovať úplne normálne. Test len vidí viac odpadu, lebo ho viac vzniká – nie preto, že by obličky čistili horšie. Je to ako keď máš viac smetí, lebo si viac nakúpil, nie preto, že smetiari prestali chodiť.</p>
+  </div>
+
+  <h3>Čo hovorí výskum</h3>
+  <ul>
+    <li>Prehľad z roku 2023: pár kazuistík a pokusov na zvieratách naznačovalo problém, ale <strong>kontrolované štúdie na ľuďoch to nepotvrdili</strong>. Pri ľuďoch s už chorými obličkami je výskumu stále málo.</li>
+    <li>Meta-analýza z novembra 2025: kreatín zvyšuje kreatinín v krvi len <strong>mierne</strong>, najviac v prvom týždni užívania.</li>
+    <li>Medzinárodná spoločnosť pre športovú výživu (ISSN) považuje za bežnú bezpečnú dávku <strong>3–5 g denne</strong> (alebo 0,1 g na kg váhy).</li>
+  </ul>
+
+  <h3>Tak prečo chodia mladí na nefrológiu?</h3>
+  <p>Ak má niekto, kto berie kreatín, problém s obličkami, ešte to neznamená, že ho spôsobil kreatín. Mladí ľudia, čo cvičia, často robia viac rizikových vecí naraz:</p>
+  <table class="stack">
+    <thead><tr><th>Čo</th><th>Prečo to môže zaťažiť obličky</th></tr></thead>
+    <tbody>
+      <tr><td>Steroidy a „nakopávače“</td><td>Anaboliká a neoverené predtréningovky môžu obličky naozaj poškodiť. Doplnky bývajú aj znečistené.</td></tr>
+      <tr><td>Málo vody</td><td>Pri potení a kreatíne telo potrebuje viac tekutín.</td></tr>
+      <tr><td>Lieky proti bolesti</td><td>Časté ibuprofény a podobné lieky po tréningu obličky zaťažujú.</td></tr>
+      <tr><td>Extrémny tréning</td><td>Pri prepálení sa môžu rozpadať svaly a tento rozpad upchá obličky.</td></tr>
+      <tr><td>Obrovské dávky</td><td>Napríklad 20 g denne celé týždne namiesto 3–5 g.</td></tr>
+      <tr><td>Skrytá choroba</td><td>Niekto mal problém s obličkami už predtým a nevedel o ňom.</td></tr>
+    </tbody>
+  </table>
+  <p>A ešte jedna vec: ak kreatín zdvihne výsledok testu, človek môže skončiť na vyšetreniach, hoci obličky má v poriadku.</p>
+
+  <h3>Kedy byť opatrný</h3>
+  <ul>
+    <li>Máš chorobu obličiek, jednu obličku, transplantát, alebo ti v moči našli bielkovinu či krv → najprv sa porozprávaj s lekárom.</li>
+    <li>Ideš na krvné testy → povedz lekárovi, že berieš kreatín. Existuje aj test <strong>cystatín C</strong>, ktorý kreatín neskresľuje.</li>
+    <li>Kupuj čistý <strong>kreatín monohydrát</strong> od overenej značky, nie zmesi s neznámym zložením.</li>
+    <li>Drž sa bežnej dávky a pi dosť vody.</li>
+  </ul>
+  <p class="mut">Nie je to lekárska rada pre konkrétneho človeka – ak niekto rieši svoje výsledky, nech to prejde s lekárom.</p>
+
+  <h3>Slovníček</h3>
+  <dl>
+    <dt>Kreatín</dt><dd>Zdroj rýchlej energie pre svaly; doplnok pre silu a výkon.</dd>
+    <dt>Kreatinín</dt><dd>Odpad z kreatínu, ktorý obličky vylučujú. Meria sa v krvi.</dd>
+    <dt>eGFR</dt><dd>Odhad, koľko krvi obličky prečistia. Počíta sa z kreatinínu, preto ho kreatín vie skresliť.</dd>
+    <dt>Cystatín C</dt><dd>Iný ukazovateľ obličiek, ktorý od svalov a kreatínu nezávisí.</dd>
+    <dt>Nefrológia</dt><dd>Oddelenie / odbor pre choroby obličiek.</dd>
+  </dl>
+
+  <p class="src" style="margin-top:28px">Zdroje: <a href="https://pubmed.ncbi.nlm.nih.gov/36986197/">Longobardi a kol., Nutrients 2023</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/41199218/">BMC Nephrology 2025 – meta-analýza</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7871530">ISSN – časté otázky o kreatíne (2021)</a> · <a href="https://www.scripps.org/news_items/8225-is-creatine-safe-for-your-kidneys">Scripps Health</a></p>
+</div>
+</article>
+
+<!-- ===== TÉMA 2 ===== -->
+<article class="band" id="riemann" data-title="Riemannova hypotéza" data-date="1. 12. 2026" data-tags="veda">
+<div class="wrap">
+  <p class="q">Ako môže niekto vymyslieť matematický problém, ktorý potom nikto nevie vyriešiť?</p>
+  <p class="mut meta"></p>
+  <h2>Riemannova hypotéza: tip, ktorý 167 rokov nikto nedokázal</h2>
+
+  <div class="sum">
+    <p><b>V skratke:</b> Bernhard Riemann v roku 1859 nevymyslel úlohu. <strong>Všimol si vzor a tipol si</strong>, že platí vždy. Vzor sedí na biliónoch prípadov, ale nikto nevie dokázať, že sedí na <em>všetkých</em> – a tých je nekonečne veľa.</p>
+    <p style="margin:0">Položiť otázku je ľahké. Dokázať ju je strašne ťažké. Za dôkaz je vypísaný 1 milión dolárov a stále nikto nevyhral.</p>
+  </div>
+
+  <h3>Prečo to nie je paradox</h3>
+  <p>Predstav si, že vidíš milión bielych labutí a povieš: „Všetky labute sú biele.“ To je <strong>hypotéza</strong> – tip podľa pozorovania. Vymyslieť ju zvládne hocikto. Ale <strong>dokázať</strong> ju znamená ukázať, že čierna labuť nemôže existovať nikde a nikdy.</p>
+  <p>V matematike nestačí „skúšal som to milión krát a sedí to“. Treba logický argument, ktorý platí pre nekonečne veľa prípadov naraz. A ten často nikto nevie nájsť.</p>
+  <p>Iné príklady:</p>
+  <ul>
+    <li><strong>Goldbach (1742):</strong> „Každé párne číslo väčšie ako 2 je súčet dvoch prvočísel“ (10 = 3 + 7, 20 = 7 + 13…). Pochopí to aj dieťa, počítače to overili na obrovských číslach, dôkaz dodnes nie je.</li>
+    <li><strong>Fermat (1637):</strong> napísal na okraj knihy, že má dôkaz, ale nezmestí sa tam. Dokázal to až Andrew Wiles v 90. rokoch – po vyše 350 rokoch.</li>
+  </ul>
+
+  <h3>O čom to celé je: prvočísla</h3>
+  <p>Prvočísla (2, 3, 5, 7, 11, 13…) sa dajú deliť len jednotkou a sebou. Vyzerajú rozhádzane – nikto nevie povedať, kde bude ďalšie. Ale <strong>v priemere</strong> ich ubúda veľmi pravidelne. Posuň slider:</p>
+
+  <div class="board">
+    <div class="fig" id="primeFig" aria-label="Počet prvočísel verzus hladký odhad"><svg id="primes" role="img"></svg></div>
+    <div class="ctl">
+      <label for="pn">Počítam prvočísla až do čísla: <strong id="pnLbl">1 000</strong></label>
+      <input type="range" id="pn" min="30" max="10000" step="10" value="1000">
+    </div>
+    <div class="out">
+      <div><small>Skutočný počet prvočísel</small><strong id="pReal">168</strong></div>
+      <div><small>Riemannov hladký odhad</small><strong id="pEst">177</strong></div>
+    </div>
+    <p class="mut" style="margin:0"><span style="color:var(--red)">Červené schody</span> = skutočné prvočísla. <span style="color:var(--blue)">Modrá krivka</span> = hladký odhad. Hypotéza tvrdí, že schody od krivky nikdy neodbehnú ďalej, ako je „najmenšie možné“.</p>
+  </div>
+
+  <h3>Čo vlastne Riemann tipol</h3>
+  <p>Riemann našiel vzorec (tzv. <strong>zeta funkciu</strong>), ktorý presne popisuje, ako sa prvočísla od hladkej krivky odchyľujú. Dôležité sú miesta, kde táto funkcia vychádza <strong>nula</strong> – tzv. nuly. Každá nula pridá jednu jemnú vlnku k obrázku prvočísel, ako keď tóny skladajú pesničku.</p>
+  <p>Riemann spočítal pár prvých núl a všimol si, že všetky ležia na <strong>jednej rovnej čiare</strong>. Hypotéza znie: <strong>všetky zaujímavé nuly ležia na tejto čiare.</strong></p>
+
+  <div class="board">
+    <svg viewBox="0 0 320 300" style="width:100%;max-width:420px;height:auto;margin:0 auto;display:block" role="img" aria-label="Nuly zeta funkcie na kritickej priamke">
+      <rect x="110" y="10" width="100" height="260" fill="var(--soft)"/>
+      <line x1="160" y1="10" x2="160" y2="270" stroke="var(--blue)" stroke-width="2.5"/>
+      <line x1="20" y1="270" x2="300" y2="270" stroke="var(--mut)"/>
+      <text x="110" y="290" text-anchor="middle" fill="var(--mut)" font-size="13">0</text>
+      <text x="160" y="290" text-anchor="middle" fill="var(--blue)" font-size="13" font-weight="700">½</text>
+      <text x="210" y="290" text-anchor="middle" fill="var(--mut)" font-size="13">1</text>
+      <g fill="var(--red)">
+        <circle cx="160" cy="206" r="6"/><circle cx="160" cy="175" r="6"/><circle cx="160" cy="157" r="6"/><circle cx="160" cy="133" r="6"/><circle cx="160" cy="122" r="6"/><circle cx="160" cy="101" r="6"/><circle cx="160" cy="86" r="6"/><circle cx="160" cy="75" r="6"/><circle cx="160" cy="54" r="6"/><circle cx="160" cy="46" r="6"/>
+      </g>
+      <text x="172" y="30" fill="var(--blue)" font-size="13">čiara ½</text>
+      <text x="16" y="60" fill="var(--mut)" font-size="12">sem môžu</text>
+      <text x="16" y="76" fill="var(--mut)" font-size="12">nuly padnúť</text>
+      <text x="16" y="92" fill="var(--mut)" font-size="12">(šedý pás)</text>
+    </svg>
+    <p class="mut" style="margin:0">Prvých 10 núl (červené bodky) v správnej výške. Vedci vedia, že nuly musia byť niekde v šedom páse. Hypotéza tvrdí, že sú presne na modrej čiare v jeho strede.</p>
+  </div>
+
+  <h3>Čo už vieme</h3>
+  <ul>
+    <li>Počítače overili <strong>bilióny núl</strong> – všetky sú na čiare. Ani jedna výnimka.</li>
+    <li>Matematici vedia dokázať, že na čiare je <strong>aspoň určitý podiel</strong> všetkých núl. V auguste 2026 neuverejnená verzia Clauda zvýšila tento dokázaný podiel zo 41,6 % na 67,2 %. Celú hypotézu tým ale nedokázala a samotný Anthropic hovorí, že táto metóda k úplnému dôkazu nevedie.</li>
+    <li>Problém zaradil David Hilbert v roku 1900 medzi 23 najväčších otázok matematiky. Dnes je jedným z <strong>Millennium problémov</strong> s cenou 1 milión dolárov.</li>
+  </ul>
+
+  <h3>Prečo na tom tak záleží</h3>
+  <p>Stovky matematických viet dnes začínajú slovami „<em>ak platí Riemannova hypotéza, tak…</em>“. Matematici ich používajú, ale stoja na nedokázanom základe. Dôkaz by ich potvrdil všetky naraz. Vyvrátenie by mnohé z nich zrútilo.</p>
+
+  <h3>Slovníček</h3>
+  <dl>
+    <dt>Hypotéza</dt><dd>Tvrdenie, ktoré vyzerá pravdivo, ale nie je dokázané.</dd>
+    <dt>Dôkaz</dt><dd>Logický argument, ktorý platí vždy, pre všetky prípady – nielen pre tie vyskúšané.</dd>
+    <dt>Prvočíslo</dt><dd>Číslo deliteľné len 1 a sebou samým (2, 3, 5, 7, 11…).</dd>
+    <dt>Zeta funkcia</dt><dd>Riemannov vzorec, v ktorom sú „zakódované“ všetky prvočísla.</dd>
+    <dt>Nula funkcie</dt><dd>Miesto, kde funkcia vychádza presne 0.</dd>
+    <dt>Kritická priamka</dt><dd>Tá modrá čiara (reálna časť ½), na ktorej majú podľa hypotézy ležať všetky zaujímavé nuly.</dd>
+  </dl>
+
+  <p class="src" style="margin-top:28px">Zdroje: <a href="https://www.anthropic.com/research/riemann-zeta">Anthropic – Claude a zeta funkcia</a> · <a href="https://techcrunch.com/2026/08/11/an-unreleased-anthropic-model-made-progress-on-one-of-maths-biggest-unsolved-problems/">TechCrunch</a> · <a href="https://www.scientificamerican.com/article/which-million-dollar-math-problem-could-ai-solve-next/">Scientific American</a> · <a href="https://www.claymath.org/millennium/riemann-hypothesis/">Clay Mathematics Institute</a></p>
+</div>
+</article>
+
+<!-- ===== TÉMA 1 ===== -->
+<article class="band" id="dlhopisy-francuzsko" data-title="Dlhopisy a dlh Francúzska" data-date="1. 12. 2026" data-tags="financie">
+<div class="wrap">
+  <p class="q">Prečo sa píše, že Francúzsko stojí pred bankrotom, a čo s tým majú dlhopisy?</p>
+  <p class="mut meta"></p>
+  <h2>Dlhopisy a prečo sa hovorí o bankrote Francúzska</h2>
+
+  <div class="sum">
+    <p><b>V skratke:</b> Francúzsko má veľký dlh (nad 119 % HDP) a každý rok míňa asi o 5 % HDP viac, než vyberie. Politici sa nevedia dohodnúť na škrtoch. Investori preto za požičanie pýtajú vyšší úrok – na 10-ročnom dlhopise okolo 4,7–5 %, najviac od roku 2002.</p>
+    <p style="margin:0">Nejde o bankrot zajtra. Ide o to, že požičiavanie je čoraz drahšie a dlh sa začína „nafukovať sám“.</p>
+  </div>
+
+  <h3>Čo je dlhopis</h3>
+  <p>Dlhopis je <strong>papier „požičal som štátu“</strong>. Dáš štátu 1 000 €, on ti každý rok platí úrok (tzv. kupón) a po dohodnutom čase (splatnosť, napr. 10 rokov) ti vráti tých 1 000 €.</p>
+  <p>Príklad: 10-ročný dlhopis s kupónom 3 % = dostávaš 30 € ročne, na konci 1 000 € späť.</p>
+  <p>Štáty takto financujú všetko, na čo im nestačia dane. A dlhopisy sa dajú ďalej predávať na trhu – ako ojazdené auto.</p>
+
+  <h3>Hojdačka: cena vs. výnos</h3>
+  <p>Toto je najdôležitejšia vec. Keď na trhu stúpne úrok, staré dlhopisy zlacnejú. Posuň slider:</p>
+
+  <div class="board">
+    <div class="fig" id="seeFig" aria-label="Hojdačka ceny a výnosu dlhopisu"><svg id="see" role="img"></svg></div>
+    <div class="ctl">
+      <label for="rate">Úrok, ktorý dnes platia nové dlhopisy: <strong id="rateLbl">5,0 %</strong></label>
+      <input type="range" id="rate" min="1" max="8" step="0.1" value="5">
+    </div>
+    <div class="out">
+      <div><small>Tvoj starý dlhopis (3 %, 10 rokov) má dnes cenu</small><strong id="price">846 €</strong></div>
+      <div><small>Oproti kúpnej cene 1 000 €</small><strong id="diff">−154 €</strong></div>
+    </div>
+    <p class="mut" style="margin:0">Prečo? Nikto ti nedá 1 000 € za papier s 3 %, keď si môže kúpiť nový s 5 %. Tvoj musí zlacnieť, kým sa mu to neoplatí rovnako.</p>
+  </div>
+
+  <h3>Prečo inflácia ťahá výnosy hore</h3>
+  <p>Keď ľudia čakajú vyššiu infláciu, peniaze strácajú hodnotu rýchlejšie. Investor chce, aby mu úrok infláciu aspoň vyrovnal – inak na požičaní prerobí. Preto <strong>pýta vyšší výnos</strong>.</p>
+  <p>Pre štát (vydavateľa dlhopisu) to znamená <strong>vyššie náklady</strong>: každý nový dlh je drahší.</p>
+
+  <h3>Prečo to štát tak bolí</h3>
+  <p>Štát svoj dlh skoro nikdy nesplatí naraz. Keď mu starý dlhopis dobehne, vydá nový, aby ho splatil. Lenže nový už má vyšší úrok.</p>
+  <p>Výsledok: rok čo rok ide viac peňazí len na úroky a menej na školy, nemocnice či obranu. A keď sú úroky vyššie ako rast ekonomiky, dlh voči HDP rastie, aj keby štát nič nové neminul. Tomu sa hovorí <strong>dlhová snehová guľa</strong>.</p>
+
+  <h3>Francúzsko v číslach</h3>
+  <div class="bars">
+    <div class="bar"><div class="t"><span>Dlh Francúzska (2026)</span><span>nad 119 % HDP</span></div><div class="tr"><div class="f" style="width:79%;background:var(--red)"></div></div></div>
+    <div class="bar"><div class="t"><span>Limit EÚ</span><span>60 % HDP</span></div><div class="tr"><div class="f" style="width:40%;background:var(--blue)"></div></div></div>
+    <div class="bar"><div class="t"><span>Ročný deficit Francúzska</span><span>cca 5 % HDP</span></div><div class="tr"><div class="f" style="width:3.3%;background:var(--red)"></div></div></div>
+    <div class="bar"><div class="t"><span>Limit EÚ na deficit</span><span>3 % HDP</span></div><div class="tr"><div class="f" style="width:2%;background:var(--blue)"></div></div></div>
+  </div>
+  <p class="mut">Pruhy sú v rovnakej mierke (plný pruh = 150 % HDP).</p>
+
+  <table class="stack">
+    <thead><tr><th>Ukazovateľ</th><th>Hodnota</th><th>Čo to znamená</th></tr></thead>
+    <tbody>
+      <tr><td>Výnos 10-ročného dlhopisu</td><td class="n">cca 4,75 %</td><td>Koniec novembra 2026. V októbri krátko nad 5 %, najviac od 2002.</td></tr>
+      <tr><td>Spread voči Nemecku</td><td class="n">1,2–1,6 p.b.</td><td>O toľko viac platí Francúzsko než Nemecko. Najviac od dlhovej krízy 2011.</td></tr>
+      <tr><td>Rating (Fitch)</td><td class="n">A+</td><td>Najnižší v histórii Francúzska.</td></tr>
+      <tr><td>Primárny prebytok</td><td class="n">od 2007 nie</td><td>Ani bez úrokov štát nevyjde s peniazmi.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>A čo americké dlhopisy?</h3>
+  <p>10-ročný dlhopis USA mal začiatkom decembra 2026 výnos okolo <strong>4,98 %</strong>. Pred 5 rokmi to bolo asi 1,45 %, teda viac ako trojnásobok. Rast výnosov sa teda netýka len Francúzska, deje sa po celom svete. Francúzsko však stúplo viac než ostatní v eurozóne, lebo k tomu má vlastné politické problémy.</p>
+
+  <h3>Takže zbankrotuje?</h3>
+  <p>Titulok „príliš veľká na to, aby sa potopila“ to vystihuje. Francúzsko je druhá najväčšia ekonomika EÚ, platí v eurách a v pozadí je Európska centrálna banka, ktorá má nástroje na upokojenie trhu (s podmienkami). Skutočný bankrot je preto málo pravdepodobný.</p>
+  <p>Reálne riziko je iné: drahšie úroky, tlak na škrty (návrhy siahali aj na zrušenie dvoch štátnych sviatkov), ďalšie zníženia ratingu a nervozita pred prezidentskými voľbami v apríli 2027.</p>
+
+  <h3>Slovníček</h3>
+  <dl>
+    <dt>Kupón</dt><dd>Pevný úrok, ktorý dlhopis platí každý rok.</dd>
+    <dt>Výnos</dt><dd>Koľko reálne zarobíš, ak kúpiš dlhopis dnes za trhovú cenu. Ide opačne ako cena.</dd>
+    <dt>Splatnosť</dt><dd>Kedy štát vráti požičanú sumu.</dd>
+    <dt>Deficit vs. dlh</dt><dd>Deficit = tohtoročná diera v rozpočte. Dlh = všetky diery spolu za roky.</dd>
+    <dt>Spread</dt><dd>Rozdiel výnosov dvoch krajín. Ukazuje, o koľko viac sa trh bojí jednej než druhej.</dd>
+    <dt>Bázický bod (b.b.)</dt><dd>0,01 %. Takže 150 b.b. = 1,5 percentuálneho bodu.</dd>
+    <dt>Rating</dt><dd>Známka dôveryhodnosti dlžníka od agentúr (Fitch, Moody's, S&amp;P).</dd>
+  </dl>
+
+  <p class="src" style="margin-top:28px">Zdroje: <a href="https://tradingeconomics.com/france/government-bond-yield">Trading Economics – francúzske dlhopisy</a> · <a href="https://economics.td.com/gbl-france-bond-warning">TD Economics</a> · <a href="https://www.seznamzpravy.cz/clanek/ekonomika-byznys-trendy-analyzy-francouzi-testuji-kolik-dluhu-jeste-evropa-unese-286282">Seznam Zprávy</a> · <a href="https://ekonomickydenik.cz/francie-recko-rozpoctovy-kolaps/">Ekonomický deník</a> · <a href="https://www.echo24.cz/a/HZWFy/komentar-weiss-jak-se-tesite-na-bailout-francie-finance-duchody">Echo24</a></p>
+</div>
+</article>
+
+<footer class="band"><div class="wrap">Nové témy pribúdajú hore.</div></footer>
+
+<script>
+{
+  const TAGS={financie:'Financie a trhy',veda:'Veda a výskum',zdravie:'Zdravie a šport',tech:'Technológie'};
+  const arts=[...document.querySelectorAll('article[id]')];
+  const toc=document.getElementById('toc'),tg=document.getElementById('tags');
+  const tagsOf=a=>(a.dataset.tags||'').split(' ').filter(t=>TAGS[t]);
+  arts.forEach(a=>{const m=a.querySelector('.meta');if(m)m.innerHTML=a.dataset.date+tagsOf(a).map(t=>`<a class="tag" href="#tag-${t}">${TAGS[t]}</a>`).join('')});
+  const used=Object.keys(TAGS).filter(t=>arts.some(a=>tagsOf(a).includes(t)));
+  tg.innerHTML=`<button type="button" data-t="">Všetko (${arts.length})</button>`+used.map(t=>`<button type="button" data-t="${t}">${TAGS[t]} (${arts.filter(a=>tagsOf(a).includes(t)).length})</button>`).join('');
+  const show=t=>{
+    arts.forEach(a=>a.hidden=!!t&&!tagsOf(a).includes(t));
+    toc.innerHTML=arts.filter(a=>!a.hidden).map(a=>`<li><a href="#${a.id}">${a.dataset.title}<small>${tagsOf(a).map(x=>TAGS[x]).join(', ')}</small></a></li>`).join('');
+    tg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));
+  };
+  tg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;history.replaceState(null,'',t?'#tag-'+t:location.pathname);show(t)});
+  const fromHash=()=>{const m=location.hash.match(/^#tag-(\w+)$/);show(m&&TAGS[m[1]]?m[1]:'');if(!m&&location.hash){const el=document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView()}};
+  window.addEventListener('hashchange',fromHash);fromHash();
+
+  const s=document.getElementById('see'),r=document.getElementById('rate');
+  const price=y=>{y/=100;let p=0;for(let t=1;t<=10;t++)p+=30/Math.pow(1+y,t);return p+1000/Math.pow(1+y,10)};
+  const fmt=n=>Math.round(n).toLocaleString('sk-SK');
+  const draw=()=>{
+    const W=s.clientWidth,H=s.clientHeight,y=+r.value,p=price(y);
+    const tilt=Math.max(-14,Math.min(14,(y-3)*3.2));
+    const cx=W/2,cy=H*0.62,L=Math.min(W*0.42,300);
+    const small=W<420;
+    s.innerHTML=`
+      <polygon points="${cx},${cy} ${cx-26},${cy+56} ${cx+26},${cy+56}" fill="var(--soft)" stroke="var(--mut)"/>
+      <line x1="${cx-60}" y1="${cy+56}" x2="${cx+60}" y2="${cy+56}" stroke="var(--mut)" stroke-width="2"/>
+      <g transform="rotate(${-tilt} ${cx} ${cy})" style="transition:transform .25s">
+        <rect x="${cx-L}" y="${cy-6}" width="${2*L}" height="12" rx="6" fill="var(--ink)"/>
+        <g transform="translate(${cx-L+46} ${cy-6})">
+          <rect x="-44" y="-62" width="88" height="62" rx="10" fill="var(--red)"/>
+          <text x="0" y="-36" text-anchor="middle" fill="#fff" font-size="${small?12:13}">cena</text>
+          <text x="0" y="-14" text-anchor="middle" fill="#fff" font-size="${small?16:19}" font-weight="700">${fmt(p)} €</text>
+        </g>
+        <g transform="translate(${cx+L-46} ${cy-6})">
+          <rect x="-44" y="-62" width="88" height="62" rx="10" fill="var(--blue)"/>
+          <text x="0" y="-36" text-anchor="middle" fill="#fff" font-size="${small?12:13}">výnos</text>
+          <text x="0" y="-14" text-anchor="middle" fill="#fff" font-size="${small?16:19}" font-weight="700">${y.toFixed(1).replace('.',',')} %</text>
+        </g>
+      </g>
+      <text x="${cx}" y="${H-8}" text-anchor="middle" fill="var(--mut)" font-size="13">jeden ide hore → druhý ide dole</text>`;
+    document.getElementById('rateLbl').textContent=y.toFixed(1).replace('.',',')+' %';
+    document.getElementById('price').textContent=fmt(p)+' €';
+    const d=p-1000;
+    document.getElementById('diff').textContent=(d>=0?'+':'−')+fmt(Math.abs(d))+' €';
+  };
+  r.addEventListener('input',draw);
+  const ro=new ResizeObserver(draw);ro.observe(s);
+}
+{
+  const M=10000,sieve=new Uint8Array(M+1).fill(1);sieve[0]=sieve[1]=0;
+  for(let i=2;i*i<=M;i++)if(sieve[i])for(let j=i*i;j<=M;j+=i)sieve[j]=0;
+  const pi=new Uint16Array(M+1),li=new Float64Array(M+1);
+  for(let i=1;i<=M;i++)pi[i]=pi[i-1]+sieve[i];
+  li[2]=0;for(let i=3;i<=M;i++)li[i]=li[i-1]+1/Math.log(i-0.5);
+  const fmt=n=>Math.round(n).toLocaleString('sk-SK');
+  const s=document.getElementById('primes'),inp=document.getElementById('pn');
+  const draw=()=>{
+    const W=s.clientWidth,H=s.clientHeight,N=+inp.value,pad=36;
+    const top=Math.max(pi[N],li[N])*1.08,X=x=>pad+(x/N)*(W-pad-10),Y=v=>H-pad-(v/top)*(H-pad-14);
+    const step=Math.max(1,Math.floor(N/600));
+    let a=`M${X(0)},${Y(0)}`;for(let x=1;x<=N;x++){if(sieve[x]||x%step===0)a+=`H${X(x).toFixed(1)}V${Y(pi[x]).toFixed(1)}`}
+    let b=`M${X(2)},${Y(0)}`;for(let x=2;x<=N;x+=step)b+=`L${X(x).toFixed(1)},${Y(li[x]).toFixed(1)}`;
+    s.innerHTML=`<line x1="${pad}" y1="${H-pad}" x2="${W-10}" y2="${H-pad}" stroke="var(--line)"/>
+      <line x1="${pad}" y1="14" x2="${pad}" y2="${H-pad}" stroke="var(--line)"/>
+      <path d="${b}" fill="none" stroke="var(--blue)" stroke-width="2.5"/>
+      <path d="${a}" fill="none" stroke="var(--red)" stroke-width="2"/>
+      <text x="${pad}" y="${H-12}" fill="var(--mut)" font-size="13">0</text>
+      <text x="${W-10}" y="${H-12}" text-anchor="end" fill="var(--mut)" font-size="13">${fmt(N)}</text>
+      <text x="${pad-6}" y="20" text-anchor="end" fill="var(--mut)" font-size="13">${fmt(top)}</text>`;
+    document.getElementById('pnLbl').textContent=fmt(N);
+    document.getElementById('pReal').textContent=fmt(pi[N]);
+    document.getElementById('pEst').textContent=fmt(li[N]);
+  };
+  inp.addEventListener('input',draw);
+  const ro2=new ResizeObserver(draw);ro2.observe(s);
+}
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="si/pochopil – zložité témy vysvetlené jednoducho: financie a trhy, veda a výskum, zdravie a šport. Každá téma začína otázkou.">
+<meta name="description" content="si/pochopil – zložité témy vysvetlené jednoducho: financie a trhy, veda a výskum, technológie, zdravie a šport. Každá téma začína otázkou.">
 <meta property="og:title" content="si/pochopil">
 <meta property="og:description" content="Zložité témy vysvetlené jednoducho. Každá začína otázkou.">
 <link rel="canonical" href="https://durica.si/pochopil/">
@@ -87,6 +87,89 @@ footer{color:var(--mut);font-size:14px}
   <div class="tags" id="tags" role="group" aria-label="Filtrovať podľa témy"></div>
   <ul class="toc" id="toc"></ul>
 </div></header>
+
+<!-- ===== TÉMA 4 ===== -->
+<article class="band" id="p-np" data-title="P vs NP" data-date="1. 12. 2026" data-tags="tech veda">
+<div class="wrap">
+  <p class="q">Čo je P = NP a prečo sa o tom hovorí ako o najväčšej otázke informatiky?</p>
+  <p class="mut meta"></p>
+  <h2>P vs NP: dá sa všetko, čo ľahko skontroluješ, aj ľahko vyriešiť?</h2>
+
+  <div class="sum">
+    <p><b>V skratke:</b> Pri niektorých úlohách je <strong>kontrola riešenia ľahká</strong>, ale <strong>nájdenie riešenia strašne ťažké</strong>. Napríklad sudoku: vyplniť ho trvá dlho, skontrolovať pár sekúnd.</p>
+    <p style="margin:0">Otázka P = NP znie: je to len preto, že sme ešte nenašli šikovný trik? Alebo sú niektoré úlohy naozaj ťažké navždy? Nikto to nevie dokázať. Je to jeden zo siedmich „problémov tisícročia“ s odmenou 1 milión dolárov.</p>
+  </div>
+
+  <h3>Povedz to kamarátovi v troch vetách</h3>
+  <div class="board" style="gap:8px">
+    <p style="margin:0">1. Sú úlohy, kde správnu odpoveď skontroluješ hneď, ale nájsť ju trvá večnosť – ako sudoku alebo uhádnuť heslo.</p>
+    <p style="margin:0">2. P = NP sa pýta, či existuje trik, ktorým by sa dali všetky takéto úlohy aj rýchlo vyriešiť.</p>
+    <p style="margin:0">3. Takmer všetci odborníci si myslia, že nie – ale nikto to nevie dokázať, a keby to náhodou šlo, padlo by napríklad dnešné šifrovanie.</p>
+  </div>
+
+  <h3>Čo znamená P a čo NP</h3>
+  <p><strong>P</strong> = úlohy, ktoré počítač vie <strong>rýchlo vyriešiť</strong>. Napríklad zoradiť zoznam mien, nájsť najkratšiu cestu v navigácii, vynásobiť dve čísla.</p>
+  <p><strong>NP</strong> = úlohy, kde vieš <strong>rýchlo skontrolovať</strong>, či je ponúknuté riešenie správne. Sudoku, puzzle, rozvrh hodín bez kolízií, rozklad čísla na súčin.</p>
+  <p>Všetko z P je zároveň v NP (čo vieš rýchlo vyriešiť, vieš aj rýchlo skontrolovať). Otázka je, či to platí aj naopak.</p>
+  <p>Pekný príklad: <strong>7 × 13 = ?</strong> vypočítaš hneď (91). Ale otázka „ktoré dve čísla dajú po vynásobení 91?“ je ťažšia. Pri číslach so stovkami cifier je to tak ťažké, že na tom stojí šifrovanie, ktoré chráni tvoje banky a heslá.</p>
+
+  <h3>Prečo „rýchlo“ a „pomaly“ je obrovský rozdiel</h3>
+  <p>„Rýchla“ úloha rastie s veľkosťou mierne (napríklad n × n krokov). „Pomalá“ sa pri každom kúsku navyše zdvojnásobí (2<sup>n</sup> krokov). Posuň slider:</p>
+
+  <div class="board">
+    <div class="ctl">
+      <label for="np">Veľkosť úlohy (napr. počet miest, políčok, dielikov): <strong id="npLbl">30</strong></label>
+      <input type="range" id="np" min="5" max="90" step="1" value="30">
+    </div>
+    <div class="bars" id="npBars"></div>
+    <div class="out">
+      <div><small>Rýchla úloha (n × n krokov)</small><strong id="npFast">hneď</strong></div>
+      <div><small>Pomalá úloha (2ⁿ krokov)</small><strong id="npSlow">1 sekunda</strong></div>
+    </div>
+    <p class="mut" style="margin:0">Počítač tu robí miliardu krokov za sekundu. Pruhy sú v logaritmickej mierke – inak by sa ten pomalý nezmestil ani na obrazovku.</p>
+  </div>
+
+  <h3>NP-úplné úlohy: jedna za všetky</h3>
+  <p>Toto je najzaujímavejší trik celej témy. Existuje skupina úloh, ktoré sú navzájom prepojené ako spojené nádoby. Volajú sa <strong>NP-úplné</strong>. Keby niekto našiel rýchle riešenie čo i len <strong>jednej</strong> z nich, vyriešil by rýchlo <strong>všetky</strong> úlohy z NP. A naopak: keby niekto dokázal, že čo i len jedna z nich rýchlo riešiť nejde, platí P ≠ NP.</p>
+  <p>Medzi NP-úplné alebo podobne ťažké úlohy patria napríklad:</p>
+  <ul>
+    <li><strong>Obchodný cestujúci:</strong> najkratšia trasa cez všetky mestá a späť.</li>
+    <li><strong>Rozvrhy:</strong> rozdeliť ľudí do smien alebo hostí ku stolom tak, aby nikto nebol s nikým, s kým nemá byť.</li>
+    <li><strong>Sudoku</strong> vo veľkých verziách, aj hry ako <strong>Tetris</strong> či <strong>Candy Crush</strong> (pri presnej otázke „dá sa vyhrať?“).</li>
+  </ul>
+
+  <h3>Čo by sa stalo, keby P = NP</h3>
+  <table class="stack">
+    <thead><tr><th>Oblasť</th><th>Ak P = NP (a trik by bol prakticky použiteľný)</th></tr></thead>
+    <tbody>
+      <tr><td>Šifrovanie</td><td>Veľká časť dnešnej ochrany (banky, heslá, kryptomeny) by sa dala prelomiť.</td></tr>
+      <tr><td>Logistika</td><td>Dokonalé trasy kuriérov, rozvrhy, výroba – všetko optimálne.</td></tr>
+      <tr><td>Veda a lieky</td><td>Rýchlejšie hľadanie tvarov bielkovín a nových liekov.</td></tr>
+      <tr><td>Matematika</td><td>Hľadanie dôkazov by sa dalo zautomatizovať tak ľahko ako ich kontrola.</td></tr>
+    </tbody>
+  </table>
+  <p>Ak P ≠ NP, potvrdí sa, že niektoré veci sú naozaj ťažké. A práve na tom stojí bezpečnosť internetu.</p>
+
+  <h3>Čo si myslia odborníci</h3>
+  <ul>
+    <li>Otázku presne sformuloval Stephen Cook v roku 1971. Ostáva nevyriešená.</li>
+    <li>V ankete z roku 2019 si 88 % opýtaných myslelo, že P ≠ NP. Medzi tými, čo sa problémom zaoberajú najviac, to bolo 99 %.</li>
+    <li>Novinka z jesene 2026: OpenAI a potom aj Anthropic oznámili, že ich AI vyvrátila súvisiacu <strong>hypotézu exponenciálneho času</strong> (ETH). Tá tvrdila, že niektoré úlohy musia byť pre počítače vždy ťažké. Odborníci to označili za šokujúce, praktické využitie zatiaľ nie je a samotné P vs NP ostáva otvorené.</li>
+  </ul>
+
+  <h3>Slovníček</h3>
+  <dl>
+    <dt>P</dt><dd>Úlohy, ktoré sa dajú rýchlo vyriešiť.</dd>
+    <dt>NP</dt><dd>Úlohy, pri ktorých sa dá rýchlo skontrolovať hotové riešenie.</dd>
+    <dt>NP-úplné</dt><dd>Najťažšie úlohy v NP. Vyriešiš jednu rýchlo → vyriešiš všetky.</dd>
+    <dt>„Rýchlo“ (polynomiálne)</dt><dd>Počet krokov rastie mierne, napr. n², n³.</dd>
+    <dt>„Pomaly“ (exponenciálne)</dt><dd>Počet krokov sa s každým kúskom navyše násobí, napr. 2ⁿ.</dd>
+    <dt>Algoritmus</dt><dd>Presný postup krokov, ktorým počítač rieši úlohu.</dd>
+  </dl>
+
+  <p class="src" style="margin-top:28px">Zdroje: <a href="https://en.wikipedia.org/wiki/P_versus_NP_problem">Wikipedia – P versus NP</a> · <a href="https://www.technologyreview.com/2021/10/27/1037123/p-np-theoretical-computer-science/">MIT Technology Review</a> · <a href="https://rjlipton.com/2024/08/13/guess-which-way/">Gödel’s Lost Letter – ankety Gasarcha</a> · <a href="https://www.thestar.com.my/tech/tech-news/2026/11/09/how-ai-just-blew-up-a-key-tenet-of-computer-science">The New York Times (cez The Star) – AI a ETH</a> · <a href="https://www.claymath.org/millennium/p-vs-np/">Clay Mathematics Institute</a></p>
+</div>
+</article>
 
 <!-- ===== TÉMA 3 ===== -->
 <article class="band" id="kreatin-oblicky" data-title="Kreatín a obličky" data-date="1. 12. 2026" data-tags="zdravie">
@@ -407,6 +490,28 @@ footer{color:var(--mut);font-size:14px}
   };
   inp.addEventListener('input',draw);
   const ro2=new ResizeObserver(draw);ro2.observe(s);
+}
+{
+  const inp=document.getElementById('np'),bars=document.getElementById('npBars');
+  const human=sec=>{
+    if(sec<0.001)return'hneď';
+    const U=[['sekúnd',1],['minút',60],['hodín',3600],['dní',86400],['rokov',31557600]];
+    if(sec<60)return sec.toFixed(sec<10?1:0).replace('.',',')+' s';
+    let u=U[0];for(const x of U)if(sec>=x[1])u=x;
+    const v=sec/u[1];
+    if(u[0]==='rokov'&&v>=1e3){const age=v/1.38e10;return age>=1?'≈ '+Math.round(age).toLocaleString('sk-SK')+'× vek vesmíru':Math.round(v).toLocaleString('sk-SK')+' rokov'}
+    return Math.round(v).toLocaleString('sk-SK')+' '+u[0];
+  };
+  const draw=()=>{
+    const n=+inp.value,fast=n*n,slow=Math.pow(2,n),max=Math.log10(Math.pow(2,90));
+    const w=x=>Math.max(1.5,Math.log10(x)/max*100);
+    bars.innerHTML=`<div class="bar"><div class="t"><span>n × n</span><span>${fast.toLocaleString('sk-SK')} krokov</span></div><div class="tr"><div class="f" style="width:${w(fast)}%;background:var(--blue)"></div></div></div>
+      <div class="bar"><div class="t"><span>2ⁿ</span><span>${slow<1e12?Math.round(slow).toLocaleString('sk-SK'):'10^'+Math.floor(Math.log10(slow))} krokov</span></div><div class="tr"><div class="f" style="width:${w(slow)}%;background:var(--red)"></div></div></div>`;
+    document.getElementById('npLbl').textContent=n;
+    document.getElementById('npFast').textContent=human(fast/1e9);
+    document.getElementById('npSlow').textContent=human(slow/1e9);
+  };
+  inp.addEventListener('input',draw);draw();
 }
 </script>
 </body>

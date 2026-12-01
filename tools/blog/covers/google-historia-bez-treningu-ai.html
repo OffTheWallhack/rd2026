@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#0B0C0B}canvas{display:block}</style></head><body>
+<canvas id="c" width="1600" height="900"></canvas><script src="_base.js"></script><script>
+seed=23;
+bg('#12151A','#0B0C0B');
+ascii(.22,620);
+// search bar
+x.fillStyle='#1C2028';rr(150,150,620,96,48);x.fill();x.strokeStyle='#3A4150';x.lineWidth=3;rr(150,150,620,96,48);x.stroke();
+x.strokeStyle='#C9CED8';x.lineWidth=7;x.beginPath();x.arc(212,192,20,0,7);x.stroke();x.beginPath();x.moveTo(227,207);x.lineTo(246,226);x.stroke();
+x.fillStyle='#8A92A3';x.font='500 32px monospace';x.fillText('recept, cesta, preklad…',276,206);
+x.fillStyle='#1FBF62';x.fillRect(700,172,4,44);
+// two cables out of the bar
+function cable(x0,y0,x1,y1,col,dash){x.strokeStyle=col;x.lineWidth=10;x.lineCap='round';x.setLineDash(dash||[]);x.beginPath();x.moveTo(x0,y0);x.bezierCurveTo(x0+250,y0,x1-260,y1,x1,y1);x.stroke();x.setLineDash([]);}
+cable(770,198,1040,330,'#3A4150');
+cable(500,246,880,640,'#3A4150');
+// history folder (top right)
+x.fillStyle='#E9A84A';rr(1040,250,300,200,16);x.fill();x.fillStyle='#C98A34';rr(1040,228,130,50,12);x.fill();x.fillStyle='#E9A84A';rr(1040,262,300,188,16);x.fill();
+x.fillStyle='rgba(11,12,11,.55)';for(let i=0;i<4;i++){x.fillRect(1080,300+i*34,180-i*30,12);}
+x.fillStyle='#F5F5F2';x.font='700 30px monospace';x.fillText('HISTÓRIA',1080,500);
+// switch on cable 2 (off position)
+x.fillStyle='#0F1318';rr(820,580,160,80,40);x.fill();x.strokeStyle='#1FBF62';x.lineWidth=5;rr(820,580,160,80,40);x.stroke();
+x.fillStyle='#1FBF62';x.beginPath();x.arc(860,620,28,0,7);x.fill();
+x.fillStyle='#1FBF62';x.font='700 28px monospace';x.fillText('OFF',902,631);
+// gap then dim cable into dotted brain
+x.strokeStyle='rgba(58,65,80,.5)';x.lineWidth=10;x.setLineDash([6,22]);x.beginPath();x.moveTo(1000,620);x.lineTo(1120,640);x.stroke();x.setLineDash([]);
+// dot brain
+const bx=1300,by=640;
+for(let i=0;i<260;i++){const a=r()*Math.PI*2,rad=Math.sqrt(r());const px=bx+Math.cos(a)*rad*190,py=by+Math.sin(a)*rad*120;
+ const lobe=Math.abs(px-bx)<6?0:1; if(!lobe)continue;
+ x.fillStyle=`rgba(150,160,180,${.15+r()*.35})`;x.beginPath();x.arc(px,py,3+r()*4,0,7);x.fill();}
+x.strokeStyle='rgba(150,160,180,.25)';x.lineWidth=2;for(let i=0;i<40;i++){x.beginPath();x.moveTo(bx+(r()-.5)*340,by+(r()-.5)*200);x.lineTo(bx+(r()-.5)*340,by+(r()-.5)*200);x.stroke();}
+x.fillStyle='#8A92A3';x.font='700 30px monospace';x.fillText('TRÉNING AI',1210,800-30);
+glitch(8,70);
+vignette();
+tag('HISTÓRIA: ÁNO  ·  TRÉNING AI: NIE');
+</script></body></html>

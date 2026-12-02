@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#0B0C0B}canvas{display:block}</style></head><body>
+<canvas id="c" width="1600" height="900"></canvas><script src="_base.js"></script><script>
+seed=41;
+bg('#12151A','#0B0C0B');
+ascii(.2,620);
+// chat bubble (parent)
+x.fillStyle='#1C2028';rr(140,170,640,150,28);x.fill();x.strokeStyle='#3A4150';x.lineWidth=3;rr(140,170,640,150,28);x.stroke();
+x.fillStyle='#1C2028';x.beginPath();x.moveTo(200,318);x.lineTo(180,370);x.lineTo(250,318);x.fill();
+x.fillStyle='#C9CED8';x.font='500 34px monospace';x.fillText('zamkni mobil',190,235);x.fillText('počas večere',190,285);
+x.fillStyle='#1FBF62';x.fillRect(470,256,4,38);
+// answer bubble
+x.fillStyle='#14251B';rr(320,400,420,90,24);x.fill();x.strokeStyle='#1FBF62';x.lineWidth=3;rr(320,400,420,90,24);x.stroke();
+x.fillStyle='#1FBF62';x.font='700 30px monospace';x.fillText('✓ hotovo 18:30–19:30',345,455);
+// cable to phone
+x.strokeStyle='#3A4150';x.lineWidth=10;x.lineCap='round';x.beginPath();x.moveTo(740,445);x.bezierCurveTo(900,445,920,330,1060,330);x.stroke();
+// phone
+x.fillStyle='#0F1318';rr(1060,150,270,520,36);x.fill();x.strokeStyle='#C9CED8';x.lineWidth=6;rr(1060,150,270,520,36);x.stroke();
+x.fillStyle='#1A1E26';rr(1084,190,222,440,18);x.fill();
+// lock
+x.strokeStyle='#E9A84A';x.lineWidth=16;x.beginPath();x.arc(1195,360,46,Math.PI,0);x.stroke();
+x.fillStyle='#E9A84A';rr(1130,360,130,110,16);x.fill();
+x.fillStyle='#1A1E26';x.beginPath();x.arc(1195,405,14,0,7);x.fill();x.fillRect(1189,410,12,30);
+// clock
+const cx=1440,cy=640;x.strokeStyle='#8A92A3';x.lineWidth=6;x.beginPath();x.arc(cx,cy,70,0,7);x.stroke();
+x.lineWidth=8;x.beginPath();x.moveTo(cx,cy);x.lineTo(cx,cy-48);x.stroke();x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+36,cy+10);x.stroke();
+// plate (dinner)
+x.strokeStyle='rgba(201,206,216,.5)';x.lineWidth=5;x.beginPath();x.ellipse(430,650,150,52,0,0,7);x.stroke();x.beginPath();x.ellipse(430,650,90,30,0,0,7);x.stroke();
+glitch(8,70);
+x.fillStyle='#1C2028';x.fillRect(160,190,600,115);x.fillStyle='#C9CED8';x.font='500 34px monospace';x.fillText('zamkni mobil',190,235);x.fillText('počas večere',190,285);x.fillStyle='#1FBF62';x.fillRect(470,256,4,38);
+vignette();
+tag('RODIČOVSKÁ KONTROLA  ·  STAČÍ SA OPÝTAŤ');
+</script></body></html>

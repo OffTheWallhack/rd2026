@@ -16,82 +16,73 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: konzola – stručne, vecne
-   IDEA: README v termináli; dizajn predávajú len ukážky
-   COLOUR and TYPE: tmavá konzola, JetBrains Mono / Consolas; zelená = po, červená = pred
-   LAYOUT: jeden stĺpec, ukážka hore, prompt pod ňou */
+/* VOICE: vecne, krátko
+   IDEA: ukážka je hlavná vec; obal stránky je tichý
+   COLOUR and TYPE: tmavé pozadie, JetBrains Mono / Consolas; červená = bez promptu, zelená = s promptom
+   LAYOUT: jeden stĺpec; nadpis, veta, ukážka, tlačidlo */
 :root{
   color-scheme:dark;
-  --bg:#0b0b0c;--fg:#d6d6d6;--dim:#7d7d80;--line:#242427;--panel:#121214;
+  --bg:#0b0b0c;--fg:#e4e4e4;--dim:#8a8a8e;--line:#232326;--panel:#131315;
   --g:#7ee787;--r:#ff7b72;--b:#79c0ff;--y:#e3b341;
   --mono:"JetBrains Mono",Consolas,ui-monospace,SFMono-Regular,Menlo,monospace;
   --eo:cubic-bezier(.23,1,.32,1);
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:76px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--fg);font:14.5px/1.6 var(--mono);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 var(--mono);overflow-x:clip;-webkit-tap-highlight-color:transparent}
 a{color:var(--b)}
 button{font:inherit;color:inherit;touch-action:manipulation}
 :focus-visible{outline:2px solid var(--b);outline-offset:2px}
 .wrap{max-width:900px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
-.dim{color:var(--dim)}.g{color:var(--g)}.r{color:var(--r)}.b{color:var(--b)}
+.g{color:var(--g)}.r{color:var(--r)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
-.top{padding-top:clamp(24px,6vw,56px);padding-bottom:18px}
+.top{padding-top:clamp(20px,5vw,48px);padding-bottom:24px}
 .home{display:inline-flex;align-items:center;min-height:44px;color:var(--dim);text-decoration:none}
-.home::before{content:"$\00a0";color:var(--g)}
 .home:hover{color:var(--fg)}
-.pr{margin:8px 0 6px;color:var(--dim);overflow-wrap:anywhere}
-h1{font-size:clamp(30px,7vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;font-weight:700}
-.lead{max-width:680px;margin:0 0 14px}
-.use{margin:0;font:inherit;white-space:pre-wrap;color:var(--fg)}
-.use b{color:var(--g);font-weight:600}
+h1{font-size:clamp(32px,7vw,54px);line-height:1.05;letter-spacing:-.02em;margin:4px 0 14px;font-weight:700}
+.lead{max-width:640px;margin:0 0 16px;font-size:16px}
+.steps{margin:0;padding-left:22px;color:var(--dim)}
+.steps li{margin:2px 0}
+.steps b{color:var(--fg);font-weight:600}
 
-.bar{position:sticky;top:0;z-index:20;background:rgb(11 11 12 / .92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.chips{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none;overscroll-behavior-x:contain}
+.bar{position:sticky;top:0;z-index:20;background:rgb(11 11 12 / .94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:2px;overflow-x:auto;padding-top:6px;padding-bottom:6px;scrollbar-width:none;overscroll-behavior-x:contain}
 .chips::-webkit-scrollbar{display:none}
-.chips button{flex:none;min-height:44px;padding:0 10px;border:0;background:none;color:var(--dim);cursor:pointer;white-space:nowrap;border-radius:6px;transition:color .15s,background-color .15s}
-.chips button[aria-pressed=true]{color:var(--bg);background:var(--g)}
+.chips button{flex:none;min-height:44px;padding:0 12px;border:0;background:none;color:var(--dim);cursor:pointer;white-space:nowrap;border-radius:8px;transition:color .15s,background-color .15s}
+.chips button[aria-pressed=true]{color:var(--fg);background:#1d1d20}
 @media (hover:hover) and (pointer:fine){.chips button:hover:not([aria-pressed=true]){color:var(--fg)}}
 
-section{padding-top:34px}
+section{padding-top:44px}
 section[hidden]{display:none}
-.sh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-h2{font-size:clamp(19px,3.4vw,24px);line-height:1.25;margin:0;font-weight:700;color:var(--fg)}
-h2::before{content:"## ";color:var(--g)}
-.sd{color:var(--dim);margin:4px 0 14px;max-width:700px}
-.all,.cp,.more,.run{min-height:44px;padding:0 6px;border:0;background:none;cursor:pointer;color:var(--g);white-space:nowrap;border-radius:6px;transition:background-color .15s,color .15s,transform .12s var(--eo)}
-.all:active,.cp:active,.run:active{transform:scale(.97)}
-@media (hover:hover) and (pointer:fine){.all:hover,.cp:hover,.more:hover,.run:hover{background:#1b1f1c}}
-.cp.done,.all.done{color:var(--bg);background:var(--g)}
-.more{color:var(--dim)}
-.run{color:var(--y)}
-.run[aria-pressed=true]{color:var(--bg);background:var(--y)}
+h2{font-size:clamp(22px,4vw,28px);line-height:1.2;margin:0;font-weight:700}
+.sd{color:var(--dim);margin:6px 0 8px;max-width:680px}
 
-.card{border-top:1px dashed var(--line);padding:18px 0 8px}
-.ch{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
-.ch h3{flex:1}
-.cp,.all,.run{flex:none}
-h3{font-size:16px;line-height:1.4;margin:10px 0 2px;font-weight:600;text-wrap:balance}
-h3 .n{color:var(--dim);font-weight:400}
-.meta{color:var(--dim);margin:0 0 10px;font-size:13px}
-.meta a{color:var(--dim);text-underline-offset:2px}
-.meta a:hover{color:var(--b)}
-.pw{margin-top:10px}
-.txt{margin:0;padding:10px 0 10px 14px;border-left:2px solid var(--line);font:13.5px/1.65 var(--mono);color:#bdbdbd;white-space:pre-wrap;overflow-wrap:anywhere;max-height:7.2em;overflow:hidden;position:relative}
-.txt::after{content:"";position:absolute;inset:auto 0 0;height:2.6em;background:linear-gradient(transparent,var(--bg));pointer-events:none}
-.pw.open .txt{max-height:none}
-.pw.open .txt::after,.pw.short .txt::after{display:none}
-.pw.short .more{display:none}
+.card{border-top:1px solid var(--line);padding:26px 0 22px}
+.card:first-of-type{border-top:0}
+h3{font-size:17px;line-height:1.35;margin:0;font-weight:700;text-wrap:balance}
+h3 .n{color:var(--dim);font-weight:400;margin-right:10px}
+.what{margin:4px 0 14px;color:#c4c4c7;max-width:680px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.cp,.more,.run{flex:none;min-height:44px;padding:0 16px;border-radius:10px;border:0;cursor:pointer;white-space:nowrap;transition:background-color .15s,color .15s,transform .12s var(--eo)}
+.cp{background:var(--g);color:#0b0b0c;font-weight:700}
+.cp.done{background:#fff}
+.more{background:none;color:var(--dim);padding:0 10px}
+.more:hover{color:var(--fg)}
+.run{background:none;color:var(--dim);padding:0 10px;min-height:36px;font-size:13px}
+.run:hover{color:var(--fg)}
+.cp:active,.more:active,.run:active{transform:scale(.97)}
+.txt{margin:12px 0 0;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:10px;font:13.5px/1.65 var(--mono);color:#cfcfd2;white-space:pre-wrap;overflow-wrap:anywhere}
 
 /* ===== ukážky ===== */
-.demo{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:10px}
-.dh{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;color:var(--dim);font-size:12.5px;margin:0 0 8px;min-height:28px}
+.demo{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:12px}
+.dh{display:flex;justify-content:flex-end;margin:-6px -6px 4px}
 .ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @media (max-width:620px){.ba{grid-template-columns:minmax(0,1fr)}}
 .pane{display:flex;flex-direction:column;gap:6px}
-.tag{font-size:12px}
+.tag{font-size:13px;font-weight:600}
 .bad .tag{color:var(--r)}.good .tag{color:var(--g)}
+.pn{margin:2px 0 0;font-size:13px;color:var(--dim);line-height:1.45}
 .screen{position:relative;overflow:hidden;flex:1;background:#f7f7f5;color:#17181a;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;border-radius:8px;padding:16px;min-height:150px;text-align:left}
 .screen *{font-family:inherit}
 .screen h4{margin:0 0 6px;font-size:18px;line-height:1.25}
@@ -327,10 +318,10 @@ h3 .n{color:var(--dim);font-weight:400}
 
 /* detaily */
 .dt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#efefec!important}
-.outer{padding:8px;background:#fff}
-.inner{display:flex;align-items:center;gap:10px;padding:14px 18px;border-radius:14px;background:#f4f4f1;font-size:17px;font-weight:400}
-.o-bad{border-radius:14px;border:1px solid #c9c9c4}
-.o-good{border-radius:22px;box-shadow:0 1px 2px rgb(0 0 0 / .06),0 6px 20px rgb(0 0 0 / .08);border:1px solid transparent}
+.outer{padding:10px;background:#fff}
+.inner{display:flex;align-items:center;gap:10px;padding:14px 18px;border-radius:16px;background:#f4f4f1;font-size:17px;font-weight:400}
+.o-bad{border-radius:16px;border:1px solid #b9b9b4}
+.o-good{border-radius:26px;box-shadow:0 1px 2px rgb(0 0 0 / .06),0 6px 20px rgb(0 0 0 / .08);border:1px solid transparent}
 .cap{font:12px var(--mono)!important;color:#666;text-align:center}
 
 /* texty */
@@ -365,15 +356,13 @@ h3 .n{color:var(--dim);font-weight:400}
 .score{font:12.5px var(--mono)!important;margin:8px 0 0!important}
 
 /* skilly */
-.sk{border-top:1px dashed var(--line);padding:16px 0 6px}
+.sk{border-top:1px solid var(--line);padding:20px 0 12px}
+.sk:first-of-type{border-top:0}
 .sk h3{margin:0 0 4px}
-.sk h3::before{content:"> ";color:var(--g)}
-.sk p{margin:0 0 8px;color:#bdbdbd}
-.sk ul{margin:0 0 10px;padding-left:0;list-style:none;color:var(--dim);font-size:13.5px}
-.sk li::before{content:"- ";color:var(--line)}
-.cmd{display:flex;align-items:center;gap:8px;margin:6px 0 0;padding:4px 4px 4px 12px;background:#000;border:1px solid var(--line);border-radius:8px}
+.sk p{margin:0 0 8px;color:#c4c4c7;max-width:680px}
+.cmd{display:flex;align-items:center;gap:8px;margin:8px 0 0;padding:4px 4px 4px 14px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
 .cmd code{flex:1;font:13px/1.5 var(--mono);overflow-wrap:anywhere;color:var(--fg)}
-.cmd .dl{color:var(--g)}
+.cmd .cp{min-height:40px;padding:0 12px;font-size:13px}
 .lk{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:3px}
 .note{font-size:13px;color:var(--dim)!important;margin:8px 0 0!important}
 
@@ -387,46 +376,50 @@ footer p{margin:0 0 6px}
 .hdrop{left:40px;grid-template-columns:1fr 1fr}
 .hdrop a{min-width:0}
 
+.rb{position:relative}
+.finger{position:absolute;left:24px;top:50%;z-index:2;width:34px;height:34px;margin-top:-17px;border-radius:50%;background:rgb(23 24 26 / .25);box-shadow:0 0 0 2px rgb(255 255 255 / .8);opacity:0;pointer-events:none}
+.tr{transition:transform .45s var(--eo)}
+
 </style>
 </head>
 <body>
 <header class="wrap top">
-  <a class="home" href="/">cd ..</a>
-  <p class="pr"><span class="g">robo@durica.si</span>:<span class="b">~/dizajnoval</span>$ cat README.md</p>
+  <a class="home" href="/">← durica.si</a>
   <h1>si/dizajnoval</h1>
-  <p class="lead">24 UI/UX promptov pre AI. Pri každom je živá ukážka: <span class="r">✗ pred</span> a <span class="g">✓ po</span>. Klikaj do nich, potom skopíruj prompt.</p>
-  <pre class="use"><span class="dim"># použitie</span>
-1. skopíruj <b>01 kontext</b> ako prvý
-2. potom prompty po jednom, po každom test na mobile aj PC
-3. pred zverejnením pusti <b>24 finálna kontrola</b></pre>
+  <p class="lead">Prompty pre AI, ktoré vylepšia dizajn tvojho webu. Pri každom vidíš rozdiel: <span class="r">bez promptu</span> a <span class="g">s promptom</span>.</p>
+  <ol class="steps">
+    <li>Ako prvý vlož do AI <b>01 Kontext</b>.</li>
+    <li>Potom prompty po jednom. Po každom web otestuj.</li>
+    <li>Pred zverejnením pusti <b>24 Finálnu kontrolu</b>.</li>
+  </ol>
 </header>
 
-<nav class="bar" aria-label="Filter sekcií">
+<nav class="bar" aria-label="Sekcie">
   <div class="wrap chips" role="group">
-    <button type="button" data-f="all" aria-pressed="true">--všetko</button>
-    <button type="button" data-f="zaklad" aria-pressed="false">--začni</button>
-    <button type="button" data-f="ovladanie" aria-pressed="false">--ovládanie</button>
-    <button type="button" data-f="pohyb" aria-pressed="false">--pohyb</button>
-    <button type="button" data-f="vzhlad" aria-pressed="false">--vzhľad</button>
-    <button type="button" data-f="texty" aria-pressed="false">--texty</button>
-    <button type="button" data-f="kontrola" aria-pressed="false">--kontrola</button>
-    <button type="button" data-f="skilly" aria-pressed="false">--skilly</button>
+    <button type="button" data-f="all" aria-pressed="true">Všetko</button>
+    <button type="button" data-f="zaklad" aria-pressed="false">Začni tu</button>
+    <button type="button" data-f="ovladanie" aria-pressed="false">Ovládanie</button>
+    <button type="button" data-f="pohyb" aria-pressed="false">Pohyb</button>
+    <button type="button" data-f="vzhlad" aria-pressed="false">Vzhľad</button>
+    <button type="button" data-f="texty" aria-pressed="false">Texty</button>
+    <button type="button" data-f="kontrola" aria-pressed="false">Kontrola</button>
+    <button type="button" data-f="skilly" aria-pressed="false">Skilly</button>
   </div>
 </nav>
 
 <main class="wrap">
-<section id="zaklad" data-cat="zaklad"><div class="sh"><h2>Začni tu <span class="dim">(3)</span></h2><button type="button" class="all">[ kopírovať sekciu ]</button></div><p class="sd">Pravidlá pre AI a plán, aby nový dizajn nevyzeral ako každý druhý AI web.</p><article class="card" id="p01"><div class="ch"><h3><span class="n">01</span> Kontext – vlož ako prvý</h3><button type="button" class="cp" data-l="kopírovať prompt">[ kopírovať prompt ]</button></div><p class="meta"># Vždy na začiatku chatu.</p><div class="demo" data-demo="term"><div class="dh"><span>// takto AI odpovie po prompte – jedna zmena, presne kde testovať</span><button type="button" class="run replay">[ ▶ prehrať znova ]</button></div><div class="term"><div class="ln u">&gt; [vložený prompt: Kontext]</div><div class="ln u">&gt; pridaj tlačidlu Uložiť stlačený stav</div><div class="ln d">ai: rozumiem – 1 zmena naraz, ostatné nechávam.</div><div class="ln ok">✓ zmenené: .btn-save → :active scale(0.97), 120 ms</div><div class="ln d">  súbor: index.html, riadok 84</div><div class="ln ok">✓ prefers-reduced-motion: animácia vypnutá</div><div class="ln d">  iné súbory: bez zmeny</div><div class="ln y">→ test: otvor /kontakt na mobile, podrž Uložiť</div></div></div><div class="pw"><pre class="txt">Budeme vylepšovať UI/UX tohto webu po malých krokoch. Pravidlá pre všetky ďalšie zmeny: rob vždy len jednu vec, nič iné nemeň ani neprepisuj, zachovaj existujúci dizajn a farby. Animácie krátke (150–300 ms), animuj len transform a opacity. Rešpektuj prefers-reduced-motion (vtedy animácie vypni alebo skráť). Žiadne nové knižnice, ak nie sú nutné. Musí to fungovať na mobile aj na PC. Na konci napíš, čo si zmenil a kde to mám otestovať.</pre><button type="button" class="more" aria-expanded="false">[ + celý prompt ]</button></div></article><article class="card" id="p02"><div class="ch"><h3><span class="n">02</span> Plán dizajnu pred stavbou</h3><button type="button" class="cp" data-l="kopírovať prompt">[ kopírovať prompt ]</button></div><p class="meta"># Pri novom webe alebo redizajne. Zdroj: <a href="https://github.com/anthropics/skills/tree/main/skills/frontend-design">Frontend Design</a>, <a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill">UI UX Pro Max</a></p><div class="demo" data-demo="plan"><div class="dh"><span>// takto vyzerá plán, ktorý ti AI ukáže pred stavbou (príklad: servis bicyklov)</span></div><div class="screen plan"><div class="sw"><i style="background:#22262B"></i><b>asfalt</b><code>#22262B</code><span>text, hlavička</span></div><div class="sw"><i style="background:#C9CDD2"></i><b>betón</b><code>#C9CDD2</code><span>čiary, rámy</span></div><div class="sw"><i style="background:#FFFFFF;box-shadow:inset 0 0 0 1px #ddd"></i><b>papier</b><code>#FFFFFF</code><span>pozadie</span></div><div class="sw"><i style="background:#FF5A1F"></i><b>signál</b><code>#FF5A1F</code><span>len hlavná akcia</span></div><div class="ty"><span class="ty1">Oprava do 48 hodín</span><span class="ty2">Nadpisy: úzky tučný grotesk · text: pokojný grotesk 16/1.55</span></div><pre class="ascii">┌──────────────────────────────┐
+<section id="zaklad" data-cat="zaklad"><h2>Začni tu</h2><p class="sd">Pravidlá pre AI a plán, aby nový dizajn nevyzeral ako každý druhý AI web.</p><article class="card" id="p01"><h3><span class="n">01</span>Kontext – vlož ako prvý</h3><p class="what">AI robí len jednu zmenu naraz a povie ti, kde ju otestovať.</p><div class="demo one" data-demo="term"><div class="dh"><button type="button" class="run replay">▶ Prehrať znova</button></div><div class="term"><div class="ln u">&gt; [vložený prompt: Kontext]</div><div class="ln u">&gt; pridaj tlačidlu Uložiť stlačený stav</div><div class="ln d">ai: rozumiem – 1 zmena naraz, ostatné nechávam.</div><div class="ln ok">✓ zmenené: .btn-save → :active scale(0.97), 120 ms</div><div class="ln d">  súbor: index.html, riadok 84</div><div class="ln ok">✓ prefers-reduced-motion: animácia vypnutá</div><div class="ln d">  iné súbory: bez zmeny</div><div class="ln y">→ test: otvor /kontakt na mobile, podrž Uložiť</div></div></div><div class="acts"><button type="button" class="cp">Kopírovať prompt</button><button type="button" class="more" aria-expanded="false">Zobraziť prompt</button></div><pre class="txt" hidden>Budeme vylepšovať UI/UX tohto webu po malých krokoch. Pravidlá pre všetky ďalšie zmeny: rob vždy len jednu vec, nič iné nemeň ani neprepisuj, zachovaj existujúci dizajn a farby. Animácie krátke (150–300 ms), animuj len transform a opacity. Rešpektuj prefers-reduced-motion (vtedy animácie vypni alebo skráť). Žiadne nové knižnice, ak nie sú nutné. Musí to fungovať na mobile aj na PC. Na konci napíš, čo si zmenil a kde to mám otestovať.</pre></article><article class="card" id="p02"><h3><span class="n">02</span>Plán dizajnu pred stavbou</h3><p class="what">Pred stavbou ti AI ukáže farby, písmo a rozloženie – a vyhodí, čo je generické.</p><div class="demo one" data-demo="plan"><div class="screen plan"><div class="sw"><i style="background:#22262B"></i><b>asfalt</b><code>#22262B</code><span>text, hlavička</span></div><div class="sw"><i style="background:#C9CDD2"></i><b>betón</b><code>#C9CDD2</code><span>čiary, rámy</span></div><div class="sw"><i style="background:#FFFFFF;box-shadow:inset 0 0 0 1px #ddd"></i><b>papier</b><code>#FFFFFF</code><span>pozadie</span></div><div class="sw"><i style="background:#FF5A1F"></i><b>signál</b><code>#FF5A1F</code><span>len hlavná akcia</span></div><div class="ty"><span class="ty1">Oprava do 48 hodín</span><span class="ty2">Nadpisy: úzky tučný grotesk · text: pokojný grotesk 16/1.55</span></div><pre class="ascii">┌──────────────────────────────┐
 │ logo           servis  ceny  │
 │ ▓▓▓ FOTKA RÚK V DIELNI ▓▓▓▓▓ │
 │ Oprava do 48 h   [Objednať]  │
 │ cenník · otváracie hodiny    │
-└──────────────────────────────┘</pre><p class="pl">★ zapamätateľné: fotka rúk v oleji na celú šírku. Všetko ostatné tiché.</p></div></div><div class="pw"><pre class="txt">Predtým, než začneš meniť dizajn, napíš krátky plán a ukáž mi ho:
+└──────────────────────────────┘</pre><p class="pl">★ zapamätateľné: fotka rúk v oleji na celú šírku. Všetko ostatné tiché.</p></div></div><div class="acts"><button type="button" class="cp">Kopírovať prompt</button><button type="button" class="more" aria-expanded="false">Zobraziť prompt</button></div><pre class="txt" hidden>Predtým, než začneš meniť dizajn, napíš krátky plán a ukáž mi ho:
 1) o čom web je, pre koho je a čo má na ňom človek urobiť,
 2) farby: 4–6 pomenovaných hex hodnôt a na čo slúži každá,
 3) písmo: 1–2 rodiny, ich úlohy a typová škála,
 4) rozloženie: jedna veta + jednoduchý ASCII náčrt, zarovnanie,
 5) jedna vec, ktorá bude na webe zapamätateľná – všetko okolo nej nech je pokojné.
-Potom plán skontroluj: ak niektorá časť vyzerá ako všeobecný default, ktorý by si dal na hocijaký podobný web, zmeň ju a napíš prečo. Až potom staviaj. Základ musí byť vždy splnený: funguje na mobile, viditeľný focus pri klávesnici, rešpektuje prefers-reduced-motion, dobrý kontrast.</pre><button type="button" class="more" aria-expanded="false">[ + celý prompt ]</button></div></article><article class="card" id="p03"><div class="ch"><h3><span class="n">03</span> Najprv referencie</h3><button type="button" class="cp" data-l="kopírovať prompt">[ kopírovať prompt ]</button></div><p class="meta"># Keď chceš, aby to vyzeralo ako od dizajnéra. Zdroj: <a href="https://github.com/referodesign/refero_skill">Refero</a></p><div class="demo" data-demo="refs"><div class="dh"><span>// 3 referencie → jeden smer. Z každej sa berie len konkrétna vec</span></div><div class="refs"><div class="rf"><div class="screen r1"><b>VEĽKÝ<br>NADPIS</b><i></i></div><span>A → písmo</span></div><div class="rf"><div class="screen r2"><i></i><i></i><i></i><em></em></div><span>B → 1 farba</span></div><div class="rf"><div class="screen r3"><i></i><i></i><i></i><i></i></div><span>C → mriežka</span></div><div class="rf arrow">→</div><div class="rf res"><div class="screen r4"><b>VEĽKÝ<br>NADPIS</b><div class="g"><i></i><i></i><i></i><i></i></div><em></em></div><span>výsledok</span></div></div></div><div class="pw"><pre class="txt">Predtým než navrhneš nový dizajn, nájdi 3–5 reálnych webov alebo appiek z rovnakého odboru, ktoré vyzerajú dobre. Ku každej napíš, čo konkrétne si z nej berieš (farby, písmo, rozloženie, jeden detail). Nekopíruj jednu referenciu a nemiešaj všetky do bezpečného priemeru – vyber jeden hlavný smer a z ostatných ber len drobnosti. Farbu, písmo alebo komponent používaj len na tú úlohu, na ktorú slúžia v referencii. Až potom navrhni plán a staviaj. Po dokončení porovnaj výsledok so zvoleným smerom a oprav, čo sa odchýlilo.</pre><button type="button" class="more" aria-expanded="false">[ + celý prompt ]</button></div></article></section><section id="ovladanie" data-cat="ovladanie"><div class="sh"><h2>Ovládanie a odozva <span class="dim">(5)</span></h2><button type="button" class="all">[ kopírovať sekciu ]</button></div><p class="sd">Aby web reagoval hneď, dalo sa trafiť prstom a nebolo v ňom priveľa volieb naraz.</p><article class="card" id="p04"><div class="ch"><h3><span class="n">04</span> Doherty threshold – odozva pod 400 ms</h3><button type="button" class="cp" data-l="kopírovať prompt">[ kopírovať prompt ]</button></div><p class="meta"># Prvý prompt po Kontexte.</p><div class="demo" data-demo="doherty"><div class="dh"><span>// klikni na obe tlačidlá a porovnaj, kedy zareagujú</span></div><div class="ba"><div class="pane bad"><span class="tag">✗ pred</span><div class="screen ctr"><button type="button" class="db flat">Uložiť</button><p class="ms">prvá reakcia: –</p></div></div><div class="pane good"><span class="tag">✓ po</span><div class="screen ctr"><button type="button" class="db">Uložiť</button><p class="ms">prvá reakcia: –</p></div></div></div></div><div class="pw"><pre class="txt">Zaveď pravidlo odozvy pod 400 ms. Každý klik a ťuknutie musí vizuálne zareagovať do 100 ms (stlačený stav tlačidla, hover, focus). Pri dlhších akciách (odoslanie formulára, načítanie dát, prihlásenie) hneď ukáž stav: spinner v tlačidle, skeleton namiesto obsahu alebo progress. Tlačidlo počas akcie zablokuj, aby sa nedalo kliknúť dvakrát. Nikdy nesmie byť obrazovka bez reakcie.</pre><button type="button" class="more" aria-expanded="false">[ + celý prompt ]</button></div></article><article class="card" id="p05"><div class="ch"><h3><span class="n">05</span> Fittsov zákon – veľké a blízke ciele</h3><button type="button" class="cp" data-l="kopírovať prompt">[ kopírovať prompt ]</button></div><p class="meta"># Keď sa na mobile ťažko trafí tlačidlo.</p><div class="demo" data-demo="fitts"><div class="dh"><span>// zapni klikacie plochy – vľavo sa prstom netrafíš</span><button type="button" class="run hits">[ ukázať klikacie plochy ]</button></div><div class="ba"><div class="pane bad"><span class="tag">✗ pred</span><div class="screen phone-s"><div class="fsmall"><button type="button" aria-label="home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></button><button type="button" aria-label="search"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button><button type="button" aria-label="plus"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" aria-label="heart"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button><button type="button" aria-label="user"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button></div><div class="ph-lines"><i></i><i></i><i></i></div></div></div><div class="pane good"><span class="tag">✓ po</span><div class="screen phone-s"><div class="ph-lines"><i></i><i></i><i></i></div><div class="fbig"><button type="button" aria-label="home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></button><button type="button" aria-label="search"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button><button type="button" aria-label="plus"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" aria-label="heart"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button><button type="button" aria-label="user"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button></div></div></div></div></div><div class="pw"><pre class="txt">Uprav klikacie plochy podľa Fittsovho zákona. Na mobile min. 44×44 px pre každé tlačidlo, link a ikonu (klikacia plocha môže byť väčšia než viditeľný prvok) a medzi nimi aspoň 8 px. Hlavné akcie (CTA) nech sú väčšie a ľahko dostupné, na mobile v dosahu palca. Malé linky v texte a ikony nech majú väčšiu klikaciu plochu. Nebezpečné akcie (zmazať, odhlásiť) daj ďalej od častých. Pri checkboxoch a prepínačoch nech je klikateľný aj text vedľa nich.</pre><button type="button" class="more" aria-expanded="false">[ + celý prompt ]</button></div></article><article class="card" id="p06"><div class="ch"><h3><span class="n">06</span> Hickov zákon – menej volieb naraz</h3><button type="button" class="cp" data-l="kopírovať prompt">[ kopírovať prompt ]</button></div><p class="meta"># Keď je menu alebo stránka preplnená.</p><div class="demo" data-demo="hick"><div class="dh"><span>// 12 volieb naraz vs. 4 + „Viac“</span></div><div class="ba"><div class="pane bad"><span class="tag">✗ pred</span><div class="screen"><nav class="hnav bad-n"><a>Domov</a><a>Služby</a><a>Cenník</a><a>Blog</a><a>Referencie</a><a>Tím</a><a>Kariéra</a><a>FAQ</a><a>Partneri</a><a>Média</a><a>Kontakt</a><a>Eshop</a></nav><div class="ph-lines"><i></i><i></i></div></div></div><div class="pane good"><span class="tag">✓ po</span><div class="screen"><nav class="hnav good-n"><a>Domov</a><a>Služby</a><a>Cenník</a><button type="button" class="hm" aria-expanded="false">Viac ▾</button><span class="kbtn">Kontakt</span><div class="hdrop"><a>Blog</a><a>Referencie</a><a>Tím</a><a>Kariéra</a><a>FAQ</a><a>Partneri</a><a>Média</a><a>Eshop</a></div></nav><div class="ph-lines"><i></i><i></i></div></div></div></div></div><div class="pw"><pre class="txt">Zníž počet volieb naraz podľa Hickovho zákona. Hlavné menu max. 5–7 položiek, spodná navigácia na mobile max. 5, zvyšok daj pod „Viac“ alebo do pätičky. Na každej obrazovke nech je jedna hlavná akcia, ostatné tlmené; viac ako 3 vedľajšie akcie schovaj do menu. Dlhé formuláre rozdeľ na kroky alebo schovaj nepovinné polia. Zriedkavé nastavenia schovaj do rozbaľovacej časti. Nič neodstraňuj, len to preusporiadaj.</pre><button type="button" class="more" aria-expanded="false">[ + celý prompt ]</button></div></article><article class="card" id="p07"><div class="ch"><h3><span class="n">07</span> Prístupnosť a formuláre</h3><button type="button" class="cp" data-l="kopírovať prompt">[ kopírovať prompt ]</button></div><p class="meta"># Audit podľa pravidiel Vercelu. Zdroj: <a href="https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines">Web Design Guidelines</a></p><div class="demo" data-demo="a11y"><div class="dh"><span>// napíš e-mail bez @ a odošli – kde sa dozvieš, čo je zle?</span></div><div class="ba"><div class="pane bad"><span class="tag">✗ pred</span><form class="screen frm" novalidate><p class="topErr" hidden>Chyba vo formulári.</p><input class="nofocus" placeholder="E-mail"><button class="db flat">Odoslať</button></form></div><div class="pane good"><span class="tag">✓ po</span><form class="screen frm" novalidate><label for="a11y-e">E-mail</label><input id="a11y-e" type="email" inputmode="email" autocomplete="email" placeholder="napr. jano@firma.sk" aria-describedby="a11y-err"><p class="fErr" id="a11y-err" aria-live="polite"></p><button class="db">Prihlásiť na odber</button></form></div></div></div><div class="pw"><pre class="txt">Skontroluj web podľa Vercel Web Interface Guidelines a oprav:
+Potom plán skontroluj: ak niektorá časť vyzerá ako všeobecný default, ktorý by si dal na hocijaký podobný web, zmeň ju a napíš prečo. Až potom staviaj. Základ musí byť vždy splnený: funguje na mobile, viditeľný focus pri klávesnici, rešpektuje prefers-reduced-motion, dobrý kontrast.</pre></article><article class="card" id="p03"><h3><span class="n">03</span>Najprv referencie</h3><p class="what">AI si najprv nájde dobré weby z odboru a z každého zoberie len jednu vec.</p><div class="demo one" data-demo="refs"><div class="refs"><div class="rf"><div class="screen r1"><b>VEĽKÝ<br>NADPIS</b><i></i></div><span>A → písmo</span></div><div class="rf"><div class="screen r2"><i></i><i></i><i></i><em></em></div><span>B → 1 farba</span></div><div class="rf"><div class="screen r3"><i></i><i></i><i></i><i></i></div><span>C → mriežka</span></div><div class="rf arrow">→</div><div class="rf res"><div class="screen r4"><b>VEĽKÝ<br>NADPIS</b><div class="g"><i></i><i></i><i></i><i></i></div><em></em></div><span>výsledok</span></div></div></div><div class="acts"><button type="button" class="cp">Kopírovať prompt</button><button type="button" class="more" aria-expanded="false">Zobraziť prompt</button></div><pre class="txt" hidden>Predtým než navrhneš nový dizajn, nájdi 3–5 reálnych webov alebo appiek z rovnakého odboru, ktoré vyzerajú dobre. Ku každej napíš, čo konkrétne si z nej berieš (farby, písmo, rozloženie, jeden detail). Nekopíruj jednu referenciu a nemiešaj všetky do bezpečného priemeru – vyber jeden hlavný smer a z ostatných ber len drobnosti. Farbu, písmo alebo komponent používaj len na tú úlohu, na ktorú slúžia v referencii. Až potom navrhni plán a staviaj. Po dokončení porovnaj výsledok so zvoleným smerom a oprav, čo sa odchýlilo.</pre></article></section><section id="ovladanie" data-cat="ovladanie"><h2>Ovládanie a odozva</h2><p class="sd">Aby web reagoval hneď, dalo sa trafiť prstom a nebolo v ňom priveľa volieb naraz.</p><article class="card" id="p04"><h3><span class="n">04</span>Doherty threshold – odozva pod 400 ms</h3><p class="what">Každý klik zareaguje hneď, aj keď akcia trvá dlhšie.</p><div class="demo" data-demo="doherty"><div class="dh"><button type="button" class="run replay">▶ Prehrať znova</button></div><div class="ba"><div class="pane bad"><span class="tag">Bez promptu</span><div class="screen ctr"><button type="button" class="db flat">Uložiť</button><p class="ms">prvá reakcia: –</p></div><p class="pn">Reaguje až po 1,2 s – klikneš znova.</p></div><div class="pane good"><span class="tag">S promptom</span><div class="screen ctr"><button type="button" class="db">Uložiť</button><p class="ms">prvá reakcia: –</p></div><p class="pn">Reaguje hneď a ukáže, že pracuje.</p></div></div></div><div class="acts"><button type="button" class="cp">Kopírovať prompt</button><button type="button" class="more" aria-expanded="false">Zobraziť prompt</button></div><pre class="txt" hidden>Zaveď pravidlo odozvy pod 400 ms. Každý klik a ťuknutie musí vizuálne zareagovať do 100 ms (stlačený stav tlačidla, hover, focus). Pri dlhších akciách (odoslanie formulára, načítanie dát, prihlásenie) hneď ukáž stav: spinner v tlačidle, skeleton namiesto obsahu alebo progress. Tlačidlo počas akcie zablokuj, aby sa nedalo kliknúť dvakrát. Nikdy nesmie byť obrazovka bez reakcie.</pre></article><article class="card" id="p05"><h3><span class="n">05</span>Fittsov zákon – veľké a blízke ciele</h3><p class="what">Tlačidlá sú dosť veľké na prst a tam, kam palec dosiahne.</p><div class="demo" data-demo="fitts"><div class="dh"><button type="button" class="run replay">▶ Prehrať znova</button></div><div class="ba"><div class="pane bad"><span class="tag">Bez promptu</span><div class="screen phone-s"><div class="fsmall"><button type="button" aria-label="home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></button><button type="button" aria-label="search"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button><button type="button" aria-label="plus"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" aria-label="heart"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button><button type="button" aria-label="user"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button></div><div class="ph-lines"><i></i><i></i><i></i></div></div><p class="pn">Ikony 22 px natlačené v rohu.</p></div><div class="pane good"><span class="tag">S promptom</span><div class="screen phone-s"><div class="ph-lines"><i></i><i></i><i></i></div><div class="fbig"><button type="button" aria-label="home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></button><button type="button" aria-label="search"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button><button type="button" aria-label="plus"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" aria-label="heart"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button><button type="button" aria-label="user"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button></div></div><p class="pn">Plochy 56 px dole, kam dosiahne palec.</p></div></div></div><div class="acts"><button type="button" class="cp">Kopírovať prompt</button><button type="button" class="more" aria-expanded="false">Zobraziť prompt</button></div><pre class="txt" hidden>Uprav klikacie plochy podľa Fittsovho zákona. Na mobile min. 44×44 px pre každé tlačidlo, link a ikonu (klikacia plocha môže byť väčšia než viditeľný prvok) a medzi nimi aspoň 8 px. Hlavné akcie (CTA) nech sú väčšie a ľahko dostupné, na mobile v dosahu palca. Malé linky v texte a ikony nech majú väčšiu klikaciu plochu. Nebezpečné akcie (zmazať, odhlásiť) daj ďalej od častých. Pri checkboxoch a prepínačoch nech je klikateľný aj text vedľa nich.</pre></article><article class="card" id="p06"><h3><span class="n">06</span>Hickov zákon – menej volieb naraz</h3><p class="what">Menej volieb naraz – zvyšok sa schová pod „Viac“.</p><div class="demo" data-demo="hick"><div class="dh"><button type="button" class="run replay">▶ Prehrať znova</button></div><div class="ba"><div class="pane bad"><span class="tag">Bez promptu</span><div class="screen"><nav class="hnav bad-n"><a>Domov</a><a>Služby</a><a>Cenník</a><a>Blog</a><a>Referencie</a><a>Tím</a><a>Kariéra</a><a>FAQ</a><a>Partneri</a><a>Média</a><a>Kontakt</a><a>Eshop</a></nav><div class="ph-lines"><i></i><i></i></div></div><p class="pn">12 odkazov naraz, oko blúdi.</p></div><div class="pane good"><span class="tag">S promptom</span><div class="screen"><nav class="hnav good-n"><a>Domov</a><a>Služby</a><a>Cenník</a><button type="button" class="hm" aria-expanded="false">Viac ▾</button><span class="kbtn">Kontakt</span><div class="hdrop"><a>Blog</a><a>Referencie</a><a>Tím</a><a>Kariéra</a><a>FAQ</a><a>Partneri</a><a>Média</a><a>Eshop</a></div></nav><div class="ph-lines"><i></i><i></i></div></div><p class="pn">4 hlavné, zvyšok pod „Viac“.</p></div></div></div><div class="acts"><button type="button" class="cp">Kopírovať prompt</button><button type="button" class="more" aria-expanded="false">Zobraziť prompt</button></div><pre class="txt" hidden>Zníž počet volieb naraz podľa Hickovho zákona. Hlavné menu max. 5–7 položiek, spodná navigácia na mobile max. 5, zvyšok daj pod „Viac“ alebo do pätičky. Na každej obrazovke nech je jedna hlavná akcia, ostatné tlmené; viac ako 3 vedľajšie akcie schovaj do menu. Dlhé formuláre rozdeľ na kroky alebo schovaj nepovinné polia. Zriedkavé nastavenia schovaj do rozbaľovacej časti. Nič neodstraňuj, len to preusporiadaj.</pre></article><article class="card" id="p07"><h3><span class="n">07</span>Prístupnosť a formuláre</h3><p class="what">Polia majú popis a chyba povie, čo opraviť – priamo pri poli.</p><div class="demo" data-demo="a11y"><div class="dh"><button type="button" class="run replay">▶ Prehrať znova</button></div><div class="ba"><div class="pane bad"><span class="tag">Bez promptu</span><form class="screen frm" novalidate><p class="topErr" hidden>Chyba vo formulári.</p><input class="nofocus" placeholder="E-mail"><button class="db flat">Odoslať</button></form><p class="pn">Pole bez popisu, chyba hore a nejasná.</p></div><div class="pane good"><span class="tag">S promptom</span><form class="screen frm" novalidate><label for="a11y-e">E-mail</label><input id="a11y-e" type="email" inputmode="email" autocomplete="email" placeholder="napr. jano@firma.sk" aria-describedby="a11y-err"><p class="fErr" id="a11y-err" aria-live="polite"></p><button class="db">Prihlásiť na odber</button></form><p class="pn">Popis poľa, chyba pri poli aj s riešením.</p></div></div></div><div class="acts"><button type="button" class="cp">Kopírovať prompt</button><button type="button" class="more" aria-expanded="false">Zobraziť prompt</button></div><pre class="txt" hidden>Skontroluj web podľa Vercel Web Interface Guidelines a oprav:
 - tlačidlá len s ikonou majú aria-label, dekoratívne ikony aria-hidden="true",
 - každé pole formulára má viditeľný label (nie len placeholder),
 - &lt;button&gt; pre akcie, &lt;a&gt; pre navigáciu, žiadne div s onclick,
@@ -438,7 +431,7 @@ Potom plán skontroluj: ak niektorá časť vyzerá ako všeobecný default, kto
 - toasty a hlášky majú aria-live="polite",
 - nebezpečné akcie majú potvrdenie alebo „Späť“, nikdy sa nevykonajú hneď,
 - stav (filtre, taby, stránkovanie) je v URL, aby sa dal zdieľať.
-Výsledok vypíš ako zoznam: súbor:riadok – problém – oprava.</pre><button type="button" class="more" aria-expanded="false">[ + celý prompt ]</button></div></article><article class="card" id="p08"><div class="ch"><h3><span class="n">08</span> Mobil ako natívna appka</h3><button type="button" class="cp" data-l="kopírovať prompt">[ kopírovať prompt ]</button></div><p class="meta"># Zdroj: <a href="https://github.com/emilkowalski/skills">Emil Kowalski – mobile-native</a>, <a href="https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines">Vercel</a></p><div class="demo" data-demo="mobile"><div class="dh"><span>// na iPhone: 100vh schová tlačidlo pod lištu, malé pole priblíži stránku</span></div><div class="ba"><div class="pane bad"><span class="tag">✗ pred</span><div class="phone"><div class="pscr"><div class="pin s14">pole 14 px → zoom 🔍</div><div class="ph-lines"><i></i><i></i></div><div class="pcta vh">Pokračovať</div></div><div class="pbar">safari lišta</div><span class="plab">height: 100vh</span></div></div><div class="pane good"><span class="tag">✓ po</span><div class="phone"><div class="pscr"><div class="pin s16">pole 16 px</div><div class="ph-lines"><i></i><i></i></div><div class="pcta dvh">Pokračovať</div></div><div class="pbar">safari lišta</div><span class="plab">height: 100dvh + safe-area</span></div></div></div></div><div class="pw"><pre class="txt">Nech web na mobile pôsobí ako appka:
+Výsledok vypíš ako zoznam: súbor:riadok – problém – oprava.</pre></article><article class="card" id="p08"><h3><span class="n">08</span>Mobil ako natívna appka</h3><p class="what">Na mobile sa nič neschová pod lištu prehliadača a nič nepribližuje.</p><div class="demo" data-demo="mobile"><div class="ba"><div class="pane bad"><span class="tag">Bez promptu</span><div class="phone"><div class="pscr"><div class="pin s14">pole 14 px → zoom 🔍</div><div class="ph-lines"><i></i><i></i></div><div class="pcta vh">Pokračovať</div></div><div class="pbar">safari lišta</div><span class="plab">height: 100vh</span></div><p class="pn">Tlačidlo pod lištou, pole priblíži stránku.</p></div><div class="pane good"><span class="tag">S promptom</span><div class="phone"><div class="pscr"><div class="pin s16">pole 16 px</div><div class="ph-lines"><i></i><i></i></div><div class="pcta dvh">Pokračovať</div></div><div class="pbar">safari lišta</div><span class="plab">height: 100dvh + safe-area</span></div><p class="pn">Tlačidlo nad lištou, pole sa nepriblíži.</p></div></div></div><div class="acts"><button type="button" class="cp">Kopírovať prompt</button><button type="button" class="more" aria-expanded="false">Zobraziť prompt</button></div><pre class="txt" hidden>Nech web na mobile pôsobí ako appka:
 - touch-action: manipulation (bez oneskorenia pri ťuknutí),
 - -webkit-tap-highlight-color nastav zámerne, nie predvolený sivý záblesk,
 - hover efekty len pre zariadenia s myšou: @media (hover: hover) and (pointer: fine), inak hover na mobile „zasekne“,
@@ -448,7 +441,7 @@ Výsledok vypíš ako zoznam: súbor:riadok – problém – oprava.</pre><butto
 - overscroll-behavior: contain v modaloch, menu a šuplíkoch,
 - autofocus na mobile vypni,
 - každé ťahanie alebo swipe má aj tlačidlo ako alternatívu.
-Otestuj na šírke 390 px.</pre><button type="button" class="more" aria-expanded="false">[ + celý prompt ]</button></div></article></section><section id="pohyb" data-cat="pohyb"><div class="sh"><h2>Pohyb <span class="dim">(7)</span></h2><button type="button" class="all">[ kopírovať sekciu ]</button></div><p class="sd">Animácie, ktoré potvrdzujú akciu a ukazujú, odkiaľ čo prišlo. Najprv prompt „Animácie podľa Emila“, potom efekty jeden po druhom.</p><article class="card" id="p09"><div class="ch"><h3><span class="n">09</span> Animácie podľa Emila Kowalskiho</h3><button type="button" class="cp" data-l="kopírovať prompt">[ kopírovať prompt ]</button></div><p class="meta"># Oprava všetkých animácií naraz. Zdroj: <a href="https://github.com/emilkowalski/skills/tree/main/skills/emil-design-eng">emil-design-eng</a>, <a href="https://github.com/jakubkrehel/skills">Jakub Krehel – better-motion</a></p><div class="demo" data-demo="dropdown"><div class="dh"><span>// otvor a zatvor obe menu – vľavo pomalé, zo stredu a z nuly</span></div><div class="ba"><div class="pane bad"><span class="tag">✗ pred</span><div class="screen dd"><button type="button" class="db ghost flat">Možnosti ▾</button><div class="menu m-bad"><a>Upraviť</a><a>Duplikovať</a><a>Archivovať</a></div></div></div><div class="pane good"><span class="tag">✓ po</span><div class="screen dd"><button type="button" class="db ghost">Možnosti ▾</button><div class="menu m-good"><a>Upraviť</a><a>Duplikovať</a><a>Archivovať</a></div></div></div></div></div><div class="pw"><pre class="txt">Skontroluj všetky animácie a prechody a oprav ich podľa týchto pravidiel:
+Otestuj na šírke 390 px.</pre></article></section><section id="pohyb" data-cat="pohyb"><h2>Pohyb</h2><p class="sd">Animácie, ktoré potvrdzujú akciu a ukazujú, odkiaľ čo prišlo. Najprv prompt „Animácie podľa Emila“, potom efekty jeden po druhom.</p><article class="card" id="p09"><h3><span class="n">09</span>Animácie podľa Emila Kowalskiho</h3><p class="what">Animácie sú rýchle, rastú od tlačidla a nič nevyskočí z nuly.</p><div class="demo" data-demo="dropdown"><div class="dh"><button type="button" class="run replay">▶ Prehrať znova</button></div><div class="ba"><div class="pane bad"><span class="tag">Bez promptu</span><div class="screen dd"><button type="button" class="db ghost flat">Možnosti ▾</button><div class="menu m-bad"><a>Upraviť</a><a>Duplikovať</a><a>Archivovať</a></div></div><p class="pn">Pomalé, zo stredu, vyskočí z nuly.</p></div><div class="pane good"><span class="tag">S promptom</span><div class="screen dd"><button type="button" class="db ghost">Možnosti ▾</button><div class="menu m-good"><a>Upraviť</a><a>Duplikovať</a><a>Archivovať</a></div></div><p class="pn">Rýchle, rastie od tlačidla.</p></div></div></div><div class="acts"><button type="button" class="cp">Kopírovať prompt</button><button type="button" class="more" aria-expanded="false">Zobraziť prompt</button></div><pre class="txt" hidden>Skontroluj všetky animácie a prechody a oprav ich podľa týchto pravidiel:
 - nikdy transition: all – vypíš konkrétne vlastnosti,
 - vstup a výstup prvkov: ease-out s krivkou cubic-bezier(0.23, 1, 0.32, 1); pohyb po obrazovke: cubic-bezier(0.77, 0, 0.175, 1); ease-in nikdy, lineárne len pri nekonečných slučkách a progress bare,
 - dĺžky: stlačenie tlačidla 100–160 ms, tooltip 125–200 ms, dropdown 150–250 ms, modal a šuplík 200–500 ms; výstup vždy rýchlejší ako vstup,
@@ -458,7 +451,7 @@ Otestuj na šírke 390 px.</pre><button type="button" class="more" aria-expanded
 - veci, ktoré človek robí stokrát denne (skratky, písanie, prepínanie tabov), neanimuj vôbec,
 - prvky v zozname nabiehajú postupne s odstupom 30–80 ms,
 - pre interaktívne stavy použi transitions, nie keyframes, aby sa dali prerušiť,
-- pohyb nie je nikdy jediná spätná väzba – vždy aj farba, ikona alebo text.</pre><button type="button" class="more" aria-expanded="false">[ + celý prompt ]</button></div></article><article class="card" id="p10"><div class="ch"><h3><span class="n">10</span> Pulse to confirm – pulz po úspechu</h3><button type="button" class="cp" data-l="kopírovať prompt">[ kopírovať prompt ]</button></div><div class="demo" data-demo="pulse"><div class="dh"><span>// ulož alebo vyvolaj chybu – vľavo nevieš, či sa niečo stalo</span></div><div class="ba"><div class="pane bad"><span class="tag">✗ pred</span><div class="screen ctr row"><button type="button" class="db flat">Uložiť</button><button type="button" class="db ghost flat">Simulovať chybu</button></div></div><div class="pane good"><span class="tag">✓ po</span><div class="screen ctr row"><button type="button" class="db ok-b">Uložiť</button><button type="button" class="db ghost er-b">Simulovať chybu</button></div></div></div></div><div class="pw"><pre class="txt">Pridaj jednu znovupoužiteľnú funkciu pulse(el): krátky pulz (scale 1 → 1.06 → 1, cca 200 ms) s jemným zažiarením v hlavnej farbe webu. Spusti ju po úspešnej akcii: odoslaný formulár, pridané do košíka, skopírovaný text, uložené nastavenie. Pri chybe namiesto pulzu krátke zatrasenie do strán a červený okraj. Použi to na prvok, ktorý akciu spustil.</pre><button type="button" class="more" aria-expanded="false">[ + celý prompt ]</button></div></article><article class="card" id="p11"><div class="ch"><h3><span class="n">11</span> Crossfade ikon s blurom</h3><button type="button" class="cp" data-l="kopírovať prompt">[ kopírovať prompt ]</button></div><div class="demo" data-demo="xfade"><div class="dh"><span>// prepni ikony – vpravo sa plynulo prelínajú cez blur</span></div><div class="ba"><div class="pane bad"><span class="tag">✗ pred</span><div class="screen ctr row"><button type="button" class="xf hard" aria-label="prepnúť"><span class="a"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span><span class="b"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" stroke="none"/></svg></span></button><button type="button" class="xf hard" aria-label="prepnúť"><span class="a"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><span class="b"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span></button><button type="button" class="xf hard" aria-label="prepnúť"><span class="a"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 21h4"/></svg></span><span class="b"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button></div></div><div class="pane good"><span class="tag">✓ po</span><div class="screen ctr row"><button type="button" class="xf soft" aria-label="prepnúť"><span class="a"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span><span class="b"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" stroke="none"/></svg></span></button><button type="button" class="xf soft" aria-label="prepnúť"><span class="a"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><span class="b"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span></button><button type="button" class="xf soft" aria-label="prepnúť"><span class="a"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 21h4"/></svg></span><span class="b"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button></div></div></div></div><div class="pw"><pre class="txt">Keď ikona mení stav (menu/zatvoriť, play/pauza, svetlý/tmavý režim, kopírovať/skopírované, srdiečko prázdne/plné), nemeň ju naraz. Daj obe ikony cez seba: stará ide opacity 1→0, blur 0→4px, scale 1→0.8; nová naopak. Trvanie cca 200 ms. Sprav na to jednu znovupoužiteľnú funkciu alebo CSS triedu.</pre><button type="button" class="more" aria-expanded="false">[ + celý prompt ]</button></div></article><article class="card" id="p12"><div class="ch"><h3><span class="n">12</span> Rubber band za okrajom</h3><button type="button" class="cp" data-l="kopírovať prompt">[ kopírovať prompt ]</button></div><div class="demo" data-demo="rubber"><div class="dh"><span>// potiahni pásik za okraj – vľavo tvrdý stop, vpravo guma</span></div><div class="ba"><div class="pane bad"><span class="tag">✗ pred</span><div class="screen rb"><div class="vp" data-mode="bad"><div class="tr"><div class="rc" style="--h:210"><b>Dnes</b></div><div class="rc" style="--h:30"><b>Zajtra</b></div><div class="rc" style="--h:150"><b>Piatok</b></div><div class="rc" style="--h:280"><b>Sobota</b></div><div class="rc" style="--h:95"><b>Nedeľa</b></div><div class="rc" style="--h:330"><b>Pondelok</b></div></div></div></div></div><div class="pane good"><span class="tag">✓ po</span><div class="screen rb"><div class="vp" data-mode="good"><div class="tr"><div class="rc" style="--h:210"><b>Dnes</b></div><div class="rc" style="--h:30"><b>Zajtra</b></div><div class="rc" style="--h:150"><b>Piatok</b></div><div class="rc" style="--h:280"><b>Sobota</b></div><div class="rc" style="--h:95"><b>Nedeľa</b></div><div class="rc" style="--h:330"><b>Pondelok</b></div></div></div></div></div></div></div><div class="pw"><pre class="txt">Pridaj gumový efekt pri ťahaní za okraj. Týka sa horizontálnych sliderov, kariet, galérií, swipe prvkov a vlastných scrollovacích panelov. Pri ťahaní za koniec nech prvok ide ďalej s odporom (presah × 0.3, max. cca 60 px) a po pustení pruží späť. Pohyb sleduje prst 1:1 a po pustení pokračuje rýchlosťou ťahu. Funguje to na dotyk aj myšou/touchpadom. Natívny scroll stránky neprepisuj.</pre><button type="button" class="more" aria-expanded="false">[ + celý prompt ]</button></div></article><article class="card" id="p13"><div class="ch"><h3><span class="n">13</span> Stage the focus – sústreď pozornosť</h3><button type="button" class="cp" data-l="kopírovať prompt">[ kopírovať prompt ]</button></div><div class="demo" data-demo="stage"><div class="dh"><span>// otvor dialóg – vpravo sa pozadie stlmí a obsah nabehne postupne</span></div><div class="ba"><div class="pane bad"><span class="tag">✗ pred</span><div class="screen sf bad"><div class="ph-lines"><i></i><i></i><i></i></div><button type="button" class="db ghost open-m flat">Zmazať projekt</button><div class="bd"></div><div class="mod" role="dialog" aria-label="Zmazať projekt"><b>Zmazať projekt „Leto 2027“?</b><p>Zmaže sa aj 14 súborov. Nedá sa to vrátiť.</p><div class="mb"><button type="button" class="db ghost cl">Zrušiť</button><button type="button" class="db red cl">Zmazať</button></div></div></div></div><div class="pane good"><span class="tag">✓ po</span><div class="screen sf good"><div class="ph-lines"><i></i><i></i><i></i></div><button type="button" class="db ghost open-m">Zmazať projekt</button><div class="bd"></div><div class="mod" role="dialog" aria-label="Zmazať projekt"><b>Zmazať projekt „Leto 2027“?</b><p>Zmaže sa aj 14 súborov. Nedá sa to vrátiť.</p><div class="mb"><button type="button" class="db ghost cl">Zrušiť</button><button type="button" class="db red cl">Zmazať</button></div></div></div></div></div></div><div class="pw"><pre class="txt">Pri dôležitom okne (modal, potvrdenie, prihlásenie, detail produktu) stlm a jemne rozmaž pozadie stránky (backdrop-filter blur). Prvky okna nech nabiehajú postupne (oneskorenie 40–60 ms medzi nimi). Jedna hlavná akcia nech je zvýraznená, ostatné tlmené. Zatváranie: klik mimo, Esc a tlačidlo X. Po zatvorení sa pozadie plynulo vráti a focus sa vráti na prvok, ktorý okno otvoril.</pre><button type="button" class="more" aria-expanded="false">[ + celý prompt ]</button></div></article><article class="card" id="p14"><div class="ch"><h3><span class="n">14</span> Expand the same element – rozbaľ ten istý prvok</h3><button type="button" class="cp" data-l="kopírovať prompt">[ kopírovať prompt ]</button></div><div class="demo" data-demo="expand"><div class="dh"><span>// klikni na kartu – vpravo sa rozbalí tá istá karta</span></div><div class="ba"><div class="pane bad"><span class="tag">✗ pred</span><div class="screen ex bad"><div class="eg"><button type="button" class="ec" style="--c:#2f6fed"><i></i><b>Bratislava</b><span class="emore">3 dni · 2 osoby · od 189 €. Hotel pri Dunaji, raňajky v cene.</span></button><button type="button" class="ec" style="--c:#e0712b"><i></i><b>Tatry</b><span class="emore">5 dní · 2 osoby · od 349 €. Chata pod Lomnicou, sauna.</span></button></div><div class="epanel"><b>Detail</b><span>Otvorilo sa niečo nové, odinakiaľ. Kam sa podela karta?</span></div></div></div><div class="pane good"><span class="tag">✓ po</span><div class="screen ex good"><div class="eg"><button type="button" class="ec" style="--c:#2f6fed"><i></i><b>Bratislava</b><span class="emore">3 dni · 2 osoby · od 189 €. Hotel pri Dunaji, raňajky v cene.</span></button><button type="button" class="ec" style="--c:#e0712b"><i></i><b>Tatry</b><span class="emore">5 dní · 2 osoby · od 349 €. Chata pod Lomnicou, sauna.</span></button></div><div class="epanel"><b>Detail</b><span>Otvorilo sa niečo nové, odinakiaľ. Kam sa podela karta?</span></div></div></div></div></div><div class="pw"><pre class="txt">Keď klikneš na kartu, položku alebo náhľad, detail sa má otvoriť rozšírením toho istého prvku (technika FLIP alebo View Transitions API), nie ako nové okno odinakiaľ. Pri zatvorení sa zbalí späť na pôvodné miesto. Začni len pri jednom type kariet, aby som to otestoval.</pre><button type="button" class="more" aria-expanded="false">[ + celý prompt ]</button></div></article><article class="card" id="p15"><div class="ch"><h3><span class="n">15</span> Reveal with masks – odhalenie cez masku</h3><button type="button" class="cp" data-l="kopírovať prompt">[ kopírovať prompt ]</button></div><div class="demo" data-demo="reveal"><div class="dh"><span>// klikni – vpravo sa obsah odkryje kruhom z miesta kliknutia</span></div><div class="ba"><div class="pane bad"><span class="tag">✗ pred</span><div class="screen rv bad"><div class="ph-lines"><i></i><i></i><i></i></div><button type="button" class="db rvb">Ukázať ponuku</button><div class="rvp"><b>−20 % na servis</b><span>Do konca mesiaca na každú opravu.</span><button type="button" class="db ghost rvc">Zavrieť</button></div></div></div><div class="pane good"><span class="tag">✓ po</span><div class="screen rv good"><div class="ph-lines"><i></i><i></i><i></i></div><button type="button" class="db rvb">Ukázať ponuku</button><div class="rvp"><b>−20 % na servis</b><span>Do konca mesiaca na každú opravu.</span><button type="button" class="db ghost rvc">Zavrieť</button></div></div></div></div></div><div class="pw"><pre class="txt">Odhaľovanie obsahu rob cez clip-path alebo masku, nie len fade. Sekcie pri scrollovaní: odhalenie zdola nahor, keď vojdú do obrazovky (IntersectionObserver, len raz). Obrázky a karty: jemný kruh alebo pruh, ktorý sa rozšíri. Mobilné menu: kruh, ktorý sa rozšíri z tlačidla menu. Trvanie 300–500 ms. Použi to striedmo – jeden výrazný moment na stránke je lepší ako efekt na každej sekcii. Text musí byť čitateľný aj bez JavaScriptu.</pre><button type="button" class="more" aria-expanded="false">[ + celý prompt ]</button></div></article></section><section id="vzhlad" data-cat="vzhlad"><div class="sh"><h2>Vzhľad <span class="dim">(5)</span></h2><button type="button" class="all">[ kopírovať sekciu ]</button></div><p class="sd">Typografia, farby, rozloženie a drobnosti, ktoré robia rozdiel medzi „AI webom“ a webom od dizajnéra.</p><article class="card" id="p16"><div class="ch"><h3><span class="n">16</span> Preč s AI vzhľadom</h3><button type="button" class="cp" data-l="kopírovať prompt">[ kopírovať prompt ]</button></div><p class="meta"># Zdroj: <a href="https://impeccable.style/">Impeccable</a>, <a href="https://github.com/anthropics/skills/tree/main/skills/frontend-design">Frontend Design</a>, <a href="https://github.com/Leonxlnx/taste-skill">Taste Skill</a></p><div class="demo" data-demo="slop"><div class="dh"><span>// rovnaký servis bicyklov: typický AI web vs. web, ktorý hovorí vec</span></div><div class="ba"><div class="pane bad"><span class="tag">✗ pred</span><div class="screen slop"><span class="pdot"></span><small class="eb">✦ NOVINKA · AI · 2026</small><h4>Servis bicyklov <em>budúcnosti</em></h4><p>Revolučný prístup k oprave vášho bicykla…</p><div class="c3"><div><b>01</b>Rýchlo</div><div><b>02</b>Kvalitne</div><div><b>03</b>Férovo</div></div><a class="cta">Zistiť viac →</a><i class="blob"></i></div></div><div class="pane good"><span class="tag">✓ po</span><div class="screen clean"><div class="photo"><span>dielňa</span></div><h4>Servis bicyklov v Ružinove</h4><p>Opravíme do 48 hodín. Po–Pi 9:00–18:00, Trnavská cesta.</p><button type="button" class="db orange">Objednať opravu</button></div></div></div></div><div class="pw"><pre class="txt">Prejdi web a nájdi znaky „AI-generovaného“ dizajnu. Hľadaj hlavne:
+- pohyb nie je nikdy jediná spätná väzba – vždy aj farba, ikona alebo text.</pre></article><article class="card" id="p10"><h3><span class="n">10</span>Pulse to confirm – pulz po úspechu</h3><p class="what">Po akcii hneď vidíš, či sa podarila.</p><div class="demo" data-demo="pulse"><div class="dh"><button type="button" class="run replay">▶ Prehrať znova</button></div><div class="ba"><div class="pane bad"><span class="tag">Bez promptu</span><div class="screen ctr row"><button type="button" class="db flat">Uložiť</button><button type="button" class="db ghost flat">Simulovať chybu</button></div><p class="pn">Nič sa nestane. Uložilo sa?</p></div><div class="pane good"><span class="tag">S promptom</span><div class="screen ctr row"><button type="button" class="db ok-b">Uložiť</button><button type="button" class="db ghost er-b">Simulovať chybu</button></div><p class="pn">Pulz pri úspechu, zatrasenie pri chybe.</p></div></div></div><div class="acts"><button type="button" class="cp">Kopírovať prompt</button><button type="button" class="more" aria-expanded="false">Zobraziť prompt</button></div><pre class="txt" hidden>Pridaj jednu znovupoužiteľnú funkciu pulse(el): krátky pulz (scale 1 → 1.06 → 1, cca 200 ms) s jemným zažiarením v hlavnej farbe webu. Spusti ju po úspešnej akcii: odoslaný formulár, pridané do košíka, skopírovaný text, uložené nastavenie. Pri chybe namiesto pulzu krátke zatrasenie do strán a červený okraj. Použi to na prvok, ktorý akciu spustil.</pre></article><article class="card" id="p11"><h3><span class="n">11</span>Crossfade ikon s blurom</h3><p class="what">Ikony pri zmene stavu plynulo prejdú, nepreskočia.</p><div class="demo" data-demo="xfade"><div class="dh"><button type="button" class="run replay">▶ Prehrať znova</button></div><div class="ba"><div class="pane bad"><span class="tag">Bez promptu</span><div class="screen ctr row"><button type="button" class="xf hard" aria-label="prepnúť"><span class="a"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span><span class="b"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" stroke="none"/></svg></span></button><button type="button" class="xf hard" aria-label="prepnúť"><span class="a"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><span class="b"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span></button><button type="button" class="xf hard" aria-label="prepnúť"><span class="a"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 21h4"/></svg></span><span class="b"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button></div><p class="pn">Ikona preskočí natvrdo.</p></div><div class="pane good"><span class="tag">S promptom</span><div class="screen ctr row"><button type="button" class="xf soft" aria-label="prepnúť"><span class="a"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span><span class="b"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" stroke="none"/></svg></span></button><button type="button" class="xf soft" aria-label="prepnúť"><span class="a"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><span class="b"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span></button><button type="button" class="xf soft" aria-label="prepnúť"><span class="a"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 21h4"/></svg></span><span class="b"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button></div><p class="pn">Ikony sa prelínajú cez blur.</p></div></div></div><div class="acts"><button type="button" class="cp">Kopírovať prompt</button><button type="button" class="more" aria-expanded="false">Zobraziť prompt</button></div><pre class="txt" hidden>Keď ikona mení stav (menu/zatvoriť, play/pauza, svetlý/tmavý režim, kopírovať/skopírované, srdiečko prázdne/plné), nemeň ju naraz. Daj obe ikony cez seba: stará ide opacity 1→0, blur 0→4px, scale 1→0.8; nová naopak. Trvanie cca 200 ms. Sprav na to jednu znovupoužiteľnú funkciu alebo CSS triedu.</pre></article><article class="card" id="p12"><h3><span class="n">12</span>Rubber band za okrajom</h3><p class="what">Ťahanie za okraj pruží ako na iPhone.</p><div class="demo" data-demo="rubber"><div class="dh"><button type="button" class="run replay">▶ Prehrať znova</button></div><div class="ba"><div class="pane bad"><span class="tag">Bez promptu</span><div class="screen rb"><span class="finger" aria-hidden="true"></span><div class="vp" data-mode="bad"><div class="tr"><div class="rc" style="--h:210"><b>Dnes</b></div><div class="rc" style="--h:30"><b>Zajtra</b></div><div class="rc" style="--h:150"><b>Piatok</b></div><div class="rc" style="--h:280"><b>Sobota</b></div><div class="rc" style="--h:95"><b>Nedeľa</b></div><div class="rc" style="--h:330"><b>Pondelok</b></div></div></div></div><p class="pn">Na okraji tvrdý stop.</p></div><div class="pane good"><span class="tag">S promptom</span><div class="screen rb"><span class="finger" aria-hidden="true"></span><div class="vp" data-mode="good"><div class="tr"><div class="rc" style="--h:210"><b>Dnes</b></div><div class="rc" style="--h:30"><b>Zajtra</b></div><div class="rc" style="--h:150"><b>Piatok</b></div><div class="rc" style="--h:280"><b>Sobota</b></div><div class="rc" style="--h:95"><b>Nedeľa</b></div><div class="rc" style="--h:330"><b>Pondelok</b></div></div></div></div><p class="pn">Za okrajom povolí a pruží späť.</p></div></div></div><div class="acts"><button type="button" class="cp">Kopírovať prompt</button><button type="button" class="more" aria-expanded="false">Zobraziť prompt</button></div><pre class="txt" hidden>Pridaj gumový efekt pri ťahaní za okraj. Týka sa horizontálnych sliderov, kariet, galérií, swipe prvkov a vlastných scrollovacích panelov. Pri ťahaní za koniec nech prvok ide ďalej s odporom (presah × 0.3, max. cca 60 px) a po pustení pruží späť. Pohyb sleduje prst 1:1 a po pustení pokračuje rýchlosťou ťahu. Funguje to na dotyk aj myšou/touchpadom. Natívny scroll stránky neprepisuj.</pre></article><article class="card" id="p13"><h3><span class="n">13</span>Stage the focus – sústreď pozornosť</h3><p class="what">Dôležité okno stlmí pozadie, aby bolo jasné, kam pozerať.</p><div class="demo" data-demo="stage"><div class="dh"><button type="button" class="run replay">▶ Prehrať znova</button></div><div class="ba"><div class="pane bad"><span class="tag">Bez promptu</span><div class="screen sf bad"><div class="ph-lines"><i></i><i></i><i></i></div><button type="button" class="db ghost open-m flat">Zmazať projekt</button><div class="bd"></div><div class="mod" role="dialog" aria-label="Zmazať projekt"><b>Zmazať projekt „Leto 2027“?</b><p>Zmaže sa aj 14 súborov. Nedá sa to vrátiť.</p><div class="mb"><button type="button" class="db ghost cl">Zrušiť</button><button type="button" class="db red cl">Zmazať</button></div></div></div><p class="pn">Dialóg splýva s pozadím.</p></div><div class="pane good"><span class="tag">S promptom</span><div class="screen sf good"><div class="ph-lines"><i></i><i></i><i></i></div><button type="button" class="db ghost open-m">Zmazať projekt</button><div class="bd"></div><div class="mod" role="dialog" aria-label="Zmazať projekt"><b>Zmazať projekt „Leto 2027“?</b><p>Zmaže sa aj 14 súborov. Nedá sa to vrátiť.</p><div class="mb"><button type="button" class="db ghost cl">Zrušiť</button><button type="button" class="db red cl">Zmazať</button></div></div></div><p class="pn">Pozadie stlmené, obsah nabehne postupne.</p></div></div></div><div class="acts"><button type="button" class="cp">Kopírovať prompt</button><button type="button" class="more" aria-expanded="false">Zobraziť prompt</button></div><pre class="txt" hidden>Pri dôležitom okne (modal, potvrdenie, prihlásenie, detail produktu) stlm a jemne rozmaž pozadie stránky (backdrop-filter blur). Prvky okna nech nabiehajú postupne (oneskorenie 40–60 ms medzi nimi). Jedna hlavná akcia nech je zvýraznená, ostatné tlmené. Zatváranie: klik mimo, Esc a tlačidlo X. Po zatvorení sa pozadie plynulo vráti a focus sa vráti na prvok, ktorý okno otvoril.</pre></article><article class="card" id="p14"><h3><span class="n">14</span>Expand the same element – rozbaľ ten istý prvok</h3><p class="what">Detail sa otvorí z toho, na čo si klikol.</p><div class="demo" data-demo="expand"><div class="dh"><button type="button" class="run replay">▶ Prehrať znova</button></div><div class="ba"><div class="pane bad"><span class="tag">Bez promptu</span><div class="screen ex bad"><div class="eg"><button type="button" class="ec" style="--c:#2f6fed"><i></i><b>Bratislava</b><span class="emore">3 dni · 2 osoby · od 189 €. Hotel pri Dunaji, raňajky v cene.</span></button><button type="button" class="ec" style="--c:#e0712b"><i></i><b>Tatry</b><span class="emore">5 dní · 2 osoby · od 349 €. Chata pod Lomnicou, sauna.</span></button></div><div class="epanel"><b>Detail</b><span>Otvorilo sa niečo nové, odinakiaľ. Kam sa podela karta?</span></div></div><p class="pn">Detail sa zjaví odinakiaľ.</p></div><div class="pane good"><span class="tag">S promptom</span><div class="screen ex good"><div class="eg"><button type="button" class="ec" style="--c:#2f6fed"><i></i><b>Bratislava</b><span class="emore">3 dni · 2 osoby · od 189 €. Hotel pri Dunaji, raňajky v cene.</span></button><button type="button" class="ec" style="--c:#e0712b"><i></i><b>Tatry</b><span class="emore">5 dní · 2 osoby · od 349 €. Chata pod Lomnicou, sauna.</span></button></div><div class="epanel"><b>Detail</b><span>Otvorilo sa niečo nové, odinakiaľ. Kam sa podela karta?</span></div></div><p class="pn">Rozbalí sa tá istá karta.</p></div></div></div><div class="acts"><button type="button" class="cp">Kopírovať prompt</button><button type="button" class="more" aria-expanded="false">Zobraziť prompt</button></div><pre class="txt" hidden>Keď klikneš na kartu, položku alebo náhľad, detail sa má otvoriť rozšírením toho istého prvku (technika FLIP alebo View Transitions API), nie ako nové okno odinakiaľ. Pri zatvorení sa zbalí späť na pôvodné miesto. Začni len pri jednom type kariet, aby som to otestoval.</pre></article><article class="card" id="p15"><h3><span class="n">15</span>Reveal with masks – odhalenie cez masku</h3><p class="what">Nový obsah sa odkryje z miesta, kde si klikol.</p><div class="demo" data-demo="reveal"><div class="dh"><button type="button" class="run replay">▶ Prehrať znova</button></div><div class="ba"><div class="pane bad"><span class="tag">Bez promptu</span><div class="screen rv bad"><div class="ph-lines"><i></i><i></i><i></i></div><button type="button" class="db rvb">Ukázať ponuku</button><div class="rvp"><b>−20 % na servis</b><span>Do konca mesiaca na každú opravu.</span><button type="button" class="db ghost rvc">Zavrieť</button></div></div><p class="pn">Obsah sa len objaví.</p></div><div class="pane good"><span class="tag">S promptom</span><div class="screen rv good"><div class="ph-lines"><i></i><i></i><i></i></div><button type="button" class="db rvb">Ukázať ponuku</button><div class="rvp"><b>−20 % na servis</b><span>Do konca mesiaca na každú opravu.</span><button type="button" class="db ghost rvc">Zavrieť</button></div></div><p class="pn">Odkryje sa kruhom z miesta kliknutia.</p></div></div></div><div class="acts"><button type="button" class="cp">Kopírovať prompt</button><button type="button" class="more" aria-expanded="false">Zobraziť prompt</button></div><pre class="txt" hidden>Odhaľovanie obsahu rob cez clip-path alebo masku, nie len fade. Sekcie pri scrollovaní: odhalenie zdola nahor, keď vojdú do obrazovky (IntersectionObserver, len raz). Obrázky a karty: jemný kruh alebo pruh, ktorý sa rozšíri. Mobilné menu: kruh, ktorý sa rozšíri z tlačidla menu. Trvanie 300–500 ms. Použi to striedmo – jeden výrazný moment na stránke je lepší ako efekt na každej sekcii. Text musí byť čitateľný aj bez JavaScriptu.</pre></article></section><section id="vzhlad" data-cat="vzhlad"><h2>Vzhľad</h2><p class="sd">Typografia, farby, rozloženie a drobnosti, ktoré robia rozdiel medzi „AI webom“ a webom od dizajnéra.</p><article class="card" id="p16"><h3><span class="n">16</span>Preč s AI vzhľadom</h3><p class="what">AI nájde typické znaky AI webu a nahradí ich vecným obsahom.</p><div class="demo" data-demo="slop"><div class="ba"><div class="pane bad"><span class="tag">Bez promptu</span><div class="screen slop"><span class="pdot"></span><small class="eb">✦ NOVINKA · AI · 2026</small><h4>Servis bicyklov <em>budúcnosti</em></h4><p>Revolučný prístup k oprave vášho bicykla…</p><div class="c3"><div><b>01</b>Rýchlo</div><div><b>02</b>Kvalitne</div><div><b>03</b>Férovo</div></div><a class="cta">Zistiť viac →</a><i class="blob"></i></div><p class="pn">Krémová, eyebrow, 01/02/03, „Zistiť viac →“.</p></div><div class="pane good"><span class="tag">S promptom</span><div class="screen clean"><div class="photo"><span>dielňa</span></div><h4>Servis bicyklov v Ružinove</h4><p>Opravíme do 48 hodín. Po–Pi 9:00–18:00, Trnavská cesta.</p><button type="button" class="db orange">Objednať opravu</button></div><p class="pn">Hovorí čo, kde a kedy.</p></div></div></div><div class="acts"><button type="button" class="cp">Kopírovať prompt</button><button type="button" class="more" aria-expanded="false">Zobraziť prompt</button></div><pre class="txt" hidden>Prejdi web a nájdi znaky „AI-generovaného“ dizajnu. Hľadaj hlavne:
 - krémové pozadie s terakotovým akcentom, alebo čierne pozadie s jedným kyslo zeleným akcentom,
 - obsah rozsekaný do rovnakých kariet s rovnakým tieňom a jedným radiusom na všetkom, karty v kartách,
 - malý VEĽKÝ nápis nad každým nadpisom (eyebrow),
@@ -470,7 +463,7 @@ Otestuj na šírke 390 px.</pre><button type="button" class="more" aria-expanded
 - fade-in pri každej sekcii a hover efekt na každej karte,
 - generické tlačidlá „Začať“, „Zistiť viac“,
 - polia formulára len s placeholderom bez labelu.
-Ku každému nálezu napíš, kde je, a navrhni konkrétnu náhradu, ktorá sedí k obsahu tohto webu. Nič nemeň, kým ti zoznam nepotvrdím.</pre><button type="button" class="more" aria-expanded="false">[ + celý prompt ]</button></div></article><article class="card" id="p17"><div class="ch"><h3><span class="n">17</span> Typografia</h3><button type="button" class="cp" data-l="kopírovať prompt">[ kopírovať prompt ]</button></div><p class="meta"># Zdroj: <a href="https://github.com/jakubkrehel/skills/tree/main/skills/better-typography">Jakub Krehel – better-typography</a></p><div class="demo" data-demo="typo"><div class="dh"><span>// sleduj cenu – vľavo čísla skáču, text sa zle číta</span></div><div class="ba"><div class="pane bad"><span class="tag">✗ pred</span><div class="screen ty-bad"><h4>Ako "funguje" servis...</h4><p>Bicykel prinesiete ráno a večer si ho vyzdvihnete... Ak treba vymeniť diely, zavoláme vám a dohodneme sa na cene ešte predtým, ako začneme s opravou...</p><p class="price">Cena: <span class="tick">1 111</span> €</p></div></div><div class="pane good"><span class="tag">✓ po</span><div class="screen ty-good"><h4>Ako „funguje“ servis…</h4><p>Bicykel prinesiete ráno a večer si ho vyzdvihnete. Ak treba vymeniť diely, zavoláme vám a dohodneme sa na cene ešte predtým, ako začneme.</p><p class="price">Cena: <span class="tick">1 111</span>&nbsp;€</p></div></div></div></div><div class="pw"><pre class="txt">Uprav typografiu:
+Ku každému nálezu napíš, kde je, a navrhni konkrétnu náhradu, ktorá sedí k obsahu tohto webu. Nič nemeň, kým ti zoznam nepotvrdím.</pre></article><article class="card" id="p17"><h3><span class="n">17</span>Typografia</h3><p class="what">Text sa dobre číta a čísla neskáču.</p><div class="demo" data-demo="typo"><div class="dh"><button type="button" class="run replay">▶ Prehrať znova</button></div><div class="ba"><div class="pane bad"><span class="tag">Bez promptu</span><div class="screen ty-bad"><h4>Ako "funguje" servis...</h4><p>Bicykel prinesiete ráno a večer si ho vyzdvihnete... Ak treba vymeniť diely, zavoláme vám a dohodneme sa na cene ešte predtým, ako začneme s opravou...</p><p class="price">Cena: <span class="tick">1 111</span> €</p></div><p class="pn">Malé, tenké, natlačené, cena skáče.</p></div><div class="pane good"><span class="tag">S promptom</span><div class="screen ty-good"><h4>Ako „funguje“ servis…</h4><p>Bicykel prinesiete ráno a večer si ho vyzdvihnete. Ak treba vymeniť diely, zavoláme vám a dohodneme sa na cene ešte predtým, ako začneme.</p><p class="price">Cena: <span class="tick">1 111</span>&nbsp;€</p></div><p class="pn">Čitateľné, číslice stoja na mieste.</p></div></div></div><div class="acts"><button type="button" class="cp">Kopírovať prompt</button><button type="button" class="more" aria-expanded="false">Zobraziť prompt</button></div><pre class="txt" hidden>Uprav typografiu:
 - max. 2–3 písma, hierarchiu nesie veľkosť a hrúbka,
 - malá typová škála: pár veľkostí, každá má svoju výšku riadku a hrúbku; nadpisy sa zmenšujú podľa úrovne,
 - výška riadku bez jednotiek: veľké nadpisy 1.1, nadpisy 1.2–1.3, text 1.5–1.6,
@@ -481,7 +474,7 @@ Ku každému nálezu napíš, kde je, a navrhni konkrétnu náhradu, ktorá sed�
 - čísla, ktoré sa menia (ceny, časovače, tabuľky): font-variant-numeric: tabular-nums,
 - dlhé slová a linky: overflow-wrap: break-word,
 - typografické znaky: … namiesto ..., „úvodzovky“, nezlomiteľná medzera v „10 MB“,
-- zarovnanie textu doľava, nie do bloku.</pre><button type="button" class="more" aria-expanded="false">[ + celý prompt ]</button></div></article><article class="card" id="p18"><div class="ch"><h3><span class="n">18</span> Farby</h3><button type="button" class="cp" data-l="kopírovať prompt">[ kopírovať prompt ]</button></div><p class="meta"># Zdroj: <a href="https://github.com/jakubkrehel/skills/tree/main/skills/better-colors">Jakub Krehel – better-colors</a></p><div class="demo" data-demo="colors"><div class="dh"><span>// kontrast sa počíta naživo z farieb na obrazovke</span></div><div class="ba"><div class="pane bad"><span class="tag">✗ pred</span><div class="screen col-bad"><p class="ctxt">Posledná zmena pred 2 hodinami</p><div class="row"><button type="button" class="db" style="background:#e5484d">Uložiť</button><button type="button" class="db" style="background:#30a46c">Zdieľať</button><button type="button" class="db" style="background:#8e4ec6">Export</button></div><p class="cr"></p></div></div><div class="pane good"><span class="tag">✓ po</span><div class="screen col-good"><p class="ctxt">Posledná zmena pred 2 hodinami</p><div class="row"><button type="button" class="db blue">Uložiť</button><button type="button" class="db ghost">Zdieľať</button><button type="button" class="db ghost">Export</button></div><p class="cr"></p></div></div></div></div><div class="pw"><pre class="txt">Uprac farby do systému:
+- zarovnanie textu doľava, nie do bloku.</pre></article><article class="card" id="p18"><h3><span class="n">18</span>Farby</h3><p class="what">Jedna hlavná farba, dosť kontrastu, každá farba má jeden význam.</p><div class="demo" data-demo="colors"><div class="ba"><div class="pane bad"><span class="tag">Bez promptu</span><div class="screen col-bad"><p class="ctxt">Posledná zmena pred 2 hodinami</p><div class="row"><button type="button" class="db" style="background:#e5484d">Uložiť</button><button type="button" class="db" style="background:#30a46c">Zdieľať</button><button type="button" class="db" style="background:#8e4ec6">Export</button></div><p class="cr"></p></div><p class="pn">4 farby kričia, text sa stráca.</p></div><div class="pane good"><span class="tag">S promptom</span><div class="screen col-good"><p class="ctxt">Posledná zmena pred 2 hodinami</p><div class="row"><button type="button" class="db blue">Uložiť</button><button type="button" class="db ghost">Zdieľať</button><button type="button" class="db ghost">Export</button></div><p class="cr"></p></div><p class="pn">1 hlavná akcia, text dobre čitateľný.</p></div></div></div><div class="acts"><button type="button" class="cp">Kopírovať prompt</button><button type="button" class="more" aria-expanded="false">Zobraziť prompt</button></div><pre class="txt" hidden>Uprac farby do systému:
 - jedna neutrálna škála, jedna akcentová a len tie stavové farby (chyba, úspech), ktoré web naozaj používa,
 - základné farby pomenuj podľa odtieňa (--blue-600), ale v komponentoch používaj len tokeny podľa úlohy (--color-text-secondary, --color-bg-surface, --color-accent),
 - žiadne hex hodnoty natvrdo v komponentoch,
@@ -489,7 +482,7 @@ Ku každému nálezu napíš, kde je, a navrhni konkrétnu náhradu, ktorá sed�
 - na každej obrazovke má plnú farbu len jedna hlavná akcia,
 - pre nový systém použi oklch(),
 - zmeraj kontrast reálnych dvojíc text/pozadie (min. 4.5:1 pre text, 3:1 pre veľký text a ikony) a vypíš tie, ktoré neprejdú,
-- tmavý režim nerob len otočením škály – zníž sýtosť akcentu a premeraj kontrast.</pre><button type="button" class="more" aria-expanded="false">[ + celý prompt ]</button></div></article><article class="card" id="p19"><div class="ch"><h3><span class="n">19</span> Rozloženie a medzery</h3><button type="button" class="cp" data-l="kopírovať prompt">[ kopírovať prompt ]</button></div><p class="meta"># Zdroj: <a href="https://github.com/jakubkrehel/skills/tree/main/skills/better-layout">Jakub Krehel – better-layout</a></p><div class="demo" data-demo="layout"><div class="dh"><span>// rovnaké údaje: čiary všade vs. skupiny oddelené medzerou</span></div><div class="ba"><div class="pane bad"><span class="tag">✗ pred</span><div class="screen lay-bad"><div class="lr" style="padding-left:0px"><span>Meno</span><b>Jano Novák</b></div><div class="lr" style="padding-left:6px"><span>E-mail</span><b>jano@firma.sk</b></div><div class="lr" style="padding-left:2px"><span>Telefón</span><b>0900 123 456</b></div><div class="lr" style="padding-left:9px"><span>Jazyk</span><b>Slovenčina</b></div><div class="lr" style="padding-left:3px"><span>Notifikácie</span><b>Zapnuté</b></div><div class="row"><button type="button" class="db">Uložiť</button><button type="button" class="db">Zrušiť</button><button type="button" class="db">Reset</button></div></div></div><div class="pane good"><span class="tag">✓ po</span><div class="screen lay-good"><p class="gh">Kontakt</p><div class="lr"><span>Meno</span><b>Jano Novák</b></div><div class="lr"><span>E-mail</span><b>jano@firma.sk</b></div><div class="lr"><span>Telefón</span><b>0900 123 456</b></div><p class="gh">Nastavenia</p><div class="lr"><span>Jazyk</span><b>Slovenčina</b></div><div class="lr"><span>Notifikácie</span><b>Zapnuté</b></div><div class="row"><button type="button" class="db">Uložiť</button><button type="button" class="db ghost">Zrušiť</button></div></div></div></div></div><div class="pw"><pre class="txt">Uprav rozloženie:
+- tmavý režim nerob len otočením škály – zníž sýtosť akcentu a premeraj kontrast.</pre></article><article class="card" id="p19"><h3><span class="n">19</span>Rozloženie a medzery</h3><p class="what">Skupiny oddelí medzera a všetko sedí na spoločných okrajoch.</p><div class="demo" data-demo="layout"><div class="ba"><div class="pane bad"><span class="tag">Bez promptu</span><div class="screen lay-bad"><div class="lr" style="padding-left:0px"><span>Meno</span><b>Jano Novák</b></div><div class="lr" style="padding-left:6px"><span>E-mail</span><b>jano@firma.sk</b></div><div class="lr" style="padding-left:2px"><span>Telefón</span><b>0900 123 456</b></div><div class="lr" style="padding-left:9px"><span>Jazyk</span><b>Slovenčina</b></div><div class="lr" style="padding-left:3px"><span>Notifikácie</span><b>Zapnuté</b></div><div class="row"><button type="button" class="db">Uložiť</button><button type="button" class="db">Zrušiť</button><button type="button" class="db">Reset</button></div></div><p class="pn">Čiary všade, nič nesedí.</p></div><div class="pane good"><span class="tag">S promptom</span><div class="screen lay-good"><p class="gh">Kontakt</p><div class="lr"><span>Meno</span><b>Jano Novák</b></div><div class="lr"><span>E-mail</span><b>jano@firma.sk</b></div><div class="lr"><span>Telefón</span><b>0900 123 456</b></div><p class="gh">Nastavenia</p><div class="lr"><span>Jazyk</span><b>Slovenčina</b></div><div class="lr"><span>Notifikácie</span><b>Zapnuté</b></div><div class="row"><button type="button" class="db">Uložiť</button><button type="button" class="db ghost">Zrušiť</button></div></div><p class="pn">Skupiny oddelené medzerou, zarovnané.</p></div></div></div><div class="acts"><button type="button" class="cp">Kopírovať prompt</button><button type="button" class="more" aria-expanded="false">Zobraziť prompt</button></div><pre class="txt" hidden>Uprav rozloženie:
 - skupiny oddeľuj hlavne medzerou, čiary len keď medzera nestačí; medzera medzi skupinami min. 2× väčšia ako vnútri skupiny,
 - všetko zarovnaj na pár spoločných okrajov, rovnaký ľavý a pravý okraj,
 - najdôležitejší obsah hore, jedna hlavná akcia na obrazovku,
@@ -499,7 +492,7 @@ Ku každému nálezu napíš, kde je, a navrhni konkrétnu náhradu, ktorá sed�
 - pozadia a obrázky môžu ísť až po okraj, text a tlačidlá ostávajú v okrajoch,
 - opravy: width: 100vw → 100%; height: 100vh → 100dvh; pevná výška boxu s textom → min-height; grid/flex s dlhým textom → minmax(0, 1fr) a min-width: 0,
 - pod sticky hlavičkou nastav scroll-padding-top,
-- breakpointy podľa obsahu, nie podľa zariadení.</pre><button type="button" class="more" aria-expanded="false">[ + celý prompt ]</button></div></article><article class="card" id="p20"><div class="ch"><h3><span class="n">20</span> Detaily povrchov a ikon</h3><button type="button" class="cp" data-l="kopírovať prompt">[ kopírovať prompt ]</button></div><p class="meta"># Zdroj: <a href="https://github.com/jakubkrehel/skills/tree/main/skills/better-ui">Jakub Krehel – better-ui</a></p><div class="demo" data-demo="detail"><div class="dh"><span>// zväčšené: rohy, tieň a hrúbka ikony</span></div><div class="ba"><div class="pane bad"><span class="tag">✗ pred</span><div class="screen dt"><div class="outer o-bad"><div class="inner"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 21h4"/></svg><span>Upozornenia</span></div></div><p class="cap">radius 14 / 14 · border · ikona 3 px</p></div></div><div class="pane good"><span class="tag">✓ po</span><div class="screen dt"><div class="outer o-good"><div class="inner"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 21h4"/></svg><span>Upozornenia</span></div></div><p class="cap">radius 22 = 14 + 8 · tieň · ikona 1.75 px</p></div></div></div></div><div class="pw"><pre class="txt">Doladi povrchy a ikony:
+- breakpointy podľa obsahu, nie podľa zariadení.</pre></article><article class="card" id="p20"><h3><span class="n">20</span>Detaily povrchov a ikon</h3><p class="what">Rohy, tiene a ikony doladené do detailu.</p><div class="demo" data-demo="detail"><div class="ba"><div class="pane bad"><span class="tag">Bez promptu</span><div class="screen dt"><div class="outer o-bad"><div class="inner"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 21h4"/></svg><span>Upozornenia</span></div></div><p class="cap">rohy 16 / 16 · rámik · ikona 3 px</p></div><p class="pn">Rovnaké rohy, rámik, hrubá ikona.</p></div><div class="pane good"><span class="tag">S promptom</span><div class="screen dt"><div class="outer o-good"><div class="inner"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 21h4"/></svg><span>Upozornenia</span></div></div><p class="cap">rohy 26 = 16 + 10 · tieň · ikona 1.75 px</p></div><p class="pn">Rohy do seba, tieň, ikona ladí s textom.</p></div></div></div><div class="acts"><button type="button" class="cp">Kopírovať prompt</button><button type="button" class="more" aria-expanded="false">Zobraziť prompt</button></div><pre class="txt" hidden>Doladi povrchy a ikony:
 - pri vnorených zaoblených prvkoch: vonkajší radius = vnútorný radius + padding,
 - hĺbku rob vrstvenými jemnými tieňmi, nie orámovaním; orámovanie nechaj na oddeľovače, tabuľky, vybraný stav a polia formulára,
 - obrázky obsahu dostanú 1 px vnútorný obrys: čierna s 10 % v svetlom režime, biela s 10 % v tmavom,
@@ -507,7 +500,7 @@ Ku každému nálezu napíš, kde je, a navrhni konkrétnu náhradu, ktorá sed�
 - obrysová ikona je predvolená, plná ikona značí aktívny stav,
 - ikonu a text v tlačidle vycentruj opticky (na strane ikony o 2 px menší padding),
 - žiadne emoji namiesto ikon,
-- scrollovacie modaly a menu: overscroll-behavior: contain.</pre><button type="button" class="more" aria-expanded="false">[ + celý prompt ]</button></div></article></section><section id="texty" data-cat="texty"><div class="sh"><h2>Texty <span class="dim">(1)</span></h2><button type="button" class="all">[ kopírovať sekciu ]</button></div><p class="sd">Slová v rozhraní sú tiež dizajn.</p><article class="card" id="p21"><div class="ch"><h3><span class="n">21</span> Texty v rozhraní</h3><button type="button" class="cp" data-l="kopírovať prompt">[ kopírovať prompt ]</button></div><p class="meta"># Zdroj: <a href="https://github.com/anthropics/skills/tree/main/skills/frontend-design">Frontend Design</a>, <a href="https://github.com/jakubkrehel/skills/tree/main/skills/better-writing">Jakub Krehel – better-writing</a></p><div class="demo" data-demo="copy"><div class="dh"><span>// rovnaké situácie, iné slová</span></div><div class="ba"><div class="pane bad"><span class="tag">✗ pred</span><div class="screen tx"><button type="button" class="db">Odoslať</button><div class="toast e">Error: request failed (500)</div><div class="empty">Žiadne dáta.</div></div></div><div class="pane good"><span class="tag">✓ po</span><div class="screen tx"><button type="button" class="db">Uložiť zmeny</button><div class="toast">Nepodarilo sa uložiť. Skontroluj pripojenie a skús znova.</div><div class="empty">Zatiaľ tu nemáš žiadny projekt.<button type="button" class="db ghost sm">Vytvoriť projekt</button></div></div></div></div></div><div class="pw"><pre class="txt">Prepíš texty v rozhraní:
+- scrollovacie modaly a menu: overscroll-behavior: contain.</pre></article></section><section id="texty" data-cat="texty"><h2>Texty</h2><p class="sd">Slová v rozhraní sú tiež dizajn.</p><article class="card" id="p21"><h3><span class="n">21</span>Texty v rozhraní</h3><p class="what">Texty povedia, čo sa stane a čo robiť ďalej.</p><div class="demo" data-demo="copy"><div class="ba"><div class="pane bad"><span class="tag">Bez promptu</span><div class="screen tx"><button type="button" class="db">Odoslať</button><div class="toast e">Error: request failed (500)</div><div class="empty">Žiadne dáta.</div></div><p class="pn">Technické a vágne.</p></div><div class="pane good"><span class="tag">S promptom</span><div class="screen tx"><button type="button" class="db">Uložiť zmeny</button><div class="toast">Nepodarilo sa uložiť. Skontroluj pripojenie a skús znova.</div><div class="empty">Zatiaľ tu nemáš žiadny projekt.<button type="button" class="db ghost sm">Vytvoriť projekt</button></div></div><p class="pn">Povie, čo sa stalo a čo robiť.</p></div></div></div><div class="acts"><button type="button" class="cp">Kopírovať prompt</button><button type="button" class="more" aria-expanded="false">Zobraziť prompt</button></div><pre class="txt" hidden>Prepíš texty v rozhraní:
 - píš z pohľadu používateľa, jednoducho, bez žargónu a bez predávania,
 - tlačidlo hovorí presne, čo sa stane („Uložiť zmeny“, nie „Odoslať“ alebo „Pokračovať“),
 - akcia má rovnaký názov v celom toku (tlačidlo „Zverejniť“ → hláška „Zverejnené“),
@@ -516,7 +509,7 @@ Ku každému nálezu napíš, kde je, a navrhni konkrétnu náhradu, ktorá sed�
 - načítanie končí „…“ („Ukladám…“),
 - čísla píš číslicami („8 projektov“),
 - žiadne zbytočné popisky nad obsahom; každý text má jednu úlohu.
-Ukáž mi pred a po pre každý zmenený text.</pre><button type="button" class="more" aria-expanded="false">[ + celý prompt ]</button></div></article></section><section id="kontrola" data-cat="kontrola"><div class="sh"><h2>Kontrola pred vydaním <span class="dim">(3)</span></h2><button type="button" class="all">[ kopírovať sekciu ]</button></div><p class="sd">Než web pošleš von: rozbi ho, zrýchli ho a prejdi finálnu kontrolu.</p><article class="card" id="p22"><div class="ch"><h3><span class="n">22</span> Rozbi to najhoršími dátami</h3><button type="button" class="cp" data-l="kopírovať prompt">[ kopírovať prompt ]</button></div><p class="meta"># Zdroj: <a href="https://github.com/emilkowalski/skills">Emil Kowalski – break-ui</a>, <a href="https://github.com/jakubkrehel/skills/tree/main/skills/break">Jakub Krehel – break</a></p><div class="demo" data-demo="break"><div class="dh"><span>// prepni na najhoršie dáta a sleduj, čo sa rozsype</span><button type="button" class="run worst">[ najhoršie dáta ]</button></div><div class="ba"><div class="pane bad"><span class="tag">✗ pred</span><div class="screen pf bad"><div class="av">JN</div><div class="pt"><b class="nm">Jano Novák</b><span class="em">jano@firma.sk</span></div><div class="ct"><b class="cn">12</b><span>projektov</span></div></div></div><div class="pane good"><span class="tag">✓ po</span><div class="screen pf good"><div class="av">JN</div><div class="pt"><b class="nm">Jano Novák</b><span class="em">jano@firma.sk</span></div><div class="ct"><b class="cn">12</b><span>projektov</span></div></div></div></div></div><div class="pw"><pre class="txt">Skús web rozbiť najhoršími dátami a oprav, čo sa rozsype: veľmi dlhé meno a e-mail, jednopísmenové meno, dlhé slovo bez medzier alebo URL, obrovské čísla (1 234 567), prázdny zoznam, chýbajúci obrázok, dlhé popisky tlačidiel (aj v nemčine), pomalé načítanie a chyba servera. Každý text musí mať riešenie: zalomenie, skrátenie s možnosťou zobraziť celé, alebo prázdny stav s jasnou akciou, čo ďalej. Ukáž mi zoznam, čo sa rozbilo a ako si to opravil.</pre><button type="button" class="more" aria-expanded="false">[ + celý prompt ]</button></div></article><article class="card" id="p23"><div class="ch"><h3><span class="n">23</span> Žiadne skákanie a rýchle načítanie</h3><button type="button" class="cp" data-l="kopírovať prompt">[ kopírovať prompt ]</button></div><p class="meta"># Zdroj: <a href="https://github.com/emilkowalski/skills">Emil Kowalski – fix-layout-shift</a>, <a href="https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines">Vercel</a></p><div class="demo" data-demo="cls"><div class="dh"><span>// načítaj znova – vľavo obrázok odsotí text aj tlačidlo</span><button type="button" class="run replay">[ ▶ načítať znova ]</button></div><div class="ba"><div class="pane bad"><span class="tag">✗ pred</span><div class="screen clsx bad"><div class="slot"></div><p class="clt">Oprava bŕzd za 25 €. Hotové do večera.</p><button type="button" class="db sm buy">Kúpiť</button><p class="score">CLS: –</p></div></div><div class="pane good"><span class="tag">✓ po</span><div class="screen clsx good"><div class="slot"></div><p class="clt">Oprava bŕzd za 25 €. Hotové do večera.</p><button type="button" class="db sm buy">Kúpiť</button><p class="score">CLS: –</p></div></div></div></div><div class="pw"><pre class="txt">Odstráň skákanie stránky pri načítaní a zrýchli ju:
+Ukáž mi pred a po pre každý zmenený text.</pre></article></section><section id="kontrola" data-cat="kontrola"><h2>Kontrola pred vydaním</h2><p class="sd">Než web pošleš von: rozbi ho, zrýchli ho a prejdi finálnu kontrolu.</p><article class="card" id="p22"><h3><span class="n">22</span>Rozbi to najhoršími dátami</h3><p class="what">Web vydrží aj dlhé mená, veľké čísla a prázdne zoznamy.</p><div class="demo" data-demo="break"><div class="dh"><button type="button" class="run replay">▶ Prehrať znova</button></div><div class="ba"><div class="pane bad"><span class="tag">Bez promptu</span><div class="screen pf bad"><div class="av">JN</div><div class="pt"><b class="nm">Jano Novák</b><span class="em">jano@firma.sk</span></div><div class="ct"><b class="cn">12</b><span>projektov</span></div></div><p class="pn">Dlhé meno prelezie číslo.</p></div><div class="pane good"><span class="tag">S promptom</span><div class="screen pf good"><div class="av">JN</div><div class="pt"><b class="nm">Jano Novák</b><span class="em">jano@firma.sk</span></div><div class="ct"><b class="cn">12</b><span>projektov</span></div></div><p class="pn">Zalomí, skráti, 1,2 mil.</p></div></div></div><div class="acts"><button type="button" class="cp">Kopírovať prompt</button><button type="button" class="more" aria-expanded="false">Zobraziť prompt</button></div><pre class="txt" hidden>Skús web rozbiť najhoršími dátami a oprav, čo sa rozsype: veľmi dlhé meno a e-mail, jednopísmenové meno, dlhé slovo bez medzier alebo URL, obrovské čísla (1 234 567), prázdny zoznam, chýbajúci obrázok, dlhé popisky tlačidiel (aj v nemčine), pomalé načítanie a chyba servera. Každý text musí mať riešenie: zalomenie, skrátenie s možnosťou zobraziť celé, alebo prázdny stav s jasnou akciou, čo ďalej. Ukáž mi zoznam, čo sa rozbilo a ako si to opravil.</pre></article><article class="card" id="p23"><h3><span class="n">23</span>Žiadne skákanie a rýchle načítanie</h3><p class="what">Stránka pri načítaní neposkakuje.</p><div class="demo" data-demo="cls"><div class="dh"><button type="button" class="run replay">▶ Prehrať znova</button></div><div class="ba"><div class="pane bad"><span class="tag">Bez promptu</span><div class="screen clsx bad"><div class="slot"></div><p class="clt">Oprava bŕzd za 25 €. Hotové do večera.</p><button type="button" class="db sm buy">Kúpiť</button><p class="score">CLS: –</p></div><p class="pn">Obrázok odsotí text aj tlačidlo.</p></div><div class="pane good"><span class="tag">S promptom</span><div class="screen clsx good"><div class="slot"></div><p class="clt">Oprava bŕzd za 25 €. Hotové do večera.</p><button type="button" class="db sm buy">Kúpiť</button><p class="score">CLS: –</p></div><p class="pn">Miesto je rezervované vopred.</p></div></div></div><div class="acts"><button type="button" class="cp">Kopírovať prompt</button><button type="button" class="more" aria-expanded="false">Zobraziť prompt</button></div><pre class="txt" hidden>Odstráň skákanie stránky pri načítaní a zrýchli ju:
 - každý &lt;img&gt; má width a height (alebo aspect-ratio),
 - obrázky pod prvou obrazovkou loading="lazy", hlavný obrázok fetchpriority="high", formát WebP alebo AVIF,
 - písma: preload hlavného písma a font-display: swap, preconnect na doménu s písmami,
@@ -524,7 +517,7 @@ Ukáž mi pred a po pre každý zmenený text.</pre><button type="button" class=
 - namiesto animovaných GIF použi &lt;video autoplay muted loop playsinline&gt;,
 - zoznam nad 50 položiek: content-visibility: auto,
 - žiadne čítanie rozmerov (getBoundingClientRect, offsetHeight) uprostred vykresľovania.
-Over na mobilnej aj desktopovej šírke na pomalom pripojení a vypíš, čo skákalo a ako si to opravil.</pre><button type="button" class="more" aria-expanded="false">[ + celý prompt ]</button></div></article><article class="card" id="p24"><div class="ch"><h3><span class="n">24</span> Finálna kontrola – všetko v jednom</h3><button type="button" class="cp" data-l="kopírovať prompt">[ kopírovať prompt ]</button></div><p class="meta"># Posledný prompt pred zverejnením.</p><div class="demo" data-demo="term"><div class="dh"><span>// takto vyzerá výstup finálnej kontroly</span><button type="button" class="run replay">[ ▶ prehrať znova ]</button></div><div class="term"><div class="ln u">&gt; [vložený prompt: Finálna kontrola]</div><div class="ln d">oblasť        problém                      priorita</div><div class="ln er">prístupnosť   3 ikony bez aria-label       VYSOKÁ</div><div class="ln er">mobil 390px   tlačidlo Menu 28×28 px       VYSOKÁ</div><div class="ln y">rýchlosť      hero.jpg bez width/height    STREDNÁ</div><div class="ln y">texty         „Odoslať“ → „Odoslať dopyt“  STREDNÁ</div><div class="ln d">AI vzhľad     eyebrow nad 4 nadpismi       NÍZKA</div><div class="ln ok">✓ animácie, SEO, prázdne stavy – bez chýb</div><div class="ln u">→ opravujem od VYSOKÁ, jednu vec naraz. Pokračovať?</div></div></div><div class="pw"><pre class="txt">Web idem dať von. Sprav finálnu kontrolu a nič nemeň bez potvrdenia. Prejdi:
+Over na mobilnej aj desktopovej šírke na pomalom pripojení a vypíš, čo skákalo a ako si to opravil.</pre></article><article class="card" id="p24"><h3><span class="n">24</span>Finálna kontrola – všetko v jednom</h3><p class="what">AI prejde celý web a zoradí opravy podľa dôležitosti.</p><div class="demo one" data-demo="term"><div class="dh"><button type="button" class="run replay">▶ Prehrať znova</button></div><div class="term"><div class="ln u">&gt; [vložený prompt: Finálna kontrola]</div><div class="ln d">oblasť        problém                      priorita</div><div class="ln er">prístupnosť   3 ikony bez aria-label       VYSOKÁ</div><div class="ln er">mobil 390px   tlačidlo Menu 28×28 px       VYSOKÁ</div><div class="ln y">rýchlosť      hero.jpg bez width/height    STREDNÁ</div><div class="ln y">texty         „Odoslať“ → „Odoslať dopyt“  STREDNÁ</div><div class="ln d">AI vzhľad     eyebrow nad 4 nadpismi       NÍZKA</div><div class="ln ok">✓ animácie, SEO, prázdne stavy – bez chýb</div><div class="ln u">→ opravujem od VYSOKÁ, jednu vec naraz. Pokračovať?</div></div></div><div class="acts"><button type="button" class="cp">Kopírovať prompt</button><button type="button" class="more" aria-expanded="false">Zobraziť prompt</button></div><pre class="txt" hidden>Web idem dať von. Sprav finálnu kontrolu a nič nemeň bez potvrdenia. Prejdi:
 1) prístupnosť: labely, alt, viditeľný focus, kontrast 4.5:1, ovládanie klávesnicou,
 2) mobil na šírke 390 px: ťukacie plochy 44×44 px, nič nepresahuje do strany, polia 16 px, bezpečné okraje,
 3) rýchlosť: obrázky s rozmermi, lazy loading, žiadne skákanie pri načítaní,
@@ -534,78 +527,60 @@ Over na mobilnej aj desktopovej šírke na pomalom pripojení a vypíš, čo sk�
 7) znaky AI-generovaného dizajnu,
 8) najhoršie dáta: dlhé texty, prázdne zoznamy, chyba servera,
 9) SEO základ: title, description, og obrázok, jeden h1, canonical.
-Vypíš tabuľku: oblasť – problém – kde – oprava – priorita (vysoká / stredná / nízka). Potom opravuj od najvyššej priority, jednu vec naraz.</pre><button type="button" class="more" aria-expanded="false">[ + celý prompt ]</button></div></article></section><section id="skilly" data-cat="skilly"><div class="sh"><h2>Skilly na inštaláciu <span class="dim">(8)</span></h2></div><p class="sd">Ak robíš v Claude Code, Codexe alebo Cursore, nainštaluj si skill a AI tieto pravidlá použije sama. Prompty vyššie fungujú aj bez nich, v hocijakej AI.</p><article class="sk">
+Vypíš tabuľku: oblasť – problém – kde – oprava – priorita (vysoká / stredná / nízka). Potom opravuj od najvyššej priority, jednu vec naraz.</pre></article></section><section id="skilly" data-cat="skilly"><h2>Skilly na inštaláciu</h2><p class="sd">Ak robíš v Claude Code, Codexe alebo Cursore, nainštaluj si skill a AI tieto pravidlá použije sama. Prompty vyššie fungujú aj bez nich, v hocijakej AI.</p><article class="sk">
     <h3>Impeccable</h3>
     <p>Dizajnový slovník pre AI. Má príkazy na konkrétne úpravy a detektor, ktorý nájde 62 typických znakov AI dizajnu – aj na hotovom webe cez URL.</p>
-    <ul>
-      <li>/impeccable critique – ohodnotí dizajn a zoradí, čo opraviť</li>
-      <li>/impeccable audit – prístupnosť, výkon, témy, responzivita</li>
-      <li>/impeccable polish, typeset, layout, colorize, animate – cielené úpravy</li>
-      <li>/impeccable bolder / quieter / distill – výraznejšie, tichšie, jednoduchšie</li>
-    </ul>
-    <div class="cmd"><code><span class="dl">$</span> npx impeccable install</code></div>
-    <div class="cmd"><code><span class="dl">$</span> npx impeccable detect https://durica.si/</code></div>
+    
+    <div class="cmd"><code>npx impeccable install</code></div>
+    <div class="cmd"><code>npx impeccable detect https://durica.si/</code></div>
     <a class="lk" href="https://impeccable.style/">impeccable.style</a>
   </article><article class="sk">
     <h3>Emil Kowalski – skills</h3>
     <p>Animácie a „pocit“ rozhrania od dizajnéra z Vercelu a Linearu. Hlavný skill emil-design-eng plus samostatné na animácie, gestá, mobil a testovanie.</p>
-    <ul>
-      <li>emil-design-eng – hlavný skill, animácie a dizajnové rady</li>
-      <li>review-animations, improve-animations – prísna kontrola a plán opráv</li>
-      <li>gestures – ťahanie a swipe, ktoré sleduje prst</li>
-      <li>mobile-native – web ako appka na telefóne</li>
-      <li>break-ui, fix-layout-shift – rozbiť UI a odstrániť skákanie</li>
-      <li>ask-emil – povie ti, ktorý skill použiť</li>
-    </ul>
-    <div class="cmd"><code><span class="dl">$</span> npx skills@latest add emilkowalski/skills</code></div>
+    
+    <div class="cmd"><code>npx skills@latest add emilkowalski/skills</code></div>
     <a class="lk" href="https://github.com/emilkowalski/skills">github.com/emilkowalski/skills</a>
   </article><article class="sk">
     <h3>Jakub Krehel – skills</h3>
     <p>Sada „better-*“ skillov s presnými hodnotami: rozhranie, pohyb, typografia, farby, prístupnosť, rozloženie a texty.</p>
-    <ul>
-      <li>better-interface – celková kontrola obrazovky zo všetkých strán</li>
-      <li>better-ui, better-motion, better-typography, better-colors</li>
-      <li>better-accessibility, better-layout, better-writing</li>
-      <li>interface-review – kontrola zmien pred zlúčením</li>
-      <li>variant, state-machine, break – varianty, všetky stavy, stres test</li>
-    </ul>
-    <div class="cmd"><code><span class="dl">$</span> npx skills add jakubkrehel/skills</code></div>
+    
+    <div class="cmd"><code>npx skills add jakubkrehel/skills</code></div>
     <a class="lk" href="https://github.com/jakubkrehel/skills">github.com/jakubkrehel/skills</a>
   </article><article class="sk">
     <h3>Web Design Guidelines (Vercel)</h3>
     <p>Kontrola kódu podľa Vercel Web Interface Guidelines: prístupnosť, focus, formuláre, animácie, typografia, obrázky, výkon, dotyk, tmavý režim. Výstup ako súbor:riadok.</p>
-    <div class="cmd"><code><span class="dl">$</span> npx skills add vercel-labs/agent-skills --skill web-design-guidelines</code></div>
+    <div class="cmd"><code>npx skills add vercel-labs/agent-skills --skill web-design-guidelines</code></div>
     <a class="lk" href="https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines">github.com/vercel-labs/agent-skills</a>
   </article><article class="sk">
     <h3>Frontend Design (Anthropic)</h3>
     <p>Oficiálny skill od Anthropicu na výrazný dizajn, ktorý nevyzerá ako šablóna: plán farieb, písma a rozloženia, kontrola proti typickým AI defaultom a rady k textom.</p>
-    <div class="cmd"><code><span class="dl">$</span> npx skills add anthropics/skills --skill frontend-design</code></div>
+    <div class="cmd"><code>npx skills add anthropics/skills --skill frontend-design</code></div>
     <p class="note">V Claude Code: /plugin marketplace add anthropics/skills</p>
     <a class="lk" href="https://github.com/anthropics/skills/tree/main/skills/frontend-design">github.com/anthropics/skills</a>
   </article><article class="sk">
     <h3>UI UX Pro Max</h3>
     <p>Prehľadávateľná databáza: 80 štýlov, 194 paliet podľa typu produktu, 74 kombinácií písma, 141 UX pravidiel. Vie vygenerovať celý dizajn systém pre tvoj projekt.</p>
-    <div class="cmd"><code><span class="dl">$</span> npm install -g ui-ux-pro-max-cli</code></div>
-    <div class="cmd"><code><span class="dl">$</span> uipro init --ai claude</code></div>
+    <div class="cmd"><code>npm install -g ui-ux-pro-max-cli</code></div>
+    <div class="cmd"><code>uipro init --ai claude</code></div>
     <p class="note">Potrebuje Python 3. V Claude Code aj cez /plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill</p>
     <a class="lk" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill">github.com/nextlevelbuilder/ui-ux-pro-max-skill</a>
   </article><article class="sk">
     <h3>Taste Skill</h3>
     <p>Skill na firemné weby na úrovni figma.com a x.ai: palety a písma podľa odboru, overené rozloženia, reálne fotky a kontrola v prehliadači na 4 šírkach.</p>
-    <div class="cmd"><code><span class="dl">$</span> npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-frontend"</code></div>
+    <div class="cmd"><code>npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-frontend"</code></div>
     <p class="note">Potrebuje Node 22+ a Chrome.</p>
     <a class="lk" href="https://github.com/Leonxlnx/taste-skill">github.com/Leonxlnx/taste-skill</a>
   </article><article class="sk">
     <h3>Refero</h3>
     <p>Dizajn podľa referencií: AI najprv hľadá štýly, reálne obrazovky a toky z dobrých appiek, až potom navrhuje.</p>
-    <div class="cmd"><code><span class="dl">$</span> npx skills add https://github.com/referodesign/refero_skill --skill refero-design</code></div>
+    <div class="cmd"><code>npx skills add https://github.com/referodesign/refero_skill --skill refero-design</code></div>
     <p class="note">Samotný skill je zadarmo. Živé hľadanie v databáze 150 000+ obrazoviek potrebuje platený Refero účet.</p>
     <a class="lk" href="https://github.com/referodesign/refero_skill">github.com/referodesign/refero_skill</a>
   </article></section>
 </main>
 
 <footer class="wrap">
-  <p><span class="dim">#</span> Prompty sú voľne preložené a zhrnuté pravidlá z uvedených skillov. Vďaka: Anthropic, Paul Bakaus, Leon Lin, NextLevelBuilder, Emil Kowalski, Vercel, Jakub Krehel, Refero.</p>
+  <p>Prompty sú voľne preložené a zhrnuté pravidlá z uvedených skillov. Vďaka: Anthropic, Paul Bakaus, Leon Lin, NextLevelBuilder, Emil Kowalski, Vercel, Jakub Krehel, Refero.</p>
   <p><a href="/">durica.si</a></p>
 </footer>
 <div class="sr" aria-live="polite" id="live"></div>
@@ -616,19 +591,11 @@ Vypíš tabuľku: oblasť – problém – kde – oprava – priorita (vysoká 
   var live = document.getElementById('live');
   function $(s, r){ return (r || document).querySelector(s); }
   function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
-  function each(name, fn){ $$('.demo[data-demo="' + name + '"]').forEach(fn); }
   function pulse(el){
     if (RM || !el.animate) return;
     el.animate([{transform:'scale(1)'},{transform:'scale(1.06)'},{transform:'scale(1)'}], {duration:220, easing:EO});
   }
   function shake(el){ el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
-  function onView(el, fn){
-    if (!('IntersectionObserver' in window)) { fn(); return; }
-    var io = new IntersectionObserver(function(es){
-      if (es[0].isIntersecting) { io.disconnect(); fn(); }
-    }, {threshold:.35});
-    io.observe(el);
-  }
 
   /* ---------- kopírovanie ---------- */
   function copyText(t){
@@ -639,38 +606,27 @@ Vypíš tabuľku: oblasť – problém – kde – oprava – priorita (vysoká 
       try { document.execCommand('copy') ? ok() : fail(); } catch(e){ fail(e); } a.remove();
     });
   }
-  function flash(btn, txt, label){
+  function flash(btn, txt){
+    var label = btn._label || (btn._label = btn.textContent);
     copyText(txt).then(function(){
-      btn.classList.add('done'); btn.textContent = '[ ✓ skopírované ]'; pulse(btn);
+      btn.classList.add('done'); btn.textContent = '✓ Skopírované'; pulse(btn);
       live.textContent = 'Skopírované do schránky';
       clearTimeout(btn._t); btn._t = setTimeout(function(){ btn.classList.remove('done'); btn.textContent = label; }, 1600);
     }, function(){ shake(btn); live.textContent = 'Kopírovanie zlyhalo, označ text ručne'; });
   }
   $$('.card').forEach(function(card){
-    var pre = $('.txt', card), btn = $('.cp', card), pw = $('.pw', card), more = $('.more', pw);
-    var label = btn.textContent;
-    btn.addEventListener('click', function(){ flash(btn, pre.textContent.trim(), label); });
-    requestAnimationFrame(function(){ if (pre.scrollHeight <= pre.clientHeight + 4) pw.classList.add('short'); });
+    var pre = $('.txt', card), more = $('.more', card);
+    $('.cp', card).addEventListener('click', function(e){ flash(e.currentTarget, pre.textContent.trim()); });
     more.addEventListener('click', function(){
-      var o = pw.classList.toggle('open');
-      more.textContent = o ? '[ − zbaliť ]' : '[ + celý prompt ]';
-      more.setAttribute('aria-expanded', String(o));
+      pre.hidden = !pre.hidden;
+      more.textContent = pre.hidden ? 'Zobraziť prompt' : 'Skryť prompt';
+      more.setAttribute('aria-expanded', String(!pre.hidden));
     });
   });
   $$('.cmd').forEach(function(row){
-    var b = document.createElement('button'); b.type = 'button'; b.className = 'cp';
-    var label = '[ kopírovať ]'; b.textContent = label; row.appendChild(b);
-    var code = $('code', row).cloneNode(true); var d = $('.dl', code); if (d) d.remove();
-    b.addEventListener('click', function(){ flash(b, code.textContent.trim(), label); });
-  });
-  $$('.all').forEach(function(b){
-    var label = b.textContent, sec = b.closest('section');
-    b.addEventListener('click', function(){
-      var parts = $$('.card', sec).map(function(c){
-        return $('h3', c).textContent.trim() + '\n' + $('.txt', c).textContent.trim();
-      });
-      flash(b, parts.join('\n\n---\n\n'), label);
-    });
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'cp'; b.textContent = 'Kopírovať';
+    row.appendChild(b);
+    b.addEventListener('click', function(){ flash(b, $('code', row).textContent.trim()); });
   });
 
   /* ---------- filter ---------- */
@@ -691,153 +647,190 @@ Vypíš tabuľku: oblasť – problém – kde – oprava – priorita (vysoká 
   var h = location.hash.slice(1);
   if (h && $('.chips [data-f="' + h + '"]')) apply(h, false);
 
-  /* ---------- terminál ---------- */
-  each('term', function(d){
-    var lines = $$('.ln', d), timers = [];
-    function play(){
-      timers.forEach(clearTimeout); timers = [];
+  /* ---------- ukážky ---------- */
+  // init(d) zapne klikanie, play(d) prehrá porovnanie na oboch stranách naraz
+  var DEMO = {};
+  function later(d, fn, ms){ d._t = d._t || []; d._t.push(setTimeout(fn, ms)); }
+  function clear(d){ (d._t || []).forEach(clearTimeout); d._t = []; }
+
+  DEMO.term = {
+    init: function(d){ if (!RM) $$('.ln', d).forEach(function(l){ l.classList.add('hid'); }); },
+    play: function(d){
+      var lines = $$('.ln', d);
       if (RM) { lines.forEach(function(l){ l.classList.remove('hid'); }); return; }
       lines.forEach(function(l){ l.classList.add('hid'); });
-      lines.forEach(function(l, i){ timers.push(setTimeout(function(){ l.classList.remove('hid'); }, 300 + i * 380)); });
+      lines.forEach(function(l, i){ later(d, function(){ l.classList.remove('hid'); }, 250 + i * 360); });
     }
-    if (!RM) lines.forEach(function(l){ l.classList.add('hid'); });
-    onView(d, play);
-    $('.replay', d).addEventListener('click', play);
-  });
+  };
 
-  /* ---------- doherty ---------- */
-  each('doherty', function(d){
-    var bad = $('.bad .db', d), good = $('.good .db', d);
-    var mb = $('.bad .ms', d), mg = $('.good .ms', d);
-    bad.addEventListener('click', function(){
-      if (bad._busy) return; bad._busy = 1; mb.textContent = 'prvá reakcia: …čakám';
-      setTimeout(function(){ bad.textContent = 'Uložené'; mb.textContent = 'prvá reakcia: 1200 ms'; }, 1200);
-      setTimeout(function(){ bad.textContent = 'Uložiť'; bad._busy = 0; }, 2600);
-    });
-    good.addEventListener('click', function(){
-      if (good.disabled) return;
-      good.disabled = true; good.innerHTML = '<span class="spin" aria-hidden="true"></span>Ukladám…';
-      mg.textContent = 'prvá reakcia: < 16 ms';
-      setTimeout(function(){ good.classList.add('okd'); good.textContent = '✓ Uložené'; pulse(good); }, 1200);
-      setTimeout(function(){ good.classList.remove('okd'); good.textContent = 'Uložiť'; good.disabled = false; }, 2600);
-    });
-  });
-
-  /* ---------- fitts ---------- */
-  each('fitts', function(d){
-    var b = $('.hits', d);
-    b.setAttribute('aria-pressed', 'false');
-    b.addEventListener('click', function(){
-      var on = d.classList.toggle('show-hits'); b.setAttribute('aria-pressed', String(on));
-    });
-  });
-
-  /* ---------- hick ---------- */
-  each('hick', function(d){
-    var b = $('.hm', d), m = $('.hdrop', d);
-    b.addEventListener('click', function(e){
-      e.stopPropagation(); var on = m.classList.toggle('on'); b.setAttribute('aria-expanded', String(on));
-    });
-    document.addEventListener('click', function(e){ if (!m.contains(e.target)) { m.classList.remove('on'); b.setAttribute('aria-expanded','false'); } });
-  });
-
-  /* ---------- prístupnosť ---------- */
-  each('a11y', function(d){
-    var fb = $('.bad', d), fg = $('.good', d);
-    $('form', fb).addEventListener('submit', function(e){
-      e.preventDefault(); var inp = $('input', fb), er = $('.topErr', fb);
-      er.hidden = inp.value.indexOf('@') > -1;
-    });
-    $('form', fg).addEventListener('submit', function(e){
-      e.preventDefault(); var inp = $('input', fg), er = $('.fErr', fg);
-      if (inp.value.indexOf('@') < 0) {
-        inp.setAttribute('aria-invalid','true'); er.classList.remove('okm');
-        er.textContent = inp.value ? 'Chýba znak @. Napríklad jano@firma.sk' : 'Zadaj e-mail, napríklad jano@firma.sk';
-        inp.focus(); shake(inp);
-      } else {
-        inp.removeAttribute('aria-invalid'); er.classList.add('okm'); er.textContent = '✓ Hotovo, si prihlásený na odber.';
-      }
-    });
-  });
-
-  /* ---------- dropdown ---------- */
-  each('dropdown', function(d){
-    $$('.dd', d).forEach(function(s){
-      var b = $('.db', s);
-      b.addEventListener('click', function(e){ e.stopPropagation(); s.classList.toggle('on'); });
-      document.addEventListener('click', function(e){ if (!s.contains(e.target)) s.classList.remove('on'); });
-    });
-  });
-
-  /* ---------- pulse ---------- */
-  each('pulse', function(d){
-    var ok = $('.ok-b', d), er = $('.er-b', d);
-    ok.addEventListener('click', function(){
-      ok.classList.add('okd'); ok.textContent = '✓ Uložené'; pulse(ok);
-      clearTimeout(ok._t); ok._t = setTimeout(function(){ ok.classList.remove('okd'); ok.textContent = 'Uložiť'; }, 1500);
-    });
-    er.addEventListener('click', function(){
-      er.classList.add('ring'); shake(er);
-      clearTimeout(er._t); er._t = setTimeout(function(){ er.classList.remove('ring'); }, 1200);
-    });
-  });
-
-  /* ---------- crossfade ---------- */
-  each('xfade', function(d){
-    $$('.xf', d).forEach(function(b){ b.addEventListener('click', function(){ b.classList.toggle('on'); }); });
-  });
-
-  /* ---------- rubber band ---------- */
-  each('rubber', function(d){
-    $$('.vp', d).forEach(function(vp){
-      var tr = vp.firstElementChild, mode = vp.dataset.mode, x = 0, sx = 0, st = 0, drag = false;
-      function lo(){ return Math.min(0, vp.clientWidth - 32 - tr.scrollWidth); }
-      function set(v){ x = v; tr.style.transform = 'translateX(' + v + 'px)'; }
-      vp.addEventListener('pointerdown', function(e){
-        drag = true; sx = e.clientX; st = x; tr.style.transition = 'none';
-        try { vp.setPointerCapture(e.pointerId); } catch(_){}
+  DEMO.doherty = {
+    init: function(d){
+      var bad = $('.bad .db', d), good = $('.good .db', d), mb = $('.bad .ms', d), mg = $('.good .ms', d);
+      bad.addEventListener('click', function(){
+        if (bad._busy) return; bad._busy = 1; mb.textContent = 'čaká sa…';
+        setTimeout(function(){ bad.textContent = 'Uložené'; mb.textContent = 'reakcia po 1200 ms'; }, 1200);
+        setTimeout(function(){ bad.textContent = 'Uložiť'; bad._busy = 0; }, 2800);
       });
-      vp.addEventListener('pointermove', function(e){
-        if (!drag) return; var n = st + e.clientX - sx, l = lo();
-        if (mode === 'bad') n = Math.max(l, Math.min(0, n));
-        else { if (n > 0) n = Math.min(60, n * .3); if (n < l) n = l - Math.min(60, (l - n) * .3); }
-        set(n);
+      good.addEventListener('click', function(){
+        if (good.disabled) return;
+        good.disabled = true; good.innerHTML = '<span class="spin" aria-hidden="true"></span>Ukladám…';
+        mg.textContent = 'reakcia do 16 ms';
+        setTimeout(function(){ good.classList.add('okd'); good.textContent = '✓ Uložené'; pulse(good); }, 1200);
+        setTimeout(function(){ good.classList.remove('okd'); good.textContent = 'Uložiť'; good.disabled = false; }, 2800);
       });
-      function end(){
-        if (!drag) return; drag = false; var c = Math.max(lo(), Math.min(0, x));
-        if (c !== x) { tr.style.transition = 'transform .45s ' + EO; set(c); }
-      }
-      vp.addEventListener('pointerup', end); vp.addEventListener('pointercancel', end);
-    });
-  });
+    },
+    play: function(d){ later(d, function(){ $('.bad .db', d).click(); $('.good .db', d).click(); }, 300); }
+  };
 
-  /* ---------- stage focus ---------- */
-  each('stage', function(d){
-    $$('.sf', d).forEach(function(s){
-      var open = $('.open-m', s), good = s.classList.contains('good');
-      function close(){
-        s.classList.remove('in');
-        if (good && !RM) setTimeout(function(){ s.classList.remove('on'); }, 180); else s.classList.remove('on');
-        if (good) open.focus();
+  DEMO.fitts = {
+    play: function(d){
+      d.classList.remove('show-hits');
+      later(d, function(){ d.classList.add('show-hits'); }, 400);
+    }
+  };
+
+  DEMO.hick = {
+    init: function(d){
+      var b = $('.hm', d), m = $('.hdrop', d);
+      d._set = function(on){ m.classList.toggle('on', on); b.setAttribute('aria-expanded', String(on)); };
+      b.addEventListener('click', function(e){ e.stopPropagation(); d._set(!m.classList.contains('on')); });
+      document.addEventListener('click', function(e){ if (!m.contains(e.target)) d._set(false); });
+    },
+    play: function(d){ later(d, function(){ d._set(true); }, 400); later(d, function(){ d._set(false); }, 3200); }
+  };
+
+  DEMO.a11y = {
+    init: function(d){
+      var fb = $('.bad form', d), fg = $('.good form', d);
+      function bad(){ var i = $('input', fb); $('.topErr', fb).hidden = i.value.indexOf('@') > -1; }
+      function good(user){
+        var i = $('input', fg), er = $('.fErr', fg);
+        if (i.value.indexOf('@') < 0) {
+          i.setAttribute('aria-invalid','true'); er.classList.remove('okm');
+          er.textContent = i.value ? 'Chýba znak @. Napríklad jano@firma.sk' : 'Zadaj e-mail, napríklad jano@firma.sk';
+          if (user) i.focus(); shake(i);
+        } else { i.removeAttribute('aria-invalid'); er.classList.add('okm'); er.textContent = '✓ Hotovo, si prihlásený na odber.'; }
       }
-      open.addEventListener('click', function(){
-        s.classList.add('on');
-        if (good) { requestAnimationFrame(function(){ requestAnimationFrame(function(){ s.classList.add('in'); $('.cl', s).focus(); }); }); }
+      fb.addEventListener('submit', function(e){ e.preventDefault(); bad(); });
+      fg.addEventListener('submit', function(e){ e.preventDefault(); good(true); });
+      d._run = function(){ $('input', fb).value = 'jano'; $('input', fg).value = 'jano'; bad(); good(false); };
+    },
+    play: function(d){ later(d, d._run, 400); }
+  };
+
+  DEMO.dropdown = {
+    init: function(d){
+      $$('.dd', d).forEach(function(s){
+        $('.db', s).addEventListener('click', function(e){ e.stopPropagation(); s.classList.toggle('on'); });
+        document.addEventListener('click', function(e){ if (!s.contains(e.target)) s.classList.remove('on'); });
       });
-      $$('.cl', s).forEach(function(b){ b.addEventListener('click', close); });
-      if (good) {
-        $('.bd', s).addEventListener('click', close);
-        s.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
-      }
-    });
-  });
+    },
+    play: function(d){
+      var ss = $$('.dd', d);
+      later(d, function(){ ss.forEach(function(s){ s.classList.add('on'); }); }, 400);
+      later(d, function(){ ss.forEach(function(s){ s.classList.remove('on'); }); }, 2400);
+    }
+  };
 
-  /* ---------- expand ---------- */
-  each('expand', function(d){
-    $$('.ex', d).forEach(function(s){
-      var good = s.classList.contains('good'), panel = $('.epanel', s);
-      $$('.ec', s).forEach(function(c){
-        c.addEventListener('click', function(){
+  DEMO.pulse = {
+    init: function(d){
+      var ok = $('.ok-b', d), er = $('.er-b', d);
+      ok.addEventListener('click', function(){
+        ok.classList.add('okd'); ok.textContent = '✓ Uložené'; pulse(ok);
+        clearTimeout(ok._t); ok._t = setTimeout(function(){ ok.classList.remove('okd'); ok.textContent = 'Uložiť'; }, 1500);
+      });
+      er.addEventListener('click', function(){
+        er.classList.add('ring'); shake(er);
+        clearTimeout(er._t); er._t = setTimeout(function(){ er.classList.remove('ring'); }, 1200);
+      });
+    },
+    play: function(d){
+      later(d, function(){ $('.ok-b', d).click(); }, 400);
+      later(d, function(){ $('.er-b', d).click(); }, 2100);
+    }
+  };
+
+  DEMO.xfade = {
+    init: function(d){ $$('.xf', d).forEach(function(b){ b.addEventListener('click', function(){ b.classList.toggle('on'); }); }); },
+    play: function(d){
+      [400, 1500, 2600, 3700].forEach(function(ms){
+        later(d, function(){ $$('.xf', d).forEach(function(b){ b.classList.toggle('on'); }); }, ms);
+      });
+    }
+  };
+
+  DEMO.rubber = {
+    init: function(d){
+      $$('.vp', d).forEach(function(vp){
+        var tr = vp.firstElementChild, mode = vp.dataset.mode, x = 0, sx = 0, st = 0, drag = false;
+        function lo(){ return Math.min(0, vp.clientWidth - 32 - tr.scrollWidth); }
+        function set(v){ x = v; tr.style.transform = 'translateX(' + v + 'px)'; }
+        vp._pull = function(px){ tr.style.transition = 'transform .5s ' + EO; set(mode === 'bad' ? 0 : px); };
+        vp.addEventListener('pointerdown', function(e){
+          drag = true; sx = e.clientX; st = x; tr.style.transition = 'none';
+          try { vp.setPointerCapture(e.pointerId); } catch(_){}
+        });
+        vp.addEventListener('pointermove', function(e){
+          if (!drag) return; var n = st + e.clientX - sx, l = lo();
+          if (mode === 'bad') n = Math.max(l, Math.min(0, n));
+          else { if (n > 0) n = Math.min(60, n * .3); if (n < l) n = l - Math.min(60, (l - n) * .3); }
+          set(n);
+        });
+        function end(){
+          if (!drag) return; drag = false; var c = Math.max(lo(), Math.min(0, x));
+          tr.style.transition = 'transform .45s ' + EO; set(c);
+        }
+        vp.addEventListener('pointerup', end); vp.addEventListener('pointercancel', end);
+      });
+    },
+    play: function(d){
+      $$('.rb', d).forEach(function(s){
+        var f = $('.finger', s), vp = $('.vp', s);
+        if (!RM && f.animate) f.animate([
+          {opacity:0, transform:'translateX(0)'},{opacity:1, transform:'translateX(0)', offset:.15},
+          {opacity:1, transform:'translateX(140px)', offset:.6},{opacity:0, transform:'translateX(140px)'}],
+          {duration:1600, easing:'ease-in-out'});
+        later(d, function(){ vp._pull(56); }, 300);
+        later(d, function(){ vp._pull(0); }, 1100);
+      });
+    }
+  };
+
+  DEMO.stage = {
+    init: function(d){
+      $$('.sf', d).forEach(function(s){
+        var open = $('.open-m', s), good = s.classList.contains('good');
+        s._close = function(user){
+          s.classList.remove('in');
+          if (good && !RM) setTimeout(function(){ s.classList.remove('on'); }, 180); else s.classList.remove('on');
+          if (good && user) open.focus({preventScroll:true});
+        };
+        s._open = function(user){
+          s.classList.add('on');
+          if (good) requestAnimationFrame(function(){ requestAnimationFrame(function(){
+            s.classList.add('in'); if (user) $('.mod .cl', s).focus({preventScroll:true});
+          }); });
+        };
+        open.addEventListener('click', function(){ s._open(true); });
+        $$('.mod .cl', s).forEach(function(b){ b.addEventListener('click', function(){ s._close(true); }); });
+        if (good) {
+          $('.bd', s).addEventListener('click', function(){ s._close(true); });
+          s.addEventListener('keydown', function(e){ if (e.key === 'Escape') s._close(true); });
+        }
+      });
+    },
+    play: function(d){
+      var ss = $$('.sf', d);
+      later(d, function(){ ss.forEach(function(s){ s._open(false); }); }, 400);
+      later(d, function(){ ss.forEach(function(s){ s._close(false); }); }, 3000);
+    }
+  };
+
+  DEMO.expand = {
+    init: function(d){
+      $$('.ex', d).forEach(function(s){
+        var good = s.classList.contains('good'), panel = $('.epanel', s);
+        s._toggle = function(c){
           if (!good) { s.classList.toggle('on'); return; }
           if (c._busy) return;
           if (!c.classList.contains('big')) {
@@ -847,103 +840,131 @@ Vypíš tabuľku: oblasť – problém – kde – oprava – priorita (vysoká 
             var l = c.getBoundingClientRect();
             if (!RM) c.animate([
               {transformOrigin:'0 0', transform:'translate(' + (f.left - l.left) + 'px,' + (f.top - l.top) + 'px) scale(' + (f.width / l.width) + ',' + (f.height / l.height) + ')'},
-              {transformOrigin:'0 0', transform:'none'}], {duration:340, easing:EO});
+              {transformOrigin:'0 0', transform:'none'}], {duration:380, easing:EO});
           } else {
             var l2 = c.getBoundingClientRect(), f2 = c._ph.getBoundingClientRect();
-            function done(){ c.classList.remove('big'); c._ph.remove(); c._busy = 0; }
+            var done = function(){ c.classList.remove('big'); c._ph.remove(); c._busy = 0; };
             if (RM) { done(); return; }
             c._busy = 1;
             c.animate([{transformOrigin:'0 0', transform:'none'},
               {transformOrigin:'0 0', transform:'translate(' + (f2.left - l2.left) + 'px,' + (f2.top - l2.top) + 'px) scale(' + (f2.width / l2.width) + ',' + (f2.height / l2.height) + ')'}],
-              {duration:260, easing:EO}).onfinish = done;
+              {duration:280, easing:EO}).onfinish = done;
           }
+        };
+        s._isOpen = function(){ return good ? !!$('.ec.big', s) : s.classList.contains('on'); };
+        $$('.ec', s).forEach(function(c){ c.addEventListener('click', function(){ s._toggle(c); }); });
+        panel.addEventListener('click', function(){ s.classList.remove('on'); });
+      });
+    },
+    play: function(d){
+      var ss = $$('.ex', d);
+      later(d, function(){ ss.forEach(function(s){ if (!s._isOpen()) s._toggle($('.ec', s)); }); }, 400);
+      later(d, function(){ ss.forEach(function(s){ if (s._isOpen()) s._toggle($('.ec.big', s) || $('.ec', s)); }); }, 3000);
+    }
+  };
+
+  DEMO.reveal = {
+    init: function(d){
+      $$('.rv', d).forEach(function(s){
+        var b = $('.rvb', s), p = $('.rvp', s), good = s.classList.contains('good'), cx = '50%', cy = '50%';
+        s._open = function(x, y){
+          cx = x + 'px'; cy = y + 'px'; s.classList.add('on');
+          if (good && !RM && p.animate) p.animate([{clipPath:'circle(0px at ' + cx + ' ' + cy + ')'},{clipPath:'circle(150% at ' + cx + ' ' + cy + ')'}], {duration:560, easing:EO});
+        };
+        s._close = function(){
+          if (good && !RM && p.animate) p.animate([{clipPath:'circle(150% at ' + cx + ' ' + cy + ')'},{clipPath:'circle(0px at ' + cx + ' ' + cy + ')'}], {duration:320, easing:EO}).onfinish = function(){ s.classList.remove('on'); };
+          else s.classList.remove('on');
+        };
+        b.addEventListener('click', function(e){
+          var r = s.getBoundingClientRect();
+          s._open(e.clientX ? e.clientX - r.left : r.width / 2, e.clientY ? e.clientY - r.top : r.height / 2);
         });
+        $('.rvc', s).addEventListener('click', s._close);
       });
-      panel.addEventListener('click', function(){ s.classList.remove('on'); });
-    });
-  });
+    },
+    play: function(d){
+      $$('.rv', d).forEach(function(s){
+        later(d, function(){
+          var b = $('.rvb', s), r = s.getBoundingClientRect(), br = b.getBoundingClientRect();
+          s._open(br.left - r.left + br.width / 2, br.top - r.top + br.height / 2);
+        }, 400);
+        later(d, function(){ s._close(); }, 2800);
+      });
+    }
+  };
 
-  /* ---------- reveal ---------- */
-  each('reveal', function(d){
-    $$('.rv', d).forEach(function(s){
-      var b = $('.rvb', s), p = $('.rvp', s), good = s.classList.contains('good'), cx = '50%', cy = '50%';
-      b.addEventListener('click', function(e){
-        var r = s.getBoundingClientRect();
-        cx = (e.clientX ? e.clientX - r.left : r.width / 2) + 'px'; cy = (e.clientY ? e.clientY - r.top : r.height / 2) + 'px';
-        s.classList.add('on');
-        if (good && !RM && p.animate) p.animate([{clipPath:'circle(0px at ' + cx + ' ' + cy + ')'},{clipPath:'circle(150% at ' + cx + ' ' + cy + ')'}], {duration:520, easing:EO});
-      });
-      $('.rvc', s).addEventListener('click', function(){
-        if (good && !RM && p.animate) {
-          p.animate([{clipPath:'circle(150% at ' + cx + ' ' + cy + ')'},{clipPath:'circle(0px at ' + cx + ' ' + cy + ')'}], {duration:320, easing:EO}).onfinish = function(){ s.classList.remove('on'); };
-        } else s.classList.remove('on');
-      });
-    });
-  });
-
-  /* ---------- typografia: tikajúca cena ---------- */
-  each('typo', function(d){
-    var ticks = $$('.tick', d), t;
-    function go(){
-      t = setInterval(function(){
+  DEMO.typo = {
+    play: function(d){
+      if (RM) return;
+      var ticks = $$('.tick', d), n = 0;
+      clearInterval(d._iv);
+      d._iv = setInterval(function(){
         var v = (Math.floor(Math.random() * 9000) + 1000).toLocaleString('sk-SK');
         ticks.forEach(function(x){ x.textContent = v; });
-      }, 140);
+        if (++n > 40) clearInterval(d._iv);
+      }, 120);
     }
-    if (!RM && 'IntersectionObserver' in window) new IntersectionObserver(function(es){
-      if (es[0].isIntersecting) { if (!t) go(); } else { clearInterval(t); t = 0; }
-    }).observe(d);
-  });
+  };
 
-  /* ---------- farby: kontrast naživo ---------- */
   function rgb(s){ var m = s.match(/[\d.]+/g); return m ? m.slice(0,3).map(Number) : [0,0,0]; }
   function lum(c){ c = c.map(function(v){ v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126*c[0] + .7152*c[1] + .0722*c[2]; }
   function ratio(a, b){ var x = lum(a), y = lum(b); return (Math.max(x,y) + .05) / (Math.min(x,y) + .05); }
-  each('colors', function(d){
-    $$('.screen', d).forEach(function(s){
-      var t = $('.ctxt', s), out = $('.cr', s);
-      var r = ratio(rgb(getComputedStyle(t).color), rgb(getComputedStyle(s).backgroundColor));
-      var ok = r >= 4.5, n = $$('.db', s).filter(function(b){ return !b.classList.contains('ghost'); }).length;
-      out.textContent = 'kontrast textu ' + r.toFixed(1) + ':1 ' + (ok ? '✓' : '✗ (treba 4.5)') + ' · plné tlačidlá: ' + n;
-      out.classList.add(ok ? 'p' : 'f');
-    });
-  });
-
-  /* ---------- rozbi to ---------- */
-  var nf = new Intl.NumberFormat('sk-SK', {notation:'compact', maximumFractionDigits:1});
-  each('break', function(d){
-    var b = $('.worst', d); b.setAttribute('aria-pressed','false');
-    b.addEventListener('click', function(){
-      var w = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(w));
-      $$('.pf', d).forEach(function(p){
-        var good = p.classList.contains('good');
-        var name = w ? 'Maximilián Alexander Hohenzollern-Sigmaringen-Wittelsbach' : 'Jano Novák';
-        var mail = w ? 'maximilian.alexander.hohenzollern@velmi-dlha-domena-firmy.sk' : 'jano@firma.sk';
-        var num = w ? 1234567 : 12;
-        $('.nm', p).textContent = name; $('.em', p).textContent = mail; $('.em', p).title = mail;
-        $('.cn', p).textContent = good ? (num > 9999 ? nf.format(num) : String(num)) : String(num);
-        $('.av', p).textContent = w ? 'MH' : 'JN';
-      });
-    });
-  });
-
-  /* ---------- layout shift ---------- */
-  each('cls', function(d){
-    var timers = [];
-    function load(){
-      timers.forEach(clearTimeout); timers = [];
-      $$('.clsx', d).forEach(function(s){
-        var slot = $('.slot', s), sc = $('.score', s), good = s.classList.contains('good');
-        slot.className = 'slot'; sc.textContent = 'CLS: …';
-        if (good) slot.classList.add('sk');
-        timers.push(setTimeout(function(){
-          slot.className = 'slot img';
-          sc.textContent = good ? 'CLS: 0.00 ✓ nič neskočilo' : 'CLS: 0.31 ✗ text a tlačidlo odskočili';
-        }, 900));
+  DEMO.colors = {
+    init: function(d){
+      $$('.screen', d).forEach(function(s){
+        var t = $('.ctxt', s), out = $('.cr', s);
+        var r = ratio(rgb(getComputedStyle(t).color), rgb(getComputedStyle(s).backgroundColor));
+        var ok = r >= 4.5, n = $$('.db', s).filter(function(b){ return !b.classList.contains('ghost'); }).length;
+        out.textContent = 'kontrast ' + r.toFixed(1) + ':1 ' + (ok ? '✓' : '✗ (treba 4.5)') + ' · plné tlačidlá: ' + n;
+        out.classList.add(ok ? 'p' : 'f');
       });
     }
-    onView(d, load);
-    $('.replay', d).addEventListener('click', load);
+  };
+
+  var nf = new Intl.NumberFormat('sk-SK', {notation:'compact', maximumFractionDigits:1});
+  DEMO['break'] = {
+    init: function(d){
+      d._set = function(w){
+        $$('.pf', d).forEach(function(p){
+          var good = p.classList.contains('good');
+          var name = w ? 'Maximilián Alexander Hohenzollern-Sigmaringen-Wittelsbach' : 'Jano Novák';
+          var mail = w ? 'maximilian.alexander.hohenzollern@velmi-dlha-domena-firmy.sk' : 'jano@firma.sk';
+          var num = w ? 1234567 : 12;
+          $('.nm', p).textContent = name; $('.em', p).textContent = mail; $('.em', p).title = mail;
+          $('.cn', p).textContent = good && num > 9999 ? nf.format(num) : String(num);
+          $('.av', p).textContent = w ? 'MH' : 'JN';
+        });
+      };
+    },
+    play: function(d){ d._set(false); later(d, function(){ d._set(true); }, 900); }
+  };
+
+  DEMO.cls = {
+    play: function(d){
+      $$('.clsx', d).forEach(function(s){
+        var slot = $('.slot', s), sc = $('.score', s), good = s.classList.contains('good');
+        slot.className = 'slot'; sc.textContent = 'načítava sa…';
+        if (good) slot.classList.add('sk');
+        later(d, function(){
+          slot.className = 'slot img';
+          sc.textContent = good ? 'posun: 0.00 – nič neskočilo' : 'posun: 0.31 – text a tlačidlo odskočili';
+        }, 1100);
+      });
+    }
+  };
+
+  $$('.demo').forEach(function(d){
+    var D = DEMO[d.dataset.demo]; if (!D) return;
+    if (D.init) D.init(d);
+    if (!D.play) return;
+    var run = function(){ clear(d); D.play(d); };
+    var btn = $('.replay', d); if (btn) btn.addEventListener('click', run);
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function(es){
+        if (es[0].isIntersecting) { io.disconnect(); run(); }
+      }, {threshold:.5});
+      io.observe(d);
+    } else run();
   });
 })();
 

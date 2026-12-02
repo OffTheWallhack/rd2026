@@ -58,3 +58,6 @@ dialog.sx::backdrop { background: rgba(18, 19, 18, .45); -webkit-backdrop-filter
 .pt:active { transform: scale(.97); }
 .prose .tts-on { background: #E9F7EF; box-shadow: 0 0 0 .4rem #E9F7EF; border-radius: 4px; transition: background .2s; }
 @media print { .post-tools, .sx-btn, .tabbar, .bar, .post-cta, .more-posts, .foot { display: none !important; } }
+/* UX z si/dizajnoval: klikacia plocha vyhľadávania aspoň 44 px */
+.sx-btn { position: relative; }
+.sx-btn::after { content: ""; position: absolute; inset: -4px; }

@@ -306,3 +306,13 @@ a, button, summary, label { touch-action: manipulation; }
 .pp .pp-img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; transform-origin: 50% 50%; will-change: transform; backface-visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { .pp .pp-img { transform: none !important; will-change: auto; } }
 .bar.scrolled { background: color-mix(in srgb, var(--bg) 84%, transparent); }
+
+/* UX z si/dizajnoval (Fitts 44 px, žiadny zaseknutý hover na dotyk) – vzhľad bez zmeny */
+.socials a { position: relative; }
+.socials a::after { content: ""; position: absolute; inset: 0 -10px; }
+.bar .btn-sm, .brand { position: relative; }
+.bar .btn-sm::after { content: ""; position: absolute; inset: -2px 0; }
+.brand::after { content: ""; position: absolute; inset: -9px 0; }
+@media (hover: none) {
+  .socials a:hover, .prob:hover, .bubble:hover, .lang.flags button:not(.on):hover { transform: none; }
+}

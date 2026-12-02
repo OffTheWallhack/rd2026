@@ -11,7 +11,7 @@
     {
       "id": "nove",
       "title": "01 — NOVÉ",
-      "note": "USB pre CDJ, telka, DJ pult, fotoeditor, terárko"
+      "note": "prompty na dizajn, témy, telka, USB pre CDJ, zvieratko"
     },
     {
       "id": "hry",
@@ -423,6 +423,59 @@
         "title": "si/pochopil",
         "line": "zložité veci vysvetlené jednoducho",
         "gc": "pochopil"
+      },
+      "titulka": {
+        "order": 1,
+        "img": "pochopil/thumb.webp",
+        "w": 512,
+        "h": 512,
+        "alt": "si/pochopil",
+        "sk": "Otázky, na ktoré som chcel poznať odpoveď. Financie, veda, zdravie, vysvetlené jednoducho.",
+        "en": "Questions I wanted answered. Finance, science, health, explained simply."
+      }
+    },
+    {
+      "id": "dizajnoval",
+      "name": "si/dizajnoval",
+      "short": "Dizajnoval",
+      "group": "nastroje",
+      "url": "dizajnoval/",
+      "icon": "appky/img/dizajnoval-192.png",
+      "desc": {
+        "sk": "Hotové UI/UX prompty pre AI na skopírovanie a zoznam dizajnových skillov.",
+        "en": "Ready-made UI/UX prompts for AI to copy, plus a list of design skills."
+      },
+      "visibility": "public",
+      "embed": true,
+      "away": true,
+      "win": [
+        900,
+        720
+      ],
+      "sitemap": {
+        "priority": 0.6
+      },
+      "status": "new",
+      "linky": {
+        "section": "nove",
+        "order": 1,
+        "banner": "g-dizajnoval.webp",
+        "h": 176,
+        "dark": true,
+        "shade": "linear-gradient(180deg,rgba(7,10,28,.15) 0%,rgba(7,10,28,0) 40%,rgba(7,10,28,.88) 100%)",
+        "kicker": "UI/UX PROMPTY · NA SKOPÍROVANIE",
+        "title": "si/dizajnoval",
+        "line": "krajší web cez AI, prompt po prompte",
+        "gc": "dizajnoval"
+      },
+      "titulka": {
+        "order": 0,
+        "img": "dizajnoval/thumb.webp",
+        "w": 512,
+        "h": 512,
+        "alt": "si/dizajnoval",
+        "sk": "Hotové prompty, ktoré vložíš do hocijakej AI a tá ti vylepší dizajn webu.",
+        "en": "Ready-made prompts you paste into any AI to improve your website's design."
       }
     },
     {
@@ -557,6 +610,50 @@
       }
     },
     {
+      "id": "tmgc",
+      "name": "si/tmgc",
+      "short": "Tmgc",
+      "group": "hry",
+      "url": "tmgc/",
+      "icon": "tmgc/ikony/icon-192.png",
+      "desc": {
+        "sk": "3D zvieratko do mobilu: činčila alebo opička, pohladkáš ju a porozprávaš sa s ňou.",
+        "en": "A 3D pet for your phone: a chinchilla or a monkey you can pet and talk to."
+      },
+      "visibility": "public",
+      "embed": false,
+      "away": true,
+      "win": [
+        420,
+        820
+      ],
+      "sitemap": {
+        "priority": 0.5
+      },
+      "status": "new",
+      "linky": {
+        "section": "nove",
+        "order": 45,
+        "banner": "g-tmgc.webp",
+        "h": 176,
+        "dark": true,
+        "shade": "linear-gradient(180deg,rgba(22,16,31,.15) 0%,rgba(22,16,31,0) 40%,rgba(22,16,31,.88) 100%)",
+        "kicker": "3D TAMAGOTCHI · DO MOBILU",
+        "title": "si/tmgc",
+        "line": "zvieratko, ktoré nikdy neumrie",
+        "gc": "tmgc"
+      },
+      "titulka": {
+        "order": 45,
+        "img": "tmgc/thumb.webp",
+        "w": 512,
+        "h": 512,
+        "alt": "si/tmgc",
+        "sk": "Cozy 3D Tamagotchi v prehliadači. Vyber si činčilu alebo opičku, pomenuj ju a staraj sa o ňu.",
+        "en": "A cozy 3D Tamagotchi in your browser. Pick a chinchilla or a monkey, name it and look after it."
+      }
+    },
+    {
       "id": "pocuval",
       "name": "si/počúval",
       "short": "Počúval",
@@ -578,7 +675,19 @@
       "sitemap": {
         "priority": 0.6
       },
-      "status": "new"
+      "status": "new",
+      "linky": {
+        "section": "nove",
+        "order": 25,
+        "banner": "g-pocuval.webp",
+        "h": 176,
+        "dark": true,
+        "shade": "linear-gradient(180deg,rgba(20,14,8,.1) 0%,rgba(20,14,8,0) 40%,rgba(20,14,8,.9) 100%)",
+        "kicker": "RÁDIO · DJ SETY · NONSTOP",
+        "title": "si/počúval",
+        "line": "ladíš ako na starom rádiu",
+        "gc": "pocuval"
+      }
     }
   ]
 }

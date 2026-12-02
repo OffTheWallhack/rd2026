@@ -11,7 +11,7 @@
     {
       "id": "nove",
       "title": "01 — NOVÉ",
-      "note": "prompty na dizajn, témy, telka, USB pre CDJ, zvieratko"
+      "note": "prompty na dizajn, témy, telka, USB pre CDJ, fotoeditor, terárko"
     },
     {
       "id": "hry",
@@ -72,7 +72,7 @@
       },
       "status": "new",
       "linky": {
-        "section": "nove",
+        "section": "hry",
         "order": 5,
         "banner": "g-strelil.webp",
         "h": 176,
@@ -311,7 +311,7 @@
       "status": "new",
       "linky": {
         "section": "nove",
-        "order": 5,
+        "order": 4,
         "banner": "g-exportoval.webp",
         "h": 176,
         "dark": true,
@@ -347,7 +347,7 @@
       "status": "new",
       "linky": {
         "section": "nove",
-        "order": 20,
+        "order": 3,
         "banner": "g-pozeral.webp",
         "h": 176,
         "dark": true,
@@ -383,7 +383,7 @@
       "status": "new",
       "linky": {
         "section": "nove",
-        "order": 30,
+        "order": 5,
         "banner": "g-editoval.webp",
         "h": 176,
         "dark": true,
@@ -418,7 +418,7 @@
       "status": "new",
       "linky": {
         "section": "nove",
-        "order": 35,
+        "order": 2,
         "banner": "g-pochopil.webp",
         "h": 176,
         "dark": true,
@@ -593,7 +593,7 @@
       "status": "new",
       "linky": {
         "section": "nove",
-        "order": 40,
+        "order": 6,
         "banner": "g-stvoril.webp",
         "h": 176,
         "dark": true,
@@ -635,18 +635,6 @@
         "priority": 0.5
       },
       "status": "new",
-      "linky": {
-        "section": "nove",
-        "order": 45,
-        "banner": "g-tmgc.webp",
-        "h": 176,
-        "dark": true,
-        "shade": "linear-gradient(180deg,rgba(22,16,31,.15) 0%,rgba(22,16,31,0) 40%,rgba(22,16,31,.88) 100%)",
-        "kicker": "3D TAMAGOTCHI · DO MOBILU",
-        "title": "si/tmgc",
-        "line": "zvieratko, ktoré nikdy neumrie",
-        "gc": "tmgc"
-      },
       "titulka": {
         "order": 45,
         "img": "tmgc/thumb.webp",
@@ -679,19 +667,7 @@
       "sitemap": {
         "priority": 0.6
       },
-      "status": "new",
-      "linky": {
-        "section": "nove",
-        "order": 25,
-        "banner": "g-pocuval.webp",
-        "h": 176,
-        "dark": true,
-        "shade": "linear-gradient(180deg,rgba(20,14,8,.1) 0%,rgba(20,14,8,0) 40%,rgba(20,14,8,.9) 100%)",
-        "kicker": "RÁDIO · DJ SETY · NONSTOP",
-        "title": "si/počúval",
-        "line": "ladíš ako na starom rádiu",
-        "gc": "pocuval"
-      }
+      "status": "new"
     }
   ]
 }

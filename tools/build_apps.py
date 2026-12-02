@@ -130,7 +130,7 @@ def linky_card(a):
     badge = f'      <span class="st">{esc(lk["badge"])}</span>\n' if lk.get('badge') else ''
     gt = 'gt' if lk.get('kicker') else 'gt s'
     return (f'    <a class="{cls}" href="{esc(href)}"{target} data-gc="{lk["gc"]}">\n'
-            f'      <img src="img/{lk["banner"]}" alt="" width="880" height="{IMG_H[lk["h"]]}" draggable="false">\n'
+            f'      <img src="img/{lk["banner"]}" alt="" width="880" height="{IMG_H[lk["h"]]}" loading="lazy" decoding="async" draggable="false">\n'
             f'      {shade}\n{kick}{badge}'
             f'      <span class="{gt}"><b>{esc(lk["title"])}</b><em>{esc(lk["line"])}</em></span>\n'
             f'      {ARROW}\n    </a>\n')
@@ -147,7 +147,7 @@ for sec in data['linkySections']:
     if not cards:
         body = ''
     else:
-        body = (f'    <div class="sec"><span>{sec["title"]}</span><i></i><span class="s2">{esc(sec["note"])}</span></div>\n\n'
+        body = (f'    <h2 class="sec"><span>{sec["title"]}</span><i aria-hidden="true"></i><span class="s2">{esc(sec["note"])}</span></h2>\n\n'
                 + '\n'.join(linky_card(a) for a in cards))
         if sec.get('robosLink'):
             body += '\n' + ROBOS_LINK

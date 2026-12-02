@@ -97,6 +97,42 @@ dl{margin:0}dt{font-weight:600;margin-top:12px}dd{margin:2px 0 0}
 footer{color:var(--mut);font-size:14px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-weight:400}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.dr-pills{display:flex;flex-wrap:wrap;gap:8px}
+.dr-pills button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.dr-pills button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dr-pills button:focus-visible,.dr-opt:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.dr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.dr-card{background:var(--soft);border-radius:12px;padding:12px 14px;border-left:4px solid var(--mut)}
+.dr-card h4{margin:0 0 2px;font-size:16px;line-height:1.3}
+.dr-card .d{font-size:13px;color:var(--mut);margin:0 0 8px}
+.dr-card .st{font-weight:600;margin:0 0 6px}
+.dr-card.s2{border-left-color:var(--blue)}.dr-card.s2 .st{color:var(--blue)}
+.dr-card.s1{border-left-color:var(--mut)}
+.dr-card.s0{border-left-color:var(--red)}.dr-card.s0 .st{color:var(--red)}
+.dr-card ul{margin:0 0 8px;padding-left:18px;font-size:14px}
+.dr-card .n{font-size:14px;margin:0;padding-top:8px;border-top:1px solid var(--line)}
+.dr-det{display:grid;gap:10px}
+.dr-det .box{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:16px}
+.dr-det .box small{display:block;color:var(--mut);font-size:13px}
+.dr-det h4{margin:0;font-size:19px}
+.dr-det .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.dr-chips{display:flex;flex-wrap:wrap;gap:6px}
+.dr-chips span{font-size:13px;padding:2px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.dr-fs{border:0;padding:0;margin:0;display:grid;gap:4px}
+.dr-fs legend{font-size:15px;color:var(--mut);padding:0;margin-bottom:2px}
+.dr-fs label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.dr-fs input{width:20px;height:20px;accent-color:var(--blue);flex:none}
+.dr-q{font-weight:600;margin:0 0 10px}
+.dr-opts{display:grid;gap:8px}
+.dr-opt{min-height:44px;padding:10px 14px;text-align:left;border-radius:12px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:16px;cursor:pointer}
+.dr-opt:hover:not(:disabled){border-color:var(--blue)}
+.dr-opt:disabled{cursor:default;color:var(--ink)}
+.dr-opt.ok{border-color:var(--blue);background:var(--soft)}
+.dr-opt.bad{border-color:var(--red)}
+.dr-fb{margin:10px 0 0;font-size:15px}
+.dr-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.dr-nav button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.dr-nav button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -114,6 +150,160 @@ footer{color:var(--mut);font-size:14px}
   <div class="cards" id="cards"></div>
   <div class="empty" id="empty" hidden><p>Nič som nenašiel. Skús iné slovo alebo inú tému.</p><button type="button" id="reset">Zobraziť všetky otázky</button></div>
 </div></header>
+
+<!-- ===== TÉMA 5 ===== -->
+<article class="band" id="drony-hranice" data-title="Ochrana hraníc pred dronmi" data-date="2. 12. 2026" data-tags="tech">
+<div class="wrap">
+  <p class="q">Ako sa vo svete chránia hranice pred dronmi?</p>
+  <p class="mut meta"></p>
+  <h2>Ochrana pred dronmi: ako zbadať a zastaviť malý, tichý a lacný dron</h2>
+
+  <div class="sum">
+    <p><b>V skratke:</b> Hranice sa dnes nechránia len plotom a strážnou vežou. Radary, rádiové skenery, mikrofóny a kamery <strong>dron zbadajú</strong>. Softvér <strong>rozhodne</strong>, či ide o dron, vtáka alebo hrozbu. Potom ho obrana <strong>zastaví</strong>: rušením rádia, sieťou, iným dronom alebo laserom.</p>
+    <p style="margin:0">Odborníci tomu hovoria <strong>Counter-UAS</strong> (C-UAS), po slovensky protidronová obrana. Žiadna jedna zbraň to nevyrieši. Funguje len vrstvená obrana, a ani tá nie je stopercentná.</p>
+  </div>
+
+  <h3>Povedz to kamarátovi v troch vetách</h3>
+  <div class="board" style="gap:8px">
+    <p style="margin:0">1. Dron treba najprv zbadať, potom rozpoznať a až potom zastaviť. Na to sa používa viac senzorov naraz.</p>
+    <p style="margin:0">2. Zastaviť sa dá rušením rádia, sieťou, iným dronom, laserom alebo mikrovlnami. Žiadna metóda nezaberie na všetko.</p>
+    <p style="margin:0">3. Najťažšie sú roje, drony bez rádia a cena: dron stojí tisíce, raketa milióny. Preto sa hľadajú lacnejšie riešenia.</p>
+  </div>
+
+  <h3>Prečo to vôbec riešia</h3>
+  <p>Dron je <strong>malý, lacný a ľahko dostupný</strong>. Vie niesť náklad (napríklad pašované veci) alebo len lietať a fotiť. Obyčajný radar na letisku ho často nevidí, lebo je malý, letí nízko a pomaly. Odborníci mu hovoria „low, slow, small“ (nízko, pomaly, malý).</p>
+  <p>Pri hranici USA a Mexika podľa amerického ministerstva vnútornej bezpečnosti (DHS) zachytili od júla do decembra 2024 viac ako 60 000 podozrivých dronov.</p>
+
+  <h3>Štyri kroky: zbadať, rozpoznať, rozhodnúť, zastaviť</h3>
+  <div class="flow board" style="margin:14px 0 6px">
+    <div class="st"><small>1</small>Detekcia<small>Je tam niečo?</small></div><span class="ar">→</span>
+    <div class="st"><small>2</small>Identifikácia<small>Čo to je?</small></div><span class="ar">→</span>
+    <div class="st"><small>3</small>Rozhodnutie<small>Je to hrozba?</small></div><span class="ar">→</span>
+    <div class="st hot"><small>4</small>Neutralizácia<small>Ako to zastaviť?</small></div>
+  </div>
+
+  <h3>1. Detekcia: ako dron zbadajú</h3>
+  <p>Jeden senzor nestačí, lebo každý niečo prehliadne. Preto ich dávajú dokopy.</p>
+  <table class="stack">
+    <thead><tr><th>Senzor</th><th>Ako funguje</th><th>Slabina</th></tr></thead>
+    <tbody>
+      <tr><td><strong>RF skener</strong> (rádio)</td><td>Pasívne počúva rádiový signál medzi dronom a ovládačom. Vie nájsť aj pilota.</td><td>Dron bez rádia nevidí.</td></tr>
+      <tr><td><strong>Radar</strong></td><td>Špeciálne radary vidia malé a pomalé ciele. Nepotrebujú, aby dron niečo vysielal.</td><td>Môže si pomýliť dron s vtákom.</td></tr>
+      <tr><td><strong>Akustika</strong> (mikrofóny)</td><td>Rozpozná zvuk vrtúľ.</td><td>Krátky dosah, ruší ho okolitý hluk.</td></tr>
+      <tr><td><strong>Kamera</strong> (EO/IR)</td><td>Denná a tepelná kamera. Dron vizuálne potvrdí.</td><td>Vidí len malý kúsok oblohy, treba jej povedať, kam sa pozrieť.</td></tr>
+    </tbody>
+  </table>
+
+  <p><strong>Skús si to:</strong> zapni senzory a pozri, ktoré drony odhalíš. Na začiatku je zapnutý len RF skener.</p>
+
+  <div class="board" id="drDemo1">
+    <div class="ctl">
+      <span class="mut" id="drSensL" style="font-size:15px">Senzory (klikni a zapni alebo vypni):</span>
+      <div class="dr-pills" id="drSens" role="group" aria-labelledby="drSensL"></div>
+    </div>
+    <div class="dr-grid" id="drGrid"></div>
+    <p class="dr-sumline" id="drSum" aria-live="polite" style="margin:0"></p>
+    <p class="mut" style="margin:0">Je to zjednodušený model, nie meranie. Keď dva senzory aspoň niečo zachytia, berieme to ako odhalenie (tomu sa hovorí spájanie senzorov).</p>
+  </div>
+
+  <h3>2. Identifikácia a velenie</h3>
+  <p>Dáta zo všetkých senzorov idú do jedného programu, ktorému sa hovorí <strong>C2</strong> (Command and Control, velenie a riadenie). Softvér, často s umelou inteligenciou, porovná radar, rádio, zvuk a obraz. Rozhodne, či ide o vtáka, bežné lietadlo, pokazený dron, alebo o dron, ktorý má niekto za úmysel použiť zle. Zistí aj, kam letí.</p>
+  <p>Tu sa najčastejšie robia chyby. Falošný poplach (vták) stojí čas a peniaze. Prehliadnutý dron stojí viac. Preto sa na konci často pozrie ešte aj človek alebo kamera.</p>
+
+  <h3>3. Neutralizácia: ako dron zastavia</h3>
+  <p>Metódy sa delia na tri skupiny.</p>
+  <ul>
+    <li><strong>Mäkké (elektronické):</strong> rušenie rádia a podvrhnutie GPS. Dron zostane celý.</li>
+    <li><strong>Tvrdé (fyzické):</strong> sieť, dron-zachytávač, cvičený dravec. Dron fyzicky zachytia.</li>
+    <li><strong>Energia:</strong> laser a mikrovlny. Dron vyradia lúčom.</li>
+  </ul>
+  <p><strong>Skús si to:</strong> vyber metódu a pozri, ako funguje, čo dokáže a kde má slabinu.</p>
+
+  <div class="board" id="drDemo2">
+    <div class="dr-pills" id="drMeth" role="group" aria-label="Metóda neutralizácie"></div>
+    <div class="dr-det" id="drDet" aria-live="polite"></div>
+    <p class="mut" style="margin:0">Značky pri type dronu sú zjednodušený odhad: ✔ zaberie, ◐ čiastočne alebo za určitých podmienok, ✖ nezaberie.</p>
+  </div>
+
+  <h4 style="margin:22px 0 6px;font-size:17px">Čo sa stalo s orlami</h4>
+  <p>Cvičené dravce sú obľúbený obrázok, ale v praxi to nevyšlo. Holandská polícia ich v roku 2017 prestala používať. Výcvik bol drahší a zložitejší, než čakali, a orly nie vždy urobili, čo sa naučili. Nasadené naostro neboli nikdy. Francúzske letectvo to skúšalo od roku 2017. Podľa správ boli takéto projekty v Európe do roku 2022 väčšinou pozastavené alebo ukončené, aj preto, že vrtule môžu vtáka zraniť.</p>
+
+  <h3>Ako to vyzerá vo svete</h3>
+  <table class="stack">
+    <thead><tr><th>Kde</th><th>Čo robia</th></tr></thead>
+    <tbody>
+      <tr><td><strong>USA – hranica s Mexikom</strong></td><td>V Texase (Zapata, Eagle Pass, Rio Grande City) stoja <strong>balóny s radarom</strong> (aerostaty). Podľa správ vidia až na 200 míľ (okolo 320 km) a robia takmer polovicu všetkých detekcií, hoci radarov je ich len 2 %. Balón dron len zbadá, nezastaví ho.</td></tr>
+      <tr><td><strong>EÚ – Frontex</strong></td><td>Agentúra pre ochranu vonkajších hraníc EÚ v roku 2025 usporiadala súťaž protidronových systémov. Päť systémov skúšali v októbri 2025 v Portugalsku proti simulovaným dronom (aj proti takým, čo takmer nič nevysielajú, a proti rojom). Podľa firmy MBDA vyhral jej systém SKY WARDEN (radary, rádiové senzory, kamery, rušenie, podvrhnutie signálu a dron so sieťou).</td></tr>
+      <tr><td><strong>Poľsko – hranica s Bieloruskom</strong></td><td>Pohraničná stráž spustila v marci 2026 prvý modul systému (radary a rádiové skenery) pri Ozieranoch Wielkich. Stál vyše 60 mil. zlotých. Strážnici smú drony neutralizovať od 1. augusta 2025. Celá východná hranica má byť pokrytá do polovice 2027. Poľsko hlási, že z Bieloruska prilietajú drony a meteorologické balóny, zatiaľ hlavne na pašovanie.</td></tr>
+      <tr><td><strong>Izrael</strong></td><td>Laser <strong>Iron Beam</strong> (Rafael, zdroj lúča robí Elbit) odovzdali armáde v decembri 2025. V roku 2026 sa cvičil spolu s Iron Dome, no podľa médií zatiaľ nie je nasadený vo veľkom, lebo je ho málo. Na severe skúšajú aj <strong>Iron Drone Raider</strong> (firma Airobotics): dron so sieťou. Izraelské médiá píšu, že zatiaľ s obmedzeným úspechom.</td></tr>
+      <tr><td><strong>Ukrajina</strong></td><td>Najväčšie skúšobisko protidronovej obrany. Siete tisícok lacných <strong>akustických senzorov</strong> (jeden stojí asi 500 $), mobilné rušičky a hlavne <strong>dron-zachytávače</strong>. Podľa ukrajinského letectva už dron-zachytávače zostrelia každý tretí zničený ruský cieľ.</td></tr>
+      <tr><td><strong>Saudská Arábia</strong></td><td>Po útoku dronmi a raketami na ropné zariadenia Abqaiq a Khurais v roku 2019 začala budovať vrstvenú obranu proti dronom. Podľa amerického vojenského rozboru kúpila v roku 2022 aj čínsky laserový systém.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Najväčšie slabé miesta</h3>
+  <dl>
+    <dt>Roje</dt>
+    <dd>Keď letí 50 dronov naraz, rušička, sieť aj radar sa môžu zahltiť. Skúšajú sa mikrovlny, ktoré zasiahnu viac dronov naraz. Výrobca Epirus uviedol, že v teste v auguste 2025 jeden impulz zhodil 49 dronov.</dd>
+    <dt>Drony bez rádia</dt>
+    <dd>Dron s predprogramovanou trasou nič nevysiela, takže ho RF skener nezachytí a rušička nemá čo rušiť. Ešte ťažší je dron na <strong>optický kábel</strong>: je spojený s pilotom tenkým vláknom, nie rádiom. Proti nemu nepomôže rušenie. Na Ukrajine a v Libanone sa takéto drony používajú práve preto.</dd>
+    <dt>Zákony</dt>
+    <dd>Rušenie rádia alebo GPS môže ohroziť lietadlá, záchranky a ďalšie služby. V EÚ ho preto bežne smú používať len oprávnené orgány. Aj pri laseroch je otázka, kam môže lúč zasiahnuť. V USA vo februári 2026 zastavili lety nad El Paso na niekoľko hodín po použití protidronového lasera bez dostatočnej koordinácie, ako píšu viaceré médiá.</dd>
+    <dt>Cena</dt>
+    <dd>Drahá raketa na lacný dron je zlý obchod. Pozri si to v ukážke nižšie. Ukrajina preto stavila na lacné zachytávače. Útočníci zas púšťajú lacné <strong>návnady</strong> z peny a preglejky, aby obranu vyčerpali. Podľa Defense News tvoria asi tretinu veľkých ruských útokov.</dd>
+  </dl>
+
+  <h3>Koľko stojí obrana a koľko útok</h3>
+  <p>Vyber útočníka a obranu a posuň počet dronov. Čísla sú odhady z otvorených zdrojov.</p>
+
+  <div class="board" id="drDemo3">
+    <fieldset class="dr-fs"><legend>Útočník</legend>
+      <label><input type="radio" name="drAtt" value="350" checked> Lacný FPV dron <span class="mut">(≈ 350 $)</span></label>
+      <label><input type="radio" name="drAtt" value="35000"> Dron typu Shahed <span class="mut">(≈ 35 000 $)</span></label>
+    </fieldset>
+    <fieldset class="dr-fs"><legend>Obrana, jeden výstrel na jeden dron</legend>
+      <label><input type="radio" name="drDef" value="3000000"> Raketa Patriot <span class="mut">(vyše 3 mil. $)</span></label>
+      <label><input type="radio" name="drDef" value="1000000"> Raketa NASAMS <span class="mut">(≈ 1 mil. $)</span></label>
+      <label><input type="radio" name="drDef" value="4000" checked> Dron-zachytávač <span class="mut">(3 000 – 5 000 $)</span></label>
+      <label><input type="radio" name="drDef" value="0"> Laser <span class="mut">(výstrel takmer zadarmo)</span></label>
+    </fieldset>
+    <div class="ctl">
+      <label for="drN">Počet dronov: <strong id="drNL">10</strong></label>
+      <input type="range" id="drN" min="1" max="50" step="1" value="10">
+    </div>
+    <div class="bars" id="drBars"></div>
+    <div class="out">
+      <div><small>Rozdiel v cene</small><strong id="drRatio">–</strong></div>
+      <div><small>Obrana mínus útok</small><strong id="drDiff">–</strong></div>
+    </div>
+    <p class="mut" style="margin:0" id="drNote"></p>
+  </div>
+
+  <h3>Kvíz: čo si z toho zapamätal</h3>
+  <div class="board" id="drQuiz" aria-live="polite"></div>
+
+  <h3>Takže je hranica v bezpečí?</h3>
+  <p>Nie na sto percent. Obrana dnes funguje lepšie, ako fungovala pred pár rokmi, ale útočníci sa tiež učia: lacnejšie drony, drony bez rádia, roje, návnady. Je to stále preteky. Štát potrebuje nielen techniku, ale aj jasné pravidlá, kedy a ako ju smie použiť.</p>
+
+  <h3>Slovníček</h3>
+  <dl>
+    <dt>C-UAS (Counter-UAS)</dt><dd>Protidronová obrana: všetko, čo dron odhalí a zastaví.</dd>
+    <dt>UAS</dt><dd>Bezpilotný lietajúci systém, teda dron aj s ovládaním.</dd>
+    <dt>RF (rádiové frekvencie)</dt><dd>Rádiový signál, ktorým dron komunikuje s ovládačom.</dd>
+    <dt>AESA radar</dt><dd>Moderný radar s mnohými malými anténami. Vie rýchlo sledovať veľa malých cieľov naraz.</dd>
+    <dt>EO/IR</dt><dd>Kamera na bežné svetlo (EO) a tepelná kamera (IR).</dd>
+    <dt>C2</dt><dd>Velenie a riadenie. Program, ktorý spája dáta zo senzorov a navrhuje, čo robiť.</dd>
+    <dt>Jamming (rušenie)</dt><dd>Silný šum na rovnakej frekvencii, aby dron nepočul pilota alebo GPS.</dd>
+    <dt>Spoofing</dt><dd>Podvrhnutie falošného signálu GPS, aby dron „zistil“, že je inde.</dd>
+    <dt>FPV</dt><dd>Dron, ktorý pilot ovláda cez kameru, akoby v ňom sedel.</dd>
+    <dt>HPM</dt><dd>Mikrovlnná zbraň s vysokým výkonom. Impulzom vyradí elektroniku dronu.</dd>
+    <dt>Aerostat</dt><dd>Veľký uviazaný balón, na ktorom visí radar alebo kamera.</dd>
+    <dt>Roj (swarm)</dt><dd>Veľa dronov, ktoré letia naraz.</dd>
+  </dl>
+
+  <p class="src" style="margin-top:28px">Zdroje: <a href="https://nos.nl/artikel/2206271-politie-stopt-met-anti-dronevogels-en-speurratten">NOS – holandská polícia a orly</a> · <a href="https://gizmodo.com/eagle-drones-tech-layoffs-1849759875">Gizmodo – orly proti dronom</a> · <a href="https://www.defensenews.com/global/europe/2026/03/05/novel-interceptor-drones-bend-air-defense-economics-in-ukraines-favor/">Defense News – dron-zachytávače a ceny</a> · <a href="https://kyivindependent.com/analysis-how-ukraine-gained-the-upper-hand-in-the-drone-war/">Kyiv Independent – ceny dronov</a> · <a href="https://united24media.com/war-in-ukraine/sky-fortress-ukraines-acoustic-detection-system-that-tracks-drones-cheap-and-fast-9451">UNITED24 – akustické senzory Sky Fortress</a> · <a href="https://www.mbda-systems.com/mbda-announced-winner-frontex-contest">MBDA – súťaž Frontexu</a> · <a href="https://www.gov.pl/web/mswia/minister-marcin-kierwinski-zaprezentowal-system-antydronowy-na-granicy-z-bialorusia">gov.pl – poľský protidronový systém</a> · <a href="https://defence24.com/defence-policy/drones-and-balloons-fly-in-from-belarus-interior-ministry-to-extend-buffer-zone">Defence24 – drony a balóny z Bieloruska</a> · <a href="https://www.newsnationnow.com/us-news/immigration/border-coverage/border-patrol-expands-blimp-surveillance-to-combat-drone-threat/">NewsNation – aerostaty na hranici USA</a> · <a href="https://www.axios.com/2026/02/12/el-paso-laser-weapon-locust-drone">Axios – laser a El Paso</a> · <a href="https://mod.gov.il/en/press-releases/press-room/israel-mod-and-rafael-deliver-first-operational-high-power-laser-system-iron-beam-to-the-idf">Izraelské MO – Iron Beam</a> · <a href="https://www.calcalistech.com/ctechnews/article/k4a17j661">CTech – Iron Beam 2026</a> · <a href="https://www.israeldefense.co.il/en/node/68844">Israel Defense – Iron Drone Raider</a> · <a href="https://www.epirusinc.com/press-releases/epirus-leonidas-high-power-microwave-defeats-49-drone-swarm-100-of-drones-flown-at-live-fire-demonstration">Epirus – test proti roju</a> · <a href="https://fmso.tradoc.army.mil/2022/saudi-arabia-turns-to-china-for-low-altitude-air-defense/">FMSO – Saudská Arábia</a> · <a href="https://dsiac.dtic.mil/articles/daunting-challenge-of-drone-defense/">DSIAC – radar a vtáky</a> · <a href="https://store.dji.com/content/how-to-use-the-djis-return-to-home">DJI – návrat domov pri strate signálu</a> · <a href="https://www.japcc.org/chapters/c-uas-regulatory-frameworks-in-support-of-counter-uas/">JAPCC – právne rámce</a></p>
+</div>
+</article>
 
 <!-- ===== TÉMA 4 ===== -->
 <article class="band" id="p-np" data-title="P vs NP" data-date="1. 12. 2026" data-tags="tech veda">
@@ -570,6 +760,178 @@ footer{color:var(--mut);font-size:14px}
   };
   inp.addEventListener('input',draw);draw();
 }
+</script>
+
+<script>
+/* TÉMA 5: ukážky k protidronovej obrane (všetko v jednom bloku, nič nezasahuje do ostatných tém) */
+(()=>{
+  const $=id=>document.getElementById(id);
+  if(!$('drDemo1'))return;
+  const nf=n=>Math.round(n).toLocaleString('sk-SK');
+
+  /* 1. Vrstvená obrana */
+  const SENS=[['rf','RF skener'],['radar','Radar'],['ac','Akustika'],['cam','Kamera']];
+  const LV=['Nevidíme ho','Možno, treba potvrdiť','Odhalený'];
+  const ICO=['✖','◐','✔'];
+  const DR=[
+    {n:'Bežný dron na diaľkové ovládanie',d:'Lacný dron z obchodu, riadi ho pilot cez rádio.',
+      lv:[2,2,1,1],
+      why:['Zachytí rádio medzi dronom a ovládačom. Nájde aj pilota.','Vidí ho, ale môže ho zamieňať s vtákom.','Počuje vrtule, ale len zblízka.','Dokáže ho potvrdiť, ak vie, kam sa pozrieť.'],
+      note:'Keď mu prerušíš rádio, mnohé bežné drony sa vrátia domov alebo pristanú.'},
+    {n:'Dron s predprogramovanou trasou',d:'Letí sám podľa GPS súradníc a nič nevysiela.',
+      lv:[0,2,1,1],
+      why:['Nevysiela rádio, nie je čo zachytiť.','Radar ho vidí, nepotrebuje jeho signál.','Počuť ho len zblízka.','Potvrdí ho, ak sa kamera na neho otočí.'],
+      note:'Rušička nemá čo rušiť. Treba ho zastaviť fyzicky.'},
+    {n:'FPV dron na optický kábel',d:'Pilot ho riadi po tenkom vlákne, nie cez rádio.',
+      lv:[0,1,1,1],
+      why:['Rádio nevysiela, nie je čo zachytiť.','Je malý a letí nízko, radar ho ľahko stratí.','Počuť ho len zblízka.','Potvrdí ho, ak sa kamera na neho otočí.'],
+      note:'Rušenie rádia naň nezaberie.'},
+    {n:'Roj dronov',d:'Veľa dronov letí naraz.',
+      lv:[1,1,1,1],
+      why:['Zachytí veľa signálov, ale ťažko ich rozdelí.','Veľa cieľov naraz môže systém zahltiť.','Počuť veľa vrtúľ, ale zblízka.','Kamera sleduje naraz len malú časť oblohy.'],
+      note:'Zbadať roj je jedna vec. Zastaviť 50 dronov naraz je druhá.'}
+  ];
+  const on=new Set(['rf']);
+  const sensEl=$('drSens'),grid=$('drGrid'),sum=$('drSum');
+  sensEl.innerHTML=SENS.map(s=>`<button type="button" data-k="${s[0]}" aria-pressed="false">${s[1]}</button>`).join('');
+  const draw1=()=>{
+    sensEl.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',on.has(b.dataset.k)));
+    let found=0;
+    grid.innerHTML=DR.map(d=>{
+      const act=SENS.map((s,i)=>on.has(s[0])?i:-1).filter(i=>i>=0);
+      const lvs=act.map(i=>d.lv[i]);
+      let st=lvs.length?Math.max(...lvs):0;
+      const fused=st<2&&lvs.filter(v=>v>=1).length>=2;
+      if(fused)st=2;
+      if(st===2)found++;
+      const lines=act.map(i=>`<li><strong>${SENS[i][1]}</strong> ${ICO[d.lv[i]]} ${d.why[i]}</li>`).join('');
+      return `<div class="dr-card s${st}"><h4>${d.n}</h4><p class="d">${d.d}</p>
+        <p class="st">${st===2?'✔':st===1?'◐':'✖'} ${LV[st]}${fused?' (senzory sa zhodli)':''}</p>
+        ${lines?`<ul>${lines}</ul>`:'<p class="mut" style="font-size:14px">Zapni aspoň jeden senzor.</p>'}
+        <p class="n">${d.note}</p></div>`;
+    }).join('');
+    sum.innerHTML=`<strong>Odhalených: ${found} zo ${DR.length}</strong>${found===DR.length?'. Vrstvená obrana funguje, ale zbadať ešte neznamená zastaviť.':on.size===0?'.':'. Skús zapnúť ďalší senzor.'}`;
+  };
+  sensEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;on.has(k)?on.delete(k):on.add(k);draw1()});
+  draw1();
+
+  /* 2. Výber metódy neutralizácie; works = dron s rádiom, bez rádia, na kábel, roj */
+  const WK=['Dron s rádiom','Bez rádia','Na optický kábel','Roj'];
+  const M=[
+    {k:'jam',n:'Rušenie rádia',g:'Mäkká',
+      how:'Silným šumom prekričí rádio medzi pilotom a dronom. Dron stratí spojenie. Mnohé bežné drony sa vtedy vrátia domov alebo pristanú.',
+      pro:'Dron zostane celý. Funguje na väčšinu bežných dronov.',
+      con:'Nezaberie na dron bez rádia ani na dron na optický kábel. Môže rušiť aj iné rádiá v okolí.',
+      cost:'Samotné použitie je takmer zadarmo. Zariadenie stojí peniaze.',
+      law:'Súkromné osoby ho používať nesmú. Povolené je len oprávneným orgánom.',w:[2,1,0,1]},
+    {k:'spoof',n:'Podvrhnutie GPS',g:'Mäkká',
+      how:'Pošle dronu falošný signál GPS. Dron si myslí, že je inde. Môže ho to odviesť alebo prinútiť pristáť.',
+      pro:'Dron sa dá odviesť do bezpečnej zóny a nič sa nezničí.',
+      con:'Nezaberie na dron, ktorý GPS nepoužíva. Môže zasiahnuť aj iné prijímače GPS v okolí.',
+      cost:'Podobne ako rušička: drahšie je zariadenie, nie jedno použitie.',
+      law:'Rovnako ako rušenie: len oprávnené orgány. Môže ohroziť aj lietadlá.',w:[1,1,0,1]},
+    {k:'net',n:'Sieť',g:'Tvrdá',
+      how:'Sieť sa vystrelí z ručnej zbrane alebo z iného dronu. Zamotá vrtule a dron spadne. Niektoré systémy majú padák, aby dopadol jemnejšie.',
+      pro:'Funguje aj proti dronu bez rádia. Dron nevybuchne.',
+      con:'Krátky dosah a jeden cieľ naraz. Bez padáka môže dron pri páde ublížiť.',
+      cost:'Jedna sieť je lacná. Drahší je ten, kto ju vystrelí.',
+      law:'Zasahovať smú oprávnené orgány. Treba dávať pozor na ľudí pod dronom.',w:[2,2,2,0]},
+    {k:'int',n:'Dron-zachytávač',g:'Tvrdá',
+      how:'Rýchly dron vyletí za cieľom a narazí doň alebo ho chytí do siete.',
+      pro:'Lacné a funguje aj proti dronu bez rádia. Na Ukrajine sú dnes najrýchlejšie rastúcou vrstvou obrany.',
+      con:'Potrebuje dobrý radar, aby vedel, kam letieť. Podľa ukrajinských predstaviteľov uspeje v priemere vyše 60 % pokusov.',
+      cost:'Ukrajinské zachytávače stoja zhruba 2 300 až 5 000 $ kus.',
+      law:'Používajú ich armády a bezpečnostné zložky. V meste je problém pád dronu.',w:[2,2,2,1]},
+    {k:'bird',n:'Cvičený dravec',g:'Tvrdá',
+      how:'Orol dron chytí do pazúrov a zoberie ho preč.',
+      pro:'Žiadna elektronika. Pútavé na ukážkach.',
+      con:'Orly nie vždy robili, čo sa naučili. Vrtule môžu vtáka zraniť. Holandská polícia program v roku 2017 ukončila.',
+      cost:'Chov a výcvik boli drahšie, než čakali.',
+      law:'Dnes sa používa len výnimočne.',w:[1,1,1,0]},
+    {k:'laser',n:'Laser',g:'Energia',
+      how:'Sústredený lúč zohreje a poškodí dron, napríklad jeho trup alebo elektroniku.',
+      pro:'Výstrel je podľa izraelského ministerstva obrany zanedbateľne lacný. Lúč letí okamžite.',
+      con:'Potrebuje čas na cieli, trpí hmlou a dažďom. Je to zbraň, ktorá musí mať istotu, kam lúč zasiahne.',
+      cost:'Výstrel je lacný, celý systém veľmi drahý.',
+      law:'Zbraň pre armády. Vo februári 2026 pri El Paso zastavili lety na niekoľko hodín po použití protidronového lasera bez dostatočnej koordinácie.',w:[2,2,2,1]},
+    {k:'hpm',n:'Mikrovlny (HPM)',g:'Energia',
+      how:'Silný mikrovlnný impulz vyradí elektroniku dronov v kuželi lúča.',
+      pro:'Môže zasiahnuť viac dronov naraz. Výrobca Epirus uviedol, že v teste z augusta 2025 spadlo 49 dronov z roja jedným impulzom.',
+      con:'Nová technológia, dosah je obmedzený. Výsledky testov zatiaľ uvádza hlavne výrobca.',
+      cost:'Ceny sa väčšinou nezverejňujú.',
+      law:'Vojenská technológia, zatiaľ sa hlavne skúša.',w:[2,2,2,2]}
+  ];
+  const mEl=$('drMeth'),det=$('drDet');
+  mEl.innerHTML=M.map((m,i)=>`<button type="button" data-i="${i}" aria-pressed="false">${m.n}</button>`).join('');
+  const draw2=i=>{
+    const m=M[i];
+    mEl.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+    det.innerHTML=`<div class="box"><small>${m.g} metóda</small><h4>${m.n}</h4><p style="margin:6px 0 0">${m.how}</p></div>
+      <div class="box"><small>Na aký dron zaberie</small><div class="dr-chips">${m.w.map((v,j)=>`<span>${ICO[v]} ${WK[j]}</span>`).join('')}</div></div>
+      <div class="cols"><div class="box"><small>Plus</small>${m.pro}</div><div class="box"><small>Mínus</small>${m.con}</div></div>
+      <div class="cols"><div class="box"><small>Cena</small>${m.cost}</div><div class="box"><small>Pravidlá</small>${m.law}</div></div>`;
+  };
+  mEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)draw2(+b.dataset.i)});
+  draw2(0);
+
+  /* 3. Cenový nepomer */
+  const aE=document.getElementsByName('drAtt'),dE=document.getElementsByName('drDef');
+  const val=els=>+[...els].find(x=>x.checked).value;
+  const nR=$('drN');
+  const draw3=()=>{
+    const n=+nR.value,a=val(aE)*n,df=val(dE),d=df*n,max=Math.max(a,d,1);
+    const w=x=>x<=0?0:Math.max(1.5,x/max*100);
+    $('drNL').textContent=n;
+    $('drBars').innerHTML=`<div class="bar"><div class="t"><span>Útočník zaplatí</span><span>${nf(a)} $</span></div><div class="tr"><div class="f" style="width:${w(a)}%;background:var(--red)"></div></div></div>
+      <div class="bar"><div class="t"><span>Obrana zaplatí</span><span>${df?nf(d)+' $':'≈ 0 $ za výstrely'}</span></div><div class="tr"><div class="f" style="width:${w(d)}%;background:var(--blue)"></div></div></div>`;
+    if(df===0){
+      $('drRatio').textContent='–';$('drDiff').textContent='–';
+      $('drNote').textContent='Výstrel lasera je takmer zadarmo, ale samotný systém stojí veľa a neustále ho treba mať v pohotovosti. Preto sa pomer takto nedá férovo spočítať.';
+    }else{
+      const r=d/a;
+      $('drRatio').textContent=r>=1?(r>=10?Math.round(r):r.toFixed(1).replace('.',','))+' : 1':'1 : '+(1/r>=10?Math.round(1/r):(1/r).toFixed(1).replace('.',','));
+      $('drDiff').textContent=d>=a?nf(d-a)+' $':'−'+nf(a-d)+' $';
+      $('drNote').textContent=r>1?'Obrana platí viac ako útok. Každý takýto výstrel je pre ňu zlý obchod.':'Obrana platí menej ako útok. Preto sa hľadajú lacné zachytávače. V skutočnosti ale treba často viac ako jeden pokus na jeden dron.';
+    }
+  };
+  document.getElementById('drDemo3').addEventListener('input',draw3);
+  draw3();
+
+  /* 4. Kvíz */
+  const Q=[
+    {q:'Ktorý senzor nepotrebuje, aby dron vysielal rádio?',o:['RF skener','Radar','Rušička'],a:1,e:'Radar vidí odraz od dronu. RF skener potrebuje rádiový signál.'},
+    {q:'Na čo je vo vrstvenej obrane kamera (EO/IR)?',o:['Na rušenie GPS','Na potvrdenie, čo to naozaj je','Na streľbu sieťou'],a:1,e:'Radar môže hlásiť falošný poplach, napríklad pri vtákovi. Kamera to potvrdí.'},
+    {q:'Čo urobí mnoho bežných dronov, keď im rušička prestrihne rádio?',o:['Vrátia sa domov alebo pristanú','Vybuchnú','Zrýchlia'],a:0,e:'Väčšina obchodných dronov má poistku proti strate signálu: návrat domov alebo pristátie.'},
+    {q:'Prečo rušička nezaberie na dron na optický kábel?',o:['Je príliš ďaleko','Nemá rádiové spojenie, ktoré by sa dalo rušiť','Je príliš ťažký'],a:1,e:'Pilot ho riadi po tenkom vlákne. V rádiu tam nie je čo rušiť.'},
+    {q:'Prečo je zlý obchod strieľať raketou Patriot na lacný dron?',o:['Raketa stojí milióny a dron tisíce','Raketa nevie lietať nízko','Je zakázané ju použiť'],a:0,e:'Patriot stojí vyše 3 mil. $, dron typu Shahed okolo 35 000 $.'}
+  ];
+  const qEl=$('drQuiz');let qi=0,score=0,answered=false;
+  const drawQ=()=>{
+    if(qi>=Q.length){
+      qEl.innerHTML=`<p class="dr-q">Hotovo: ${score} z ${Q.length}</p><p style="margin:0">${score===Q.length?'Bezchybne. Môžeš to vysvetliť kamarátovi.':score>=3?'Dobre. Ak chceš, prejdi si ukážky ešte raz.':'Vráť sa k ukážkam vyššie a skús to znova.'}</p><div class="dr-nav"><span></span><button type="button" data-act="again">Skúsiť znova</button></div>`;
+      return;
+    }
+    const x=Q[qi];
+    qEl.innerHTML=`<p class="mut" style="margin:0;font-size:14px">Otázka ${qi+1} z ${Q.length}</p><p class="dr-q">${x.q}</p>
+      <div class="dr-opts">${x.o.map((t,i)=>`<button type="button" class="dr-opt" data-i="${i}">${t}</button>`).join('')}</div>
+      <p class="dr-fb" id="drFb"></p><div class="dr-nav"><span class="mut" style="font-size:14px">Správne zatiaľ: ${score}</span><button type="button" data-act="next" hidden>${qi===Q.length-1?'Výsledok':'Ďalšia'}</button></div>`;
+    answered=false;
+  };
+  qEl.addEventListener('click',e=>{
+    const o=e.target.closest('.dr-opt'),b=e.target.closest('[data-act]');
+    if(o&&!answered){
+      answered=true;const x=Q[qi],i=+o.dataset.i;
+      if(i===x.a)score++;
+      qEl.querySelectorAll('.dr-opt').forEach((el,j)=>{el.disabled=true;if(j===x.a)el.classList.add('ok');else if(j===i)el.classList.add('bad')});
+      $('drFb').innerHTML=`<strong>${i===x.a?'Správne.':'Nie celkom.'}</strong> ${x.e}`;
+      const nb=qEl.querySelector('[data-act=next]');nb.hidden=false;nb.focus();
+    }else if(b){
+      if(b.dataset.act==='again'){qi=0;score=0}else qi++;
+      drawQ();
+    }
+  });
+  drawQ();
+})();
 </script>
 </body>
 </html>

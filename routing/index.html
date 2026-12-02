@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e1630">
+<title>Trasy – routing</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="login" hidden>
+  <form class="box" id="lf">
+    <h1>Trasy</h1>
+    <p class="note">Routing na týždeň. Zadaj PIN.</p>
+    <label class="note" for="lpin">PIN</label>
+    <input id="lpin" type="password" inputmode="numeric" autocomplete="current-password" required maxlength="12" class="pin-in">
+    <button class="btn pri" id="lbtn">Vstúpiť</button>
+    <p class="note" id="lmsg"></p>
+  </form>
+</section>
+
+<div id="app" hidden>
+<header class="top"><div class="wrap">
+  <div class="brand">
+    <span class="mark"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M4 21 C9 21 7 5 13 5 S17 21 22 21" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="4" cy="21" r="2.6" fill="#fff"/><circle cx="22" cy="21" r="2.6" fill="#fff"/></svg></span>
+    <div><h1>Trasy</h1><p class="sub"><span class="live" id="live"></span><span id="status">Pripájam…</span></p></div>
+    <div class="who"><span id="me"></span><button id="logout">Zamknúť</button></div>
+  </div>
+  <nav class="tabs"><button data-t="week" class="on">Týždeň</button><button data-t="venues">Prevádzky</button></nav>
+</div></header>
+
+<main>
+<section id="t-week" class="tab on"><div class="wrap">
+  <div class="bar">
+    <button class="ic" id="prev" aria-label="Predchádzajúci týždeň">‹</button>
+    <span class="per" id="per"></span>
+    <button class="ic" id="next" aria-label="Ďalší týždeň">›</button>
+    <button class="btn sm" id="today">Tento týždeň</button>
+    <span class="grow"></span>
+    <button class="btn" id="copy">Kopírovať pre šéfa</button>
+    <button class="btn pri wr" id="planall">Navrhni celý týždeň</button>
+  </div>
+  <div class="topbar" id="topbar"></div>
+  <div class="split">
+    <div class="days" id="days"></div>
+    <div class="mapcol"><div class="map" id="map"></div><div class="legend"><span class="pin top">1</span> TOP <span class="pin db">2</span> zo zoznamu <span class="pin found">3</span> nájdené po ceste <span class="pin start">Š</span> štart</div></div>
+  </div>
+  <details class="panel wr" id="setbox"><summary>Nastavenia routingu</summary><div id="settings"></div></details>
+</div></section>
+
+<section id="t-venues" class="tab"><div class="wrap">
+  <div class="bar">
+    <input id="q" placeholder="Hľadať prevádzku alebo mesto…" style="flex:1;min-width:180px">
+    <select id="fcity" aria-label="Mesto"></select>
+    <select id="ftype" aria-label="Typ"><option value="">Všetky</option><option value="top">Len TOP</option><option value="db">Zo zoznamu</option><option value="po_ceste">Nájdené po ceste</option><option value="nogeo">Bez presnej polohy</option></select>
+    <button class="btn pri wr" id="addv">+ Pridať</button>
+  </div>
+  <div class="bar" id="vtools">
+    <span class="note" id="vcount"></span><span class="grow"></span>
+    <button class="btn sm wr" id="geoall">Dohľadať polohy podľa adresy</button>
+    <button class="btn sm wr" id="untop">Zrušiť všetky TOP (nový mesiac)</button>
+  </div>
+  <form class="form" id="vf" hidden>
+    <label>Názov<input id="f-name" required></label>
+    <label>Adresa (ulica a číslo)<input id="f-addr"></label>
+    <label>Mesto<input id="f-city" list="cities" required></label>
+    <label>Kategória<select id="f-cat"></select></label>
+    <label>Stav<select id="f-st"><option value="aktivny">Aktívna</option><option value="lead">Nová (získať)</option><option value="pozastaveny">Pozastavená</option></select></label>
+    <label class="chk"><input type="checkbox" id="f-top"> TOP tento mesiac</label>
+    <label style="grid-column:1/-1">Poznámka<input id="f-note"></label>
+    <div class="row"><button class="btn pri" type="submit">Uložiť a nájsť na mape</button><button class="btn" type="button" id="fcancel">Zrušiť</button></div>
+  </form>
+  <div class="vsplit">
+    <div class="scroll"><table class="stack"><thead><tr><th>TOP</th><th>Prevádzka</th><th>Mesto</th><th>Typ</th><th>Poloha</th><th></th></tr></thead><tbody id="vt"></tbody></table></div>
+    <div class="map" id="vmap"></div>
+  </div>
+  <details class="panel wr">
+    <summary>Import zoznamu (z Excelu)</summary>
+    <p class="note">Jeden riadok = jedna prevádzka. Stĺpce: názov; adresa; mesto; kategória; top (áno/nie). Oddeľovač ; alebo tabulátor.</p>
+    <textarea id="csv" placeholder="Bar Centrum;Hlavná 12;Trnava;bar;áno"></textarea>
+    <div class="row"><button class="btn pri" id="imp">Pridať a dohľadať polohy</button><button class="btn" id="exp">Kopírovať zoznam</button></div>
+  </details>
+  <details class="panel" id="members-box" hidden>
+    <summary>Prístupy</summary>
+    <ul class="list" id="mlist"></ul>
+    <form class="row" id="mf"><input id="m-email" type="email" placeholder="e-mail" required style="flex:1"><select id="m-role"><option value="editor">Upravuje</option><option value="viewer">Len číta (napr. šéf)</option><option value="admin">Admin</option></select><button class="btn">Pridať</button></form>
+  </details>
+</div></section>
+</main>
+</div>
+<datalist id="cities"></datalist>
+<div id="toast" role="status"><span id="tmsg"></span><button id="tbtn" hidden></button></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script src="/stats.js" defer></script>
+</body>
+</html>

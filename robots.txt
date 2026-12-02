@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /routing/
 
 Sitemap: https://durica.si/sitemap.xml

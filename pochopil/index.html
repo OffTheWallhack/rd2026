@@ -101,6 +101,13 @@ footer{color:var(--mut);font-size:14px}
 .tags button:hover,.card:hover{border-color:var(--blue)}
 .tags button:active,.back:active,.empty button:active{transform:scale(.96);opacity:.8}
 .card:active{transform:scale(.98);opacity:.85}
+/* klikacie plochy: min. 44x44 px (Fittsov zákon), medzery proti netrafeniu */
+.tag{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;margin:2px 0}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}
+.src a{display:inline-block;min-width:44px;padding:14px 0;line-height:1.4}
+.src{line-height:1.4}
+.board label:has(input[type=radio]){display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 0;cursor:pointer}
+.board input[type=radio]{width:24px;height:24px;flex:none;margin:0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .dr-pills{display:flex;flex-wrap:wrap;gap:8px}
 .dr-pills button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}

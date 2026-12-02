@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>si/dizajnoval – UI/UX prompty na skopírovanie</title>
+<meta name="description" content="si/dizajnoval – hotové UI/UX prompty pre AI na skopírovanie (Fitts, Hick, Doherty, animácie, typografia, farby, prístupnosť, kontrola pred vydaním) a zoznam najlepších dizajnových skillov.">
+<meta property="og:title" content="si/dizajnoval">
+<meta property="og:description" content="Hotové UI/UX prompty pre AI na skopírovanie + zoznam dizajnových skillov.">
+<meta property="og:url" content="https://durica.si/dizajnoval/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://durica.si/dizajnoval/">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101216" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232446d8'/%3E%3Cpath d='M18 46 L18 18 L46 18' stroke='white' stroke-width='6' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='42' cy='42' r='6' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: pracovný zošit – stručne, vecne, hneď na použitie
+   IDEA: kartotéka promptov; každý prompt je karta, ktorú vytrhneš a vložíš do AI
+   COLOUR and TYPE: biela / atrament, jeden kobaltový akcent; Schibsted Grotesk
+   LAYOUT: jeden stĺpec, filter sekcií hore, kopírovanie jedným ťuknutím */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#fff,#101216);
+  --ink:light-dark(#14161b,#e9ebf0);
+  --mut:light-dark(#5d6473,#9aa1b0);
+  --line:light-dark(#e4e6eb,#262a33);
+  --soft:light-dark(#f4f5f8,#181b21);
+  --acc:light-dark(#2446d8,#8ea4ff);
+  --acc-ink:light-dark(#fff,#0d1020);
+  --ok:light-dark(#137a3f,#5fd08f);
+  --err:light-dark(#c1121f,#ff6b74);
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --shadow:0 1px 2px rgb(0 0 0 / .04),0 4px 14px rgb(0 0 0 / .05);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+a{color:var(--acc)}
+button{font:inherit;color:inherit;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:780px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+
+/* hlavička */
+.top{padding-top:clamp(32px,7vw,72px);padding-bottom:20px}
+.home{display:inline-flex;align-items:center;min-height:44px;color:var(--mut);text-decoration:none;font-size:15px}
+.home:hover{color:var(--ink)}
+h1{font-size:clamp(40px,9vw,68px);line-height:1;letter-spacing:-.02em;font-weight:700;margin:6px 0 14px}
+h1 span{color:var(--acc)}
+.lead{font-size:clamp(18px,2.4vw,20px);max-width:620px;margin:0 0 22px;text-wrap:pretty}
+.how{display:grid;gap:8px;margin:0;padding:0;list-style:none;counter-reset:s}
+.how li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:baseline;font-size:16px;color:var(--mut)}
+.how li::before{content:counter(s);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--soft);color:var(--ink);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.how b{color:var(--ink);font-weight:600}
+
+/* filter */
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in oklab,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-top:12px;padding-bottom:12px;scrollbar-width:none;overscroll-behavior-x:contain}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:15px;cursor:pointer;white-space:nowrap;transition:background-color .15s,color .15s,border-color .15s,transform .12s var(--ease-out)}
+.chips button:active{transform:scale(.97)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.chips button:hover:not([aria-pressed=true]){border-color:var(--acc)}}
+
+/* sekcie */
+section{padding:36px 0 8px}
+section[hidden]{display:none}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h2{font-size:clamp(26px,4.6vw,34px);line-height:1.15;letter-spacing:-.01em;font-weight:700;margin:0;text-wrap:balance}
+.sd{color:var(--mut);margin:0 0 18px;max-width:640px;text-wrap:pretty}
+.all{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:none;font-size:14px;color:var(--mut);cursor:pointer;transition:border-color .15s,color .15s,transform .12s var(--ease-out)}
+.all:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.all:hover{color:var(--ink);border-color:var(--acc)}}
+
+/* karta promptu */
+.card{border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 14px;background:var(--bg)}
+.ch{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+h3{font-size:19px;line-height:1.3;margin:6px 0 2px;font-weight:600;text-wrap:balance}
+.meta{font-size:14px;color:var(--mut);margin:0 0 12px}
+.meta a{color:var(--mut);text-underline-offset:2px}
+.meta a:hover{color:var(--acc)}
+.txt{margin:0;padding:14px 16px;background:var(--soft);border-radius:12px;font:15px/1.6 "Schibsted Grotesk",system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;max-height:15.5em;overflow:hidden;position:relative;transition:max-height .35s var(--ease-out)}
+.card.open .txt{max-height:none}
+.txt::after{content:"";position:absolute;inset:auto 0 0;height:3.2em;background:linear-gradient(transparent,var(--soft));pointer-events:none}
+.card.open .txt::after,.card.short .txt::after{display:none}
+.more{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;margin-top:2px;border:0;background:none;color:var(--acc);font-size:15px;cursor:pointer}
+.card.short .more{display:none}
+
+/* tlačidlo kopírovať */
+.cp{position:relative;flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 12px;border-radius:12px;border:0;background:var(--acc);color:var(--acc-ink);font-size:15px;font-weight:600;cursor:pointer;transition:transform .12s var(--ease-out),background-color .2s}
+.cp:active{transform:scale(.97)}
+.cp.done{background:var(--ok)}
+.cp .ic{position:relative;width:18px;height:18px}
+.cp .ic svg{position:absolute;inset:0;width:18px;height:18px;transition:opacity .2s var(--ease-out),filter .2s var(--ease-out),transform .2s var(--ease-out)}
+.cp .i2{opacity:0;filter:blur(4px);transform:scale(.8)}
+.cp.done .i1{opacity:0;filter:blur(4px);transform:scale(.8)}
+.cp.done .i2{opacity:1;filter:none;transform:none}
+.cp .lb{display:inline-grid}
+.cp .lb>*{grid-area:1/1;transition:opacity .2s var(--ease-out)}
+.cp .lb .l2{opacity:0}
+.cp.done .lb .l1{opacity:0}
+.cp.done .lb .l2{opacity:1}
+
+/* skilly */
+.sk{border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 14px}
+.sk h3{margin-top:0}
+.sk p{margin:0 0 10px;font-size:16px;text-wrap:pretty}
+.sk ul{margin:0 0 12px;padding-left:20px;font-size:15px;color:var(--mut)}
+.sk li{margin:2px 0}
+.cmd{display:flex;align-items:center;gap:8px;margin:8px 0 0;padding:6px 6px 6px 12px;background:var(--soft);border-radius:12px}
+.cmd code{flex:1;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.cmd .cp{min-height:40px;padding:0 10px;font-size:14px}
+.cmd .cp .lb{display:none}
+.lk{display:inline-flex;align-items:center;min-height:44px;font-size:15px;text-underline-offset:3px}
+.note{font-size:14px;color:var(--mut);margin:10px 0 0}
+
+footer{padding-top:40px;padding-bottom:calc(48px + env(safe-area-inset-bottom));color:var(--mut);font-size:14px}
+footer p{margin:0 0 6px}
+
+.shake{animation:shake .32s var(--ease-out)}
+@keyframes shake{25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <a class="home" href="/">← durica.si</a>
+  <h1>si/<span>dizajnoval</span></h1>
+  <p class="lead">Hotové prompty, ktoré vložíš do hocijakej AI a tá ti vylepší dizajn webu. Pod nimi sú dizajnové skilly, z ktorých prompty vychádzajú.</p>
+  <ol class="how">
+    <li><span><b>Vlož prompt „Kontext“</b> ako prvý. AI potom robí len jednu zmenu naraz a nič nerozbije.</span></li>
+    <li><span><b>Pridávaj prompty po jednom</b> a po každom web otestuj na mobile aj na PC.</span></li>
+    <li><span><b>Pred zverejnením</b> pusti „Finálnu kontrolu“ na konci.</span></li>
+  </ol>
+</header>
+
+<nav class="bar" aria-label="Filter sekcií">
+  <div class="wrap chips" role="group">
+    <button type="button" data-f="all" aria-pressed="true">Všetko</button>
+    <button type="button" data-f="zaklad" aria-pressed="false">Začni tu</button>
+    <button type="button" data-f="ovladanie" aria-pressed="false">Ovládanie</button>
+    <button type="button" data-f="pohyb" aria-pressed="false">Pohyb</button>
+    <button type="button" data-f="vzhlad" aria-pressed="false">Vzhľad</button>
+    <button type="button" data-f="texty" aria-pressed="false">Texty</button>
+    <button type="button" data-f="kontrola" aria-pressed="false">Kontrola</button>
+    <button type="button" data-f="skilly" aria-pressed="false">Skilly</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ZAČNI TU -->
+<section id="zaklad" data-cat="zaklad">
+  <div class="sh"><h2>Začni tu</h2><button type="button" class="all">Kopírovať celú sekciu</button></div>
+  <p class="sd">Pravidlá pre AI a plán, aby nový dizajn nevyzeral ako každý druhý AI web.</p>
+
+  <article class="card">
+    <div class="ch"><h3>Kontext – vlož ako prvý</h3></div>
+    <p class="meta">Vždy na začiatku chatu.</p>
+<pre class="txt">Budeme vylepšovať UI/UX tohto webu po malých krokoch. Pravidlá pre všetky ďalšie zmeny: rob vždy len jednu vec, nič iné nemeň ani neprepisuj, zachovaj existujúci dizajn a farby. Animácie krátke (150–300 ms), animuj len transform a opacity. Rešpektuj prefers-reduced-motion (vtedy animácie vypni alebo skráť). Žiadne nové knižnice, ak nie sú nutné. Musí to fungovať na mobile aj na PC. Na konci napíš, čo si zmenil a kde to mám otestovať.</pre>
+  </article>
+
+  <article class="card">
+    <div class="ch"><h3>Plán dizajnu pred stavbou</h3></div>
+    <p class="meta">Pri novom webe alebo redizajne. Zdroj: <a href="https://github.com/anthropics/skills/tree/main/skills/frontend-design">Frontend Design</a>, <a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill">UI UX Pro Max</a></p>
+<pre class="txt">Predtým, než začneš meniť dizajn, napíš krátky plán a ukáž mi ho:
+1) o čom web je, pre koho je a čo má na ňom človek urobiť,
+2) farby: 4–6 pomenovaných hex hodnôt a na čo slúži každá,
+3) písmo: 1–2 rodiny, ich úlohy a typová škála,
+4) rozloženie: jedna veta + jednoduchý ASCII náčrt, zarovnanie,
+5) jedna vec, ktorá bude na webe zapamätateľná – všetko okolo nej nech je pokojné.
+Potom plán skontroluj: ak niektorá časť vyzerá ako všeobecný default, ktorý by si dal na hocijaký podobný web, zmeň ju a napíš prečo. Až potom staviaj. Základ musí byť vždy splnený: funguje na mobile, viditeľný focus pri klávesnici, rešpektuje prefers-reduced-motion, dobrý kontrast.</pre>
+  </article>
+
+  <article class="card">
+    <div class="ch"><h3>Najprv referencie</h3></div>
+    <p class="meta">Keď chceš, aby to vyzeralo ako od dizajnéra. Zdroj: <a href="https://github.com/referodesign/refero_skill">Refero</a></p>
+<pre class="txt">Predtým než navrhneš nový dizajn, nájdi 3–5 reálnych webov alebo appiek z rovnakého odboru, ktoré vyzerajú dobre. Ku každej napíš, čo konkrétne si z nej berieš (farby, písmo, rozloženie, jeden detail). Nekopíruj jednu referenciu a nemiešaj všetky do bezpečného priemeru – vyber jeden hlavný smer a z ostatných ber len drobnosti. Farbu, písmo alebo komponent používaj len na tú úlohu, na ktorú slúžia v referencii. Až potom navrhni plán a staviaj. Po dokončení porovnaj výsledok so zvoleným smerom a oprav, čo sa odchýlilo.</pre>
+  </article>
+</section>
+
+<!-- OVLÁDANIE -->
+<section id="ovladanie" data-cat="ovladanie">
+  <div class="sh"><h2>Ovládanie a odozva</h2><button type="button" class="all">Kopírovať celú sekciu</button></div>
+  <p class="sd">Aby web reagoval hneď, dalo sa trafiť prstom a nebolo v ňom priveľa volieb naraz.</p>
+
+  <article class="card">
+    <div class="ch"><h3>Doherty threshold – odozva pod 400 ms</h3></div>
+    <p class="meta">Prvý prompt po Kontexte.</p>
+<pre class="txt">Zaveď pravidlo odozvy pod 400 ms. Každý klik a ťuknutie musí vizuálne zareagovať do 100 ms (stlačený stav tlačidla, hover, focus). Pri dlhších akciách (odoslanie formulára, načítanie dát, prihlásenie) hneď ukáž stav: spinner v tlačidle, skeleton namiesto obsahu alebo progress. Tlačidlo počas akcie zablokuj, aby sa nedalo kliknúť dvakrát. Nikdy nesmie byť obrazovka bez reakcie.</pre>
+  </article>
+
+  <article class="card">
+    <div class="ch"><h3>Fittsov zákon – veľké a blízke ciele</h3></div>
+    <p class="meta">Keď sa na mobile ťažko trafí tlačidlo.</p>
+<pre class="txt">Uprav klikacie plochy podľa Fittsovho zákona. Na mobile min. 44×44 px pre každé tlačidlo, link a ikonu (klikacia plocha môže byť väčšia než viditeľný prvok) a medzi nimi aspoň 8 px. Hlavné akcie (CTA) nech sú väčšie a ľahko dostupné, na mobile v dosahu palca. Malé linky v texte a ikony nech majú väčšiu klikaciu plochu. Nebezpečné akcie (zmazať, odhlásiť) daj ďalej od častých. Pri checkboxoch a prepínačoch nech je klikateľný aj text vedľa nich.</pre>
+  </article>
+
+  <article class="card">
+    <div class="ch"><h3>Hickov zákon – menej volieb naraz</h3></div>
+    <p class="meta">Keď je menu alebo stránka preplnená.</p>
+<pre class="txt">Zníž počet volieb naraz podľa Hickovho zákona. Hlavné menu max. 5–7 položiek, spodná navigácia na mobile max. 5, zvyšok daj pod „Viac“ alebo do pätičky. Na každej obrazovke nech je jedna hlavná akcia, ostatné tlmené; viac ako 3 vedľajšie akcie schovaj do menu. Dlhé formuláre rozdeľ na kroky alebo schovaj nepovinné polia. Zriedkavé nastavenia schovaj do rozbaľovacej časti. Nič neodstraňuj, len to preusporiadaj.</pre>
+  </article>
+
+  <article class="card">
+    <div class="ch"><h3>Prístupnosť a formuláre</h3></div>
+    <p class="meta">Audit podľa pravidiel Vercelu. Zdroj: <a href="https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines">Web Design Guidelines</a></p>
+<pre class="txt">Skontroluj web podľa Vercel Web Interface Guidelines a oprav:
+- tlačidlá len s ikonou majú aria-label, dekoratívne ikony aria-hidden="true",
+- každé pole formulára má viditeľný label (nie len placeholder),
+- &lt;button&gt; pre akcie, &lt;a&gt; pre navigáciu, žiadne div s onclick,
+- obrázky majú alt (dekoratívne alt=""),
+- viditeľný focus cez :focus-visible, nikdy outline: none bez náhrady, sticky lišta neprekrýva prvok vo focuse,
+- nadpisy idú h1 → h2 → h3 a je tam skip link na hlavný obsah,
+- polia majú správny type, inputmode, name a autocomplete, vkladanie (paste) sa nikdy neblokuje,
+- chyby sú hneď pri poli a po odoslaní sa focus presunie na prvú chybu,
+- toasty a hlášky majú aria-live="polite",
+- nebezpečné akcie majú potvrdenie alebo „Späť“, nikdy sa nevykonajú hneď,
+- stav (filtre, taby, stránkovanie) je v URL, aby sa dal zdieľať.
+Výsledok vypíš ako zoznam: súbor:riadok – problém – oprava.</pre>
+  </article>
+
+  <article class="card">
+    <div class="ch"><h3>Mobil ako natívna appka</h3></div>
+    <p class="meta">Zdroj: <a href="https://github.com/emilkowalski/skills">Emil Kowalski – mobile-native</a>, <a href="https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines">Vercel</a></p>
+<pre class="txt">Nech web na mobile pôsobí ako appka:
+- touch-action: manipulation (bez oneskorenia pri ťuknutí),
+- -webkit-tap-highlight-color nastav zámerne, nie predvolený sivý záblesk,
+- hover efekty len pre zariadenia s myšou: @media (hover: hover) and (pointer: fine), inak hover na mobile „zasekne“,
+- polia formulára min. 16 px, inak iPhone priblíži stránku,
+- 100dvh namiesto 100vh,
+- bezpečné okraje cez env(safe-area-inset-*) a v meta viewport viewport-fit=cover,
+- overscroll-behavior: contain v modaloch, menu a šuplíkoch,
+- autofocus na mobile vypni,
+- každé ťahanie alebo swipe má aj tlačidlo ako alternatívu.
+Otestuj na šírke 390 px.</pre>
+  </article>
+</section>
+
+<!-- POHYB -->
+<section id="pohyb" data-cat="pohyb">
+  <div class="sh"><h2>Pohyb</h2><button type="button" class="all">Kopírovať celú sekciu</button></div>
+  <p class="sd">Animácie, ktoré potvrdzujú akciu a ukazujú, odkiaľ čo prišlo. Najprv prompt „Animácie podľa Emila“, potom efekty jeden po druhom.</p>
+
+  <article class="card">
+    <div class="ch"><h3>Animácie podľa Emila Kowalskiho</h3></div>
+    <p class="meta">Oprava všetkých animácií naraz. Zdroj: <a href="https://github.com/emilkowalski/skills/tree/main/skills/emil-design-eng">emil-design-eng</a>, <a href="https://github.com/jakubkrehel/skills">Jakub Krehel – better-motion</a></p>
+<pre class="txt">Skontroluj všetky animácie a prechody a oprav ich podľa týchto pravidiel:
+- nikdy transition: all – vypíš konkrétne vlastnosti,
+- vstup a výstup prvkov: ease-out s krivkou cubic-bezier(0.23, 1, 0.32, 1); pohyb po obrazovke: cubic-bezier(0.77, 0, 0.175, 1); ease-in nikdy, lineárne len pri nekonečných slučkách a progress bare,
+- dĺžky: stlačenie tlačidla 100–160 ms, tooltip 125–200 ms, dropdown 150–250 ms, modal a šuplík 200–500 ms; výstup vždy rýchlejší ako vstup,
+- nič sa neobjavuje zo scale(0) – malé prvky od scale(0.96) + opacity 0, veľké panely od 0.98,
+- popover a dropdown sa zväčšujú od tlačidla, ktoré ich otvorilo (transform-origin), modal ostáva v strede,
+- tlačidlá pri stlačení (:active) scale(0.96–0.97),
+- veci, ktoré človek robí stokrát denne (skratky, písanie, prepínanie tabov), neanimuj vôbec,
+- prvky v zozname nabiehajú postupne s odstupom 30–80 ms,
+- pre interaktívne stavy použi transitions, nie keyframes, aby sa dali prerušiť,
+- pohyb nie je nikdy jediná spätná väzba – vždy aj farba, ikona alebo text.</pre>
+  </article>
+
+  <article class="card">
+    <div class="ch"><h3>Pulse to confirm – pulz po úspechu</h3></div>
+<pre class="txt">Pridaj jednu znovupoužiteľnú funkciu pulse(el): krátky pulz (scale 1 → 1.06 → 1, cca 200 ms) s jemným zažiarením v hlavnej farbe webu. Spusti ju po úspešnej akcii: odoslaný formulár, pridané do košíka, skopírovaný text, uložené nastavenie. Pri chybe namiesto pulzu krátke zatrasenie do strán a červený okraj. Použi to na prvok, ktorý akciu spustil.</pre>
+  </article>
+
+  <article class="card">
+    <div class="ch"><h3>Crossfade ikon s blurom</h3></div>
+<pre class="txt">Keď ikona mení stav (menu/zatvoriť, play/pauza, svetlý/tmavý režim, kopírovať/skopírované, srdiečko prázdne/plné), nemeň ju naraz. Daj obe ikony cez seba: stará ide opacity 1→0, blur 0→4px, scale 1→0.8; nová naopak. Trvanie cca 200 ms. Sprav na to jednu znovupoužiteľnú funkciu alebo CSS triedu.</pre>
+  </article>
+
+  <article class="card">
+    <div class="ch"><h3>Rubber band za okrajom</h3></div>
+<pre class="txt">Pridaj gumový efekt pri ťahaní za okraj. Týka sa horizontálnych sliderov, kariet, galérií, swipe prvkov a vlastných scrollovacích panelov. Pri ťahaní za koniec nech prvok ide ďalej s odporom (presah × 0.3, max. cca 60 px) a po pustení pruží späť. Pohyb sleduje prst 1:1 a po pustení pokračuje rýchlosťou ťahu. Funguje to na dotyk aj myšou/touchpadom. Natívny scroll stránky neprepisuj.</pre>
+  </article>
+
+  <article class="card">
+    <div class="ch"><h3>Stage the focus – sústreď pozornosť</h3></div>
+<pre class="txt">Pri dôležitom okne (modal, potvrdenie, prihlásenie, detail produktu) stlm a jemne rozmaž pozadie stránky (backdrop-filter blur). Prvky okna nech nabiehajú postupne (oneskorenie 40–60 ms medzi nimi). Jedna hlavná akcia nech je zvýraznená, ostatné tlmené. Zatváranie: klik mimo, Esc a tlačidlo X. Po zatvorení sa pozadie plynulo vráti a focus sa vráti na prvok, ktorý okno otvoril.</pre>
+  </article>
+
+  <article class="card">
+    <div class="ch"><h3>Expand the same element – rozbaľ ten istý prvok</h3></div>
+<pre class="txt">Keď klikneš na kartu, položku alebo náhľad, detail sa má otvoriť rozšírením toho istého prvku (technika FLIP alebo View Transitions API), nie ako nové okno odinakiaľ. Pri zatvorení sa zbalí späť na pôvodné miesto. Začni len pri jednom type kariet, aby som to otestoval.</pre>
+  </article>
+
+  <article class="card">
+    <div class="ch"><h3>Reveal with masks – odhalenie cez masku</h3></div>
+<pre class="txt">Odhaľovanie obsahu rob cez clip-path alebo masku, nie len fade. Sekcie pri scrollovaní: odhalenie zdola nahor, keď vojdú do obrazovky (IntersectionObserver, len raz). Obrázky a karty: jemný kruh alebo pruh, ktorý sa rozšíri. Mobilné menu: kruh, ktorý sa rozšíri z tlačidla menu. Trvanie 300–500 ms. Použi to striedmo – jeden výrazný moment na stránke je lepší ako efekt na každej sekcii. Text musí byť čitateľný aj bez JavaScriptu.</pre>
+  </article>
+</section>
+
+<!-- VZHĽAD -->
+<section id="vzhlad" data-cat="vzhlad">
+  <div class="sh"><h2>Vzhľad</h2><button type="button" class="all">Kopírovať celú sekciu</button></div>
+  <p class="sd">Typografia, farby, rozloženie a drobnosti, ktoré robia rozdiel medzi „AI webom“ a webom od dizajnéra.</p>
+
+  <article class="card">
+    <div class="ch"><h3>Preč s AI vzhľadom</h3></div>
+    <p class="meta">Zdroj: <a href="https://impeccable.style/">Impeccable</a>, <a href="https://github.com/anthropics/skills/tree/main/skills/frontend-design">Frontend Design</a>, <a href="https://github.com/Leonxlnx/taste-skill">Taste Skill</a></p>
+<pre class="txt">Prejdi web a nájdi znaky „AI-generovaného“ dizajnu. Hľadaj hlavne:
+- krémové pozadie s terakotovým akcentom, alebo čierne pozadie s jedným kyslo zeleným akcentom,
+- obsah rozsekaný do rovnakých kariet s rovnakým tieňom a jedným radiusom na všetkom, karty v kartách,
+- malý VEĽKÝ nápis nad každým nadpisom (eyebrow),
+- číslovanie 01 / 02 / 03 tam, kde nejde o postup,
+- jedno slovo v nadpise inou farbou alebo kurzívou,
+- šípky → za každým odkazom a tlačidlom,
+- texty spájané bodkami „A · B · C“,
+- pulzujúce bodky, gradientové fľaky a efekty bez dôvodu,
+- fade-in pri každej sekcii a hover efekt na každej karte,
+- generické tlačidlá „Začať“, „Zistiť viac“,
+- polia formulára len s placeholderom bez labelu.
+Ku každému nálezu napíš, kde je, a navrhni konkrétnu náhradu, ktorá sedí k obsahu tohto webu. Nič nemeň, kým ti zoznam nepotvrdím.</pre>
+  </article>
+
+  <article class="card">
+    <div class="ch"><h3>Typografia</h3></div>
+    <p class="meta">Zdroj: <a href="https://github.com/jakubkrehel/skills/tree/main/skills/better-typography">Jakub Krehel – better-typography</a></p>
+<pre class="txt">Uprav typografiu:
+- max. 2–3 písma, hierarchiu nesie veľkosť a hrúbka,
+- malá typová škála: pár veľkostí, každá má svoju výšku riadku a hrúbku; nadpisy sa zmenšujú podľa úrovne,
+- výška riadku bez jednotiek: veľké nadpisy 1.1, nadpisy 1.2–1.3, text 1.5–1.6,
+- riadok textu max. 60–75 znakov,
+- pod 18 px žiadne tenké rezy (min. hrúbka 400),
+- nadpisy od 24 px letter-spacing -0.01em až -0.02em, malé popisky veľkými písmenami 0.05em, bežný text 0,
+- text-wrap: balance na nadpisy, text-wrap: pretty na odseky,
+- čísla, ktoré sa menia (ceny, časovače, tabuľky): font-variant-numeric: tabular-nums,
+- dlhé slová a linky: overflow-wrap: break-word,
+- typografické znaky: … namiesto ..., „úvodzovky“, nezlomiteľná medzera v „10 MB“,
+- zarovnanie textu doľava, nie do bloku.</pre>
+  </article>
+
+  <article class="card">
+    <div class="ch"><h3>Farby</h3></div>
+    <p class="meta">Zdroj: <a href="https://github.com/jakubkrehel/skills/tree/main/skills/better-colors">Jakub Krehel – better-colors</a></p>
+<pre class="txt">Uprac farby do systému:
+- jedna neutrálna škála, jedna akcentová a len tie stavové farby (chyba, úspech), ktoré web naozaj používa,
+- základné farby pomenuj podľa odtieňa (--blue-600), ale v komponentoch používaj len tokeny podľa úlohy (--color-text-secondary, --color-bg-surface, --color-accent),
+- žiadne hex hodnoty natvrdo v komponentoch,
+- jedna farba = jeden význam na celom webe; farba nikdy nie je jediný nositeľ informácie (pridaj ikonu alebo text),
+- na každej obrazovke má plnú farbu len jedna hlavná akcia,
+- pre nový systém použi oklch(),
+- zmeraj kontrast reálnych dvojíc text/pozadie (min. 4.5:1 pre text, 3:1 pre veľký text a ikony) a vypíš tie, ktoré neprejdú,
+- tmavý režim nerob len otočením škály – zníž sýtosť akcentu a premeraj kontrast.</pre>
+  </article>
+
+  <article class="card">
+    <div class="ch"><h3>Rozloženie a medzery</h3></div>
+    <p class="meta">Zdroj: <a href="https://github.com/jakubkrehel/skills/tree/main/skills/better-layout">Jakub Krehel – better-layout</a></p>
+<pre class="txt">Uprav rozloženie:
+- skupiny oddeľuj hlavne medzerou, čiary len keď medzera nestačí; medzera medzi skupinami min. 2× väčšia ako vnútri skupiny,
+- všetko zarovnaj na pár spoločných okrajov, rovnaký ľavý a pravý okraj,
+- najdôležitejší obsah hore, jedna hlavná akcia na obrazovku,
+- ak obsah pokračuje mimo obrazovky, nech je vidieť náznak (ďalšia položka vykukne o 16–32 px),
+- ovládacie prvky musia vyzerať klikateľne (pozadie, rámik alebo podčiarknutie),
+- tlačidlá na celú šírku drž od okraja (cca 16 px na mobile),
+- pozadia a obrázky môžu ísť až po okraj, text a tlačidlá ostávajú v okrajoch,
+- opravy: width: 100vw → 100%; height: 100vh → 100dvh; pevná výška boxu s textom → min-height; grid/flex s dlhým textom → minmax(0, 1fr) a min-width: 0,
+- pod sticky hlavičkou nastav scroll-padding-top,
+- breakpointy podľa obsahu, nie podľa zariadení.</pre>
+  </article>
+
+  <article class="card">
+    <div class="ch"><h3>Detaily povrchov a ikon</h3></div>
+    <p class="meta">Zdroj: <a href="https://github.com/jakubkrehel/skills/tree/main/skills/better-ui">Jakub Krehel – better-ui</a></p>
+<pre class="txt">Doladi povrchy a ikony:
+- pri vnorených zaoblených prvkoch: vonkajší radius = vnútorný radius + padding,
+- hĺbku rob vrstvenými jemnými tieňmi, nie orámovaním; orámovanie nechaj na oddeľovače, tabuľky, vybraný stav a polia formulára,
+- obrázky obsahu dostanú 1 px vnútorný obrys: čierna s 10 % v svetlom režime, biela s 10 % v tmavom,
+- ikony: jedna knižnica, farba cez currentColor, hrúbka čiary podľa textu vedľa (cca 1.5 px pri bežnom, 2.5 px pri tučnom), stavy (hover, aktívny, vypnutý) len cez CSS,
+- obrysová ikona je predvolená, plná ikona značí aktívny stav,
+- ikonu a text v tlačidle vycentruj opticky (na strane ikony o 2 px menší padding),
+- žiadne emoji namiesto ikon,
+- scrollovacie modaly a menu: overscroll-behavior: contain.</pre>
+  </article>
+</section>
+
+<!-- TEXTY -->
+<section id="texty" data-cat="texty">
+  <div class="sh"><h2>Texty</h2><button type="button" class="all">Kopírovať celú sekciu</button></div>
+  <p class="sd">Slová v rozhraní sú tiež dizajn.</p>
+
+  <article class="card">
+    <div class="ch"><h3>Texty v rozhraní</h3></div>
+    <p class="meta">Zdroj: <a href="https://github.com/anthropics/skills/tree/main/skills/frontend-design">Frontend Design</a>, <a href="https://github.com/jakubkrehel/skills/tree/main/skills/better-writing">Jakub Krehel – better-writing</a></p>
+<pre class="txt">Prepíš texty v rozhraní:
+- píš z pohľadu používateľa, jednoducho, bez žargónu a bez predávania,
+- tlačidlo hovorí presne, čo sa stane („Uložiť zmeny“, nie „Odoslať“ alebo „Pokračovať“),
+- akcia má rovnaký názov v celom toku (tlačidlo „Zverejniť“ → hláška „Zverejnené“),
+- chybové hlášky povedia, čo sa stalo a ako to opraviť, bez ospravedlňovania a bez vágnosti,
+- prázdny stav vyzve k akcii,
+- načítanie končí „…“ („Ukladám…“),
+- čísla píš číslicami („8 projektov“),
+- žiadne zbytočné popisky nad obsahom; každý text má jednu úlohu.
+Ukáž mi pred a po pre každý zmenený text.</pre>
+  </article>
+</section>
+
+<!-- KONTROLA -->
+<section id="kontrola" data-cat="kontrola">
+  <div class="sh"><h2>Kontrola pred vydaním</h2><button type="button" class="all">Kopírovať celú sekciu</button></div>
+  <p class="sd">Než web pošleš von: rozbi ho, zrýchli ho a prejdi finálnu kontrolu.</p>
+
+  <article class="card">
+    <div class="ch"><h3>Rozbi to najhoršími dátami</h3></div>
+    <p class="meta">Zdroj: <a href="https://github.com/emilkowalski/skills">Emil Kowalski – break-ui</a>, <a href="https://github.com/jakubkrehel/skills/tree/main/skills/break">Jakub Krehel – break</a></p>
+<pre class="txt">Skús web rozbiť najhoršími dátami a oprav, čo sa rozsype: veľmi dlhé meno a e-mail, jednopísmenové meno, dlhé slovo bez medzier alebo URL, obrovské čísla (1 234 567), prázdny zoznam, chýbajúci obrázok, dlhé popisky tlačidiel (aj v nemčine), pomalé načítanie a chyba servera. Každý text musí mať riešenie: zalomenie, skrátenie s možnosťou zobraziť celé, alebo prázdny stav s jasnou akciou, čo ďalej. Ukáž mi zoznam, čo sa rozbilo a ako si to opravil.</pre>
+  </article>
+
+  <article class="card">
+    <div class="ch"><h3>Žiadne skákanie a rýchle načítanie</h3></div>
+    <p class="meta">Zdroj: <a href="https://github.com/emilkowalski/skills">Emil Kowalski – fix-layout-shift</a>, <a href="https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines">Vercel</a></p>
+<pre class="txt">Odstráň skákanie stránky pri načítaní a zrýchli ju:
+- každý &lt;img&gt; má width a height (alebo aspect-ratio),
+- obrázky pod prvou obrazovkou loading="lazy", hlavný obrázok fetchpriority="high", formát WebP alebo AVIF,
+- písma: preload hlavného písma a font-display: swap, preconnect na doménu s písmami,
+- rezervuj miesto pre veci, ktoré sa načítajú neskôr (bannery, embedy, výsledky),
+- namiesto animovaných GIF použi &lt;video autoplay muted loop playsinline&gt;,
+- zoznam nad 50 položiek: content-visibility: auto,
+- žiadne čítanie rozmerov (getBoundingClientRect, offsetHeight) uprostred vykresľovania.
+Over na mobilnej aj desktopovej šírke na pomalom pripojení a vypíš, čo skákalo a ako si to opravil.</pre>
+  </article>
+
+  <article class="card">
+    <div class="ch"><h3>Finálna kontrola – všetko v jednom</h3></div>
+    <p class="meta">Posledný prompt pred zverejnením.</p>
+<pre class="txt">Web idem dať von. Sprav finálnu kontrolu a nič nemeň bez potvrdenia. Prejdi:
+1) prístupnosť: labely, alt, viditeľný focus, kontrast 4.5:1, ovládanie klávesnicou,
+2) mobil na šírke 390 px: ťukacie plochy 44×44 px, nič nepresahuje do strany, polia 16 px, bezpečné okraje,
+3) rýchlosť: obrázky s rozmermi, lazy loading, žiadne skákanie pri načítaní,
+4) animácie: len transform a opacity, žiadne transition: all, prefers-reduced-motion funguje,
+5) odozva: každý klik reaguje do 100 ms, dlhé akcie majú stav načítania,
+6) texty: jasné tlačidlá, chyby s riešením, prázdne stavy,
+7) znaky AI-generovaného dizajnu,
+8) najhoršie dáta: dlhé texty, prázdne zoznamy, chyba servera,
+9) SEO základ: title, description, og obrázok, jeden h1, canonical.
+Vypíš tabuľku: oblasť – problém – kde – oprava – priorita (vysoká / stredná / nízka). Potom opravuj od najvyššej priority, jednu vec naraz.</pre>
+  </article>
+</section>
+
+<!-- SKILLY -->
+<section id="skilly" data-cat="skilly">
+  <div class="sh"><h2>Skilly na inštaláciu</h2></div>
+  <p class="sd">Ak robíš v Claude Code, Codexe alebo Cursore, nainštaluj si skill a AI tieto pravidlá použije sama. Prompty vyššie fungujú aj bez nich, v hocijakej AI.</p>
+
+  <article class="sk">
+    <h3>Impeccable</h3>
+    <p>Dizajnový slovník pre AI. Má príkazy na konkrétne úpravy a detektor, ktorý nájde 62 typických znakov AI dizajnu – aj na hotovom webe cez URL.</p>
+    <ul>
+      <li>/impeccable critique – ohodnotí dizajn a zoradí, čo opraviť</li>
+      <li>/impeccable audit – prístupnosť, výkon, témy, responzivita</li>
+      <li>/impeccable polish, typeset, layout, colorize, animate – cielené úpravy</li>
+      <li>/impeccable bolder / quieter / distill – výraznejšie, tichšie, jednoduchšie</li>
+    </ul>
+    <div class="cmd"><code>npx impeccable install</code></div>
+    <div class="cmd"><code>npx impeccable detect https://durica.si/</code></div>
+    <a class="lk" href="https://impeccable.style/">impeccable.style</a>
+  </article>
+
+  <article class="sk">
+    <h3>Emil Kowalski – skills</h3>
+    <p>Animácie a „pocit“ rozhrania od dizajnéra z Vercelu a Linearu. Hlavný skill emil-design-eng plus samostatné na animácie, gestá, mobil a testovanie.</p>
+    <ul>
+      <li>emil-design-eng – hlavný skill, animácie a dizajnové rady</li>
+      <li>review-animations, improve-animations – prísna kontrola a plán opráv</li>
+      <li>gestures – ťahanie a swipe, ktoré sleduje prst</li>
+      <li>mobile-native – web ako appka na telefóne</li>
+      <li>break-ui, fix-layout-shift – rozbiť UI a odstrániť skákanie</li>
+      <li>ask-emil – povie ti, ktorý skill použiť</li>
+    </ul>
+    <div class="cmd"><code>npx skills@latest add emilkowalski/skills</code></div>
+    <a class="lk" href="https://github.com/emilkowalski/skills">github.com/emilkowalski/skills</a>
+  </article>
+
+  <article class="sk">
+    <h3>Jakub Krehel – skills</h3>
+    <p>Sada „better-*“ skillov s presnými hodnotami: rozhranie, pohyb, typografia, farby, prístupnosť, rozloženie a texty.</p>
+    <ul>
+      <li>better-interface – celková kontrola obrazovky zo všetkých strán</li>
+      <li>better-ui, better-motion, better-typography, better-colors</li>
+      <li>better-accessibility, better-layout, better-writing</li>
+      <li>interface-review – kontrola zmien pred zlúčením</li>
+      <li>variant, state-machine, break – varianty, všetky stavy, stres test</li>
+    </ul>
+    <div class="cmd"><code>npx skills add jakubkrehel/skills</code></div>
+    <a class="lk" href="https://github.com/jakubkrehel/skills">github.com/jakubkrehel/skills</a>
+  </article>
+
+  <article class="sk">
+    <h3>Web Design Guidelines (Vercel)</h3>
+    <p>Kontrola kódu podľa Vercel Web Interface Guidelines: prístupnosť, focus, formuláre, animácie, typografia, obrázky, výkon, dotyk, tmavý režim. Výstup ako súbor:riadok.</p>
+    <div class="cmd"><code>npx skills add vercel-labs/agent-skills --skill web-design-guidelines</code></div>
+    <a class="lk" href="https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines">github.com/vercel-labs/agent-skills</a>
+  </article>
+
+  <article class="sk">
+    <h3>Frontend Design (Anthropic)</h3>
+    <p>Oficiálny skill od Anthropicu na výrazný dizajn, ktorý nevyzerá ako šablóna: plán farieb, písma a rozloženia, kontrola proti typickým AI defaultom a rady k textom.</p>
+    <div class="cmd"><code>npx skills add anthropics/skills --skill frontend-design</code></div>
+    <p class="note">V Claude Code: /plugin marketplace add anthropics/skills</p>
+    <a class="lk" href="https://github.com/anthropics/skills/tree/main/skills/frontend-design">github.com/anthropics/skills</a>
+  </article>
+
+  <article class="sk">
+    <h3>UI UX Pro Max</h3>
+    <p>Prehľadávateľná databáza: 80 štýlov, 194 paliet podľa typu produktu, 74 kombinácií písma, 141 UX pravidiel. Vie vygenerovať celý dizajn systém pre tvoj projekt.</p>
+    <div class="cmd"><code>npm install -g ui-ux-pro-max-cli</code></div>
+    <div class="cmd"><code>uipro init --ai claude</code></div>
+    <p class="note">Potrebuje Python 3. V Claude Code aj cez /plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill</p>
+    <a class="lk" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill">github.com/nextlevelbuilder/ui-ux-pro-max-skill</a>
+  </article>
+
+  <article class="sk">
+    <h3>Taste Skill</h3>
+    <p>Skill na firemné weby na úrovni figma.com a x.ai: palety a písma podľa odboru, overené rozloženia, reálne fotky a kontrola v prehliadači na 4 šírkach.</p>
+    <div class="cmd"><code>npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-frontend"</code></div>
+    <p class="note">Potrebuje Node 22+ a Chrome.</p>
+    <a class="lk" href="https://github.com/Leonxlnx/taste-skill">github.com/Leonxlnx/taste-skill</a>
+  </article>
+
+  <article class="sk">
+    <h3>Refero</h3>
+    <p>Dizajn podľa referencií: AI najprv hľadá štýly, reálne obrazovky a toky z dobrých appiek, až potom navrhuje.</p>
+    <div class="cmd"><code>npx skills add https://github.com/referodesign/refero_skill --skill refero-design</code></div>
+    <p class="note">Samotný skill je zadarmo. Živé hľadanie v databáze 150 000+ obrazoviek potrebuje platený Refero účet.</p>
+    <a class="lk" href="https://github.com/referodesign/refero_skill">github.com/referodesign/refero_skill</a>
+  </article>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <p>Prompty sú voľne preložené a zhrnuté pravidlá z uvedených skillov. Vďaka autorom: Anthropic, Paul Bakaus, Leon Lin, NextLevelBuilder, Emil Kowalski, Vercel, Jakub Krehel, Refero.</p>
+  <p><a href="/">durica.si</a></p>
+</footer>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  var ICONS = '<span class="ic" aria-hidden="true">' +
+    '<svg class="i1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>' +
+    '<svg class="i2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>';
+
+  function makeBtn(label){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'cp';
+    b.innerHTML = ICONS + '<span class="lb"><span class="l1">' + label + '</span><span class="l2">Skopírované</span></span>';
+    b.setAttribute('aria-label', label);
+    return b;
+  }
+
+  function pulse(el){
+    if (reduce.matches || !el.animate) return;
+    el.animate([{transform:'scale(1)'},{transform:'scale(1.06)'},{transform:'scale(1)'}],
+      {duration:220, easing:'cubic-bezier(.23,1,.32,1)'});
+  }
+  function shake(el){
+    el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake');
+  }
+
+  function copyText(text){
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise(function(ok, fail){
+      var t = document.createElement('textarea');
+      t.value = text; t.setAttribute('readonly',''); t.style.position='fixed'; t.style.opacity='0';
+      document.body.appendChild(t); t.select();
+      try { document.execCommand('copy') ? ok() : fail(); } catch(e){ fail(e); }
+      t.remove();
+    });
+  }
+
+  var live = document.createElement('div');
+  live.setAttribute('aria-live','polite'); live.className = 'sr';
+  live.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)';
+  document.body.appendChild(live);
+
+  function doCopy(btn, text){
+    copyText(text).then(function(){
+      btn.classList.add('done'); pulse(btn); live.textContent = 'Skopírované do schránky';
+      clearTimeout(btn._t); btn._t = setTimeout(function(){ btn.classList.remove('done'); }, 1600);
+    }, function(){ shake(btn); live.textContent = 'Kopírovanie zlyhalo, označ text ručne'; });
+  }
+
+  // kopírovanie promptov
+  document.querySelectorAll('.card').forEach(function(card){
+    var pre = card.querySelector('.txt');
+    var btn = makeBtn('Kopírovať');
+    card.querySelector('.ch').appendChild(btn);
+    btn.addEventListener('click', function(){ doCopy(btn, pre.textContent.trim()); });
+    // dlhé prompty zbaliť
+    var more = document.createElement('button');
+    more.type = 'button'; more.className = 'more'; more.textContent = 'Zobraziť celý';
+    more.setAttribute('aria-expanded','false');
+    pre.after(more);
+    requestAnimationFrame(function(){
+      if (pre.scrollHeight <= pre.clientHeight + 4) card.classList.add('short');
+    });
+    more.addEventListener('click', function(){
+      var open = card.classList.toggle('open');
+      more.textContent = open ? 'Zbaliť' : 'Zobraziť celý';
+      more.setAttribute('aria-expanded', String(open));
+    });
+  });
+
+  // kopírovanie príkazov
+  document.querySelectorAll('.cmd').forEach(function(row){
+    var code = row.querySelector('code');
+    var btn = makeBtn('Kopírovať príkaz');
+    row.appendChild(btn);
+    btn.addEventListener('click', function(){ doCopy(btn, code.textContent.trim()); });
+  });
+
+  // kopírovanie celej sekcie
+  document.querySelectorAll('.all').forEach(function(btn){
+    var sec = btn.closest('section');
+    btn.addEventListener('click', function(){
+      var parts = [];
+      sec.querySelectorAll('.card').forEach(function(c){
+        parts.push(c.querySelector('h3').textContent.trim() + '\n' + c.querySelector('.txt').textContent.trim());
+      });
+      copyText(parts.join('\n\n---\n\n')).then(function(){
+        var old = btn.textContent; btn.textContent = 'Skopírované'; pulse(btn);
+        live.textContent = 'Sekcia skopírovaná';
+        setTimeout(function(){ btn.textContent = old; }, 1600);
+      }, function(){ shake(btn); });
+    });
+  });
+
+  // filter sekcií
+  var chips = document.querySelectorAll('.chips button');
+  var secs = document.querySelectorAll('main section');
+  function apply(f, push){
+    chips.forEach(function(c){ c.setAttribute('aria-pressed', String(c.dataset.f === f)); });
+    secs.forEach(function(s){ s.hidden = !(f === 'all' || s.dataset.cat === f); });
+    if (push) history.replaceState(null, '', f === 'all' ? location.pathname : '#' + f);
+  }
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      apply(c.dataset.f, true);
+      var top = document.querySelector('main').getBoundingClientRect().top + scrollY - 70;
+      if (scrollY > top) scrollTo({top: top, behavior: reduce.matches ? 'auto' : 'smooth'});
+      c.scrollIntoView({block:'nearest', inline:'nearest'});
+    });
+  });
+  var h = location.hash.slice(1);
+  if (h && document.querySelector('.chips [data-f="' + h + '"]')) apply(h, false);
+})();
+</script>
+<script src="/stats.js" defer></script>
+</body>
+</html>

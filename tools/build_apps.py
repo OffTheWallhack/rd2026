@@ -127,10 +127,11 @@ def linky_card(a):
     cls = f'lk game g{lk["h"]}' + (' dark' if lk.get('dark') else '') + (' fx-pulse' if lk.get('pulse') else '')
     shade = '<i class="shade side"></i>' if lk['shade'] == 'side' else f'<i class="shade" style="background:{lk["shade"]}"></i>'
     kick = f'      <span class="k">{esc(lk["kicker"])}</span>\n' if lk.get('kicker') else ''
+    badge = f'      <span class="st">{esc(lk["badge"])}</span>\n' if lk.get('badge') else ''
     gt = 'gt' if lk.get('kicker') else 'gt s'
     return (f'    <a class="{cls}" href="{esc(href)}"{target} data-gc="{lk["gc"]}">\n'
             f'      <img src="img/{lk["banner"]}" alt="" width="880" height="{IMG_H[lk["h"]]}" draggable="false">\n'
-            f'      {shade}\n{kick}'
+            f'      {shade}\n{kick}{badge}'
             f'      <span class="{gt}"><b>{esc(lk["title"])}</b><em>{esc(lk["line"])}</em></span>\n'
             f'      {ARROW}\n    </a>\n')
 

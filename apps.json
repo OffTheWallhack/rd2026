@@ -79,7 +79,7 @@
         "dark": true,
         "shade": "linear-gradient(180deg,rgba(26,16,10,.35) 0%,rgba(26,16,10,0) 40%,rgba(26,16,10,.9) 100%)",
         "kicker": "KARTOVÁ HRA · ONLINE",
-        "title": "Si strelil",
+        "title": "si/strelil",
         "line": "šerif, banditi a odpadlík pre partiu",
         "gc": "strelil"
       },
@@ -117,7 +117,7 @@
       },
       "linky": {
         "section": "hry",
-        "order": 40,
+        "order": 20,
         "banner": "g-car.webp",
         "h": 176,
         "dark": false,
@@ -125,7 +125,8 @@
         "kicker": "3D · WEB HRA",
         "title": "Event Car Game",
         "line": "jazdi event autami Red Bull",
-        "gc": "drift"
+        "gc": "drift",
+        "badge": "65 % done"
       },
       "titulka": {
         "order": 20,
@@ -161,7 +162,7 @@
       },
       "linky": {
         "section": "hry",
-        "order": 5,
+        "order": 40,
         "banner": "g-gtb.webp",
         "h": 150,
         "dark": false,
@@ -169,7 +170,8 @@
         "kicker": "3D · BRATISLAVA",
         "title": "Grand Theft Bratislava",
         "line": "autá, električky, polícia, pešia zóna",
-        "gc": "gtb"
+        "gc": "gtb",
+        "badge": "alfa verzia"
       },
       "titulka": {
         "order": 5,
@@ -198,15 +200,16 @@
       "sitemap": false,
       "linky": {
         "section": "hry",
-        "order": 20,
+        "order": 10,
         "banner": "g-uoe1.webp",
         "h": 150,
         "dark": false,
         "shade": "side",
         "kicker": "RTS · PARÓDIA",
         "title": "Usage of Empires",
-        "line": "RTS paródia na limity",
-        "gc": "uoe1"
+        "line": "RTS paródia na limity AI",
+        "gc": "uoe1",
+        "badge": "95 % done"
       },
       "titulka": {
         "order": 30,
@@ -243,8 +246,9 @@
         "shade": "side",
         "kicker": "IDLE · DEDINA",
         "title": "Usage of Empires II",
-        "line": "cozy idle dedina",
-        "gc": "uoe2"
+        "line": "pokojná dedina, ktorá žije sama",
+        "gc": "uoe2",
+        "badge": "alfa verzia"
       }
     },
     {
@@ -270,8 +274,8 @@
         "priority": 0.5
       },
       "linky": {
-        "section": "hry",
-        "order": 50,
+        "section": "nastroje",
+        "order": 30,
         "banner": "g-acid.webp",
         "h": 104,
         "dark": true,
@@ -509,7 +513,7 @@
         "shade": "side",
         "kicker": "",
         "title": "LED It Roll",
-        "line": "scrollujúci LED banner do hudby",
+        "line": "bežiaci LED nápis do rytmu hudby",
         "gc": "ledroll"
       }
     },
@@ -595,8 +599,8 @@
         "dark": true,
         "shade": "linear-gradient(180deg,rgba(6,8,14,.75) 0%,rgba(6,8,14,.05) 30%,rgba(6,8,14,0) 45%,rgba(6,8,14,.88) 100%)",
         "kicker": "PIXELOVÉ TERÁRKO · SANDBOX",
-        "title": "Si stvoril",
-        "line": "sypaj, polievaj, podpaľuj a pozeraj",
+        "title": "si/stvoril",
+        "line": "syp, polievaj, podpaľuj a pozeraj",
         "gc": "stvoril"
       },
       "titulka": {

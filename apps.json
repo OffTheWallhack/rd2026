@@ -643,7 +643,8 @@
         "alt": "si/tmgc",
         "sk": "Cozy 3D Tamagotchi v prehliadači. Vyber si činčilu alebo opičku, pomenuj ju a staraj sa o ňu.",
         "en": "A cozy 3D Tamagotchi in your browser. Pick a chinchilla or a monkey, name it and look after it."
-      }
+      },
+      "robos": false
     },
     {
       "id": "pocuval",
@@ -667,7 +668,8 @@
       "sitemap": {
         "priority": 0.6
       },
-      "status": "new"
+      "status": "new",
+      "robos": false
     }
   ]
 }

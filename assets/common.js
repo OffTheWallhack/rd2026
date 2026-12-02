@@ -101,17 +101,17 @@
     document.querySelectorAll(".lang [data-l]").forEach(function (s) { s.classList.toggle("on", s.dataset.l === l); s.setAttribute("aria-pressed", s.dataset.l === l ? "true" : "false"); });
     document.querySelectorAll("a.wa").forEach(function (a) { a.href = RD.waHref(a.getAttribute("data-wa-" + l) || ""); a.target = "_blank"; a.rel = "noopener"; });
     listeners.forEach(function (fn) { fn(l); });
-    try { localStorage.setItem("lang", l); } catch (e) {}
   }
 
+  // Primárne slovenčina. Angličtina len keď si ju človek sám prepne (uloží sa pod "lang-pick").
   var start = "sk";
   try {
-    var saved = localStorage.getItem("lang");
+    var saved = localStorage.getItem("lang-pick");
     if (saved === "sk" || saved === "en") start = saved;
-    else if (!/^(sk|cs)/i.test(navigator.language || "")) start = "en";
+    localStorage.removeItem("lang");
   } catch (e) {}
   setLang(start);
-  document.querySelectorAll(".lang [data-l]").forEach(function (b) { b.addEventListener("click", function () { setLang(b.dataset.l); }); });
+  document.querySelectorAll(".lang [data-l]").forEach(function (b) { b.addEventListener("click", function () { setLang(b.dataset.l); try { localStorage.setItem("lang-pick", b.dataset.l); } catch (e) {} }); });
 
   // AI / SI switch: the US government now says "super intelligence" (SI) instead of AI, so the
   // whole site can too. Text is rewritten in place and put back when switched off.

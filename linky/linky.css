@@ -118,3 +118,4 @@ a:focus-visible{outline:2px solid var(--green);outline-offset:3px}
 .shade.side.lt{background:linear-gradient(90deg,rgba(18,19,18,.9) 0%,rgba(18,19,18,.74) 42%,rgba(18,19,18,0) 82%)}
 .row .tx b,.row .tx em{text-shadow:0 1px 8px rgba(0,0,0,.55)}
 .game .gt b,.game .gt em,.game .k{text-shadow:0 1px 10px rgba(0,0,0,.7)}
+.game .st{position:absolute;right:14px;top:12px;height:22px;display:inline-flex;align-items:center;padding:0 9px;border-radius:999px;background:rgba(245,245,242,.94);color:#161616;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase}

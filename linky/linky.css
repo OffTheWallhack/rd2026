@@ -8,7 +8,7 @@ a{color:inherit;text-decoration:none}
 img{-webkit-user-drag:none;user-drag:none;display:block}
 pre{margin:0;font-family:'JetBrains Mono',ui-monospace,monospace}
 ::selection{background:transparent}
-.wrap{max-width:480px;margin:0 auto;background:var(--bg);min-height:100vh;position:relative}
+.wrap{max-width:480px;margin:0 auto;background:var(--bg);min-height:100vh;min-height:100dvh;position:relative}
 @media (min-width:481px){.wrap{border-left:1px solid var(--line);border-right:1px solid var(--line)}}
 
 .dot{position:relative;display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);flex:none}
@@ -46,7 +46,7 @@ pre{margin:0;font-family:'JetBrains Mono',ui-monospace,monospace}
 .status{position:absolute;left:20px;bottom:14px;display:inline-flex;align-items:center;gap:11px;height:34px;padding:0 15px 0 14px;background:var(--ink);color:var(--bg);
   border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.02em;pointer-events:none}
 
-.body{padding:20px 20px 34px;display:flex;flex-direction:column;gap:12px;background:var(--bg);position:relative}
+.body{padding:20px 20px calc(34px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;background:var(--bg);position:relative}
 .lk{position:relative;display:block;border-radius:var(--r);overflow:hidden;background:var(--ink);color:#fff}
 .lk img,.lk .shade{position:absolute;inset:0;width:100%;height:100%}
 .lk img{object-fit:cover}
@@ -54,7 +54,7 @@ pre{margin:0;font-family:'JetBrains Mono',ui-monospace,monospace}
 .shade.side{background:linear-gradient(90deg,rgba(18,19,18,.9) 0%,rgba(18,19,18,.6) 52%,rgba(18,19,18,.12) 100%)}
 .ph{filter:grayscale(1) contrast(1.06);transition:filter .5s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
 .arr{transition:transform .25s ease}
-@media (hover:hover){.lk:hover .ph{filter:grayscale(0) contrast(1);transform:scale(1.06)}.lk:hover .arr,.art:hover .arr,.all:hover .arr{transform:translate(2px,-2px)}}
+@media (hover:hover) and (pointer:fine){.lk:hover .ph{filter:grayscale(0) contrast(1);transform:scale(1.06)}.lk:hover .arr,.art:hover .arr,.all:hover .arr{transform:translate(2px,-2px)}}
 .lk:active .ph{filter:grayscale(0) contrast(1)}
 
 .main{height:188px}
@@ -63,7 +63,7 @@ pre{margin:0;font-family:'JetBrains Mono',ui-monospace,monospace}
 .big b{display:block;font-weight:700;font-size:38px;line-height:1;letter-spacing:-.04em}
 .big em{display:block;margin-top:5px;font-family:'JetBrains Mono',monospace;font-style:normal;font-size:13px;color:#DCDCD4}
 .go{position:absolute;right:14px;bottom:14px;width:50px;height:50px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;transition:transform .25s ease}
-@media (hover:hover){.main:hover .go{transform:translate(2px,-2px)}}
+@media (hover:hover) and (pointer:fine){.main:hover .go{transform:translate(2px,-2px)}}
 
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .btn{display:flex;flex-direction:column;justify-content:center;min-height:62px;padding:0 16px;border-radius:var(--r);transition:background .2s,color .2s}
@@ -72,7 +72,7 @@ pre{margin:0;font-family:'JetBrains Mono',ui-monospace,monospace}
 .btn-g{background:var(--green);color:#0B1A12}
 .btn-o{border:1px solid var(--ink)}
 .btn-o span{color:var(--mut)}
-@media (hover:hover){.btn-o:hover{background:#ECECE7}.btn-g:hover{background:#0F7A4A;color:#fff}}
+@media (hover:hover) and (pointer:fine){.btn-o:hover{background:#ECECE7}.btn-g:hover{background:#0F7A4A;color:#fff}}
 
 .row{height:88px}
 .in{position:relative;display:flex;align-items:center;gap:14px;height:100%;padding:0 16px}
@@ -82,7 +82,7 @@ pre{margin:0;font-family:'JetBrains Mono',ui-monospace,monospace}
 .tx b{display:block;font-weight:700;font-size:20px;letter-spacing:-.025em}
 .tx em{display:block;margin-top:2px;font-family:'JetBrains Mono',monospace;font-style:normal;font-size:12px;color:#DCDCD4}
 
-.sec{display:flex;align-items:center;gap:12px;margin-top:22px}
+.sec{display:flex;align-items:center;gap:12px;margin:22px 0 0;font-size:inherit;font-weight:inherit}
 .sec span{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;color:var(--mut)}
 .sec .s2{font-size:11px;letter-spacing:.06em}
 .sec i{flex:1;height:1px;background:var(--line)}
@@ -103,14 +103,14 @@ pre{margin:0;font-family:'JetBrains Mono',ui-monospace,monospace}
 .art span{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between}
 .art em{font-family:'JetBrains Mono',monospace;font-style:normal;font-size:11px;letter-spacing:.06em;color:var(--mut)}
 .art b{font-weight:700;font-size:15px;line-height:1.2;letter-spacing:-.015em}
-@media (hover:hover){.art:hover{background:#fff;border-color:var(--ink)}}
+@media (hover:hover) and (pointer:fine){.art:hover{background:#fff;border-color:var(--ink)}}
 .all{display:flex;align-items:center;justify-content:space-between;height:48px;padding:0 14px;border:1px solid var(--ink);border-radius:var(--r);font-weight:700;font-size:15px}
 
 .foot{margin-top:18px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;font-family:'JetBrains Mono',monospace;font-size:11.5px;line-height:1.6;color:var(--mut)}
 .foot .r{text-align:right}
 
 a:focus-visible{outline:2px solid var(--green);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){.dot::after,.fx-pulse,.fx-glow,.scan{animation:none}.ph,.arr,.go{transition:none}}
+@media (prefers-reduced-motion:reduce){.dot::after,.fx-pulse,.fx-glow,.scan{animation:none}.ph,.arr,.go,.lk,.btn,.art,.all{transition:none}.lk:active,.btn:active,.art:active,.all:active{transform:none}}
 
 /* pásy fotiek v riadkoch */
 .strip{position:absolute;inset:0;display:flex;gap:2px;background:var(--ink)}
@@ -119,3 +119,13 @@ a:focus-visible{outline:2px solid var(--green);outline-offset:3px}
 .row .tx b,.row .tx em{text-shadow:0 1px 8px rgba(0,0,0,.55)}
 .game .gt b,.game .gt em,.game .k{text-shadow:0 1px 10px rgba(0,0,0,.7)}
 .game .st{position:absolute;right:14px;top:12px;height:22px;display:inline-flex;align-items:center;padding:0 9px;border-radius:999px;background:rgba(245,245,242,.94);color:#161616;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+
+/* UX z si/dizajnoval: stlačený stav do 100 ms, čitateľné zalomenie nadpisov */
+.lk,.all{transition:transform .14s cubic-bezier(.23,1,.32,1)}
+.btn{transition:background .2s,color .2s,transform .14s cubic-bezier(.23,1,.32,1)}
+.art{transition:background .2s,border-color .2s,transform .14s cubic-bezier(.23,1,.32,1)}
+.lk:active,.btn:active,.art:active,.all:active{transform:scale(.97)}
+.game .gt b,.art b{text-wrap:balance}
+.game .gt em,.tx em{text-wrap:pretty}
+.bar-r{font-variant-numeric:tabular-nums}
+.sec>span:first-child{white-space:nowrap;flex:none}.sec .s2{text-align:right;min-width:0}.sec i{min-width:16px}

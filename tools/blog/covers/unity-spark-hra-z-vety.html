@@ -1,0 +1,59 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#0B0C0B}canvas{display:block}</style></head><body>
+<canvas id="c" width="1600" height="900"></canvas>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d'),W=1600,H=900;
+let seed=11;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
+// background
+let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#10141C');g.addColorStop(.6,'#1A1726');g.addColorStop(1,'#0B0C0B');x.fillStyle=g;x.fillRect(0,0,W,H);
+// grid floor (perspective)
+x.strokeStyle='rgba(31,191,98,.18)';x.lineWidth=1.5;
+const hz=560;
+for(let i=-20;i<=20;i++){x.beginPath();x.moveTo(W/2+i*18,hz);x.lineTo(W/2+i*160,H);x.stroke()}
+for(let k=0;k<12;k++){const y=hz+Math.pow(k/11,2)*(H-hz);x.beginPath();x.moveTo(0,y);x.lineTo(W,y);x.stroke()}
+// stars
+for(let i=0;i<120;i++){x.fillStyle=`rgba(255,255,255,${r()*.5})`;x.fillRect(r()*W,r()*hz,1.6,1.6)}
+// text bubble (prompt window) on left
+function rr(px,py,w,h,rad){x.beginPath();x.moveTo(px+rad,py);x.arcTo(px+w,py,px+w,py+h,rad);x.arcTo(px+w,py+h,px,py+h,rad);x.arcTo(px,py+h,px,py,rad);x.arcTo(px,py,px+w,py,rad);x.closePath()}
+x.fillStyle='rgba(245,245,242,.06)';rr(110,170,620,260,26);x.fill();
+x.strokeStyle='rgba(245,245,242,.55)';x.lineWidth=3;rr(110,170,620,260,26);x.stroke();
+// bubble tail
+x.beginPath();x.moveTo(250,430);x.lineTo(220,500);x.lineTo(320,430);x.closePath();x.fillStyle='rgba(245,245,242,.06)';x.fill();x.stroke();
+// window dots
+['#E5534B','#E9A84A','#1FBF62'].forEach((col,i)=>{x.fillStyle=col;x.beginPath();x.arc(150+i*30,205,8,0,7);x.fill()});
+// prompt text
+x.font='500 34px monospace';x.fillStyle='#F5F5F2';
+x.fillText('> sprav mi hru,',150,285);
+x.fillText('  kde skáčem po',150,335);
+x.fillStyle='#1FBF62';x.fillText('  kockách_',150,385);
+x.fillStyle='#1FBF62';x.fillRect(338,358,18,32);
+// arrow stream from bubble to world: pixels
+for(let i=0;i<120;i++){const t=r();x.fillStyle=['#1FBF62','#FFD84A','#5AB4FF','#F5F5F2'][i%4];x.globalAlpha=.2+r()*.7;const s=4+r()*10;x.fillRect(740+t*360+(r()-.5)*60,300+t*120+(r()-.5)*100,s,s)}x.globalAlpha=1;
+// isometric cube
+function cube(px,py,s,col){const [top,left,right]=col;const h=s*.5;
+ x.fillStyle=top;x.beginPath();x.moveTo(px,py-h);x.lineTo(px+s,py);x.lineTo(px,py+h);x.lineTo(px-s,py);x.fill();
+ x.fillStyle=left;x.beginPath();x.moveTo(px-s,py);x.lineTo(px,py+h);x.lineTo(px,py+h+s*1.1);x.lineTo(px-s,py+s*1.1);x.fill();
+ x.fillStyle=right;x.beginPath();x.moveTo(px+s,py);x.lineTo(px,py+h);x.lineTo(px,py+h+s*1.1);x.lineTo(px+s,py+s*1.1);x.fill()}
+const G=['#3EE07F','#1C8F4A','#146B37'],B=['#7CC8FF','#3A7FC0','#2A5E90'],Y=['#FFE07A','#C9A227','#A9851A'],P=['#C79BFF','#7E57C2','#5E3F99'];
+// platforms stairs
+[[1180,640,70,G],[1320,560,60,B],[1200,470,54,Y],[1340,390,48,P],[1230,300,42,G],[1380,230,36,Y]].forEach(a=>cube(...a));
+// little hero (simple square character, generic)
+x.fillStyle='#F5F5F2';x.fillRect(1218,236,24,28);x.fillStyle='#0B0C0B';x.fillRect(1224,244,4,6);x.fillRect(1234,244,4,6);
+// jump arc dashed
+x.setLineDash([10,10]);x.strokeStyle='rgba(245,245,242,.6)';x.lineWidth=3;x.beginPath();x.moveTo(1230,232);x.quadraticCurveTo(1310,120,1380,190);x.stroke();x.setLineDash([]);
+// coins
+[[1300,150],[1340,140],[1460,320]].forEach(([a,b])=>{x.fillStyle='#FFD84A';x.beginPath();x.ellipse(a,b,9,13,0,0,7);x.fill()});
+// mini race track loop on floor
+x.strokeStyle='#E9A84A';x.lineWidth=10;x.beginPath();x.ellipse(1000,740,200,55,0,0,7);x.stroke();
+x.strokeStyle='rgba(11,12,11,.9)';x.lineWidth=3;x.setLineDash([16,14]);x.beginPath();x.ellipse(1000,740,200,55,0,0,7);x.stroke();x.setLineDash([]);
+x.fillStyle='#E5534B';x.fillRect(1180,722,30,16);x.fillStyle='#0B0C0B';x.fillRect(1184,736,7,6);x.fillRect(1199,736,7,6);
+// glitch bands
+for(let k=0;k<8;k++){const y0=Math.floor(r()*H*.85),hh=4+Math.floor(r()*22),sh=Math.floor((r()-.5)*70);const band=x.getImageData(0,y0,W,hh);x.putImageData(band,sh,y0)}
+// ASCII overlay right side fading
+x.font='500 15px monospace';const chars='01{}<>/=+*#░▒▓';
+for(let yy=20;yy<H;yy+=19)for(let xx=10;xx<W;xx+=12){const fade=Math.max(0,(xx-1000)/600);if(r()>fade*.6)continue;x.fillStyle=`rgba(31,191,98,${.06+r()*.2*fade})`;x.fillText(chars[Math.floor(r()*chars.length)],xx,yy)}
+// vignette
+let vg=x.createRadialGradient(W/2,H/2,300,W/2,H/2,1000);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.5)');x.fillStyle=vg;x.fillRect(0,0,W,H);
+// green line + tag
+x.fillStyle='rgba(31,191,98,.9)';x.fillRect(0,812,W,3);
+x.fillStyle='#1FBF62';x.fillRect(60,836,14,14);x.fillStyle='#F5F5F2';x.font='500 26px monospace';x.fillText('PROMPT → PLAYABLE · hra z jednej vety',90,850);
+</script></body></html>

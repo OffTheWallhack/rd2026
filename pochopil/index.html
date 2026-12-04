@@ -235,6 +235,40 @@ footer{color:var(--mut);font-size:14px}
 .btc-claims .v b{color:var(--red)}
 .btc-claims .v b.y{color:var(--blue)}
 @media(max-width:600px){.btc-chart{height:150px}.btc-chart button b{font-size:11px}.btc-ev button{grid-template-columns:1fr;gap:2px}}
+/* TÉMA 13: život vo vesmíre (life-*) */
+.life-h4{margin:26px 0 6px;font-size:18px}
+.life-note{font-size:15px;background:var(--soft);border-left:3px solid var(--blue);border-radius:0 10px 10px 0;padding:10px 14px}
+.life-claims{display:grid;gap:8px}
+.life-claims button{display:block;width:100%;text-align:left;min-height:44px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:16px;cursor:pointer}
+.life-claims button:hover{border-color:var(--blue)}
+.life-claims button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.life-claims button[aria-expanded=true]{background:var(--soft);border-color:var(--blue)}
+.life-claims .v{display:block;margin-top:8px;font-size:15px;line-height:1.5}
+.life-claims .v[hidden]{display:none}
+.life-claims .v b{color:var(--red)}
+.life-claims .v b.y{color:var(--blue)}
+.life-lamp{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.life-lamp div{background:var(--bg);border-radius:10px;padding:10px 12px;border-left:4px solid var(--mut)}
+.life-lamp div.ok{border-left-color:var(--blue)}
+.life-lamp div.no{border-left-color:var(--red)}
+.life-lamp small{display:block;color:var(--mut);font-size:13px}
+.life-lamp strong{display:block;font-size:16px;margin-top:2px}
+.life-det h4{margin:0 0 4px}
+.life-det p{margin:0 0 8px;font-size:15px}
+.life-det .life-lamp{margin-top:8px}
+.life-lad{display:grid;gap:10px}
+.life-lad .r{display:grid;grid-template-columns:2.2em 1fr;gap:10px;align-items:start;background:var(--soft);border-radius:12px;padding:10px 14px}
+.life-lad .m{font-size:22px;line-height:1.2;text-align:center}
+.life-lad .m.ok{color:var(--blue)}
+.life-lad .m.mid{color:var(--mut)}
+.life-lad .m.no{color:var(--red)}
+.life-lad b{display:block;font-size:16px}
+.life-lad span.t{font-size:15px}
+.life-lad .sc{margin:4px 0 0;font-size:15px}
+.life-chk-i{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.life-chk-i input{width:20px;height:20px;accent-color:var(--blue);flex:none}
+.life-chk-i.ok span::after{content:" ✔ správne";color:var(--blue);font-size:14px}
+.life-chk-i.bad span::after{content:" ✖ nie celkom";color:var(--red);font-size:14px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -252,6 +286,202 @@ footer{color:var(--mut);font-size:14px}
   <div class="cards" id="cards"></div>
   <div class="empty" id="empty" hidden><p>Nič som nenašiel. Skús iné slovo alebo inú tému.</p><button type="button" id="reset">Zobraziť všetky otázky</button></div>
 </div></header>
+
+<!-- ===== TÉMA 13 ===== -->
+<article class="band" id="zivot-vo-vesmire" data-title="Zložky života na asteroidoch a hádanka K2-18b" data-date="5. 12. 2026" data-tags="veda">
+<div class="wrap">
+  <p class="q">Našla japonská sonda na asteroide všetky zložky potrebné na vznik života? A existuje planéta, na ktorej sa našli plyny, čo by mohli pochádzať od živých organizmov?</p>
+  <p class="mut meta"></p>
+  <h2>Zložky života z vesmíru: asteroidy ich majú, život zatiaľ nikde nenašli</h2>
+
+  <div class="sum">
+    <p><b>V skratke:</b> Nebol to satelit a nebol to meteorit. Japonská sonda <strong>Hayabusa2</strong> priniesla v decembri 2020 na Zem 5,4 g prachu a kamienkov z asteroidu <strong>Ryugu</strong>. V marci 2026 japonskí vedci oznámili, že v nich našli <strong>všetkých päť „písmen“ DNA a RNA</strong> (adenín, guanín, cytozín, tymín a uracil). Skôr tam našli aj aminokyseliny.</p>
+    <p>Ešte bohatšiu zbierku má vzorka z asteroidu <strong>Bennu</strong>, ktorú doniesla americká sonda OSIRIS-REx. Okrem aminokyselín a všetkých piatich báz sa v nej v decembri 2025 našli aj <strong>cukry ribóza a glukóza</strong>. Tím okolo tohto objavu viedol Japonec Yoshihiro Furukawa.</p>
+    <p style="margin:0"><strong>Život sa nenašiel.</strong> Sú to suroviny, nie živé bunky, a NASA to výslovne píše. Planéta z tvojho zadania je <strong>K2-18b</strong>: jeden tím tvrdí, že tam našiel plyny, ktoré na Zemi robia hlavne morské riasy a plankton. Tvrdí to však len na hranici dôkazu (3σ) a viaceré nezávislé tímy z tých istých dát taký záver nevyvodili. Do decembra 2026 to nie je potvrdené.</p>
+  </div>
+
+  <h3>Povedz to kamarátovi v troch vetách</h3>
+  <div class="board" style="gap:8px">
+    <p style="margin:0">1. Vzorky z asteroidov Ryugu a Bennu, ktoré prišli na Zem v uzavretých kapsulách, obsahujú aminokyseliny, bázy DNA a RNA a (Bennu) aj cukry. Vznikli bez života, v horninách, ktoré boli kedysi v kontakte s vodou.</p>
+    <p style="margin:0">2. To je dôležité, lebo to znamená, že suroviny pre život sú v slnečnej sústave bežné a mohli padať aj na mladú Zem. Ale suroviny nie sú život, tak ako múka a vajcia nie sú koláč.</p>
+    <p style="margin:0">3. K2-18b je zaujímavý kandidát, ale „plyny od rias“ sú zatiaľ sporný signál na hranici merania, ktorý iné tímy nepotvrdili.</p>
+  </div>
+
+  <h3>Čo si počul a čo je overené</h3>
+  <p>Zadanie obsahovalo pár vecí, ktoré treba upresniť. Nie preto, že by boli hlúpe, ale preto, že pri takejto téme sa detaily ľahko skreslia. <strong>Klikni na tvrdenie.</strong></p>
+  <div class="board">
+    <div class="life-claims" id="lifeClaims"></div>
+  </div>
+
+  <h3>Hayabusa2 a asteroid Ryugu</h3>
+  <p><strong>Hayabusa2</strong> je sonda japonskej agentúry JAXA. Pristála na asteroide Ryugu, odobrala vzorky z dvoch miest a kapsulu poslala na Zem. Kapsula pristála na Zemi 6. decembra 2020 a bolo v nej 5,4 g materiálu. Ryugu je tmavý uhlíkatý asteroid. Takéto telesá sú pozostatky z čias, keď sa slnečná sústava formovala.</p>
+  <p><strong>Prečo vzorka zo sondy a nie bežný meteorit?</strong> Meteorit preletí atmosférou, spadne na zem, často tam chvíľu leží a nasiaknu doňho pozemské molekuly. Pri aminokyselinách a cukroch je to veľký problém, lebo ich vyrába aj pozemský život. Vzorka zo sondy prišla zatvorená v kapsule a vedci s ňou pracujú v čistých podmienkach. Danny Glavin z NASA to o objavoch z Bennu povedal tak, že niektoré by bez misie na návrat vzoriek a prísnej ochrany pred kontamináciou neboli možné.</p>
+
+  <h4 class="life-h4">Ako sa k objavu došlo</h4>
+  <table class="stack">
+    <thead><tr><th>Kedy</th><th>Čo</th><th>Kto</th></tr></thead>
+    <tbody>
+      <tr><td class="n">6. 12. 2020</td><td>Kapsula s 5,4 g z Ryugu pristála na Zemi.</td><td>JAXA, Hayabusa2</td></tr>
+      <tr><td class="n">24. 2. 2023</td><td>Prvý veľký rozbor rozpustných organických látok: približne 20 000 rôznych zložení, 15 určených aminokyselín (a ďalších 5 predbežných), amíny a karboxylové kyseliny. Aminokyseliny boli v zmesi ľavo a pravotočivých približne rovnako, čo hovorí o neživom pôvode.</td><td>Naraoka a spol., Science</td></tr>
+      <tr><td class="n">2023</td><td>Prvá nukleová báza: uracil.</td><td>Oba a spol., Nature Communications</td></tr>
+      <tr><td class="n">16. 3. 2026</td><td><strong>Všetkých päť</strong> kanonických báz (A, G, C, T, U) v dvoch vzorkách Ryugu. Potvrdené dvoma nezávislými metódami.</td><td>Koga, Oba, Takano, Naraoka, Ohkouchi a spol. (JAMSTEC, Hokkaido, Kyushu, Keio), Nature Astronomy</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Prečo až v roku 2026 všetkých päť?</strong> Pri prvých rozboroch sa našiel len uracil. Autori píšu, že to bolo pravdepodobne pre málo dostupného materiálu, nie pre nedostatok báz. V roku 2026 mali väčšie vzorky (11,9 mg a 8,3 mg) a lepšie metódy.</p>
+
+  <h4 class="life-h4">Skús si to: koľko toho vlastne je</h4>
+  <p>Pozri sa, koľko jednotlivých báz sa našlo. Čísla sú <strong>skutočné, z tabuľky v článku v Nature Astronomy</strong>. Vyber vzorku. Meteorit Orgueil je tam na porovnanie, vedci ho analyzovali rovnakou metódou.</p>
+  <div class="board" id="lifeNuc">
+    <div class="dr-pills" id="lifeNucP" role="group" aria-label="Vzorka"></div>
+    <div class="bars" id="lifeNucB" aria-live="polite"></div>
+    <p class="mut" id="lifeNucN" style="margin:0"></p>
+  </div>
+  <p>Čo z toho vidno? Je to <strong>veľmi málo</strong>. Jednotky až desiatky miliardtín gramu v jednom grame horniny. Pár miligramov vzorky stačilo moderným prístrojom na meranie, no s „životom“ to nemá nič spoločné, sú to len molekuly. Zaujímavé je aj to, že v Ryugu je približne rovnako purínov (A, G) aj pyrimidínov (C, T, U), kým v Bennu a Orgueil prevažujú pyrimidíny a v meteorite Murchison puríny. Autori to dávajú do súvisu s množstvom amoniaku v materskom telese asteroidu. Podľa nich teda prostredie ovplyvňuje, ktoré bázy vzniknú.</p>
+  <p class="life-note"><strong>Pozor na „jednoznačnosť“:</strong> v októbri 2026 vyšla ďalšia štúdia, ktorá Ryugu a Bennu porovnávala inou technikou (pyrolýza a derivatizácia). V Ryugu našla len <em>predbežné</em> stopy β-alanínu a jednej pyrimidínovej látky, kým v Bennu to isté zariadenie našlo 14 proteínových aminokyselín a päť báz. Autori z toho vyvodzujú, že obe telesá mali rôznu históriu. Ryugu je na rozpustné organické látky chudobnejšie a rôzne metódy dávajú rôzne výsledky.</p>
+
+  <h3>Bennu a OSIRIS-REx: zbierka z americkej strany</h3>
+  <p>NASA doručila vzorku z asteroidu Bennu 24. septembra 2023 (121,6 g). Z nej vyšli tri vlny výsledkov:</p>
+  <ul>
+    <li><strong>29. 1. 2025:</strong> 14 z 20 aminokyselín, ktoré používa pozemský život na stavbu bielkovín, všetkých 5 nukleových báz, veľa amoniaku, formaldehyd a 11 minerálov, ktoré vznikajú pri odparovaní slanej vody (napríklad trona, prvýkrát nájdená vo vzorke z vesmíru). Naznačuje to, že na materskom telese asteroidu bol kedysi slaný roztok („vývar“), v ktorom sa chémia mohla rozbehnúť.</li>
+    <li><strong>2. 12. 2025:</strong> šesť cukrov: ribóza (cukor v RNA), glukóza (palivo buniek), lyxóza, xylóza, arabinóza a galaktóza. NASA píše, že glukóza bola prvýkrát nájdená v mimozemskej vzorke. Nenašla sa deoxyribóza (cukor v DNA). To zodpovedá hypotéze „sveta RNA“, podľa ktorej mohol prvý život stáť na RNA. Je to ale len jedna z hypotéz.</li>
+    <li><strong>Tiež 2. 12. 2025:</strong> „vesmírna guma“, polymér bohatý na dusík a kyslík, aký sa nikdy predtým v astromateriáloch nenašiel, a veľa prachu z výbuchov supernov.</li>
+  </ul>
+  <p>Japonská stopa je tu zaujímavá. Objav cukrov viedol Yoshihiro Furukawa z Tohoku University. Povedal, že vďaka ribóze sú v Bennu „všetky komponenty na vznik molekuly RNA“ (bázy, fosfáty a ribóza). Nezabúdaj ale na jedno: nikto nenašiel hotovú RNA, len jej súčasti.</p>
+
+  <h4 class="life-h4">Zložky vedľa seba: Ryugu a Bennu</h4>
+  <table class="stack">
+    <thead><tr><th>Zložka</th><th>Ryugu (Hayabusa2, JAXA)</th><th>Bennu (OSIRIS-REx, NASA)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Aminokyseliny</strong></td><td>Áno: 15 určených a 5 predbežných (2023)</td><td>Áno: 14 z 20 proteínových (2025)</td></tr>
+      <tr><td><strong>Nukleové bázy A, G, C, T, U</strong></td><td>Áno: všetkých 5 (2026)</td><td>Áno: všetkých 5 (2025)</td></tr>
+      <tr><td><strong>Cukry</strong></td><td>Nehľadali sa (príliš málo materiálu)</td><td>Áno: 6 vrátane ribózy a glukózy, bez deoxyribózy (2025)</td></tr>
+      <tr><td><strong>Fosfáty</strong></td><td>Neoverené (nenašiel som údaj)</td><td>Áno, podľa NASA a Furukawu</td></tr>
+      <tr><td><strong>Stopy slanej vody</strong></td><td>Neoverené (nenašiel som údaj)</td><td>Áno: 11 minerálov z odparených soľných roztokov</td></tr>
+    </tbody>
+  </table>
+  <p class="mut">Prázdne políčko nie je „nenašlo sa“. Často je to „nikto sa nepozeral“ alebo „vzorky bolo málo“.</p>
+
+  <h4 class="life-h4">Skús si to: čo sa kde našlo</h4>
+  <p>Kliknutím vyber miesto. Zobrazí sa, ako sa to merali, čo sa našlo a ako veľmi sa tomu dá veriť. Je to len prehľad stavu k 5. 12. 2026 podľa zdrojov na konci článku.</p>
+  <div class="board" id="lifeExp">
+    <div class="dr-pills" id="lifeExpP" role="group" aria-label="Miesto"></div>
+    <div class="dr-det"><div class="box" id="lifeExpDet" aria-live="polite"></div></div>
+  </div>
+
+  <h3>Suroviny nie sú život</h3>
+  <p>Predstav si kuchyňu. Na stole je múka, vajcia, cukor a mlieko. Je to všetko, čo treba na koláč. Ale koláč tam nie je. Niekto ho musí upiecť a je to ďalší, oveľa ťažší krok. S životom je to podobné. Asteroidy ukázali, že suroviny sa dajú nájsť skoro všade. Neukázali, ako sa z nich stane bunka.</p>
+  <p>Čo to „niečo navyše“ je, nikto presne nevie. Rozumný zoznam: obal (membrána), kopírovanie informácie, premena energie a schopnosť meniť sa a vyvíjať. Aj samotné aminokyseliny majú záhadu: život na Zemi používa takmer výlučne „ľavotočivé“ aminokyseliny, no vo vzorkách z Bennu je ich zmes ľavo a pravotočivých približne rovnaká. Prečo si život vybral „ľavú ruku“, je podľa NASA stále záhada.</p>
+
+  <h4 class="life-h4">Skús si to: čo z toho už našli v asteroidoch</h4>
+  <p>Označ veci, o ktorých si myslíš, že sa našli v asteroidných vzorkách (Ryugu alebo Bennu). Potom klikni na „Skontrolovať“.</p>
+  <div class="board" id="lifeChk">
+    <fieldset class="dr-fs"><legend>Našlo sa v asteroidných vzorkách:</legend><div id="lifeChkL"></div></fieldset>
+    <div class="dr-nav"><span class="mut" id="lifeChkS" style="font-size:14px"></span><button type="button" id="lifeChkB">Skontrolovať</button></div>
+    <div class="dr-det"><div class="box" id="lifeChkR" aria-live="polite" hidden></div></div>
+  </div>
+
+  <h3>Prečo je to dôležité</h3>
+  <ul>
+    <li><strong>Chémia života nie je výnimka.</strong> Ak sa aminokyseliny, bázy a cukry tvoria v asteroidoch samy, bez života, potom sú „suroviny“ v slnečnej sústave bežné. Pri vhodných podmienkach by mohli vzniknúť aj inde.</li>
+    <li><strong>Mohli ich doniesť na mladú Zem.</strong> Autori cukrovej štúdie píšu, že materiál so všetkými tromi zložkami (bázy, aminokyseliny, cukry) mohol byť rozptýlený na prebiotickú Zem a ďalšie vnútorné planéty. Je to hypotéza, ktorá sa posilnila, nie dokázaný fakt. Časť surovín mohla vzniknúť aj na samotnej Zemi a vedci sa nezhodujú, koľko prišlo odkiaľ.</li>
+    <li><strong>Panspermia je niečo iné.</strong> Tým slovom sa zvyčajne myslí prenos živých organizmov z planéty na planétu. To nikto nedokázal. Asteroidy zatiaľ ukazujú len „dovoz surovín“.</li>
+    <li><strong>Pomáha to vedieť, kde hľadať.</strong> Ak sú suroviny všade, zaujímavá otázka je, prečo sa život tvorí (alebo netvorí) len niekde. Jason Dworkin z NASA nazval otázku, prečo vidíme život zatiaľ len na Zemi, „skutočne lákavou“.</li>
+  </ul>
+
+  <h3>K2-18b: planéta, o ktorej sa hovorí, že mohla mať život</h3>
+  <p>Teraz k druhej časti zadania. <strong>K2-18b</strong> objavila v roku 2015 družica Kepler. Obieha červeného trpaslíka vo vzdialenosti 124 svetelných rokov v súhvezdí Lev. Rok na nej trvá 33 dní. Má viac ako osemnásobok hmotnosti Zeme (NASA uvádza 8,92) a je asi dva a pol razy širšia. Je to teda niečo medzi „superzemou“ a malým Neptúnom: <strong>sub-Neptún</strong>.</p>
+
+  <h4 class="life-h4">Skús si to: K2-18b a Zem vedľa seba</h4>
+  <div class="board" id="lifeSc">
+    <div class="dr-pills" id="lifeScP" role="group" aria-label="Veličina"></div>
+    <div class="bars" id="lifeScB" aria-live="polite"></div>
+    <p class="mut" id="lifeScN" style="margin:0"></p>
+  </div>
+
+  <h4 class="life-h4">Čo je „hycean“ svet</h4>
+  <p>Slovo je zložené z anglického <em>hydrogen</em> (vodík) a <em>ocean</em> (oceán). Cambridgeský tím okolo Nikku Madhusudhana ho navrhol v roku 2021: planéta by mala <strong>vodíkovú atmosféru a pod ňou planétu pokrytú teplým oceánom</strong>. To je to, čo si spomínal: vodík, ktorý „drží“ vodu tekutú. Je to <strong>hypotéza</strong>, nie meranie.</p>
+  <p>Konkurenčné vysvetlenia: K2-18b je plynný obal bez obývateľného povrchu (Wogan a spol., 2024), alebo pod atmosférou je magmový oceán, nie vodný (Shorttle a spol., 2024). Kritici navyše spomínajú, že planéta môže byť príliš blízko hviezdy na stabilnú kvapalnú vodu na povrchu.</p>
+
+  <h4 class="life-h4">Čo sa vlastne zmeralo</h4>
+  <ul>
+    <li><strong>2023, JWST (NIRISS a NIRSpec):</strong> metán a oxid uhličitý v atmosfére a slabý náznak plynu DMS. Náznak bol štatisticky veľmi slabý a nezávislé analýzy tých istých dát ho nepotvrdili.</li>
+    <li><strong>17. 4. 2025, JWST (MIRI), Madhusudhan a spol.:</strong> signál DMS alebo DMDS na úrovni <strong>3σ</strong> a odhadovaná vysoká koncentrácia (aspoň 10 ppmv). Autori sami píšu, že treba viac pozorovaní.</li>
+  </ul>
+  <p><strong>DMS (dimetylsulfid)</strong> je plyn, ktorý na Zemi vo vzduchu vytvára hlavne morský plankton a baktérie. Ľahko sa rozpadá, takže ho musí niečo stále dopĺňať, a preto ho astrobiológovia navrhli ako možný <em>biomarker</em>. DMDS je jeho „bratranec“ (dimetyldisulfid).</p>
+  <p>Čo znamená <strong>3σ</strong>? Šanca, že signál vznikol len náhodou, je asi 0,3 %. Zdá sa to málo, ale pre „objav“ sa v astronómii očakáva 5σ (asi 0,00003 %).</p>
+
+  <h3>Prečo vedci tomu veria len napoly</h3>
+  <ol>
+    <li><strong>Nezávislé tímy to nenašli.</strong> Luque a spol. (A&amp;A, 2025) analyzovali všetky dáta spolu (NIRISS, NIRSpec aj MIRI), tromi spôsobmi spracovania a nenašli dosť dôkazov na DMS alebo DMDS. Podľa nich slabá „preferencia“ vychádza z toho, že do modelu zahrnuli málo molekúl, a z citlivosti na drobné zmeny pri spracovaní.</li>
+    <li><strong>Šum v dátach.</strong> Stevenson a spol. (Astronomical Journal, 2025) tvrdia, že v spektri MIRI je „červený šum“ a že 87,5 % ich výpočtov s ich preferovaným spracovaním DMS nepodporuje. Vo svojom závere píšu, že zatiaľ nie je štatisticky významný dôkaz o biosignatúrach.</li>
+    <li><strong>Iné molekuly vyzerajú rovnako.</strong> Etán a iné uhľovodíky dajú v tomto rozlíšení podobný tvar spektra. Novšia štúdia (Organosulfur chemistry, 2026) navyše ukazuje, že uhľovodíky ako etán by v takej atmosfére vznikali veľmi ľahko.</li>
+    <li><strong>DMS môže vzniknúť aj bez života.</strong> Našli ho na kométe, kde určite nie je život, a existujú návrhy neživých reakcií, ktoré ho vyrobia. Všetko ale závisí od rýchlostí reakcií, ktoré sa nikdy nezmerali.</li>
+    <li><strong>Atmosféra sub-Neptúnov je málo známa.</strong> Nevieme dobre, čo je tam „bežné pozadie“. Čo nás prekvapí, nemusí byť život.</li>
+  </ol>
+  <p>Pre férovosť aj druhá strana: v máji 2026 Madhusudhanov tím vydal štúdiu, v ktorej prehľadal <strong>661 molekúl</strong>. Z nich len DMS opakovane vychádzal ako (slabo) preferovaný v oboch súboroch dát (stredná aj blízka infračervená oblasť), hoci v blízkej infračervenej to záviselo od nastavenia detektora. Autori zdôrazňujú, že treba ďalšie pozorovania. Iné modelovanie z roku 2026 zasa tvrdí, že dáta sa dajú vysvetliť aj bez DMS, ako obyčajný sub-Neptún.</p>
+  <p class="life-note"><strong>Stav k 5. 12. 2026:</strong> nenašiel som žiadne nové pozorovanie JWST, ktoré by signál potvrdilo. Je to <em>sporný náznak</em>, nie objav života. Presný termín ďalších meraní som nenašiel.</p>
+
+  <h3>Biosignatúra vs. dôkaz</h3>
+  <p><strong>Biosignatúra</strong> je stopa, ktorá <em>by mohla</em> pochádzať zo života. <strong>Dôkaz</strong> je to, čo zostane, keď vylúčime všetko ostatné. NASA používa škálu CoLD (Confidence of Life Detection) so siedmimi stupňami. Ja som ti spravil zjednodušenú verziu pre tri slávne prípady.</p>
+  <p class="mut">Hodnotenie je moje, zjednodušené a nie oficiálne. Vychádza z toho, čo píšu zdroje pod článkom.</p>
+  <div class="board" id="lifeLad">
+    <div class="dr-pills" id="lifeLadP" role="group" aria-label="Prípad"></div>
+    <div class="life-lad" id="lifeLadT" aria-live="polite"></div>
+  </div>
+
+  <h3>Iní kandidáti v skratke</h3>
+  <dl>
+    <dt>Mars: skala Cheyava Falls („Sapphire Canyon“)</dt>
+    <dd>Rover Perseverance v roku 2024 odobral vzorku so „škvrnami leopardej kože“. Podľa štúdie v Nature (10. 9. 2025) sú v nich minerály vivianit (fosforečnan železa) a greigit (sulfid železa), blízko organického uhlíka. Takéto minerály vedia robiť mikróby, ale aj neživé reakcie. NASA to nazýva <em>potenciálna biosignatúra</em>, nie život.</dd>
+    <dt>Mars: metán</dt>
+    <dd>Rover Curiosity meria v kráteri Gale nízke pozadie metánu s občasnými výkyvmi. Sonda ExoMars TGO z obežnej dráhy metán nenašla a stanovila prísny horný limit (okolo 20 pptv). Podľa nájdených štúdií rozpor ostáva nevyriešený.</dd>
+    <dt>Venuša: fosfín</dt>
+    <dd>V roku 2020 tím vo Nature Astronomy tvrdil, že v oblakoch Venuše je asi 20 ppb fosfínu. Nezávislé analýzy tých istých dát nenašli štatisticky významný signál. Pôvodný tím tvrdí, že ďalšie pozorovania signál opäť zachytili. Celkovo je to nepotvrdené.</dd>
+    <dt>Enceladus (mesiac Saturnu)</dt>
+    <dd>Cassini preletela cez gejzíry a v roku 2025 sa po novej analýze objavili nové organické molekuly v čerstvých ľadových zrnách z podpovrchového oceánu. Skôr sa našli aj fosfáty. Chémia je tam zložitá, ale na život žiaden dôkaz.</dd>
+    <dt>Európa (mesiac Jupitera)</dt>
+    <dd>Zatiaľ čaká. Sonda Europa Clipper odštartovala 14. 10. 2024 a pri Jupiteri bude v apríli 2030. Jej cieľom nie je hľadať život, ale zistiť, či oceán pod ľadom má podmienky pre život.</dd>
+    <dt>TRAPPIST-1e</dt>
+    <dd>Planéta veľkosti Zeme. Štyri prechody JWST vylúčili oblačnú atmosféru z vodíka (s istotou nad 3σ), ale dusíkatú atmosféru s trochou CO₂ a metánu nevylúčili. Možný signál metánu je len náznak. Nič, čo by sa dalo nazvať biosignatúrou.</dd>
+  </dl>
+
+  <h3>Časté otázky (FAQ)</h3>
+  <dl>
+    <dt>Je Ryugu meteorit?</dt><dd>Nie. Ryugu je asteroid, ktorý obieha okolo Slnka. Meteorit je kus, ktorý spadol na Zem. Hayabusa2 priniesla vzorky priamo z asteroidu.</dd>
+    <dt>Našla sa už nejaká mimozemská DNA?</dt><dd>Nie. Našli sa bázy a cukry, teda súčasti. Hotové reťazce DNA alebo RNA nehlási žiadna z uvedených štúdií.</dd>
+    <dt>Mohla pozemská kontaminácia pokaziť výsledok?</dt><dd>Preto sa vzorky z asteroidov odoberajú do uzavretých kapsúl a spracúvajú v čistých laboratóriách. Zmes ľavo a pravotočivých aminokyselín v Ryugu aj Bennu sama ukazuje na neživý pôvod, lebo pozemská kontaminácia by bola takmer len ľavotočivá. To je jeden z dôvodov, prečo sa vzorky považujú za čisté.</dd>
+    <dt>Je K2-18b obývateľná?</dt><dd>Nevieme. Hycean model je len jedna z možností. Alternatívy sú plynný obal alebo magmový oceán.</dd>
+    <dt>Keby tam bol život, kedy by sme to vedeli?</dt><dd>Až po viacerých nezávislých pozorovaniach rôznych tímov. Pri DMS aj tak hrozí, že existuje neživý zdroj. Konkrétny termín nikto nedáva.</dd>
+    <dt>Čo bude ďalej?</dt><dd>Európska agentúra študuje misiu na Enceladus, Europa Clipper dorazí v roku 2030 a JWST bude pokračovať v pozorovaní exoplanét.</dd>
+  </dl>
+
+  <h3>Kvíz: čo si z toho zapamätal</h3>
+  <div class="board" id="lifeQuiz" aria-live="polite"></div>
+
+  <h3>Záver</h3>
+  <p>Najlepšia správa je, že <strong>suroviny pre život sa našli v dvoch rôznych asteroidoch</strong>, vzorky sú čisté a výsledky sa dajú overovať. Japonský tím dal v marci 2026 dôležitý kúsok skladačky: všetkých päť báz v Ryugu. Ale ani všetky suroviny dokopy nie sú život.</p>
+  <p>K2-18b zostáva zaujímavý kandidát. Možno tam ten plyn je, možno nie. Možno je od niečoho živého, možno od chémie, ktorú ešte nepoznáme. To je poctivá odpoveď. Ak raz príde správa, že „našli život“, hľadaj, či ju potvrdili aj iné tímy a či vylúčili neživé vysvetlenia.</p>
+
+  <h3>Slovníček</h3>
+  <dl>
+    <dt>Asteroid</dt><dd>Skalné teleso obiehajúce Slnko, pozostatok z formovania slnečnej sústavy.</dd>
+    <dt>Meteorit</dt><dd>Kus, ktorý z vesmíru spadol na Zem.</dd>
+    <dt>Aminokyseliny</dt><dd>Molekuly, z ktorých sa skladajú bielkoviny. Život na Zemi používa 20.</dd>
+    <dt>Nukleové bázy (A, G, C, T, U)</dt><dd>„Písmená“ DNA a RNA. Puríny: adenín a guanín. Pyrimidíny: cytozín, tymín a uracil.</dd>
+    <dt>Ribóza / deoxyribóza</dt><dd>Cukor v RNA, resp. v DNA.</dd>
+    <dt>Chiralita</dt><dd>Molekuly môžu mať „ľavú“ a „pravú“ verziu ako ruky. Život používa väčšinou len jednu.</dd>
+    <dt>Biosignatúra</dt><dd>Stopa (plyn, minerál, štruktúra), ktorá by mohla byť od života.</dd>
+    <dt>DMS, DMDS</dt><dd>Dimetylsulfid a dimetyldisulfid. Na Zemi ich tvorí hlavne morský plankton.</dd>
+    <dt>σ (sigma)</dt><dd>Miera istoty merania. 3σ ≈ šanca ~0,3 % na náhodu, 5σ ≈ ~0,00003 %.</dd>
+    <dt>Hycean</dt><dd>Hypotetický svet s vodíkovou atmosférou a oceánom.</dd>
+    <dt>Sub-Neptún</dt><dd>Planéta medzi Zemou a Neptúnom veľkosťou.</dd>
+    <dt>JWST</dt><dd>Vesmírny ďalekohľad Jamesa Webba.</dd>
+    <dt>ppb, ppmv</dt><dd>Diel na miliardu, diel na milión (objemovo).</dd>
+  </dl>
+
+  <p class="src" style="margin-top:28px">Zdroje: <a href="https://www.nature.com/articles/s41550-026-02791-z">Koga a spol., Nature Astronomy (16. 3. 2026) – päť báz v Ryugu</a> · <a href="https://www.jamstec.go.jp/e/about/press_release/20260317/">JAMSTEC – tlačová správa (17. 3. 2026)</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/36821691/">Naraoka a spol., Science 2023 – rozpustné organické látky v Ryugu</a> · <a href="https://www.nature.com/articles/s41467-023-36904-3">Oba a spol., 2023 – uracil v Ryugu</a> · <a href="https://www.nature.com/articles/s41467-023-38518-1">Oba a spol., 2023 – Ryugu ako prírodné laboratórium</a> · <a href="https://doi.org/10.1016/j.gca.2026.10.003">Geochimica et Cosmochimica Acta (okt. 2026) – Bennu vs. Ryugu</a> · <a href="https://www.nasa.gov/news-release/nasas-asteroid-bennu-sample-reveals-mix-of-lifes-ingredients/">NASA – Bennu, aminokyseliny a bázy (29. 1. 2025)</a> · <a href="https://www.nature.com/articles/s41561-025-01838-6">Furukawa a spol., Nature Geoscience (2. 12. 2025) – cukry v Bennu</a> · <a href="https://www.nasa.gov/missions/osiris-rex/sugars-gum-stardust-found-in-nasas-asteroid-bennu-samples/">NASA – cukry, „guma“, prach zo supernov (2. 12. 2025)</a> · <a href="https://www.pnas.org/doi/10.1073/pnas.1907169116">Furukawa a spol., PNAS 2019 – ribóza v meteoritoch</a> · <a href="https://doi.org/10.3847/1538-4357/abfd9c">Madhusudhan a spol. 2021 – hycean svety</a> · <a href="https://doi.org/10.3847/2041-8213/adc1c8">Madhusudhan a spol., ApJL 2025 – DMS/DMDS na K2-18b (MIRI)</a> · <a href="https://doi.org/10.1051/0004-6361/202555580">Luque a spol., A&amp;A 2025 – nedostatok dôkazov</a> · <a href="https://doi.org/10.3847/1538-3881/ae0338">Stevenson a spol., AJ 2025 – K2-18b nespĺňa štandardy dôkazu</a> · <a href="https://doi.org/10.3847/2041-8213/ae5dcc">Pica-Ciamarra a spol., ApJL 2026 – 661 molekúl</a> · <a href="https://doi.org/10.3847/2041-8213/ae6864">Organosulfur chemistry on sub-Neptunes, ApJL 2026</a> · <a href="https://arxiv.org/abs/2603.19803">Three outstanding physical questions for K2-18 b (arXiv 2026)</a> · <a href="https://doi.org/10.3847/2041-8213/ad2616">Wogan a spol. 2024 – plynný mini-Neptún</a> · <a href="https://doi.org/10.3847/2041-8213/ad206e">Shorttle a spol. 2024 – magmový oceán</a> · <a href="https://skyandtelescope.org/astronomy-news/hints-of-life-on-a-potential-ocean-planet/">Sky &amp; Telescope – K2-18b (23. 4. 2025)</a> · <a href="https://www.space.com/space-exploration/search-for-life/did-we-actually-find-signs-of-alien-life-on-k2-18b-we-should-expect-some-false-alarms-and-this-may-be-one">Space.com – názory odborníkov (21. 4. 2025)</a> · <a href="https://science.nasa.gov/exoplanet-catalog/k2-18-b/">NASA – katalóg exoplanét: K2-18 b</a> · <a href="https://www.nature.com/articles/s41550-020-1174-4">Greaves a spol. – fosfín vo Venuši (2020)</a> · <a href="https://www.nature.com/articles/s41550-021-01422-z">Nezávislé analýzy: bez dôkazu fosfínu (Nature Astronomy)</a> · <a href="https://www.nasa.gov/news-release/nasa-says-mars-rover-discovered-potential-biosignature-last-year/">NASA – potenciálna biosignatúra na Marse (10. 9. 2025)</a> · <a href="https://doi.org/10.1038/s41586-025-09413-0">Hurowitz a spol., Nature 2025 – Jezero</a> · <a href="https://www.aanda.org/articles/aa/full_html/2021/06/aa40389-21/aa40389-21.html">Horný limit metánu na Marse (A&amp;A 2021)</a> · <a href="https://arxiv.org/abs/1908.02041">Curiosity: sezónny cyklus metánu (arXiv)</a> · <a href="https://www.esa.int/articles/about-us/directorates/science/cassini-huygens/cassini-proves-complex-chemistry-in-enceladus-ocean">ESA – Enceladus</a> · <a href="https://askastrobio.org/articles/cassini-data-reveals-new-information-on-enceladus">AskAstrobio – Enceladus (fosfáty)</a> · <a href="https://doi.org/10.1038/s41550-025-02655-y">Khawaja a spol., Nature Astronomy 2025 – Enceladus</a> · <a href="https://science.nasa.gov/mission/europa-clipper/">NASA – Europa Clipper</a> · <a href="https://doi.org/10.3847/2041-8213/adf62e">Glidden a spol., ApJL 2025 – TRAPPIST-1 e</a> · <a href="https://science.nasa.gov/missions/webb/nasa-webb-looks-at-earth-sized-habitable-zone-exoplanet-trappist-1-e/">NASA – Webb a TRAPPIST-1 e</a></p>
+</div>
+</article>
 
 <!-- ===== TÉMA 12 ===== -->
 <article class="band" id="bitcoin-ai-kvantum" data-title="Rozlúskla AI Bitcoin? Šifry, kvantové počítače a cena" data-date="4. 12. 2026" data-tags="financie tech">
@@ -2724,6 +2954,159 @@ Nakoniec mi vysvetli, ako to spustiť na Windows a Macu a aké sú limity.</code
       if(i===x.a)score++;
       qEl.querySelectorAll('.dr-opt').forEach((el,j)=>{el.disabled=true;if(j===x.a)el.classList.add('ok');else if(j===i)el.classList.add('bad')});
       $('btcFb').innerHTML=`<strong>${i===x.a?'Správne.':'Nie celkom.'}</strong> ${x.e}`;
+      const nb=qEl.querySelector('[data-act=next]');nb.hidden=false;nb.focus();
+    }else if(b){
+      if(b.dataset.act==='again'){qi=0;score=0}else qi++;
+      drawQz();
+    }
+  });
+  drawQz();
+})();
+</script>
+<script>
+/* TÉMA 13: ukážky k téme Zložky života vo vesmíre (údaje z publikácií, vysvetľujúce ukážky) */
+(()=>{
+  const $=id=>document.getElementById(id);
+  if(!$('zivot-vo-vesmire'))return;
+  const nf=n=>n.toLocaleString('sk-SK',{maximumFractionDigits:1});
+  const pills=(el,items,cur)=>{el.innerHTML=items.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===cur}">${x}</button>`).join('')};
+  const press=(el,i)=>el.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+
+  /* 0. Tvrdenia a overenie */
+  const CL=[
+    {c:'„Japonský satelit našiel v meteorite všetko na vznik života.“',v:'Skoro',y:0,x:'Nebol to satelit, ale sonda Hayabusa2. A nebol to meteorit, ale vzorka priamo z asteroidu Ryugu. „Všetko“ je silné slovo: našli sa aminokyseliny a všetkých päť nukleových báz. Cukry sa v Ryugu nehľadali (málo materiálu). Tie našli v Bennu.'},
+    {c:'„Našli sa všetky aminokyseliny.“',v:'Nie',y:0,x:'V Bennu je to 14 z 20 aminokyselín, ktoré používa pozemský život na bielkoviny. V Ryugu bolo 15 aminokyselín určených a 5 predbežne, no nie všetky z tých dvadsiatich. Našli sa aj aminokyseliny, ktoré život nepoužíva.'},
+    {c:'„To je dôkaz, že život prišiel z vesmíru.“',v:'Nie',y:0,x:'NASA to píše priamo: nálezy nie sú dôkazom života. Ukazujú, že suroviny sú v slnečnej sústave bežné a mohli sa dostať aj na mladú Zem. Prenos živých organizmov (panspermia) nikto nedokázal.'},
+    {c:'„Je tam planéta osemkrát väčšia ako Zem.“',v:'Skoro',y:1,x:'K2-18b má asi 8 až 9-krát väčšiu hmotnosť (NASA uvádza 8,92) a je asi 2,5-krát širšia. Pri hmotnosti sedí „osemkrát“, pri veľkosti nie.'},
+    {c:'„Vodík tam drží vodu tekutú a teplú.“',v:'Hypotéza',y:1,x:'Tak vyzerá model „hycean“ sveta: vodíková atmosféra a oceán pod ňou. Nikto oceán nezmeral. Iné modely hovoria o plynnom obale bez povrchu alebo o magmovom oceáne.'},
+    {c:'„Našli sa tam výpary, ktoré robia riasy.“',v:'Sporné',y:1,x:'Madhusudhanov tím tvrdí, že ide o plyny DMS alebo DMDS (na Zemi ich robí hlavne morský plankton) na úrovni 3σ. Iné tímy z rovnakých dát dostali, že dôkaz nestačí a podobný tvar spektra dajú aj iné molekuly. Nepotvrdené.'}
+  ];
+  const cEl=$('lifeClaims');
+  cEl.innerHTML=CL.map((x,i)=>`<button type="button" data-i="${i}" aria-expanded="false">${x.c}<span class="v" hidden><b class="${x.y?'y':''}">${x.v}.</b> ${x.x}</span></button>`).join('');
+  cEl.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    const open=b.getAttribute('aria-expanded')==='true';
+    b.setAttribute('aria-expanded',String(!open));b.querySelector('.v').hidden=open;
+  });
+
+  /* 1. Nukleové bázy – skutočné údaje z tabuľky Koga a spol. 2026, pmol/g */
+  const BASES=[['Uracil',112.09],['Tymín',126.11],['Cytozín',111.10],['Adenín',135.13],['Guanín',151.13]];
+  const NUC=[
+    {l:'Ryugu A0480 (11,9 mg)',v:[86,58,21,83,106],n:'Vzorka z prvého miesta odberu. Súčty z vody a z kyseliny.'},
+    {l:'Ryugu C0370 (8,3 mg)',v:[199,134,307,49,558],n:'Vzorka z druhého miesta odberu. Tu je najviac guanínu.'},
+    {l:'Meteorit Orgueil (30,6 mg), na porovnanie',v:[3160,256,23,35,240],n:'Meteorit, ktorý spadol na Zem. V ňom je veľa uracilu a pomer báz je iný ako v Ryugu.'}
+  ];
+  let ni=0;
+  const drawNuc=()=>{
+    const s=NUC[ni],mx=Math.max(...s.v);
+    $('lifeNucB').innerHTML=BASES.map((b,i)=>{
+      const ng=s.v[i]*b[1]/1000;
+      return `<div class="bar"><div class="t"><span>${b[0]}</span><span>${nf(s.v[i])} pmol/g <span class="mut" style="font-weight:400">(≈ ${nf(ng)} ng/g)</span></span></div><div class="tr"><div class="f" style="width:${Math.max(1.5,s.v[i]/mx*100)}%;background:${i<3?'var(--blue)':'var(--red)'}"></div></div></div>`;
+    }).join('');
+    $('lifeNucN').innerHTML=`<strong>${s.l}.</strong> ${s.n} Modré sú pyrimidíny (uracil, tymín, cytozín), červené puríny (adenín, guanín). pmol/g je biliónina mólu na gram, ng/g miliardtina gramu na gram. Prepočet na ng/g je môj, orientačný.`;
+  };
+  pills($('lifeNucP'),NUC.map(x=>x.l),0);drawNuc();
+  $('lifeNucP').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ni=+b.dataset.i;press($('lifeNucP'),ni);drawNuc()});
+
+  /* 2. Čo sa kde našlo */
+  const EX=[
+    {l:'Ryugu',h:'Ryugu (asteroid)',how:'Vzorka doručená na Zem sondou Hayabusa2 (JAXA), rozbor v laboratóriu.',what:'15 určených + 5 predbežných aminokyselín (2023), uracil (2023), všetkých 5 nukleových báz (2026), urea, amíny, karboxylové kyseliny.',st:'Potvrdené v laboratóriu',k:'ok',life:'Nie. Suroviny vznikli bez života.',n:'Iná štúdia z októbra 2026 s inou technikou našla v Ryugu menej, takže výsledok závisí od metódy.'},
+    {l:'Bennu',h:'Bennu (asteroid)',how:'Vzorka doručená na Zem sondou OSIRIS-REx (NASA), rozbor v laboratóriách.',what:'14 z 20 proteínových aminokyselín, všetkých 5 báz, fosfáty, 6 cukrov vrátane ribózy a glukózy, amoniak, stopy odparených soľných roztokov, polymér „vesmírna guma“.',st:'Potvrdené v laboratóriu',k:'ok',life:'Nie. NASA: „nálezy nie sú dôkazom života“.',n:'Aminokyseliny sú v zmesi ľavo a pravotočivých približne rovnako. Deoxyribóza sa nenašla.'},
+    {l:'Enceladus',h:'Enceladus (mesiac Saturnu)',how:'Dáta zo sondy Cassini, ktorá preletela cez gejzíry zo skrytého oceánu.',what:'Zložité organické molekuly v čerstvo vyvrhnutých ľadových zrnách (štúdia 2025). Skôr aj fosfáty.',st:'Potvrdené z dát Cassini',k:'ok',life:'Nie. Chémia je zložitá, ale stopa života sa nenašla.',n:'ESA zvažuje misiu, ktorá by tam odobrala vzorky. Pristátie je len v štádiu štúdií.'},
+    {l:'Európa',h:'Európa (mesiac Jupitera)',how:'Zatiaľ nič nezmerali na mieste. Sonda Europa Clipper odštartovala 14. 10. 2024.',what:'Ešte nič. Do orbity okolo Jupitera má doraziť v apríli 2030 a urobí 49 priblížení k Európe.',st:'Čaká sa',k:'mid',life:'Nie je čo hodnotiť. Cieľom misie nie je hľadať život, ale zistiť, či oceán má podmienky pre život.',n:''},
+    {l:'Mars – skala',h:'Mars: skala Cheyava Falls',how:'Rover Perseverance, prístroje PIXL a SHERLOC, vzorka „Sapphire Canyon“ z roku 2024.',what:'„Leopardie škvrny“ s mineralmi vivianit a greigit pri organickom uhlíku, síre a fosfore.',st:'Potenciálna biosignatúra',k:'mid',life:'Nie. Minerály vedia vyrobiť aj neživé reakcie, hoci ich autori považujú za menej pravdepodobné.',n:'Štúdia vyšla v Nature 10. 9. 2025. Potrebné ďalšie dáta, ideálne rozbor vzorky na Zemi.'},
+    {l:'Mars – metán',h:'Mars: metán',how:'Rover Curiosity (na povrchu) a sonda ExoMars TGO (z orbity).',what:'Curiosity meria nízke pozadie a občasné výkyvy metánu. TGO metán nenašla a dala prísny horný limit.',st:'Rozpor, nevyriešené',k:'mid',life:'Nie. Metán vie vznikať aj neživou cestou.',n:'Podľa štúdií, ktoré som našiel, sa rozpor medzi povrchom a orbitou nevyriešil.'},
+    {l:'Venuša',h:'Venuša: fosfín v oblakoch',how:'Rádioteleskopy (JCMT a ALMA), pozorovanie zo Zeme.',what:'V roku 2020 tvrdenie o asi 20 ppb fosfínu v oblakoch.',st:'Sporné',k:'no',life:'Nie. Nezávislé analýzy nenašli štatisticky významný signál.',n:'Pôvodný tím tvrdí, že ďalšie pozorovania signál opäť zachytili. Nikto to nepotvrdil.'},
+    {l:'TRAPPIST-1e',h:'TRAPPIST-1e (planéta veľkosti Zeme)',how:'JWST, štyri prechody planéty pred hviezdou.',what:'Vylúčená oblačná vodíková atmosféra. Dusíkatá s trochou CO₂ a metánu zostáva možná. Možný signál metánu je len náznak.',st:'Neurčené',k:'mid',life:'Nie. Nie je ani istota, že má atmosféru.',n:'Ďalší program JWST z roku 2026 zatiaľ definitívny záver nedal, lebo vzplanutia hviezdy komplikujú korekciu.'},
+    {l:'K2-18b',h:'K2-18b (sub-Neptún, 124 svetelných rokov)',how:'JWST, prechody planéty pred hviezdou.',what:'Metán a CO₂ (2023). Signál DMS alebo DMDS na úrovni 3σ (2025).',st:'Sporné',k:'no',life:'Nie. Nezávislé analýzy dôkaz nepotvrdili.',n:'Stav k 5. 12. 2026: nenašiel som nové pozorovanie, ktoré by signál potvrdilo.'}
+  ];
+  const lamp=(a,b,k)=>`<div class="${k||''}"><small>${a}</small><strong>${b}</strong></div>`;
+  const drawEx=i=>{
+    const x=EX[i];
+    $('lifeExpDet').innerHTML=`<div class="life-det"><h4>${x.h}</h4><p><small>Ako sa to zistilo:</small> ${x.how}</p><p><small>Čo sa našlo:</small> ${x.what}</p>${x.n?`<p class="mut">${x.n}</p>`:''}<div class="life-lamp">${lamp('Stav',x.st,x.k)}${lamp('Je to dôkaz života?',x.life,'no')}</div></div>`;
+  };
+  pills($('lifeExpP'),EX.map(x=>x.l),0);drawEx(0);
+  $('lifeExpP').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;press($('lifeExpP'),+b.dataset.i);drawEx(+b.dataset.i)});
+
+  /* 3. Zložky vs. život */
+  const CK=[
+    {t:'Aminokyseliny',y:1,e:'Áno, v Ryugu aj Bennu.'},
+    {t:'Všetkých päť báz DNA a RNA',y:1,e:'Áno, v Ryugu (2026) aj Bennu (2025).'},
+    {t:'Cukry ribóza a glukóza',y:1,e:'Áno, v Bennu (2025). V Ryugu sa nehľadali.'},
+    {t:'Hotové reťazce DNA alebo RNA',y:0,e:'Žiadna z uvedených štúdií ich nehlási. Sú to len súčasti.'},
+    {t:'Bunka s obalom (membrána)',y:0,e:'Nie. „Vesmírna guma“ je polymér, nie bunka.'},
+    {t:'Látková premena a kopírovanie sa',y:0,e:'Nie. To je až život.'},
+    {t:'Jednotná „ľavá ruka“ aminokyselín ako v živých bunkách',y:0,e:'Nie. V asteroidoch je zmes ľavo a pravotočivých približne rovnako.'}
+  ];
+  $('lifeChkL').innerHTML=CK.map((x,i)=>`<label class="life-chk-i"><input type="checkbox" data-i="${i}"><span>${x.t}</span></label>`).join('');
+  $('lifeChkB').addEventListener('click',()=>{
+    let ok=0;const boxes=[...$('lifeChkL').querySelectorAll('input')];
+    boxes.forEach((b,i)=>{const lab=b.closest('label');const good=(b.checked?1:0)===CK[i].y;if(good)ok++;lab.classList.toggle('ok',good);lab.classList.toggle('bad',!good)});
+    $('lifeChkS').textContent=`Správne: ${ok} z ${CK.length}`;
+    const r=$('lifeChkR');r.hidden=false;
+    r.innerHTML='<small>Vysvetlenie</small><ul style="margin:6px 0 0;padding-left:18px">'+CK.map(x=>`<li><strong>${x.t}:</strong> ${x.e}</li>`).join('')+'</ul><p style="margin:8px 0 0">Prvé tri položky sú suroviny. Ostatné je to, čo z nich robí život, a to sa nenašlo.</p>';
+  });
+
+  /* 4. Mierka K2-18b */
+  const SC=[
+    {l:'Hmotnosť',u:'× Zem',d:[['Zem',1],['K2-18b',8.9],['Neptún',17.1]],n:'K2-18b: 8,92 hmotností Zeme (katalóg NASA, odhady sa líšia, asi 8 až 9). Neptún: 17,1 (všeobecne známy údaj).'},
+    {l:'Šírka',u:'× Zem',d:[['Zem',1],['K2-18b',2.5],['Neptún',3.9]],n:'K2-18b: približne 2,5-krát širšia ako Zem (Sky & Telescope). Neptún: 3,9 (všeobecne známy údaj).'},
+    {l:'Dĺžka roka',u:'dní',d:[['Zem',365],['Merkúr',88],['K2-18b',33]],n:'K2-18b obieha hviezdu za asi 33 dní. Hviezda je ale červený trpaslík, slabšia ako Slnko, takže blízka dráha neznamená peklo.'},
+    {l:'Plyn DMS',u:'dielov na miliardu',d:[['Vzduch nad Zemou',1],['K2-18b (tvrdenie tímu, aspoň)',10000]],n:'Zem: približne 1 diel na miliardu molekúl vzduchu (Sky & Telescope). K2-18b: Madhusudhanov tím odhaduje aspoň 10 ppmv, teda 10 000 dielov na miliardu. Porovnanie je len hrubé, delenie je moje. Také množstvo by bolo desaťtisíckrát vyššie, čo je jeden z dôvodov na opatrnosť.'}
+  ];
+  let si=0;
+  const drawSc=()=>{
+    const s=SC[si],mx=Math.max(...s.d.map(x=>x[1]));
+    $('lifeScB').innerHTML=s.d.map(x=>`<div class="bar"><div class="t"><span>${x[0]}</span><span>${nf(x[1])} ${s.u}</span></div><div class="tr"><div class="f" style="width:${Math.max(0.8,x[1]/mx*100)}%;background:${x[0].startsWith('K2')?'var(--red)':'var(--blue)'}"></div></div></div>`).join('');
+    $('lifeScN').textContent=s.n;
+  };
+  pills($('lifeScP'),SC.map(x=>x.l),0);drawSc();
+  $('lifeScP').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;si=+b.dataset.i;press($('lifeScP'),si);drawSc()});
+
+  /* 5. Rebrík dôkazov (moje zjednodušené hodnotenie) */
+  const CR=['Signál je skutočný (nie šum)','Neživé vysvetlenia sú vylúčené','Viac nezávislých stôp naraz','Iné tímy to potvrdili'];
+  const LD=[
+    {l:'K2-18b: DMS',r:[[1,'Len 3σ. Nezávislé analýzy hovoria, že to môže byť šum v dátach.'],[0,'Etán a iné uhľovodíky pasujú podobne. Existujú aj neživé cesty k DMS.'],[0,'Ide o jednu skupinu plynov v jednom spektre.'],[0,'Luque a spol. aj Stevenson a spol. dôkaz nenašli.']]},
+    {l:'Venuša: fosfín',r:[[1,'Pôvodný tím ho vidí opakovane, nezávislé analýzy nie.'],[1,'Pôvodní autori nenašli neživý zdroj. To ale nie je dôkaz, že neexistuje.'],[0,'Ide o jeden plyn.'],[0,'Nezávislé analýzy signál nepotvrdili.']]},
+    {l:'Mars: Sapphire Canyon',r:[[2,'Minerály a organiku zmerali prístroje rovera. Štúdia je recenzovaná v Nature.'],[1,'Autori ich považujú za „menej pravdepodobné“, no nevylúčené.'],[1,'Minerály, organika a prostredie hovoria v prospech, ale ide o jednu vzorku.'],[0,'Čaká na ďalšie štúdie a ideálne rozbor vzorky na Zemi.']]}
+  ];
+  const SY=['✖','◐','✔'],CL3=['no','mid','ok'];
+  const drawLd=i=>{
+    const c=LD[i];let sc=0;
+    $('lifeLadT').innerHTML=c.r.map((x,j)=>{sc+=x[0];return `<div class="r"><span class="m ${CL3[x[0]]}">${SY[x[0]]}</span><div><b>${CR[j]}</b><span class="t">${x[1]}</span></div></div>`}).join('')+`<p class="sc"><strong>${sc} z ${c.r.length*2} bodov.</strong> Ani plný počet bodov by nebol „dokázaný život“, lebo by sa muselo vylúčiť aj všetko ostatné. ✔ = splnené, ◐ = čiastočne alebo sporné, ✖ = nie.</p>`;
+  };
+  pills($('lifeLadP'),LD.map(x=>x.l),0);drawLd(0);
+  $('lifeLadP').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;press($('lifeLadP'),+b.dataset.i);drawLd(+b.dataset.i)});
+
+  /* 6. Kvíz */
+  const Q=[
+    {q:'Čo priniesla na Zem sonda Hayabusa2?',o:['Meteorit z Antarktídy','5,4 g materiálu z asteroidu Ryugu','Vzorku z planéty K2-18b'],a:1,e:'Kapsula pristála 6. 12. 2020. Ryugu je asteroid, nie meteorit.'},
+    {q:'Čo oznámil japonský tím v marci 2026?',o:['Našli sa živé mikróby','Všetkých päť nukleových báz DNA a RNA v Ryugu','Našli sa všetky aminokyseliny'],a:1,e:'Adenín, guanín, cytozín, tymín a uracil. Nie živé mikróby a nie všetky aminokyseliny.'},
+    {q:'Kde sa našli cukry ribóza a glukóza?',o:['V asteroide Bennu (OSIRIS-REx)','V asteroide Ryugu','Na planéte K2-18b'],a:0,e:'Decembrová štúdia 2025, vedená Yoshihirom Furukawom. V Ryugu sa cukry nehľadali, pretože bolo málo materiálu.'},
+    {q:'Aminokyseliny v asteroidoch sú zmes ľavo a pravotočivých. Čo to ukazuje?',o:['Že ich vyrobil život','Že vznikli neživou cestou a vzorka nie je pozemsky znečistená','Že sú to umelé látky'],a:1,e:'Život na Zemi robí takmer len ľavotočivé. Rovnaká zmes naznačuje neživý pôvod.'},
+    {q:'Čo znamená 3σ?',o:['Je to potvrdený objav','Asi 0,3 % šanca, že signál je náhoda. Na objav sa čaká 5σ.','Signál je tri razy silnejší'],a:1,e:'Je to miera istoty. 5σ je asi 0,00003 %.'},
+    {q:'Čo je správne o K2-18b?',o:['Život tam bol potvrdený','Jeden tím tvrdí, že našiel možný biomarker, iné tímy dôkaz nepotvrdili','Planéta je menšia ako Zem'],a:1,e:'DMS alebo DMDS na hranici 3σ. Nezávislé analýzy dostali, že dôkaz nestačí.'},
+    {q:'Čo hovoria nálezy z asteroidov o živote?',o:['Že asteroidy majú suroviny, ale to ešte nie je život','Že život je na asteroidoch','Že život je len na Zemi'],a:0,e:'Suroviny nie sú život. Nikto nenašiel bunku ani reťazec DNA.'}
+  ];
+  const qEl=$('lifeQuiz');let qi=0,score=0,answered=false;
+  const drawQz=()=>{
+    if(qi>=Q.length){
+      qEl.innerHTML=`<p class="dr-q">Hotovo: ${score} z ${Q.length}</p><p style="margin:0">${score===Q.length?'Bezchybne. Môžeš to vysvetliť kamarátovi.':score>=5?'Dobre. Pozri si ešte ukážky vyššie.':'Vráť sa k ukážkam a skús znova.'}</p><div class="dr-nav"><span></span><button type="button" data-act="again">Skúsiť znova</button></div>`;
+      return;
+    }
+    const x=Q[qi];
+    qEl.innerHTML=`<p class="mut" style="margin:0;font-size:14px">Otázka ${qi+1} z ${Q.length}</p><p class="dr-q">${x.q}</p>
+      <div class="dr-opts">${x.o.map((t,i)=>`<button type="button" class="dr-opt" data-i="${i}">${t}</button>`).join('')}</div>
+      <p class="dr-fb" id="lifeFb"></p><div class="dr-nav"><span class="mut" style="font-size:14px">Správne zatiaľ: ${score}</span><button type="button" data-act="next" hidden>${qi===Q.length-1?'Výsledok':'Ďalšia'}</button></div>`;
+    answered=false;
+  };
+  qEl.addEventListener('click',e=>{
+    const o=e.target.closest('.dr-opt'),b=e.target.closest('[data-act]');
+    if(o&&!answered){
+      answered=true;const x=Q[qi],i=+o.dataset.i;
+      if(i===x.a)score++;
+      qEl.querySelectorAll('.dr-opt').forEach((el,j)=>{el.disabled=true;if(j===x.a)el.classList.add('ok');else if(j===i)el.classList.add('bad')});
+      $('lifeFb').innerHTML=`<strong>${i===x.a?'Správne.':'Nie celkom.'}</strong> ${x.e}`;
       const nb=qEl.querySelector('[data-act=next]');nb.hidden=false;nb.focus();
     }else if(b){
       if(b.dataset.act==='again'){qi=0;score=0}else qi++;

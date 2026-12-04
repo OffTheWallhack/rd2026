@@ -163,6 +163,35 @@ footer{color:var(--mut);font-size:14px}
 .wf .f{position:absolute;top:0;bottom:0;border-radius:7px;background:var(--blue)}
 .wf .f.slow{background:var(--red)}
 @media(max-width:600px){.wf button{grid-template-columns:1fr;gap:4px}.wf .l{padding-left:0!important}:is(#ai-systemy,#ai-agenti,#rag-pipeline,#llm-infra,#observabilita-cicd) .flow .st{flex:0 0 auto}}
+/* TÉMA 11: BLE – len nové triedy bl-*, ostatné témy sa nemenia */
+.bl-warn{border:1px solid var(--red);border-left-width:4px;border-radius:14px;padding:16px 18px;margin:22px 0}
+.bl-warn p{margin:0 0 10px}
+.bl-fix{font-size:15px;background:var(--soft);border-left:3px solid var(--blue);border-radius:0 10px 10px 0;padding:10px 14px}
+.bl-h4{margin:26px 0 6px;font-size:18px;line-height:1.3}
+#ble-pasivne code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85em;background:var(--soft);border:1px solid var(--line);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+.bl-code{position:relative;margin:10px 0 16px}
+.bl-code pre{margin:0;padding:44px 14px 14px;background:var(--soft);border:1px solid var(--line);border-radius:12px;overflow-x:auto;font-size:13px;line-height:1.5}
+#ble-pasivne .bl-code pre code{background:none;border:0;padding:0;font-size:inherit;white-space:pre;overflow-wrap:normal}
+.bl-copy{position:absolute;top:6px;right:6px;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.bl-copy:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.bl-tw{overflow-x:auto}
+.bl-t{margin:0;font-size:14px}
+.bl-t td{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+.bl-t tbody tr{cursor:pointer}
+.bl-t tbody tr:hover td{background:var(--soft)}
+.bl-t tbody tr[aria-selected=true] td{background:var(--soft);box-shadow:inset 0 -2px 0 var(--blue)}
+.bl-t tbody tr:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.bl-ch{display:grid;grid-template-columns:repeat(40,1fr);gap:2px;height:34px}
+.bl-ch span{background:var(--soft);border-radius:3px}
+.bl-ch span.a{background:var(--red)}
+.bl-strip{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;height:18px}
+.bl-strip span{background:var(--line);border-radius:3px}
+.bl-strip span.c{background:var(--blue)}
+.bl-row{display:grid;grid-template-columns:7.5em 1fr;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bl-row .sl{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.bl-row .sl span{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;padding:6px 4px;border-radius:8px;text-align:center;background:var(--soft);border:2px solid transparent;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bl-row .sl span.k1{border-color:var(--blue)}.bl-row .sl span.k2{border-color:var(--red)}.bl-row .sl span.k3{border-color:#8a6d00}.bl-row .sl span.k4{border-color:var(--mut)}
+@media(max-width:600px){.bl-row{grid-template-columns:1fr}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -180,6 +209,517 @@ footer{color:var(--mut);font-size:14px}
   <div class="cards" id="cards"></div>
   <div class="empty" id="empty" hidden><p>Nič som nenašiel. Skús iné slovo alebo inú tému.</p><button type="button" id="reset">Zobraziť všetky otázky</button></div>
 </div></header>
+
+<!-- ===== TÉMA 11 ===== -->
+<article class="band" id="ble-pasivne" data-title="Bluetooth Low Energy a etický hacking" data-date="4. 12. 2026" data-tags="tech">
+<div class="wrap">
+  <p class="q">Čo o mne prezradí telefón v taške cez Bluetooth – a ako sa dá legálne učiť etický hacking?</p>
+  <p class="mut meta"></p>
+  <h2>Bluetooth Low Energy: Čo o vás prezradí telefón v taške (a čo nie)</h2>
+
+  <div class="sum">
+    <p><b>V skratke:</b> Telefón, hodinky, slúchadlá aj tracker neustále <strong>vysielajú krátke reklamy</strong> cez Bluetooth Low Energy (BLE). Ktokoľvek v okolí ich môže <strong>pasívne počúvať</strong>, bez pripojenia a bez útoku. Z reklám sa dá zistiť typ zariadenia, výrobca a približná vzdialenosť. Obsah správ, heslá ani to, čo máte v telefóne, z nich nevyčítate.</p>
+    <p style="margin:0">V druhej časti je návod, ako sa na tom <strong>legálne učiť</strong>: základy etického hackingu, pasívne gadgety, čo zvládne iPhone, dva prompty na vlastný BLE skener a časť pre pokročilých.</p>
+  </div>
+
+  <div class="bl-warn" role="note">
+    <p><strong>Najprv to dôležité: zákon a etika.</strong> Hackovanie bez povolenia je nelegálne a môže ťa dostať do vážnych problémov. Existuje však <strong>etické hackovanie</strong> (tzv. „white hat“), ktoré je legálne, užitočné a dá sa na ňom pekne učiť.</p>
+    <p style="margin:0">Tento článok je edukačný. Nie je to návod na útok. Všetko skúšaj len na svojich zariadeniach, vo vlastnom labe alebo tam, kde máš na testovanie <strong>výslovné (ideálne písomné) povolenie</strong>.</p>
+  </div>
+
+  <h3>Povedz to kamarátovi v troch vetách</h3>
+  <div class="board" style="gap:8px">
+    <p style="margin:0">1. BLE zariadenia stále vysielajú krátke „reklamy“ do éteru a ktokoľvek v okolí ich môže počuť bez pripojenia.</p>
+    <p style="margin:0">2. Z reklám sa dá vyčítať typ zariadenia, výrobca a približná vzdialenosť, ale nie obsah komunikácie.</p>
+    <p style="margin:0">3. Na učenie stačí lab, legálne platformy a pasívne gadgety. Na cudzie systémy bez povolenia nikdy.</p>
+  </div>
+
+    <h3>Úvod: malý rádiový vysielač v každej taške</h3>
+  <p class="mut" style="margin-top:-4px"><em>Pasívne skenovanie BLE: čo dokáže bežný človek s lacným hardvérom, čo už nie, a ako sa chrániť.</em></p>
+  <p>Takmer každý z nás nosí pri sebe zariadenie, ktoré neprestajne vysiela. Slúchadlá, smart hodinky, fitness náramok, ale aj samotný telefón. Všetky používajú technológiu Bluetooth Low Energy (BLE), energeticky úspornú verziu Bluetooth, navrhnutú tak, aby zariadenia vydržali na batériu mesiace.</p>
+  <p>Aby sa zariadenia dokázali navzájom nájsť, musia o sebe pravidelne vysielať malé reklamné balíčky (tzv. advertisements). A tu je kľúčová vec, ktorú si málokto uvedomuje:</p>
+  <p><strong>Tieto balíčky sú verejné. Ktokoľvek v dosahu rádia ich môže čítať, bez toho, aby sa k vám pripojil, bez hesla, bez upozornenia.</strong></p>
+  <p>Tento článok vysvetľuje, čo všetko sa z toho dá zistiť, čo sa naopak nedá, kde sú reálne riziká a ako sa chrániť. Je to osveta, nie návod na útok.</p>
+
+  <h3>Čo je pasívne skenovanie a prečo nie je „hackovanie“</h3>
+  <p>Pasívne skenovanie znamená, že zariadenie len počúva rádiový priestor. Nič nevysiela, nič sa nepripája, nič nemení.</p>
+  <p>Predstavte si to ako počúvanie rozhlasu: rádiová stanica vysiela, vy len ladíte frekvenciu. Nemôžete stanicu ovplyvniť, len prijímate, čo už vysiela do éteru.</p>
+  <p>Rozdiel oproti aktívnemu útoku:</p>
+  <table class="stack">
+    <thead><tr><th>Pasívne skenovanie</th><th>Aktívny útok</th></tr></thead>
+    <tbody>
+      <tr><td>Len počúva</td><td>Vysiela, pripája sa, podvádza</td></tr>
+      <tr><td>Nič nemení</td><td>Mení komunikáciu, kradne dáta</td></tr>
+      <tr><td>Legálne na verejnom priestore*</td><td>Nelegálne bez povolenia</td></tr>
+      <tr><td>Zistí „kto je nablízku“</td><td>Získa prístup, ovládne zariadenie</td></tr>
+    </tbody>
+  </table>
+  <p class="mut">* Legálnosť závisí od krajiny, pozri sekciu Legislatíva nižšie.</p>
+
+  <h3>Čo všetko sa dá z BLE balíčkov zistiť</h3>
+  <p>Keď niekto pasívne skenuje, bežne uvidí:</p>
+  <ul>
+    <li><strong>Názov zariadenia:</strong> často priamo, napr. „Galaxy Buds“, „Mi Band 7“, „AirPods“. Niekedy je skrytý, ale často nie.</li>
+    <li><strong>MAC adresu / identifikátor:</strong> jedinečný „odtlačok“ zariadenia (aj keď moderné zariadenia ju randomizujú, pozri nižšie).</li>
+    <li><strong>Silu signálu (RSSI):</strong> hrubý odhad vzdialenosti. Z toho sa dá odhadnúť, či ste blízko alebo ďaleko.</li>
+    <li><strong>Výrobcu:</strong> niektoré balíčky obsahujú ID výrobcu (Apple, Samsung, Xiaomi…).</li>
+    <li><strong>Typ zariadenia / služby:</strong> z UUID služieb sa dá často uhádnuť, či ide o hodinky, senzor, tlačidlo, alebo medicínsky prístroj.</li>
+    <li><strong>Stav batérie:</strong> niektoré zariadenia ju vysielajú priamo v reklame.</li>
+    <li><strong>Čas a frekvenciu vysielania:</strong> ako často zariadenie „volá“ do éteru.</li>
+  </ul>
+
+  <h4 class="bl-h4">Príklad, čo vidí bežný skener v kaviarni</h4>
+  <div class="bl-code"><pre><code>14:32:01  A4:C1:38:XX:XX:XX  "Mi Smart Band 6"   RSSI -67   výrobca: Xiaomi
+14:32:01  F8:2D:XX:XX:XX:XX  "Galaxy Buds2"       RSSI -82   výrobca: Samsung
+14:32:02  7B:9E:XX:XX:XX:XX  (neznáme)            RSSI -71   UUID: 0x180F (batéria)
+14:32:03  D1:44:XX:XX:XX:XX  "iPhone"             RSSI -55   výrobca: Apple</code></pre></div>
+  <p>Z tohto pohľadu niekto vidí: aké zariadenia máte pri sebe, približne ako ďaleko ste, a niekedy aj ich názov a stav batérie. To je základ pasívneho zberu.</p>
+  <p><strong>Skús si to:</strong> to isté si môžeš pozrieť interaktívne. <strong>Sú to vymyslené príkladové dáta</strong>, nie skutočné zariadenia. Klikni na riadok a pozri, čo ktorý údaj znamená.</p>
+  <div class="board" id="blCafe">
+    <div class="bl-tw"><table class="bl-t" aria-label="Príkladové BLE reklamy v kaviarni">
+      <thead><tr><th>Názov</th><th>Adresa</th><th>Výrobca</th><th>Typ reklamy</th><th>RSSI</th></tr></thead>
+      <tbody id="blCafeRows"></tbody>
+    </table></div>
+    <div class="dr-det"><div class="box" id="blCafeDet" aria-live="polite"></div></div>
+    <div class="ctl">
+      <label for="blRssi">RSSI (sila signálu): <strong id="blRssiL">-70 dBm</strong></label>
+      <input type="range" id="blRssi" min="-100" max="-40" step="1" value="-70">
+    </div>
+    <div class="out">
+      <div><small>Odhad vzdialenosti</small><strong id="blDist">–</strong></div>
+      <div><small>Ako to čítať</small><strong id="blDistW" style="font-size:18px;white-space:normal">–</strong></div>
+    </div>
+    <p class="mut" style="margin:0">Odhad počíta so silou signálu −59 dBm na 1 meter a s bežným útlmom v miestnosti. V praxi ho výrazne mení telo, taška, steny aj natočenie zariadenia, preto je to len hrubý odhad, nie poloha.</p>
+  </div>
+
+
+  <h3>Čo sa naopak NEDÁ (a kde ľudia panikária zbytočne)</h3>
+  <p>Toto je dôležité, veľa článkov straší zbytočne. Pasívnym BLE skenom nemôžete:</p>
+  <ul class="bl-no">
+    <li>❌ <strong>Prečítať vaše správy, kontakty, fotky:</strong> BLE reklamy neobsahujú osobné dáta.</li>
+    <li>❌ <strong>Zistiť vaše heslo alebo prihlasovacie údaje:</strong> tie nikdy nie sú v reklamných balíčkoch.</li>
+    <li>❌ <strong>Ovládnuť vaše zariadenie:</strong> na to treba aktívne pripojenie a často párovanie.</li>
+    <li>❌ <strong>Sledovať vás na diaľku kilometrov:</strong> BLE má dosah rádovo 10–100 metrov (výnimočne viac s dobrým adaptérom). Nie je to GPS ani mobilný signál.</li>
+    <li>❌ <strong>Zistiť vašu polohu presne:</strong> len hrubý odhad „je/nie je blízko“.</li>
+    <li>❌ <strong>Prečítať šifrovanú komunikáciu:</strong> moderné BLE je šifrované.</li>
+  </ul>
+  <p class="bl-fix"><strong>Upresnenie:</strong> šifrovaná býva komunikácia po pripojení, nie samotné reklamy. Tie sú zvyčajne čitateľné pre každého, preto sa vyššie dá zistiť názov či výrobca. A dosah „10–100 m“ platí pre bežné zariadenia. Režim Long Range z Bluetooth 5.0 (pozri časť Pre pokročilých) sa môže dostať ďaleko za túto hranicu, ale stále ide o stovky metrov až ~1 km v otvorenom priestore, nie o kilometre cez mesto.</p>
+  <p><strong>Praktický dôsledok:</strong> pasívne skenovanie je skôr o „viditeľnosti“ a súkromí než o krádeži dát. Niekto zistí, že ste tam, aké máte zariadenie, a možno ho identifikuje. To samo o sebe nie je katastrofa, ale v kombinácii s inými informáciami to môže byť problém.</p>
+
+  <h3>Reálne riziká, na ktoré si dať pozor</h3>
+  <h4 class="bl-h4">1. Tracking cez MAC adresu</h4>
+  <p>Staršie BLE zariadenia vysielali pevnú MAC adresu. To znamenalo, že ak vás niekto naskenoval na mieste A a potom na mieste B, vedel spojiť, že ide o to isté zariadenie, a teda sledovať pohyb. Moderné telefóny (iOS, Android) to riešia randomizáciou MAC adresy: adresa sa mení každých pár minút. Staršie hodinky a náramky to však často nerobia dodnes.</p>
+  <p>👉 <strong>Riziko:</strong> lacné fitness náramky a staršie smart hodinky vás môžu prezradiť, ak niekto skenuje opakovane na rôznych miestach.</p>
+  <h4 class="bl-h4">2. „Digitálny fingerprint“ zariadenia</h4>
+  <p>Aj s randomizovanou MAC adresou sa dá zariadenie často identifikovať podľa kombinácie názvu, výrobcu, UUID služieb a správania. Ak máte unikátnu zostavu (napr. konkrétne slúchadlá + hodinky + telefón), je to ako odtlačok prsta.</p>
+  <h4 class="bl-h4">3. Senzory v okolí (nie len vaše zariadenia)</h4>
+  <p>Pasívne skenovanie odhalí aj verejné senzory: parkovacie senzory, smart merače, BLE tlačidlá. To nie je o vás, ale ukazuje, aká „presýtená“ je realita.</p>
+  <h4 class="bl-h4">4. Falošné zariadenia a phishing (aktívne, nie pasívne)</h4>
+  <p>Toto je už aktívny útok, ale patrí k osvete: útočník môže vysielať falošný BLE signál (napr. falošné AirPods, falošný „smart kľúč“), aby vás nalákal na pripojenie alebo platbu. Pasívny sken to neodhalí, na to treba dávať pozor pri párovaní.</p>
+  <h4 class="bl-h4">5. Kombinácia s inými zdrojmi (OSINT)</h4>
+  <p>BLE samo o sebe je slabo identifikujúce. Ale ak niekto kombinuje BLE scan + Wi-Fi scan + kameru + čas, vzniká pomerne presný obraz o pohybe osôb. Toto je dôvod, prečo sa o „digitálnej hygiene“ hovorí čoraz viac.</p>
+
+  <h3>Ako sa chrániť: praktické tipy</h3>
+  <ol>
+    <li><strong>Vypínajte Bluetooth, keď ho nepoužívate.</strong> Najúčinnejšia obrana. Ak zariadenie nevysiela, neexistuje.</li>
+    <li><strong>Používajte moderné zariadenia s randomizáciou MAC adresy.</strong> iOS a moderný Android to robia automaticky. Pri náramkoch si overte parametre.</li>
+    <li><strong>Nepomenúvajte zariadenia osobnými údajmi.</strong> „Petrova kancelária“ alebo „Byt Novák“ v názve Bluetooth je pozvánka pre skenera.</li>
+    <li><strong>Pri párovaní buďte opatrní.</strong> Ak sa objaví neznáme zariadenie s lákavým názvom („Free WiFi“, „AirPods Pro“), nepripájajte sa.</li>
+    <li><strong>Pravidelne kontrolujte spárované zariadenia</strong> v nastaveniach a odstraňujte neznáme.</li>
+    <li><strong>Pri citlivých zariadeniach (medicínske, detské) overte, ako vysielajú.</strong> Niektoré detské hodinky vysielajú identifikátor nepretržite.</li>
+    <li><strong>Nezabúdajte na fyzickú bezpečnosť.</strong> BLE je len jedna časť. Wi-Fi a mobilný signál majú väčší dosah.</li>
+  </ol>
+  <div class="sum"><p style="margin:0">⚠️ <b>Najdôležitejšie:</b> väčšina bežných ľudí nemusí panikáriť. BLE úniky sú nízkorizikové, ale reálne. Ide o to vedieť, že existujú, a správať sa podľa toho.</p></div>
+
+  <h3>Praktická časť: ako si to vyskúšať sám (legálne)</h3>
+  <p>Toto je edukačná časť. Skenujte len svoje zariadenia alebo priestor, na ktorý máte povolenie.</p>
+  <h4 class="bl-h4">Možnosť A: telefón (obmedzené)</h4>
+  <ul>
+    <li><strong>iPhone:</strong> BLE sken cez appky ako BLE Sniffer alebo nRF Connect. Vidíte reklamy v okolí (len BLE, nie Wi-Fi).</li>
+    <li><strong>Android:</strong> nRF Connect, BLE Scanner. Plnohodnotnejšie, vidíte aj surové dáta.</li>
+    <li><strong>Webová appka (Web Bluetooth):</strong> funguje len v Chrome na Androide a na desktope, na iPhone nie. Je to dobré demo, nie plný sken.</li>
+  </ul>
+  <h4 class="bl-h4">Možnosť B: počítač (najlepšie na učenie)</h4>
+  <p>Malý Python skript s knižnicou bleak reálne pasívne naskenuje okolie a vypíše zariadenia, RSSI a výrobcu. Beží na Windows, Macu aj Linuxe. (Návod nižšie, pozri časť Dva prompty.)</p>
+  <h4 class="bl-h4">Možnosť C: DIY hardvér (pre nadšencov)</h4>
+  <p>Lacná doska ESP32 (~15 €) s projektom ESP32-Paxcounter pasívne počíta Wi-Fi a BLE zariadenia v okolí, bez ukladania osobných dát. Skvelé na pochopenie, ako veci fungujú „pod kapotou“.</p>
+  <div class="bl-warn"><p style="margin:0"><strong>Bezpečnostné pravidlo číslo jedna:</strong> skenuj len seba a svoj priestor. Nikdy nie cudzie zariadenia bez výslovného povolenia.</p></div>
+
+  <h3>Legislatíva: čo je (ne)legálne</h3>
+  <p>Toto sa líši podľa krajiny, ale všeobecne platí:</p>
+  <ul>
+    <li>Pasívne prijímanie verejne vysielaných rádiových signálov je vo väčšine krajín (vrátane SR a ČR) legálne. Je to ako počúvanie rádia.</li>
+    <li>Zber a ukladanie údajov o osobách (napr. MAC adries) môže naraziť na GDPR. MAC adresa môže byť považovaná za osobný údaj.</li>
+    <li>Aktívne útoky (pripájanie, podvrhnutie, odpočúvanie komunikácie) sú nelegálne bez povolenia a môžu byť trestné.</li>
+    <li>Použitie v práci alebo na verejnosti na sledovanie ľudí si vyžaduje právny základ (súhlas, oprávnený záujem).</li>
+  </ul>
+  <p>👉 <strong>Prakticky:</strong> učte sa na vlastných zariadeniach, v domácom prostredí alebo na legálnych platformách (napr. cvičné laby). Ak plánujete čokoľvek nasadiť na verejnosti, poraďte sa s právnikom.</p>
+
+
+
+  <p>Ak ťa to zaujalo a chceš sa v tejto oblasti učiť systematicky, tu je druhá polovica článku: základy etického hackingu, legálne gadgety a nástroje, ktoré sa na to hodia.</p>
+
+  <h3>Základy etického hackingu, ktoré sa oplatí vedieť</h3>
+  <h4 class="bl-h4">1. Legislatíva a etika</h4>
+  <ul>
+    <li>Nikdy neskúšaj nič na cudzích systémoch bez písomného povolenia.</li>
+    <li>Bezpečné prostredie na učenie: vlastný počítač, virtuálne stroje (VirtualBox/VMware) alebo legálne platformy ako TryHackMe, HackTheBox, OverTheWire.</li>
+  </ul>
+  <h4 class="bl-h4">2. Základy sietí a systémov</h4>
+  <ul>
+    <li>Ako funguje TCP/IP, DNS, HTTP a porty.</li>
+    <li>Základy Linuxu (terminál, oprávnenia, procesy). Väčšina nástrojov je na Linuxe.</li>
+    <li>Angličtina je nutnosť, väčšina materiálov je v nej.</li>
+  </ul>
+  <h4 class="bl-h4">3. Programovanie</h4>
+  <ul>
+    <li><strong>Python</strong>: ideálny na skriptovanie a automatizáciu.</li>
+    <li><strong>Bash</strong>: na prácu v termináli.</li>
+    <li>Neskôr základy <strong>C</strong> a <strong>JavaScriptu</strong> (webové zraniteľnosti).</li>
+  </ul>
+  <h4 class="bl-h4">4. Kľúčové oblasti</h4>
+  <ul>
+    <li>Sieťová bezpečnosť: skenovanie a sniffovanie, nástroje ako Nmap a Wireshark.</li>
+    <li>Webové zraniteľnosti: OWASP Top 10 (SQL injection, XSS a pod.).</li>
+    <li>Základy kryptografie.</li>
+    <li>OSINT: zber verejne dostupných informácií.</li>
+  </ul>
+
+  <h3>Gadgety: čo si môžeš legálne vyrobiť</h3>
+  <p>Toto je bezpečná a zábavná časť. Na začiatok sa oplatí:</p>
+  <table class="stack">
+    <thead><tr><th>Čo</th><th>Na čo</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Hardvér na učenie</strong></td><td>Raspberry Pi alebo Arduino, ideálne na prvé projekty. Flipper Zero, populárny nástroj na experimenty s RFID, IR a NFC (pozor: používaj ho len na svojich veciach!). USB Rubber Ducky alebo jeho klon Digispark, na pochopenie toho, ako fungujú HID útoky (zariadenie sa tvári ako klávesnica).</td></tr>
+      <tr><td><strong>Legálne projekty na začiatok</strong></td><td>Vlastná domáca sieť s Raspberry Pi ako firewall/DNS (Pi-hole). Pasívne monitorovanie vlastnej Wi-Fi. Malý server na učenie (SSH, web server). Arduino projekt: RFID čítačka, senzory, LED matica.</td></tr>
+      <tr><td><strong>Virtuálne laboratórium</strong></td><td>Nainštaluj si Kali Linux alebo Parrot OS do virtuálky. Postav si vlastný „lab“ (napr. Metasploitable, DVWA) a útoky skúšaj len na vlastnom stroji.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Kde začať konkrétne</h3>
+  <ol>
+    <li><strong>TryHackMe</strong>: má výborné „learning paths“ pre začiatočníkov (Pre Security, Intro to Cyber Security).</li>
+    <li><strong>OverTheWire: Bandit</strong>: hra, na ktorej sa naučíš Linux a bash.</li>
+    <li><strong>YouTube kanály</strong>: NetworkChuck, John Hammond, LiveOverflow.</li>
+    <li><strong>Kniha</strong>: The Web Application Hacker's Handbook (neskôr).</li>
+  </ol>
+
+  <h3>Pasívne gadgety: len počúvajú, nič nemenia</h3>
+  <p>Áno, existujú gadgety, ktoré sú <strong>pasívne</strong>. Len „počúvajú“ alebo čítajú to, čo zariadenia v okolí už vysielajú, a nič nemenia ani neničia. Tu sú tie, ktoré sú dostupné a relatívne bezpečné na učenie.</p>
+  <dl>
+    <dt>📡 Flipper Zero (multi-tool)</dt>
+    <dd>Asi najznámejší „hacker multitool“. Je navrhnutý tak, aby signály čítal, ukladal a prípadne emuloval, ale nič fyzicky neničí. <strong>Pasívne zachytí</strong> RFID karty a prívesky (125 kHz), NFC štítky, infračervené signály (napr. z diaľkových ovládačov) a Sub-GHz rádiové signály (napr. z ovládačov brán). <strong>Dôležité obmedzenie:</strong> šifrované veci neprekoná. Neprečíta šifrované kľúče od áut, bankové karty ani systémy chránené šifrovaním či časovými kódmi. Je to skvelý nástroj na pochopenie toho, ako fungujú bezdrôtové protokoly.</dd>
+    <dt>📶 Blacksight Scout (Wi-Fi a Bluetooth prieskum)</dt>
+    <dd>Špecializovaný nástroj na pasívny prieskum bezdrôtového priestoru. Funguje v režime monitorovania (monitor mode) na 2,4 GHz a 5 GHz Wi-Fi a súčasne skenuje Bluetooth/BLE. Zbiera všetko, čo zariadenia v okolí už vysielajú: Wi-Fi rámce a Bluetooth reklamy. Pri BLE podľa výrobcu dekóduje bežné GATT profily, takže vidíš, aké typy zariadení sú v okolí (napr. aj medicínske prístroje). Výhoda: nemusíš nič hackovať, len „počúvaš“ verejný priestor.
+      <br><span class="mut">Doplnenie: výrobca ho predáva za 499 $ ako profesionálny nástroj pre penetračných testerov na prieskum pred testom. Teda skôr pre firmy s objednaným testom než na domáce učenie.</span></dd>
+    <dt>💳 Chameleon Ultra (RFID/NFC špecialista)</dt>
+    <dd>Ak ťa zaujímajú len čipové karty a štítky, toto je presnejšie zameraný nástroj: kompaktný čítač a emulátor RFID/NFC kariet. Vie čítať a ukladať RFID a NFC dáta a analyzovať ich. Je to open-source alternatíva k drahším nástrojom, ako je Proxmark3.</dd>
+    <dt>💰 ESP32-Paxcounter (DIY za pár eur)</dt>
+    <dd>Ak chceš začať úplne od nuly a lacno, toto je skvelý projekt. Z lacnej vývojovej dosky ESP32 (do 20 €) spravíš pasívny senzor. Pasívne deteguje Wi-Fi „probe requests“ (otázky telefónu „je tu moja sieť?“) a Bluetooth reklamy v okolí. Dokáže odhadnúť počet ľudí a prechádzajúcich zariadení bez ukladania osobných identifikačných údajov (počíta len unikátne zariadenia). Je to výborný spôsob, ako sa naučiť, ako pasívny zber funguje na nízkej úrovni.</dd>
+  </dl>
+
+  <p><strong>Skús si to:</strong> vyber nástroj a pozri, čo z okolia zachytí a čo nie.</p>
+  <div class="board" id="blTools">
+    <div class="dr-pills" id="blToolP" role="group" aria-label="Nástroj"></div>
+    <p class="mut" id="blToolD" style="margin:0" aria-live="polite"></p>
+    <div class="dr-grid" id="blToolG"></div>
+    <p class="mut" style="margin:0">✔ zachytí · ◐ čiastočne alebo s obmedzením · ✖ nezachytí. Zjednodušený prehľad podľa textu vyššie.</p>
+  </div>
+
+  <div class="bl-warn">
+    <p><strong>⚠️ Čo radšej obísť (ak chceš „nič neničiť“)</strong></p>
+    <ul style="margin:0 0 10px">
+      <li><strong>WiFi Pineapple:</strong> hoci má pasívny režim, je to primárne nástroj na vytváranie falošných prístupových bodov a útoky Man-in-the-Middle (niekto sa vloží medzi teba a sieť). To už aktívne zasahuje do komunikácie iných ľudí a bez výslovného povolenia je to vo väčšine krajín nelegálne.</li>
+      <li><strong>Hardvérové keyloggery:</strong> zariadenia, ktoré sa vkladajú medzi klávesnicu a počítač a zaznamenávajú stlačené klávesy. Sú tiež pasívne, ale ich jediný účel je tajné odpočúvanie. Na učenie nie sú vhodné a ich použitie na cudzích zariadeniach je trestné.</li>
+    </ul>
+    <p style="margin:0">Pasívne gadgety sú skvelé na pochopenie rádiovej komunikácie. Vždy ich však používaj len na svojich zariadeniach alebo v priestore, kde máš na testovanie výslovné povolenie.</p>
+  </div>
+
+  <h3>Dá sa začať s iPhonom?</h3>
+  <p>Áno, ale s výraznými obmedzeniami oproti gadgetom. Apple drží iOS dosť „pod zámkom“, takže telefón ti poslúži skôr ako úzky výrez do sveta pasívneho zberu, nie ako plnohodnotný nástroj.</p>
+  <h4 class="bl-h4">📱 NFC a RFID na iPhone: obmedzené, ale použiteľné</h4>
+  <p>iPhone (od modelu 7) má vstavaný NFC čip, určený hlavne na platby. Na učenie a čítanie tagov však existuje legálna cesta cez aplikácie tretích strán, napríklad <strong>NFC Tools &amp; RFID Reader</strong> alebo <strong>NFC Reader - Tag Scanner</strong>. Prečítajú obsah bežných NFC tagov na frekvencii 13,56 MHz (štandardy NTAG, MIFARE, FeliCa atď.). Zobrazia text alebo URL, pripoja ťa na Wi-Fi alebo ukážu surové hex dáta.</p>
+  <p><strong>Kde narazíš na stenu:</strong> iOS má prísne obmedzenia v rozhraní Core NFC. Neprečítaš „surové“ RFID karty, ktoré nemajú štruktúru NDEF, a nebudeš môcť posielať vlastné nízkoúrovňové príkazy (APDU) do čipov, čo je pri pokročilom skúmaní bežné. iPhone proste nie je univerzálny RFID čítač.</p>
+  <p class="bl-fix"><strong>Upresnenie:</strong> od iOS 13 vie Core NFC čítať aj niektoré tagy bez NDEF (napr. ich identifikátor) a posielať príkazy APDU na čipy ISO 7816, ale len pre aplikácie (AID), ktoré si appka vopred nahlási Applu. Voľné skúmanie ľubovoľných kariet to teda nie je. Karty 125 kHz iPhone neprečíta vôbec, lebo na túto frekvenciu nemá hardvér.</p>
+
+  <h4 class="bl-h4">📡 Wi-Fi a Bluetooth: iba Bluetooth, a to len BLE</h4>
+  <p>Toto je najväčšie sklamanie, ak čakáš pasívny prieskum okolia.</p>
+  <ul>
+    <li><strong>Wi-Fi je úplne mimo.</strong> iOS neumožňuje žiadnej aplikácii prepnúť Wi-Fi čip do pasívneho režimu (monitor mode) ani skenovať okolité siete. Aplikácia, ktorá tvrdí, že to robí, len háda alebo klame. V aplikáciách vidíš len sieť, na ktorú si práve pripojený.</li>
+    <li><strong>Bluetooth BLE áno (pasívne).</strong> Existujú kvalitné aplikácie na pasívne počúvanie BLE reklám, napríklad <strong>BLE Sniffer</strong>. Len počúvajú, čo zariadenia v okolí vysielajú (názov, silu signálu, výrobcu), nič sa nepripája a nezasahuje. Ukážu, aké smart zariadenia, náhlavné súpravy alebo senzory sú v okolí. Pozor: nevidíš klasický Bluetooth (staršie zariadenia) ani Wi-Fi.</li>
+  </ul>
+  <p class="bl-fix"><strong>Upresnenie:</strong> appky na iPhone nevidia skutočnú MAC adresu zariadenia. iOS im namiesto nej dá vlastný náhodný identifikátor (UUID), ktorý platí len pre tvoj telefón. Výrobcu teda appka spozná z dát v reklame, nie z MAC adresy.</p>
+
+  <div class="sum">
+    <p style="margin:0"><b>💎 Telefón vs. gadget:</b> iPhone ti dá ochutnávku. Prečítaš si svoje NFC tagy a naskenuješ BLE zariadenia v izbe. Na skutočné „pasívne počúvanie priestoru“ (Wi-Fi, Sub-GHz signály, surové RFID) však budeš potrebovať externý hardvér: Flipper, Chameleon alebo čítačku pripojenú k telefónu.</p>
+  </div>
+
+  <h3>Prečo web + iPhone nefunguje</h3>
+  <p>Webová stránka nedokáže na iPhone pasívne skenovať Bluetooth. Dôvody:</p>
+  <ul>
+    <li><strong>Web Bluetooth API</strong> (jediná cesta cez prehliadač) funguje len v Chrome a Edge, nie v Safari.</li>
+    <li>iOS Safari Web Bluetooth vôbec nepodporuje.</li>
+    <li>Aj keby, Web Bluetooth nevie robiť plný pasívny sken. Vyžaduje používateľské gesto (klik) a výber zariadenia. Skenovanie reklám (<code>requestLEScan</code>) je obmedzené a prehliadač ťa aj tak pustí len k reklamám, nie k surovým paketom.</li>
+  </ul>
+  <p>Webová appka ti teda dá demo (zoznam BLE zariadení, RSSI, názvy), ale na iPhone ju nespustíš. Fungovať bude v Chrome na Androide alebo na počítači (Chrome/Edge). Ak chceš reálny pasívny sken, slúži na to druhý prompt (Python), ktorý beží na počítači.</p>
+  <p class="bl-fix"><strong>Upresnenie:</strong> Web Bluetooth majú okrem Chrome a Edge aj ďalšie prehliadače postavené na Chromiu (napr. Opera, Samsung Internet). Na iPhone existujú samostatné prehliadače ako Bluefy, ktoré časť Web Bluetooth doplnia, Safari nie.</p>
+
+  <h3>Dva prompty: postav si vlastný BLE skener s AI</h3>
+  <p>Oba prompty môžeš skopírovať do Clauda alebo Groka. Používaj výsledok len na svoje zariadenia alebo v priestore s povolením.</p>
+
+  <h4 class="bl-h4">📝 Prompt #1: webová appka (Web Bluetooth)</h4>
+  <div class="bl-code"><button type="button" class="bl-copy" data-for="blP1">Kopírovať</button><pre id="blP1"><code>Vytvor mi jednu HTML stránku (single file, žiadny backend) s názvom 
+"BLE Passive Scanner Demo", ktorá používa Web Bluetooth API.
+
+POŽIADAVKY:
+1. Tlačidlo "Spustiť skenovanie" (musí byť user gesture – Web Bluetooth to vyžaduje).
+2. Použi navigator.bluetooth.requestLEScan() ak je dostupné, inak fallback 
+   na requestDevice() s filtrom acceptAllDevices: true a optionalServices.
+3. Zobraz tabuľku nájdených zariadení so stĺpcami:
+   - Názov zariadenia (alebo "Neznáme")
+   - Device ID
+   - RSSI (sila signálu, ak je dostupná)
+   - Čas posledného zachytenia
+   - Manufacturer data (hex, ak sú dostupné)
+4. Každé nové zariadenie pridaj do tabuľky, existujúce aktualizuj (nie duplikuj).
+5. Tlačidlo "Zastaviť skenovanie" a "Vymazať zoznam".
+6. Zobraz počítadlo: koľko zariadení nájdených, koľko reklám celkovo.
+7. Pekný tmavý UI (Tailwind CDN alebo čisté CSS), responzívne, monospace na dáta.
+8. Error handling: ak Web Bluetooth nie je podporované (Safari, Firefox, iOS), 
+   zobraz jasnú hlášku "Tento prehliadač nepodporuje Web Bluetooth. 
+   Skús Chrome/Edge na Androide alebo desktope."
+9. Hore malý info box: "Toto je edukačné demo. Skenuj len vlastné zariadenia 
+   alebo priestor, na ktorý máš povolenie."
+10. Žiadne dáta sa neposielajú na server – všetko lokálne v prehliadači.
+
+Vysvetli mi krátko, prečo Web Bluetooth nevie robiť plný pasívny scan 
+a aké sú limity oproti natívnej appke.</code></pre></div>
+  <p><strong>Poznámka:</strong> <code>requestLEScan()</code> je experimentálne a v Chrome je skryté za prepínačom (flagom) Experimental Web Bluetooth Scanning v <code>chrome://flags</code>. Bez flagu appka spadne na <code>requestDevice()</code>, čo je menej „pasívne“, ale aspoň niečo.</p>
+  <p class="bl-fix"><strong>Upresnenie:</strong> v aktuálnom Chrome sa prepínač volá <strong>Experimental Web Platform features</strong> (<code>chrome://flags/#enable-experimental-web-platform-features</code>). Podľa stavu implementácie skenovanie reklám funguje len v Chrome na Androide a na Macu. A <code>requestDevice()</code> nič neskenuje do tabuľky: otvorí okno, kde si vyberieš jedno zariadenie.</p>
+
+  <h4 class="bl-h4">📝 Prompt #2: reálny pasívny sken (Python, beží na PC)</h4>
+  <p>Toto je skutočný pasívny sken bez pripájania. Beží na Windows, Macu aj Linuxe s Bluetooth adaptérom.</p>
+  <div class="bl-code"><button type="button" class="bl-copy" data-for="blP2">Kopírovať</button><pre id="blP2"><code>Napíš mi Python skript "ble_passive_scan.py", ktorý pasívne skenuje 
+Bluetooth Low Energy zariadenia v okolí.
+
+POŽIADAVKY:
+1. Použi knižnicu "bleak" (pip install bleak).
+2. Skript sa NIKDY nepripája k zariadeniam – iba číta advertisement dáta.
+3. Vypíš do konzoly pri každom zachytení:
+   - čas (HH:MM:SS)
+   - MAC adresa / device ID
+   - názov (local_name)
+   - RSSI
+   - manufacturer_data (hex)
+   - service_uuids
+4. Ak sa rovnaké zariadenie objaví viackrát, aktualizuj riadok (nie nový riadok) 
+   – použi jednoduchý dict a pekný tabuľkový výpis (napr. "rich" alebo len f-stringy).
+5. Ctrl+C ukončí skenovanie čisto a vypíše súhrn: počet unikátnych zariadení.
+6. Na začiatok vypíš varovanie: "Skenuj len vlastné zariadenia / priestor s povolením."
+7. Pridaj CLI argument --duration N (sekundy), default 30.
+8. Funguje na Windows, macOS aj Linux – ošetri prípad, keď Bluetooth adaptér chýba.
+
+Nakoniec mi vysvetli, ako to spustiť na Windows a Macu a aké sú limity.</code></pre></div>
+  <p>Na Macu alebo Windows takýto skript reálne nájde BLE zariadenia v okolí (slúchadlá, hodinky, senzory, smart hodinky susedov…). Presne to je „pasívne počúvanie“.</p>
+  <p class="bl-fix"><strong>Upresnenie:</strong> na Macu ani bleak nevidí MAC adresu. macOS mu dá rovnako ako iOS len náhradný identifikátor (UUID). Skutočnú adresu uvidíš na Windows a Linuxe.</p>
+
+  <h4 class="bl-h4">💡 Tipy na používanie promptov</h4>
+  <ul>
+    <li>Ak Claude alebo Grok vráti niečo pokazené, napíš: „Nefunguje X, tu je chyba: [error]. Oprav to.“</li>
+    <li>K promptu #1 môžeš pridať: „Pridaj aj graf RSSI v čase (Canvas alebo Chart.js).“</li>
+    <li>K promptu #2 môžeš pridať: „Ulož výsledky do CSV po skončení.“</li>
+  </ul>
+
+  <h3>🔬 Pre pokročilých: ako BLE funguje pod kapotou</h3>
+  <p>Táto časť posúva tému z roviny „čo je BLE“ do roviny „ako to naozaj funguje a kde sú hranice“. Všetko je edukačné, bez návodov na útok.</p>
+
+  <h4 class="bl-h4">1. Protokolový stack: čo sa deje medzi čipom a reklamou</h4>
+  <p>BLE nie je „jeden protokol“, ale vrstvený stack. Pre pasívne skenovanie sú dôležité tieto vrstvy:</p>
+  <ul>
+    <li><strong>PHY (fyzická vrstva):</strong> samotné rádiové vysielanie na 40 kanáloch v pásme 2,4 GHz. Z nich sú 3 „advertising channels“ (37, 38, 39) a práve na nich prebieha všetko, čo pasívny skener vidí. Ostatných 37 kanálov sa používa až po pripojení (data channels).</li>
+    <li><strong>Link Layer:</strong> definuje formát reklamného balíčka: preambula, access address, PDU (obsah) a CRC (kontrolný súčet). Access address pri reklamách je vždy rovnaká (<code>0x8E89BED6</code>), preto skener vie, že ide o reklamu, ešte predtým, než rozbalí obsah.</li>
+    <li><strong>GAP (Generic Access Profile):</strong> definuje typy reklám a režimy vysielania (pozri nižšie).</li>
+    <li><strong>GATT (Generic Attribute Profile):</strong> definuje, aké „služby“ a „charakteristiky“ zariadenie ponúka po pripojení. Pasívny skener vidí len UUID služieb, ktoré výrobca dobrovoľne vloží do reklamy.</li>
+  </ul>
+  <div class="board" style="gap:10px">
+    <p class="mut" style="margin:0">40 kanálov BLE v pásme 2,4 GHz (2402–2480 MHz). Červené sú 3 reklamné kanály, ktoré počúva pasívny skener. Sú rozložené tak, aby sa vyhli najčastejším kanálom Wi-Fi.</p>
+    <div class="bl-ch" id="blCh" aria-hidden="true"></div>
+    <p class="mut" style="margin:0;font-size:13px">Vľavo 2402 MHz (kanál 37), v strede 2426 MHz (kanál 38), vpravo 2480 MHz (kanál 39).</p>
+  </div>
+  <p>👉 <strong>Kľúčové:</strong> reklamný balíček má maximálne 31 bajtov (v staršom formáte), v rozšírenom (BLE 5) až 255 bajtov. To je málo, preto výrobcovia musia vyberať, čo do reklamy dajú. A práve to, čo si vyberú, prezrádza ich zámer.</p>
+  <p class="bl-fix"><strong>Upresnenie:</strong> 255 bajtov je limit jedného rozšíreného paketu. Rozšírené reklamy sa dajú reťaziť, takže spolu môžu niesť až 1650 bajtov.</p>
+
+  <p><strong>Skús si to:</strong> poskladaj reklamu. Každá položka zaberá dĺžku a typ (2 bajty) plus samotné dáta.</p>
+  <div class="board" id="blBud">
+    <fieldset class="dr-fs" id="blBudF"><legend>Čo dáš do reklamy</legend></fieldset>
+    <div class="dr-pills" id="blBudM" role="group" aria-label="Formát reklamy">
+      <button type="button" data-m="31" aria-pressed="true">Starší formát (31 B)</button>
+      <button type="button" data-m="255" aria-pressed="false">Rozšírený BLE 5 (255 B)</button>
+    </div>
+    <div class="bars" id="blBudB"></div>
+    <p id="blBudN" aria-live="polite" style="margin:0"></p>
+  </div>
+
+  <h4 class="bl-h4">2. Typy reklám a čo každý typ prezrádza</h4>
+  <p>Toto väčšina článkov vynechá, ale je to zásadné.</p>
+  <table class="stack">
+    <thead><tr><th>Typ reklamy</th><th>Význam</th><th>Čo to znamená pre súkromie</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Connectable</strong></td><td>Zariadenie čaká, že sa k nemu niekto pripojí.</td><td>Najviditeľnejšie. Dá sa pripojiť, často obsahuje názov.</td></tr>
+      <tr><td><strong>Scannable</strong></td><td>Zariadenie odpovedá na scan request, ale neprijíma pripojenie.</td><td>Odpovedá na aktívny sken, takže dá viac dát.</td></tr>
+      <tr><td><strong>Non-connectable</strong></td><td>Len vysiela, neprijíma pripojenie.</td><td>Typické pre senzory a beacony. Menej rizika.</td></tr>
+      <tr><td><strong>Directed</strong></td><td>Cielená reklama konkrétnemu zariadeniu.</td><td>Rýchle párovanie, ale prezrádza vzťah dvoch zariadení.</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Zaujímavosť:</strong> zariadenie môže typy reklám striedať. Napríklad hodinky sú 90 % času non-connectable (šetria batériu), ale každých pár sekúnd vyšlú connectable reklamu, aby ich telefón našiel. Pasívny skener to vidí ako vzorec a zo vzorca sa dá identifikovať model zariadenia, aj keď nemá názov.</p>
+  <p><strong>Skús si to:</strong> pozri, čo uvidí pasívny a čo aktívny skener pri jednotlivých typoch.</p>
+  <div class="board" id="blAd">
+    <div class="dr-pills" id="blAdP" role="group" aria-label="Typ reklamy"></div>
+    <div class="dr-det"><div class="box" id="blAdD" aria-live="polite"></div></div>
+    <div class="bl-strip" id="blAdS" aria-hidden="true"></div>
+    <p class="mut" style="margin:0">Pás ukazuje 20 reklám za sebou (vymyslený vzorec hodiniek): sivá = non-connectable, modrá = connectable.</p>
+  </div>
+
+  <h4 class="bl-h4">3. MAC randomizácia a prečo nie je všeliek</h4>
+  <p>Moderné telefóny menia MAC adresu, aby sa nedali sledovať. Realita je ale zložitejšia:</p>
+  <ul>
+    <li>iOS a Android menia MAC pri každej „session“ (približne každých 15 minút až niekoľko hodín).</li>
+    <li>Staršie BLE zariadenia (náramky, senzory, autá) randomizáciu nerobia vôbec. Vysielajú pevnú adresu roky.</li>
+    <li>Aj randomizovanú MAC sa dá „prebiť“. Ak zariadenie vysiela stále rovnakú kombináciu (názov + výrobca + UUID + vzorec RSSI), skener ho spozná aj po zmene adresy. Tomu sa hovorí <strong>fingerprinting</strong> a presne to robia komerčné analytické systémy v nákupných centrách.</li>
+  </ul>
+  <p>👉 <strong>Praktický dôsledok:</strong> randomizácia pomáha proti jednoduchému sledovaniu, ale proti cielenému fingerprintingu nestačí. Preto sa v novších štandardoch (Bluetooth 5.4) zavádza RPA (Resolvable Private Address) s rotáciou a šifrovaním.</p>
+  <p class="bl-fix"><strong>Upresnenie:</strong> RPA (súkromná adresa, ktorú vie rozlúštiť len spárované zariadenie) nie je novinka 5.4. Existuje od Bluetooth 4.x a dnešné telefóny ju bežne používajú. Novinkou Bluetooth 5.4 sú <strong>šifrované reklamné dáta</strong> (Encrypted Advertising Data), ktoré riešia práve problém fingerprintingu z obsahu reklamy.</p>
+
+  <p><strong>Skús si to:</strong> jeden telefón a jeden starší náramok sú hodinu v kaviarni. Telefón zmení adresu každých 15 minút. Koľko „zariadení“ napočíta skener?</p>
+  <div class="board" id="blMac">
+    <div class="dr-pills" id="blMacP" role="group" aria-label="Spôsob počítania"></div>
+    <div id="blMacT"></div>
+    <div class="out">
+      <div><small>Skener napočíta</small><strong id="blMacN">–</strong></div>
+      <div><small>V skutočnosti</small><strong>2 zariadenia</strong></div>
+    </div>
+    <p id="blMacE" aria-live="polite" style="margin:0"></p>
+  </div>
+
+  <h4 class="bl-h4">4. Beacony: iBeacon, Eddystone a sledovanie v obchodoch</h4>
+  <p>Jedna z najzaujímavejších a najkontroverznejších tém.</p>
+  <ul>
+    <li><strong>iBeacon</strong> (Apple, 2013): malý vysielač, ktorý nepretržite vysiela UUID + major + minor. Používa sa v obchodoch, múzeách a na letiskách.</li>
+    <li><strong>Eddystone</strong> (Google): otvorenejší formát. Podporuje URL, telemetriu a „Ephemeral ID“ (dočasné ID, ktoré sa mení, čo je lepšie pre súkromie).</li>
+  </ul>
+  <p><strong>Ako to funguje v praxi:</strong> obchod nainštaluje 20 beaconov po priestore. Keď prejdete okolo, váš telefón (ak má zapnutý Bluetooth a appku obchodu) odošle „videl som beacon X, signál −72 dBm“. Z toho obchod zistí, kde presne v priestore ste a ako dlho sa zdržíte. Tomu sa hovorí <strong>indoor positioning</strong> (lokalizácia v interiéri) a je to legitímna technológia, pokiaľ je transparentná a so súhlasom.</p>
+  <p><strong>Riziko:</strong> ak appka nemá súhlas alebo zbiera dáta na pozadí bez vedomia, ide o netransparentný zber osobných údajov (problém podľa GDPR). V EÚ sa to rieši čoraz prísnejšie.</p>
+  <p class="mut">Všimni si smer: beacon sám nič nezbiera, len vysiela. Polohu prezradí až appka v telefóne, ktorá beacon počuje.</p>
+
+  <h4 class="bl-h4">5. AirTag a trackery: druhá strana mince</h4>
+  <p>Apple AirTag, Samsung SmartTag a Tile sú BLE zariadenia navrhnuté na lokalizáciu. Vysielajú anonymizované reklamy, ktoré zachytia okoloidúce telefóny (sieť Find My) a odošlú majiteľovi polohu.</p>
+  <p>To, čo bolo navrhnuté pre bezpečnosť, sa dá zneužiť na stalking. Preto Apple zaviedol:</p>
+  <ul>
+    <li>upozornenie „AirTag sa pohybuje s vami“ na iPhone aj Androide,</li>
+    <li>zvukový alarm po 8–24 hodinách odlúčenia od majiteľa,</li>
+    <li>detekciu neznámych trackerov v nastaveniach.</li>
+  </ul>
+  <p>👉 <strong>Osvetový bod:</strong> ak máte podozrenie, že vás niekto sleduje trackerom, naskenujte okolie BLE skenerom (appky ako Tracker Detect od Apple alebo AirGuard na Androide). Je to legálne a je to presne ten „pasívny sken“, ktorý má reálne využitie.</p>
+
+  <h4 class="bl-h4">6. Známe BLE zraniteľnosti: história, ktorá učí</h4>
+  <p>Dôležité pre pochopenie, prečo je bezpečnosť BLE náročná. Bez návodov, len historické prípady:</p>
+  <dl>
+    <dt>BlueBorne (2017)</dt><dd>Sada zraniteľností v implementáciách Bluetooth stacku (Android, Windows, Linux). Umožňovala vzdialené spustenie kódu bez párovania. Je opravená, ale ukázala, že aj „pasívne“ rádio môže byť cesta útoku. <span class="mut">(Upresnenie: BlueBorne sa týkal hlavne klasického Bluetoothu, nie priamo BLE.)</span></dd>
+    <dt>SweynTooth (2020)</dt><dd>Zraniteľnosti v čipoch viacerých výrobcov (Texas Instruments, NXP, Cypress…). Týkali sa procesu párovania BLE. Niektoré čipy sa dali „zamraziť“ alebo sa dali obísť bezpečnostné kontroly.</dd>
+    <dt>BLESA (2020)</dt><dd>„Bluetooth Low Energy Spoofing Attack“. Problém pri opätovnom pripájaní: zariadenie sa dalo presvedčiť, že komunikuje s dôveryhodným partnerom, hoci nekomunikovalo. Ukázal, že párovanie BLE má slabé miesta v implementáciách.</dd>
+    <dt>BLEEDINGBIT (2018)</dt><dd>Zraniteľnosti v BLE čipoch (Texas Instruments, napr. v podnikových Wi-Fi prístupových bodoch), ktoré umožňovali obísť bezpečnostné hranice a dostať sa do siete.</dd>
+  </dl>
+  <p>👉 <strong>Poučenie:</strong> samotný BLE protokol je relatívne bezpečný, ale zdrojom zraniteľností sú implementácie výrobcov. Preto sú bezpečnostné aktualizácie firmvéru dôležité, aj pri slúchadlách a náramkoch.</p>
+
+  <h4 class="bl-h4">7. Bluetooth 5.x: čo sa mení a prečo je to zaujímavé</h4>
+  <table class="stack">
+    <thead><tr><th>Verzia</th><th>Novinka</th><th>Čo to znamená</th></tr></thead>
+    <tbody>
+      <tr><td><strong>BLE 5.0</strong></td><td>Long Range (Coded PHY)</td><td>Dosah stovky metrov až 1 km (v otvorenom priestore). „10 metrov“ už nie je limit, pasívne skenovanie môže zachytiť zariadenia oveľa ďalej.</td></tr>
+      <tr><td><strong>BLE 5.1</strong></td><td>Direction Finding (AoA/AoD)</td><td>Zariadenie určí smer (uhol), odkiaľ signál prichádza. To umožňuje presnú lokalizáciu v interiéri na centimetre. Super pre priemysel, ale aj na sledovanie osôb. <span class="mut">(Upresnenie: v praxi sa uvádza skôr presnosť v desiatkach centimetrov.)</span></td></tr>
+      <tr><td><strong>BLE 5.2</strong></td><td>LE Audio a Isochronous Channels</td><td>Nový audio štandard, ktorý nahrádza klasické Bluetooth audio. Viac zariadení naraz, lepšia synchronizácia.</td></tr>
+      <tr><td><strong>BLE 5.4</strong></td><td>Encrypted Advertising Data a RPA</td><td>Šifrované reklamy a lepšia randomizácia MAC. Presne to, čo chýbalo: reklamy môžu byť šifrované, takže pasívny skener uvidí len „šum“, kým nemá kľúč. <span class="mut">(Upresnenie: RPA existuje už od 4.x, pozri bod 3.)</span></td></tr>
+      <tr><td><strong>Bluetooth 6.0</strong> (2024)</td><td>Channel Sounding</td><td>Presnejšie meranie vzdialenosti a ďalšie rozšírenia.</td></tr>
+    </tbody>
+  </table>
+  <p>👉 <strong>Zaujímavý dôsledok:</strong> čím novší štandard, tým menej pasívne skenovanie odhalí. Vývoj ide smerom k súkromiu, ale staršie zariadenia tu budú ešte roky.</p>
+
+  <h4 class="bl-h4">8. BLE v medicíne a priemysle: kde je riziko najvyššie</h4>
+  <p>Téma, ktorá sa málo spomína, ale je kritická:</p>
+  <ul>
+    <li><strong>Medicínske senzory</strong> (glukomery, inzulínové pumpy, kardiostimulátory s BLE): niektoré vysielajú do éteru identifikátor pacienta alebo stav batérie. Ak nie sú šifrované, je to vážny problém.</li>
+    <li><strong>Priemyselné senzory</strong> (teplota, tlak, vlhkosť): často vysielajú dáta ako non-connectable, aby šetrili batériu. Niekedy bez šifrovania.</li>
+    <li><strong>Detské hodinky a GPS trackery</strong>: vysielajú polohu a ID dieťaťa. Ak nie sú zabezpečené, je to priamy bezpečnostný problém.</li>
+  </ul>
+  <p>👉 <strong>Osvetový bod:</strong> pri kúpe akéhokoľvek BLE zariadenia (najmä pre deti alebo seniorov) si overte, či komunikuje šifrovane a či dostáva aktualizácie firmvéru.</p>
+
+  <h4 class="bl-h4">9. Ako vyzerá reálny „BLE fingerprint“ v praxi</h4>
+  <p>Predstavte si, že niekto 10 minút pasívne skenuje na jednom mieste. Bez akéhokoľvek útoku z toho dokáže vyčítať:</p>
+  <ul>
+    <li><strong>koľko ľudí prešlo</strong> (počet unikátnych MAC adries, aj s randomizáciou),</li>
+    <li><strong>aké zariadenia majú pri sebe</strong> (typ, výrobca, model),</li>
+    <li><strong>ako dlho sa zdržali</strong> (čas medzi prvým a posledným záznamom),</li>
+    <li><strong>kde približne boli</strong> (podľa RSSI a triangulácie z viacerých senzorov),</li>
+    <li><strong>či sa vracajú</strong> (rovnaký fingerprint o týždeň neskôr).</li>
+  </ul>
+  <p>Toto všetko je legálne vo verejnom priestore, pokiaľ sa neukladajú osobné údaje a pokiaľ je to transparentné. Presne to robia smart cities, retailová analytika a dopravné štúdie. A presne preto je dôležité vedieť, že sa to deje.</p>
+  <p class="bl-fix"><strong>Upresnenie:</strong> v EÚ môže byť osobným údajom aj samotná MAC adresa alebo fingerprint, ak sa dá spojiť s jedným človekom. Preto seriózne systémy adresy hneď anonymizujú (napr. hashujú a mažú) a zber oznamujú tabuľkou na mieste.</p>
+
+  <h4 class="bl-h4">10. Čo si z toho odniesť (pre pokročilých)</h4>
+  <ul>
+    <li>BLE je vrstvený protokol. Pasívne skenovanie vidí len reklamnú vrstvu, nie komunikáciu.</li>
+    <li>Typ reklamy prezrádza zámer zariadenia (connectable = chce sa pripojiť, non-connectable = len vysiela).</li>
+    <li>MAC randomizácia pomáha, ale fingerprinting ju prekonáva. Preto Bluetooth 5.4 prináša šifrované reklamy.</li>
+    <li>Beacony a trackery sú legitímne technológie, ale ich zneužitie je reálne. A detekcia je dostupná každému.</li>
+    <li>Zraniteľnosti sú v implementáciách, nie v protokole. Aktualizácie sú kľúčové.</li>
+    <li>Budúcnosť ide k súkromiu (šifrované reklamy, RPA, direction finding), ale staré zariadenia tu budú ešte roky.</li>
+  </ul>
+
+    <h3>Časté otázky (FAQ)</h3>
+  <dl>
+    <dt>Môže ma niekto cez Bluetooth sledovať na kilometre?</dt><dd>Nie. BLE má dosah desiatky metrov. Na diaľkové sledovanie sa používa mobilný signál alebo GPS, nie BLE.</dd>
+    <dt>Vidí útočník moje meno?</dt><dd>Nie priamo z BLE. Ale ak máte zariadenie pomenované „Jana – iPhone“, tak áno. Preto nepomenúvajte zariadenia osobnými údajmi.</dd>
+    <dt>Je to nebezpečné pre bežného človeka?</dt><dd>Riziko je nízke, ale nie nulové. Ide skôr o súkromie (viditeľnosť) než o krádež dát. Vypnutý Bluetooth = žiadne riziko.</dd>
+    <dt>Dá sa to zneužiť na krádež peňazí?</dt><dd>Pasívnym skenom nie. Platby cez BLE sú šifrované a vyžadujú autentifikáciu. Riziko sú skôr falošné zariadenia pri párovaní (aktívny útok).</dd>
+    <dt>Mám si vypnúť Bluetooth úplne?</dt><dd>Ak ho nepoužívate, áno, šetrí to batériu aj súkromie. Ak ho používate (slúchadlá, hodinky), aspoň vedzte, čo vysiela.</dd>
+  </dl>
+
+
+  <h3>Kvíz: čo si z toho zapamätal</h3>
+  <div class="board" id="blQuiz" aria-live="polite"></div>
+
+    <h3>Záver: vedieť je lepšie ako sa báť</h3>
+  <p>Bluetooth Low Energy nie je „hackerský nástroj“ ani „sliedič“. Je to bežná technológia, ktorá má vlastnosť vysielať veci do éteru. Ako všetko, čo vysiela, je viditeľná.</p>
+  <p>Cieľom tohto článku nie je strašiť, ale dať ľuďom vedomie: telefón v taške nie je neviditeľný. Sú to malé, zvládnuteľné riziká, ktoré sa dajú minimalizovať pár zvykmi (vypnutý Bluetooth, rozumné názvy zariadení, opatrné párovanie).</p>
+  <p>A ak vás to zaujalo technicky, vyskúšajte si to sami, legálne, na svojich zariadeniach. Najlepšie sa človek naučí, keď vidí na vlastné oči, čo jeho vlastný náramok vysiela do sveta.</p>
+  <p class="bl-warn" style="margin:22px 0"><strong>Článok je edukačný.</strong> Neposkytuje návod na nelegálne aktivity. Všetky techniky opisujte a skúšajte len na vlastných zariadeniach alebo v prostredí s výslovným povolením.</p>
+
+
+  <h3>Čo ďalej</h3>
+  <p>Ďalší krok závisí od toho, čo ťa láka viac. Ak RFID/NFC karty, začni s NFC appkou v iPhone a neskôr s Chameleon Ultra. Ak Wi-Fi a Bluetooth priestor, začni BLE appkou alebo promptom #2 a potom si postav ESP32-Paxcounter. A ak chceš poriadny základ, sprav si 30-dňový plán: TryHackMe, OverTheWire Bandit a vlastný lab vo virtuálke.</p>
+
+  <h3>Slovníček</h3>
+  <dl>
+    <dt>BLE (Bluetooth Low Energy)</dt><dd>Úsporná verzia Bluetoothu pre hodinky, slúchadlá, senzory a trackery.</dd>
+    <dt>Reklama (advertisement)</dt><dd>Krátka správa, ktorú BLE zariadenie vysiela do okolia, aby o ňom ostatní vedeli.</dd>
+    <dt>Pasívny sken</dt><dd>Len počúvanie reklám. Skener nič nevysiela a nepripája sa.</dd>
+    <dt>Aktívny sken</dt><dd>Skener pošle zariadeniu otázku (scan request) a dostane odpoveď s ďalšími dátami.</dd>
+    <dt>RSSI</dt><dd>Sila prijatého signálu v dBm. Čím bližšie k nule, tým bližšie je zariadenie.</dd>
+    <dt>MAC adresa</dt><dd>Adresa rádia zariadenia. Moderné telefóny ju pravidelne menia (randomizácia).</dd>
+    <dt>RPA</dt><dd>Resolvable Private Address: náhodná adresa, ktorú vie priradiť k zariadeniu len spárovaný partner.</dd>
+    <dt>Fingerprinting</dt><dd>Rozpoznanie zariadenia podľa kombinácie znakov, aj keď zmení adresu.</dd>
+    <dt>GATT / UUID služby</dt><dd>Zoznam „služieb“ zariadenia (napr. tep, batéria). UUID je ich číselné označenie.</dd>
+    <dt>Beacon</dt><dd>Malý vysielač, ktorý stále vysiela svoje ID (iBeacon, Eddystone).</dd>
+    <dt>Monitor mode</dt><dd>Režim Wi-Fi čipu, v ktorom počúva všetky rámce v okolí, nielen tie pre seba.</dd>
+    <dt>NFC / RFID</dt><dd>Bezkontaktné čipy. NFC na 13,56 MHz (karty, štítky), staršie RFID často na 125 kHz.</dd>
+    <dt>NDEF / APDU</dt><dd>NDEF je bežný formát dát na NFC štítku. APDU sú nízkoúrovňové príkazy pre čipové karty.</dd>
+    <dt>OSINT</dt><dd>Zber verejne dostupných informácií.</dd>
+    <dt>White hat</dt><dd>Etický hacker, ktorý testuje len s povolením a chyby nahlasuje.</dd>
+  </dl>
+
+  <p class="src" style="margin-top:28px">Zdroje: <a href="https://www.bluetooth.com/specifications/specs/">Špecifikácia Bluetooth Core (Bluetooth SIG)</a> · <a href="https://bleak.readthedocs.io/">Dokumentácia knižnice bleak (Python)</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Bluetooth_API">Web Bluetooth API (MDN)</a> · <a href="https://github.com/cyberman54/ESP32-Paxcounter">Projekt ESP32-Paxcounter (GitHub)</a> · <a href="https://owasp.org/www-project-internet-of-things/">OWASP – IoT security</a> · <a href="https://dataprotection.gov.sk/">GDPR a spracúvanie osobných údajov (Úrad na ochranu osobných údajov SR)</a> · <span class="mut">doplnenia a upresnenia:</span> <a href="https://red.blacksight.io/scout">Blacksight – Scout</a> · <a href="https://github.com/cyberman54/ESP32-Paxcounter">ESP32-Paxcounter (GitHub)</a> · <a href="https://github.com/RfidResearchGroup/ChameleonUltra">Chameleon Ultra (GitHub)</a> · <a href="https://developer.apple.com/documentation/corenfc">Apple – Core NFC</a> · <a href="https://developer.apple.com/documentation/corebluetooth/cbpeer/identifier">Apple – identifikátor v Core Bluetooth</a> · <a href="https://github.com/WebBluetoothCG/web-bluetooth/blob/main/implementation-status.md">Web Bluetooth – stav implementácie</a> · <a href="https://googlechrome.github.io/samples/web-bluetooth/scan.html">Chrome – ukážka skenovania</a> · <a href="https://bleak.readthedocs.io/">bleak – dokumentácia</a> · <a href="https://www.bluetooth.com/bluetooth-resources/bluetooth-5-4-technical-overview/">Bluetooth SIG – novinky 5.4</a> · <a href="https://support.apple.com/en-us/119874">Apple – neznáme trackery</a> · <a href="https://www.armis.com/research/blueborne/">Armis – BlueBorne</a> · <a href="https://asset-group.github.io/disclosures/sweyntooth/">SweynTooth</a> · <a href="https://www.armis.com/research/bleedingbit/">Armis – BLEEDINGBIT</a> · <a href="https://tryhackme.com/">TryHackMe</a> · <a href="https://overthewire.org/wargames/bandit/">OverTheWire – Bandit</a></p>
+</div>
+</article>
 
 <!-- ===== TÉMA 6 – séria AI systémy 1/5 ===== -->
 <article class="band" id="ai-systemy" data-title="AI systémy 1/5 · Typy a architektúra" data-date="3. 12. 2026" data-tags="tech">
@@ -1603,6 +2143,178 @@ footer{color:var(--mut);font-size:14px}
   };
   wf.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;wi=+b.dataset.i;drawWf()});
   drawWf();
+})();
+</script>
+<script>
+/* TÉMA 11: ukážky k BLE (len príkladové dáta, žiadne skutočné skenovanie) */
+(()=>{
+  const $=id=>document.getElementById(id);
+  if(!$('ble-pasivne'))return;
+
+  /* Kopírovanie promptov */
+  document.querySelectorAll('#ble-pasivne .bl-copy').forEach(b=>b.addEventListener('click',async()=>{
+    const t=$(b.dataset.for).textContent;
+    try{await navigator.clipboard.writeText(t);b.textContent='Skopírované ✓'}
+    catch(e){const r=document.createRange();r.selectNodeContents($(b.dataset.for));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Označené, stlač Ctrl+C'}
+    setTimeout(()=>b.textContent='Kopírovať',2200);
+  }));
+
+  /* 1. Kaviareň – príkladové reklamy */
+  const D=[
+    {n:'(bez názvu)',a:'6F:2A:…:91',at:'náhodná (mení sa)',m:'Apple (0x004C)',t:'Connectable',r:-58,
+     w:'Typický iPhone. Názov nevysiela, adresu mení. Výrobcu prezradí kód v manufacturer data.',k:'Že je to asi zariadenie Apple a že je blízko.',x:'Kto to je, číslo, správy, appky ani polohu mimo kaviarne.'},
+    {n:'Galaxy Buds2',a:'4C:9E:…:0B',at:'náhodná',m:'Samsung (0x0075)',t:'Connectable',r:-66,
+     w:'Slúchadlá vysielajú názov, aby ich telefón našiel. Názov prezradí presný model.',k:'Model slúchadiel a že sú pri niekom pár metrov od teba.',x:'Čo počúva, ani ku komu patria.'},
+    {n:'Mi Smart Band 6',a:'C8:47:…:3D',at:'pevná (nemení sa)',m:'Xiaomi/Huami',t:'Connectable',r:-71,
+     w:'Starší náramok s pevnou adresou. Ten istý náramok spoznáš aj zajtra.',k:'Model a to, či sa jeho majiteľ do kaviarne vracia.',x:'Tep ani kroky, tie idú až po pripojení a šifrovaní.'},
+    {n:'(bez názvu)',a:'D1:5B:…:77',at:'náhodná',m:'Apple (0x004C), iBeacon',t:'Non-connectable',r:-80,
+     w:'Beacon kaviarne. Stále vysiela UUID + major + minor. Sám nič nezbiera.',k:'Že tu je beacon a jeho ID.',x:'Nič o ľuďoch. Údaje by zbierala až appka v telefóne, ktorá beacon počuje.'},
+    {n:'ATC_1A2B3C',a:'A4:C1:…:3C',at:'pevná',m:'service data 0x181A',t:'Non-connectable',r:-75,
+     w:'Teplomer na stene. Hodnoty posiela v reklame, často nešifrovane.',k:'Teplotu a vlhkosť, ktoré vysiela.',x:'Nič iné, je to len senzor.'},
+    {n:'(bez názvu)',a:'E3:08:…:5F',at:'náhodná (mení sa)',m:'Apple (0x004C), Find My',t:'Non-connectable',r:-77,
+     w:'Reklama siete Find My (napr. AirTag alebo zariadenie mimo dosahu majiteľa).',k:'Že je v okolí tracker alebo zariadenie v sieti Find My.',x:'Komu patrí. Polohu dostane len majiteľ cez Apple.'},
+    {n:'(bez názvu)',a:'72:1E:…:A0',at:'náhodná',m:'Microsoft (0x0006)',t:'Non-connectable',r:-86,
+     w:'Notebook s Windows ďalej v miestnosti. Slabý signál = väčšia vzdialenosť.',k:'Že tam je asi zariadenie s Windows.',x:'Súbory, heslá ani čo na ňom niekto robí.'}
+  ];
+  const rows=$('blCafeRows');let ci=0;
+  rows.innerHTML=D.map((d,i)=>`<tr tabindex="0" data-i="${i}"><td>${d.n}</td><td>${d.a}</td><td>${d.m}</td><td>${d.t}</td><td>${d.r}</td></tr>`).join('');
+  const drawC=()=>{
+    const d=D[ci];
+    rows.querySelectorAll('tr').forEach((r,i)=>r.setAttribute('aria-selected',i===ci));
+    $('blCafeDet').innerHTML=`<small>Príkladové dáta · adresa ${d.at} · ${d.t}</small><p style="margin:4px 0 8px">${d.w}</p>
+      <p style="margin:0 0 4px"><strong>Skener zistí:</strong> ${d.k}</p><p style="margin:0"><strong>Nezistí:</strong> ${d.x}</p>`;
+    $('blRssi').value=d.r;drawR();
+  };
+  const pick=e=>{const r=e.target.closest('tr[data-i]');if(!r)return;if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();ci=+r.dataset.i;drawC()};
+  rows.addEventListener('click',pick);rows.addEventListener('keydown',pick);
+  const drawR=()=>{
+    const r=+$('blRssi').value,d=Math.pow(10,(-59-r)/(10*2.5));
+    $('blRssiL').textContent=r+' dBm';
+    $('blDist').textContent=d<1?'< 1 m':'≈ '+(d<10?d.toFixed(1).replace('.',','):Math.round(d))+' m';
+    $('blDistW').textContent=r>=-60?'Veľmi blízko, napr. na stole':r>=-72?'Pár metrov, vedľajší stôl':r>=-85?'Ďalej v miestnosti':'Slabý signál, ďaleko alebo za stenou';
+  };
+  $('blRssi').addEventListener('input',drawR);
+  drawC();
+
+  /* 2. Nástroje – čo zachytia */
+  const CAP=['NFC štítky (13,56 MHz)','RFID 125 kHz','Sub-GHz rádio','Infračervené (IR)','Wi-Fi okolie','BLE reklamy','Klasický Bluetooth','Šifrované karty a kľúče'];
+  const T=[
+    {n:'iPhone',d:'Vstavané NFC a Bluetooth. iOS veľa vecí zamyká.',v:[1,0,0,0,0,2,0,0],c:['Cez appky, len NDEF a obmedzene','Nemá na to hardvér','Nemá na to hardvér','Nemá IR','iOS nepustí monitor mode','Appky typu BLE Sniffer','Appky ho nevidia','Neprekoná']},
+    {n:'Flipper Zero',d:'Multitool na čítanie, ukladanie a emuláciu signálov.',v:[2,2,2,2,0,0,0,0],c:['Číta','Karty a prívesky','Ovládače brán','Diaľkové ovládače','Bez doplnkovej dosky nie','Bluetooth slúži na spojenie s appkou','Nie','Neprekoná šifrovanie ani časové kódy']},
+    {n:'Chameleon Ultra',d:'Čítač a emulátor RFID/NFC kariet, open source.',v:[2,2,0,0,0,0,0,0],c:['Číta a ukladá','Číta a ukladá','Nie','Nie','Nie','Nie','Nie','Neprekoná']},
+    {n:'ESP32-Paxcounter',d:'DIY senzor z dosky ESP32 do 20 €. Počíta zariadenia.',v:[0,0,0,0,1,2,0,0],c:['Nie','Nie','Nie','Nie','Len probe requests, nie všetko','Počíta unikátne zariadenia','Nie','Nič nedešifruje']},
+    {n:'Blacksight Scout',d:'Profesionálny pasívny prieskum Wi-Fi a Bluetooth (pentest).',v:[0,0,0,0,2,2,2,0],c:['Nie','Nie','Nie','Nie','Monitor mode 2,4 a 5 GHz','Aj dekódovanie GATT profilov','Viditeľné zariadenia','Obsah šifrovanej komunikácie nevidí']}
+  ];
+  let ti=0;const tp=$('blToolP');
+  tp.innerHTML=T.map((t,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}">${t.n}</button>`).join('');
+  const drawT=()=>{
+    const t=T[ti];tp.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===ti));
+    $('blToolD').textContent=t.d;
+    $('blToolG').innerHTML=CAP.map((c,i)=>`<div class="dr-card s${t.v[i]}"><h4>${c}</h4><p class="st">${['✖ nezachytí','◐ čiastočne','✔ zachytí'][t.v[i]]}</p><p class="d" style="margin:0">${t.c[i]}</p></div>`).join('');
+  };
+  tp.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ti=+b.dataset.i;drawT()});
+  drawT();
+
+  /* 3. Rozpočet 31 bajtov */
+  const IT=[
+    {n:'Flags (povinné)',b:3,on:1,w:'Povinný údaj, ako sa dá zariadenie nájsť.'},
+    {n:'Celý názov „Mi Smart Band 6“',b:17,on:1,w:'Názov prezradí model.'},
+    {n:'Sila vysielania (Tx Power)',b:3,on:0,w:'Pomáha odhadnúť vzdialenosť.'},
+    {n:'UUID služby 16-bit (napr. tep)',b:4,on:1,w:'Prezradí, čo zariadenie vie.'},
+    {n:'UUID služby 128-bit (vlastná služba)',b:18,on:0,w:'Dlhé vlastné ID, prezradí výrobcu alebo appku.'},
+    {n:'iBeacon (UUID + major + minor)',b:27,on:0,w:'Celé ID beaconu.'},
+    {n:'Service data: teplota a vlhkosť',b:10,on:0,w:'Hodnoty senzora priamo v reklame.'}
+  ];
+  let bm=31;const bf=$('blBudF');
+  bf.insertAdjacentHTML('beforeend',IT.map((x,i)=>`<label><input type="checkbox" data-i="${i}" ${x.on?'checked':''}> ${x.n} <span class="mut">(${x.b} B)</span></label>`).join(''));
+  const drawB=()=>{
+    const ch=[...bf.querySelectorAll('input')].filter(x=>x.checked).map(x=>IT[+x.dataset.i]);
+    const u=ch.reduce((s,x)=>s+x.b,0),ok=u<=bm;
+    $('blBudM').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===bm));
+    $('blBudB').innerHTML=`<div class="bar"><div class="t"><span>Obsadené</span><span>${u} / ${bm} B</span></div><div class="tr"><div class="f" style="width:${Math.min(100,u/bm*100)}%;background:${ok?'var(--blue)':'var(--red)'}"></div></div></div>`;
+    $('blBudN').innerHTML=(ok?`<strong>Zmestí sa.</strong> Voľných ${bm-u} B.`:`<strong>Nezmestí sa</strong> o ${u-bm} B. Výrobca musí niečo vyhodiť alebo dať do odpovede na aktívny sken.`)+(ch.length?' Čo prezrádzaš: '+ch.map(x=>x.w).join(' '):'');
+  };
+  bf.addEventListener('change',drawB);
+  $('blBudM').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;bm=+b.dataset.m;drawB()});
+  drawB();
+
+  /* 4. Typy reklám */
+  const AD=[
+    {n:'Connectable',p:'Vidí reklamu, často aj názov a výrobcu.',a:'To isté, plus odpoveď na scan request, ak ju zariadenie má.',s:'Najviditeľnejšie. Zariadenie čaká na pripojenie.'},
+    {n:'Scannable',p:'Vidí len základnú reklamu.',a:'Dostane aj odpoveď na scan request s ďalšími dátami.',s:'Pripojiť sa nedá, ale na otázku odpovie.'},
+    {n:'Non-connectable',p:'Vidí všetko, čo zariadenie vysiela, nič viac neexistuje.',a:'Nič navyše, zariadenie neodpovedá.',s:'Senzory a beacony. Menej rizika.'},
+    {n:'Directed',p:'Vidí, že reklama ide konkrétnemu zariadeniu (adresu cieľa).',a:'Nič navyše.',s:'Rýchle párovanie, ale prezrádza vzťah dvoch zariadení.'}
+  ];
+  let ai=0;const ap=$('blAdP');
+  ap.innerHTML=AD.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}">${x.n}</button>`).join('');
+  const drawA=()=>{
+    const x=AD[ai];ap.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===ai));
+    $('blAdD').innerHTML=`<small>${x.n}</small><p style="margin:4px 0"><strong>Pasívny skener:</strong> ${x.p}</p><p style="margin:0 0 4px"><strong>Aktívny skener:</strong> ${x.a}</p><p style="margin:0"><strong>Súkromie:</strong> ${x.s}</p>`;
+  };
+  ap.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ai=+b.dataset.i;drawA()});
+  $('blAdS').innerHTML=Array.from({length:20},(_,i)=>`<span class="${i%9===4?'c':''}"></span>`).join('');
+  drawA();
+
+  /* 5. MAC randomizácia vs. fingerprint */
+  const M=[
+    {n:'Len MAC adresa',c:5,e:'Telefón zmenil adresu 4-krát, takže ho skener počíta ako 4 rôzne zariadenia. Náramok má pevnú adresu, je stále 1. Spolu 5 „zariadení“ a nikto netuší, že telefón tu bol celú hodinu.'},
+    {n:'Fingerprint (výrobca + UUID + vzorec)',c:2,e:'Skener spojí všetky 4 adresy telefónu podľa rovnakej kombinácie znakov. Napočíta správne 2 zariadenia a vie, že telefón tu bol celú hodinu.'},
+    {n:'Šifrované reklamy (BLE 5.4)',c:5,e:'Obsah reklamy telefónu vyzerá zakaždým ako šum, takže fingerprint z obsahu nefunguje. Starý náramok však šifrovanie nemá a dá sa sledovať ďalej.'}
+  ];
+  let mi=0;const mp=$('blMacP');
+  mp.innerHTML=M.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}">${x.n}</button>`).join('');
+  const PH=['6F:2A:91','4D:B0:17','7A:E3:5C','52:08:D4'];
+  const drawM=()=>{
+    mp.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===mi));
+    const ph=PH.map((a,i)=>{const k=mi===1?'k1':mi===2?'k4':'k'+(i+1);return `<span class="${k}" title="${a}">${mi===2?'?? šum':a}</span>`}).join('');
+    const bd=PH.map(()=>`<span class="k2">C8:47:3D</span>`).join('');
+    $('blMacT').innerHTML=`<p class="mut" style="margin:0 0 4px;font-size:13px">0–15 min · 15–30 · 30–45 · 45–60 (príkladové adresy, skrátené)</p>
+      <div class="bl-row"><span>Telefón</span><div class="sl">${ph}</div></div>
+      <div class="bl-row"><span>Starý náramok</span><div class="sl">${bd}</div></div>`;
+    $('blMacN').textContent=M[mi].c+' '+(M[mi].c>=5?'zariadení':'zariadenia');
+    $('blMacE').textContent=M[mi].e;
+  };
+  mp.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mi=+b.dataset.i;drawM()});
+  drawM();
+
+  /* Kanály BLE */
+  $('blCh').innerHTML=Array.from({length:40},(_,i)=>`<span class="${i===0||i===12||i===39?'a':''}"></span>`).join('');
+
+  /* 6. Kvíz */
+  const Q=[
+    {q:'Čo robí pasívny BLE skener?',o:['Pripojí sa k zariadeniu a stiahne dáta','Len počúva reklamy, ktoré zariadenia už vysielajú','Ruší okolité zariadenia'],a:1,e:'Pasívny skener nič nevysiela a nepripája sa. Číta len to, čo je už vo vzduchu.'},
+    {q:'Koľko bajtov má reklama v staršom formáte BLE?',o:['31','255','1 024'],a:0,e:'31 bajtov. Rozšírené reklamy v BLE 5 majú až 255 bajtov na paket.'},
+    {q:'Na ktorých kanáloch prebiehajú BLE reklamy?',o:['Na všetkých 40','Na 37, 38 a 39','Len na kanáli 1'],a:1,e:'Tri reklamné kanály. Ostatných 37 sa používa až po pripojení.'},
+    {q:'Prečo randomizácia MAC adresy nestačí?',o:['Lebo MAC sa nedá zmeniť','Zariadenie sa dá spoznať podľa kombinácie ďalších znakov (fingerprinting)','Lebo ju vypína iOS'],a:1,e:'Rovnaký výrobca, UUID a vzorec vysielania prezradia zariadenie aj s novou adresou.'},
+    {q:'Čo nedokáže iPhone ako nástroj na pasívny zber?',o:['Čítať NFC štítky','Počúvať BLE reklamy','Prepnúť Wi-Fi do monitor mode'],a:2,e:'iOS žiadnej appke nepovolí monitor mode, takže okolité Wi-Fi nepreskúmaš.'},
+    {q:'Čo urobiť, ak máš podozrenie, že ťa sleduje cudzí tracker?',o:['Naskenovať okolie appkou ako Tracker Detect alebo AirGuard','Kúpiť WiFi Pineapple','Nič, nedá sa to zistiť'],a:0,e:'Pasívny sken okolia je legálny a presne na toto má reálne využitie.'}
+  ];
+  const qEl=$('blQuiz');let qi=0,score=0,answered=false;
+  const drawQ=()=>{
+    if(qi>=Q.length){
+      qEl.innerHTML=`<p class="dr-q">Hotovo: ${score} z ${Q.length}</p><p style="margin:0">${score===Q.length?'Bezchybne. Môžeš to vysvetliť kamarátovi.':score>=4?'Dobre. Ak chceš, prejdi si ukážky ešte raz.':'Vráť sa k ukážkam vyššie a skús to znova.'}</p><div class="dr-nav"><span></span><button type="button" data-act="again">Skúsiť znova</button></div>`;
+      return;
+    }
+    const x=Q[qi];
+    qEl.innerHTML=`<p class="mut" style="margin:0;font-size:14px">Otázka ${qi+1} z ${Q.length}</p><p class="dr-q">${x.q}</p>
+      <div class="dr-opts">${x.o.map((t,i)=>`<button type="button" class="dr-opt" data-i="${i}">${t}</button>`).join('')}</div>
+      <p class="dr-fb" id="blFb"></p><div class="dr-nav"><span class="mut" style="font-size:14px">Správne zatiaľ: ${score}</span><button type="button" data-act="next" hidden>${qi===Q.length-1?'Výsledok':'Ďalšia'}</button></div>`;
+    answered=false;
+  };
+  qEl.addEventListener('click',e=>{
+    const o=e.target.closest('.dr-opt'),b=e.target.closest('[data-act]');
+    if(o&&!answered){
+      answered=true;const x=Q[qi],i=+o.dataset.i;
+      if(i===x.a)score++;
+      qEl.querySelectorAll('.dr-opt').forEach((el,j)=>{el.disabled=true;if(j===x.a)el.classList.add('ok');else if(j===i)el.classList.add('bad')});
+      $('blFb').innerHTML=`<strong>${i===x.a?'Správne.':'Nie celkom.'}</strong> ${x.e}`;
+      const nb=qEl.querySelector('[data-act=next]');nb.hidden=false;nb.focus();
+    }else if(b){
+      if(b.dataset.act==='again'){qi=0;score=0}else qi++;
+      drawQ();
+    }
+  });
+  drawQ();
 })();
 </script>
 </body>

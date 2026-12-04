@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#0B0C0B}canvas{display:block}</style></head><body>
+<canvas id="c" width="1600" height="900"></canvas>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d'),W=1600,H=900;
+let seed=23;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
+let g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#0E1320');g.addColorStop(.6,'#151A2A');g.addColorStop(1,'#0B0C0B');x.fillStyle=g;x.fillRect(0,0,W,H);
+for(let i=0;i<140;i++){x.fillStyle=`rgba(255,255,255,${r()*.45})`;x.fillRect(r()*W,r()*780,1.6,1.6)}
+// moon
+x.fillStyle='rgba(245,245,242,.85)';x.beginPath();x.arc(1440,190,46,0,7);x.fill();x.fillStyle='#121726';x.beginPath();x.arc(1460,175,42,0,7);x.fill();
+function rr(px,py,w,h,rad){x.beginPath();x.moveTo(px+rad,py);x.arcTo(px+w,py,px+w,py+h,rad);x.arcTo(px+w,py+h,px,py+h,rad);x.arcTo(px,py+h,px,py,rad);x.arcTo(px,py,px+w,py,rad);x.closePath()}
+// task cards
+const cards=[[120,150,'kalendár','#5AB4FF'],[120,420,'e-mail','#FFD84A'],[1160,300,'úlohy','#C79BFF'],[1160,560,'termíny','#E9A84A']];
+const center=[800,430];
+// connection lines
+cards.forEach(([px,py,t,col])=>{x.strokeStyle=col;x.globalAlpha=.55;x.lineWidth=3;x.setLineDash([12,10]);x.beginPath();x.moveTo(center[0],center[1]);x.lineTo(px+160,py+70);x.stroke()});x.setLineDash([]);x.globalAlpha=1;
+cards.forEach(([px,py,t,col])=>{x.fillStyle='#1A1F2E';rr(px,py,320,140,20);x.fill();x.strokeStyle='rgba(245,245,242,.5)';x.lineWidth=3;rr(px,py,320,140,20);x.stroke();
+ x.fillStyle=col;x.beginPath();x.arc(px+40,py+45,12,0,7);x.fill();
+ x.font='500 30px monospace';x.fillStyle='#F5F5F2';x.fillText(t,px+66,py+56);
+ x.fillStyle='rgba(245,245,242,.3)';x.fillRect(px+30,py+86,240,10);x.fillRect(px+30,py+106,170,10);
+ x.fillStyle='#1FBF62';x.font='700 30px monospace';x.fillText('✓',px+278,py+58);});
+// central dots cluster glowing
+const D=[[800,430,70,'#1FBF62'],[700,350,26,'#5AB4FF'],[905,345,22,'#FFD84A'],[920,520,30,'#C79BFF'],[690,520,18,'#E9A84A']];
+D.forEach(([a,b,s,col])=>{let rg=x.createRadialGradient(a,b,0,a,b,s*3);rg.addColorStop(0,col);rg.addColorStop(1,'rgba(0,0,0,0)');x.globalAlpha=.35;x.fillStyle=rg;x.beginPath();x.arc(a,b,s*3,0,7);x.fill();x.globalAlpha=1;x.fillStyle=col;x.beginPath();x.arc(a,b,s,0,7);x.fill()});
+// approve bubble
+x.fillStyle='rgba(31,191,98,.14)';rr(620,610,360,110,22);x.fill();x.strokeStyle='#1FBF62';x.lineWidth=3;rr(620,610,360,110,22);x.stroke();
+x.beginPath();x.moveTo(780,610);x.lineTo(800,560);x.lineTo(820,610);x.fillStyle='#1FBF62';x.fill();
+x.font='500 32px monospace';x.fillStyle='#F5F5F2';x.fillText('odoslať? ',650,676);
+x.fillStyle='#1FBF62';rr(820,640,70,50,12);x.fill();x.fillStyle='#0B0C0B';x.font='700 26px monospace';x.fillText('áno',830,674);
+x.strokeStyle='rgba(245,245,242,.6)';x.lineWidth=2;rr(900,640,62,50,12);x.stroke();x.fillStyle='#F5F5F2';x.fillText('nie',908,674);
+// zzz (user asleep)
+x.font='italic 600 36px monospace';x.fillStyle='rgba(245,245,242,.5)';x.fillText('z',1250,250);x.font='italic 600 46px monospace';x.fillText('z',1285,205);x.font='italic 600 58px monospace';x.fillText('Z',1325,160);
+// glitch
+for(let k=0;k<7;k++){const y0=Math.floor(r()*H*.85),hh=4+Math.floor(r()*20),sh=Math.floor((r()-.5)*60);const band=x.getImageData(0,y0,W,hh);x.putImageData(band,sh,y0)}
+// ASCII rain left fading
+x.font='500 15px monospace';const chars='01.:•·○●{}<>';
+for(let yy=20;yy<800;yy+=19)for(let xx=10;xx<W;xx+=12){const fade=Math.max(0,(560-xx)/560)+Math.max(0,(xx-1500)/100);if(r()>fade*.5)continue;x.fillStyle=`rgba(31,191,98,${.05+r()*.18*fade})`;x.fillText(chars[Math.floor(r()*chars.length)],xx,yy)}
+let vg=x.createRadialGradient(W/2,H/2,300,W/2,H/2,1000);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.5)');x.fillStyle=vg;x.fillRect(0,0,W,H);
+x.fillStyle='rgba(31,191,98,.9)';x.fillRect(0,812,W,3);
+x.fillStyle='#1FBF62';x.fillRect(60,836,14,14);x.fillStyle='#F5F5F2';x.font='500 26px monospace';x.fillText('AGENT · pracuje, kým spíš · schválenie je na tebe',90,850);
+</script></body></html>

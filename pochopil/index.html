@@ -192,6 +192,49 @@ footer{color:var(--mut);font-size:14px}
 .bl-row .sl span{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;padding:6px 4px;border-radius:8px;text-align:center;background:var(--soft);border:2px solid transparent;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bl-row .sl span.k1{border-color:var(--blue)}.bl-row .sl span.k2{border-color:var(--red)}.bl-row .sl span.k3{border-color:#8a6d00}.bl-row .sl span.k4{border-color:var(--mut)}
 @media(max-width:600px){.bl-row{grid-template-columns:1fr}}
+/* TÉMA 12: Bitcoin, AI a kvantové počítače – len nové triedy btc-*, ostatné témy sa nemenia */
+.btc-fix{font-size:15px;background:var(--soft);border-left:3px solid var(--blue);border-radius:0 10px 10px 0;padding:10px 14px}
+.btc-note{border:1px solid var(--line);border-left:4px solid var(--red);border-radius:14px;padding:14px 18px;margin:22px 0}
+.btc-note p:last-child{margin:0}
+#bitcoin-ai-kvantum code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85em;background:var(--soft);border:1px solid var(--line);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+#bitcoin-ai-kvantum .box a,#bitcoin-ai-kvantum .dr-fb a{color:var(--blue)}
+.btc-hex{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;line-height:1.5;overflow-wrap:anywhere;word-break:break-all;margin:4px 0 0}
+.btc-hex span.d{color:var(--red);font-weight:700}
+.btc-in{width:100%;min-height:48px;padding:0 14px;font:inherit;font-size:17px;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:12px;-webkit-appearance:none;appearance:none}
+.btc-in:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:transparent}
+.btc-btn{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.btc-btn:hover{border-color:var(--blue)}
+.btc-btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.btc-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btc-chart{display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,1fr));gap:6px;align-items:end;height:170px;padding-top:8px}
+.btc-chart button{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;height:100%;padding:0;border:0;background:none;color:var(--ink);font:inherit;cursor:pointer;border-radius:8px}
+.btc-chart button i{display:block;background:var(--soft);border:1px solid var(--line);border-radius:6px 6px 2px 2px;min-height:6px}
+.btc-chart button[aria-pressed=true] i{background:var(--blue);border-color:var(--blue)}
+.btc-chart button b{font-size:12px;font-weight:600;margin-bottom:3px;white-space:nowrap;text-align:center}
+.btc-chart button small{font-size:12px;color:var(--mut);margin-top:4px;text-align:center;white-space:nowrap}
+.btc-chart button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.btc-ev{display:grid;gap:6px}
+.btc-ev button{display:grid;grid-template-columns:6.2em 1fr;gap:10px;text-align:left;min-height:44px;padding:8px 10px;border:1px solid transparent;border-radius:10px;background:none;color:var(--ink);font:inherit;font-size:15px;line-height:1.35;cursor:pointer}
+.btc-ev button:hover{border-color:var(--line)}
+.btc-ev button[aria-pressed=true]{border-color:var(--blue);background:var(--soft)}
+.btc-ev button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.btc-ev button span:first-child{color:var(--mut);font-size:14px}
+.btc-lamp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.btc-lamp div{background:var(--soft);border-radius:12px;padding:12px 14px;border-left:4px solid var(--mut)}
+.btc-lamp div.ok{border-left-color:var(--blue)}
+.btc-lamp div.bad{border-left-color:var(--red)}
+.btc-lamp small{display:block;color:var(--mut);font-size:13px}
+.btc-lamp strong{display:block;font-size:18px;margin:2px 0 4px}
+.btc-lamp p{margin:0;font-size:15px}
+.btc-claims{display:grid;gap:8px}
+.btc-claims button{display:block;width:100%;text-align:left;min-height:44px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:16px;cursor:pointer}
+.btc-claims button:hover{border-color:var(--blue)}
+.btc-claims button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.btc-claims button[aria-expanded=true]{background:var(--soft);border-color:var(--blue)}
+.btc-claims .v{display:block;margin-top:8px;font-size:15px;line-height:1.5}
+.btc-claims .v b{color:var(--red)}
+.btc-claims .v b.y{color:var(--blue)}
+@media(max-width:600px){.btc-chart{height:150px}.btc-chart button b{font-size:11px}.btc-ev button{grid-template-columns:1fr;gap:2px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -209,6 +252,204 @@ footer{color:var(--mut);font-size:14px}
   <div class="cards" id="cards"></div>
   <div class="empty" id="empty" hidden><p>Nič som nenašiel. Skús iné slovo alebo inú tému.</p><button type="button" id="reset">Zobraziť všetky otázky</button></div>
 </div></header>
+
+<!-- ===== TÉMA 12 ===== -->
+<article class="band" id="bitcoin-ai-kvantum" data-title="Rozlúskla AI Bitcoin? Šifry, kvantové počítače a cena" data-date="4. 12. 2026" data-tags="financie tech">
+<div class="wrap">
+  <p class="q">Ako ovplyvnilo „rozšifrovanie“ novými AI modelmi cenu bitcoinu? Dá sa bitcoin rozšifrovať, kde je ten problém a kam pôjde cena?</p>
+  <p class="mut meta"></p>
+  <h2>Rozlúskla umelá inteligencia Bitcoin? Čo sa naozaj stalo, kde je problém a čo s cenou</h2>
+
+  <div class="sum">
+    <p><b>V skratke:</b> Nie, <strong>žiadna AI Bitcoin nerozšifrovala</strong>. Nikto verejne neukázal, že vie sfalšovať podpis alebo ukradnúť cudzie mince. Cenu však zrazil <strong>strach</strong>. Koncom novembra kolovali fámy, potom Anthropic zverejnil teoretické práce o inom type šifier. A 2. decembra americká NSA spolu s ďalšími úradmi oznámila, že AI firmy našli niečo, čo sa týka „niektorej dnes používanej kryptografie“. Neprezradili však čo.</p>
+    <p>Bitcoin padol z ~61 400 USD (1. 12.) až pod 51 000 USD (3. 12.). Dnes, <strong>4. 12. 2026 o 11:34 SEČ, stál okolo 51 500 USD</strong>. Pred mesiacom to bolo ~78 300 USD. Časť poklesu však prišla už predtým z iných dôvodov.</p>
+    <p style="margin:0">Skutočný problém nie je AI, ale budúce <strong>kvantové počítače</strong> a mince, pri ktorých je už <strong>verejný kľúč</strong> viditeľný. Riešenie existuje (nové, „postkvantové“ podpisy), ale treba sa naň dohodnúť a mince presunúť. Vývojári Bitcoinu sľúbili prvé návrhy do konca januára 2027. Cenu nikto spoľahlivo nepredpovie.</p>
+  </div>
+
+  <h3>Povedz to kamarátovi v troch vetách</h3>
+  <div class="board" style="gap:8px">
+    <p style="margin:0">1. Bitcoin nie je zašifrovaný. Je verejný a chránia ho podpisy a hashe, a tie zatiaľ nikto nezlomil.</p>
+    <p style="margin:0">2. Cenu zrazili nejasné varovania o AI a kvantových počítačoch, padajúci trh a nútené predaje na úver, nie dôkaz útoku.</p>
+    <p style="margin:0">3. Dlhodobé riziko je skutočné, ale dá sa opraviť zmenou podpisov. Ťažké je dohodnúť sa a presunúť staré mince včas.</p>
+  </div>
+
+  <h3>Čo sa stalo: od fámy po pád ceny</h3>
+  <p>Toto je skutočný sled udalostí z posledných troch týždňov. Ceny sú v amerických dolároch a pri každej je uvedené, odkiaľ je. <strong>Klikni na stĺpec alebo na udalosť.</strong></p>
+  <div class="board" id="btcTime">
+    <div class="btc-chart" id="btcChart" role="group" aria-label="Cena bitcoinu v jednotlivých dňoch"></div>
+    <div class="btc-ev" id="btcEv" role="group" aria-label="Udalosti"></div>
+    <div class="dr-det"><div class="box" id="btcEvDet" aria-live="polite"></div></div>
+    <p class="mut" style="margin:0">Stĺpce sú orientačné body: niekde denné minimum, niekde maximum alebo cena v danej chvíli. Presný typ je pri každom uvedený. Nie je to obchodný graf.</p>
+  </div>
+
+  <h3>Čo ľudia tvrdili a čo je pravda</h3>
+  <p>Okolo Bitcoinu sa za posledné týždne nazbieralo veľa silných viet. Klikni na tvrdenie a pozri, čo sa dá overiť.</p>
+  <div class="board">
+    <div class="btc-claims" id="btcClaims"></div>
+  </div>
+
+  <h3>Dá sa Bitcoin „rozšifrovať“?</h3>
+  <p>Toto je najčastejší omyl. <strong>Bitcoin nie je zašifrovaný.</strong> Celý zoznam platieb (blockchain) je verejný. Každý si môže pozrieť každú platbu od roku 2009. Nie je čo rozšifrovať.</p>
+  <p>Bitcoin stojí na dvoch iných nástrojoch:</p>
+  <table class="stack">
+    <thead><tr><th>Nástroj</th><th>Na čo slúži</th><th>Čo by znamenalo „zlomiť“ ho</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Hash SHA-256</strong></td><td>Ťažba blokov, adresy, väzba blokov za sebou</td><td>Vedieť ísť z odtlačku späť na vstup. Nikto to nevie, ani s kvantovým počítačom to nie je reálne.</td></tr>
+      <tr><td><strong>Digitálny podpis</strong> (ECDSA a Schnorr na krivke secp256k1)</td><td>Dôkaz, že platbu schválil majiteľ mincí</td><td>Z verejného kľúča vypočítať súkromný kľúč a podpísať cudziu platbu. Dnes to nikto nevie. Veľký kvantový počítač by to raz vedieť mohol.</td></tr>
+    </tbody>
+  </table>
+  <p>Takže otázka nie je „dá sa bitcoin rozšifrovať“, ale <strong>„dá sa sfalšovať podpis“</strong>. Ako to povedal Cory Klippsten zo Swan Bitcoin: platbu z roku 2009 si prečítaš aj dnes. Otázka pre majiteľa je, či niekto vie sfalšovať jeho podpis a minúť jeho mince.</p>
+
+  <h4 style="margin:26px 0 6px;font-size:18px">Skús si to: hash je jednosmerná ulica</h4>
+  <p>Napíš akékoľvek slovo. Stránka z neho vypočíta skutočný SHA-256 odtlačok, priamo v tvojom prehliadači. Zmeň jedno písmeno a pozri, koľko sa toho zmení. Z odtlačku sa späť na slovo dostať nedá. Dá sa len hádať.</p>
+  <div class="board" id="btcHash">
+    <div class="ctl">
+      <label for="btcHashIn">Tvoje slovo</label>
+      <input class="btc-in" id="btcHashIn" type="text" value="pochopil" maxlength="80" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="dr-det"><div class="box"><small>SHA-256 odtlačok (červené znaky sa zmenili oproti predošlému)</small><p class="btc-hex" id="btcHashOut" aria-live="polite"></p></div></div>
+    <div class="out">
+      <div><small>Zmenených bitov oproti predošlému</small><strong id="btcHashBits">–</strong></div>
+      <div><small>Počet možných odtlačkov</small><strong>2<sup>256</sup></strong></div>
+    </div>
+    <div class="btc-row" role="group" aria-label="Ako dlho by trvalo hádať späť">
+      <span class="mut">Hádať späť:</span>
+      <span class="dr-pills" id="btcGuessP"><button type="button" data-k="c" aria-pressed="true">bežný počítač</button><button type="button" data-k="q" aria-pressed="false">kvantový (Grover)</button></span>
+    </div>
+    <div class="dr-det"><div class="box" id="btcGuess" aria-live="polite"></div></div>
+  </div>
+  <p class="mut">Ťažba bitcoinu robí presne toto hádanie, len hľadá odtlačok, ktorý začína dostatkom núl. Kvantový počítač by ho vedel teoreticky zrýchliť (Groverov algoritmus), ale len do odmocniny. Sieť by si to vyrovnala úpravou obtiažnosti. Preto sa za hlavné riziko nepovažuje ťažba, ale podpisy.</p>
+
+  <h3>Kde je ten problém naozaj</h3>
+  <p>Každá adresa má dva kľúče. <strong>Súkromný</strong> poznáš len ty a ním podpisuješ. <strong>Verejný</strong> z neho vznikne a podľa neho ostatní overia, že podpis je pravý. Ísť zo súkromného na verejný je ľahké. Naspäť je to dnes prakticky nemožné.</p>
+  <p>Kvantový počítač by pomocou <strong>Shorovho algoritmu</strong> vedel ísť aj naspäť. Musí ale <strong>vidieť verejný kľúč</strong>. A tu je jadro celej veci: niektoré mince ho majú na blockchaine viditeľný už roky, iné ho ukážu až v momente, keď ich míňaš.</p>
+  <ul>
+    <li><strong>Dlhá expozícia:</strong> kľúč je verejne viditeľný dlho, napríklad pri najstarších minciach, pri opakovane použitej adrese alebo pri adrese typu Taproot. Útočník by mal času, koľko chce.</li>
+    <li><strong>Krátka expozícia:</strong> kľúč sa ukáže, až keď posielaš platbu, a tá čaká na zaradenie do bloku (v priemere ~10 minút). Útočník by musel byť veľmi rýchly.</li>
+  </ul>
+  <p>Koľko mincí má kľúč už viditeľný? Odhady sa líšia podľa metódy. Glassnode k 10. 11. 2026 napočítal <strong>~7,12 milióna BTC (35,4 % ponuky)</strong>. CoinDesk odhaduje <strong>takmer 7 miliónov</strong>, z toho asi 1 milión pripisovaný Satoshimu. Sú to odhady, nie presné čísla.</p>
+
+  <h4 style="margin:26px 0 6px;font-size:18px">Skús si to: ktorá adresa ukazuje verejný kľúč</h4>
+  <p>Vyber typ adresy. Ide o vysvetlenie princípu, nie o kontrolu tvojej peňaženky.</p>
+  <div class="board" id="btcAddr">
+    <div class="dr-pills" id="btcAddrP" role="group" aria-label="Typ adresy"></div>
+    <div class="dr-det"><div class="box" id="btcAddrDet" aria-live="polite"></div></div>
+  </div>
+
+  <h4 style="margin:26px 0 6px;font-size:18px">Skús si to: aký rýchly by musel byť kvantový počítač</h4>
+  <p>Posuň, koľko času by <strong>hypotetickému</strong> kvantovému počítaču trvalo zistiť jeden súkromný kľúč. Pozri, ktoré mince by boli v ohrození. Dnes taký stroj verejne neexistuje.</p>
+  <div class="board" id="btcQ">
+    <div class="ctl">
+      <label for="btcQs">Čas na jeden kľúč: <strong id="btcQl">1 deň</strong></label>
+      <input type="range" id="btcQs" min="0" max="8" step="1" value="2" aria-describedby="btcQn">
+    </div>
+    <div class="btc-lamp" id="btcQout" aria-live="polite"></div>
+    <p class="mut" id="btcQn" style="margin:0"><strong>Odhad, nie fakt:</strong> Google v marci 2026 odhadol, že na prelomenie krivky Bitcoinu by stačilo menej ako 500 000 fyzických qubitov. Taký stroj by po príprave našiel kľúč asi za 9 minút. Pri platbe v mempoole by útočník mal za idealizovaných podmienok ~41 % šancu predbehnúť ju. Taký počítač zatiaľ nikto nepostavil.</p>
+  </div>
+
+  <h3>Čo presne zverejnila AI a čo nie</h3>
+  <p>Tu sa veci najviac miešajú. Sú to <strong>tri rôzne veci</strong>:</p>
+  <ol>
+    <li><strong>Anthropic (30. 11.):</strong> štyri teoretické práce o <em>mriežkovej</em> kryptografii. Na nej stoja nové postkvantové štandardy ML-KEM a ML-DSA. Nájdený postup by teoreticky pomohol kvantovému počítaču, ale len pri kľúčoch oveľa väčších, ako sa reálne používajú. Pri skutočných kľúčoch je pomalší ako známe metódy. Samotný Anthropic napísal, že výsledky „nemajú praktické dôsledky pre dnešné systémy“. <strong>Bitcoin mriežky nepoužíva</strong>, preto ho to priamo netýka.</li>
+    <li><strong>NSA, CISA a úrad Bieleho domu (2. 12.):</strong> AI firmy (v množnom čísle) im nahlásili objavy, ktoré „ovplyvňujú bezpečnosť niektorej dnes používanej kryptografie“. Hneď dodali, že nejde o „bezprostrednú a rozsiahlu hrozbu“. Ktorej kryptografie sa to týka, <strong>nepovedali</strong>. Osem firiem (Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle) vyzvalo prejsť na postkvantové štandardy čo najskôr.</li>
+    <li><strong>Financial Times (3. 12.):</strong> podľa zdrojov FT objavy OpenAI a Anthropicu <strong>nezlomili RSA-2048</strong> a s prácami o mriežkach nesúvisia. Britské NCSC potvrdilo, že objav je „nový a platný“, týka sa „iných algoritmov“ a „nie je to bezprostredná hrozba“.</li>
+  </ol>
+  <p class="btc-fix"><strong>Čo z toho vyplýva pre Bitcoin:</strong> verejne nie je známe, že by sa niektorý objav týkal krivky secp256k1, na ktorej stoja bitcoinové podpisy. Nie je to ani vylúčené, lebo detaily nie sú zverejnené. Kryptograf Nadim Kobeissi to zhrnul takto: nič zverejnené netvrdí, že padli 256-bitové krivky, ale ani to nevylučuje. Táto neistota je presne to, čo trh nemá rád.</p>
+
+  <h3>Ako to pohlo cenou</h3>
+  <p>Analytici sa zhodujú, že išlo o <strong>šok nálady, nie o zlomený kód</strong>. Strach však dopadol na trh, ktorý bol slabý už predtým:</p>
+  <ul>
+    <li><strong>November bol najhorší mesiac od roku 2022</strong>, bitcoin stratil okolo 22 %. Dôvodom bola vyššia inflácia, očakávané zvyšovanie úrokov a rekordný odliv 6,2 miliardy USD z amerických bitcoinových ETF.</li>
+    <li><strong>Nútené predaje:</strong> 3. 12. sa za 24 hodín zlikvidovali pozície za viac ako 2 miliardy USD, väčšinou stávky na rast. Pád zo správy sa tak zmenil na lavínu.</li>
+    <li><strong>Neurčitosť:</strong> úrady hovorili naliehavo, no bez detailov. Trh si preto domyslel najhorší variant.</li>
+    <li><strong>Pohyb starých mincí:</strong> po varovaní sa pohlo zopár ťažobných odmien zo Satoshiho éry, spolu okolo 800 BTC. Je to asi 0,004 % všetkých mincí a nie je dôkaz, že ich niekto predal.</li>
+  </ul>
+  <p>Večer 3. 12. deväť známych vývojárov Bitcoinu (medzi nimi Pieter Wuille, Matt Corallo a Murch) oznámilo, že postkvantové podpisy sú ich <strong>„najvyššia priorita“</strong>. Bitcoin sa potom odrazil asi o 2 000 USD, no 4. 12. bol opäť okolo 51 000 USD.</p>
+
+  <h3>Kam pôjde cena? Tvoje tri možnosti</h3>
+  <p><strong>Úprimne:</strong> cenu bitcoinu nevie spoľahlivo predpovedať nikto. Ani analytici, ani ja. Viem ti ale ukázať, čo hovorí za a proti každej z troch možností, ktoré si spomenul, a čo sledovať. Nie je to investičné odporúčanie.</p>
+  <div class="board" id="btcScen">
+    <div class="dr-pills" id="btcScenP" role="group" aria-label="Scenár"></div>
+    <div class="dr-det"><div class="box" id="btcScenDet" aria-live="polite"></div></div>
+  </div>
+
+  <h3>Ako by vyzeralo „nové šifrovanie“</h3>
+  <p>Nie je to vymýšľanie od nuly. Americký NIST už v roku 2024 vydal tri postkvantové štandardy. Pre Bitcoin sú dôležité <strong>podpisy</strong>:</p>
+  <ul>
+    <li><strong>ML-DSA</strong> stojí na mriežkach. Je rýchly, ale práve mriežok sa týkala práca Anthropicu.</li>
+    <li><strong>SLH-DSA</strong> stojí len na hashoch. Hashe Bitcoin už používa pri ťažbe, takže by nepridal nový matematický predpoklad. Preto sa k nemu vývojári Bitcoinu prikláňajú.</li>
+  </ul>
+  <p>Háčik je vo veľkosti. Postkvantový podpis je oveľa väčší ako dnešný, takže do bloku sa zmestí menej platieb a poplatky môžu rásť:</p>
+  <div class="bars" aria-label="Veľkosť jedného podpisu v bajtoch">
+    <div class="bar"><div class="t"><span>Schnorr (dnes, Taproot)</span><span>64 B</span></div><div class="tr"><div class="f" style="width:0.8%;background:var(--blue)"></div></div></div>
+    <div class="bar"><div class="t"><span>ECDSA (dnes, staršie adresy)</span><span>~72 B</span></div><div class="tr"><div class="f" style="width:0.9%;background:var(--blue)"></div></div></div>
+    <div class="bar"><div class="t"><span>ML-DSA-44 (mriežky)</span><span>2 420 B</span></div><div class="tr"><div class="f" style="width:30.8%;background:var(--mut)"></div></div></div>
+    <div class="bar"><div class="t"><span>SLH-DSA-128s (hashe)</span><span>7 856 B</span></div><div class="tr"><div class="f" style="width:100%;background:var(--red)"></div></div></div>
+  </div>
+  <p class="mut" style="margin-top:-6px">Veľkosti podpisov podľa štandardov NIST FIPS 204 a FIPS 205. Vývojári skúmajú aj menšie hashové varianty (napr. SHRINCS).</p>
+  <p><strong>Ako by sa to dostalo do Bitcoinu:</strong> cez takzvaný <strong>soft fork</strong>. To je spätne kompatibilná zmena pravidiel, akou kedysi prišli SegWit (2017) a Taproot (2021). Nikto ju nemôže nanútiť, musia ju prijať používatelia, uzly a ťažiari. Na stole sú tieto návrhy:</p>
+  <table class="stack">
+    <thead><tr><th>Návrh</th><th>Čo robí</th><th>Stav (4. 12. 2026)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>BIP-360 (P2MR)</strong>, kedysi P2QRH</td><td>Nový typ adresy ako Taproot, ale bez viditeľného kľúča. Chráni pred dlhou expozíciou, sám nepridáva postkvantové podpisy.</td><td>Koncept (Draft), nie je aktivovaný</td></tr>
+      <tr><td><strong>BIP-361</strong></td><td>Plán prechodu: po ~3 rokoch zakázať posielanie na zraniteľné adresy, po ~5 rokoch zmraziť staré podpisy (so záchrannou cestou).</td><td>Koncept, čaká na postkvantový podpis</td></tr>
+      <tr><td><strong>Návrhy z 3. 12. 2026</strong></td><td>Postkvantová schéma podpisov, jej zapojenie do skriptu a aspoň jeden nový typ výstupu.</td><td>Sľúbené do konca januára 2027, potom verejná diskusia</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Najťažšie časti:</strong></p>
+  <ul>
+    <li><strong>Stratené a spiace mince.</strong> Kto stratil kľúče, mince nepresunie. Patrí sem aj ~1 milión BTC pripisovaný Satoshimu. Komunita sa musí rozhodnúť, či ich nechať tak (a riskovať, že ich raz niekto ukradne a predá), alebo ich zmraziť (čo mnohí považujú za porušenie princípu „tvoje kľúče, tvoje mince“). To je skôr spor o hodnoty než o techniku.</li>
+    <li><strong>Koordinácia.</strong> Bitcoin nemá šéfa. Dohoda trvá roky, Taproot sa pripravoval približne tri roky.</li>
+    <li><strong>Čas na presun.</strong> Milióny ľudí, burzy a správcovia musia mince presunúť na nové adresy. Aj to bude trvať a stáť poplatky.</li>
+  </ul>
+  <p class="btc-fix"><strong>Upresnenie:</strong> v otázke je „rozšifrovanie novými AI modelmi“. Správnejšie je povedať, že AI modely pomohli objaviť nové <em>matematické</em> postupy. To nie je to isté ako prelomiť konkrétny systém. Žiadny verejný AI chatbot ti nevie dať cudzí kľúč od peňaženky. Kto tvrdí, že áno, je to takmer isto podvod.</p>
+
+  <h3>Čo môžeš urobiť už dnes, ak máš bitcoin</h3>
+  <ul>
+    <li><strong>Nepoužívaj jednu adresu opakovane.</strong> Moderné peňaženky to robia samé.</li>
+    <li>Ak máš mince na adrese, z ktorej si už niekedy posielal a ostal na nej zvyšok, <strong>zváž presun na novú, nepoužitú adresu</strong> (napríklad SegWit <code>bc1q…</code>). Taproot (<code>bc1p…</code>) kľúč ukazuje, z pohľadu dlhej expozície je preto horší.</li>
+    <li>Sleduj, čo urobí tvoja peňaženka alebo burza, keď prídu postkvantové adresy.</li>
+    <li><strong>Nikomu neposielaj seed ani kľúče</strong> kvôli „kvantovej ochrane“. Na takýto strach sa nabaľujú podvodníci.</li>
+  </ul>
+
+  <h3>Časté otázky (FAQ)</h3>
+  <dl>
+    <dt>Ukradla už AI alebo kvantový počítač niekomu bitcoiny?</dt><dd>Verejne nie je známy ani jeden taký prípad. Nikto neukázal sfalšovaný podpis.</dd>
+    <dt>Môže mi ChatGPT, Claude alebo Grok „rozlúsknuť“ peňaženku?</dt><dd>Nie. Objavy, o ktorých sa píše, sú matematický výskum s neverejnými detailmi, nie funkcia chatbotu. Ponuky typu „AI ti obnoví cudziu peňaženku“ sú podvod.</dd>
+    <dt>Kedy bude kvantový počítač dosť silný?</dt><dd>Nikto nevie. Google si stanovil prechod na postkvantovú kryptografiu do roku 2029, Cloudflare to urýchlil na rok 2027. BBC cituje odborníkov, podľa ktorých je taký stroj ešte najmenej desaťročie ďaleko. Odhady sa však posúvajú bližšie.</dd>
+    <dt>Týka sa to len Bitcoinu?</dt><dd>Nie. Eliptické krivky používa aj Ethereum a väčšina kryptomien, ale aj veľká časť internetu, bánk a aktualizácií softvéru. Solana mieri na postkvantovú bezpečnosť v marci 2027, Zcash predstavil vlastný systém.</dd>
+    <dt>Je ťažba ohrozená?</dt><dd>Prakticky nie. Kvantový počítač ťažbu zrýchli len málo a obtiažnosť sa prispôsobí.</dd>
+    <dt>Prečo sa NSA bojí viac než bitcoinári?</dt><dd>Štátne tajomstvá sa dajú zachytiť dnes a rozšifrovať o 10 rokov („ukradni teraz, rozšifruj neskôr“). Bitcoin nič tajné neprenáša. Ohrozené by bolo falšovanie podpisov, a to sa dá zastaviť zmenou pravidiel skôr, ako príde dosť silný stroj.</dd>
+  </dl>
+
+  <h3>Kvíz: čo si z toho zapamätal</h3>
+  <div class="board" id="btcQuiz" aria-live="polite"></div>
+
+  <h3>Záver: strach je rýchlejší ako kvantový počítač</h3>
+  <p>AI Bitcoin nerozšifrovala. Bitcoin ani nie je zašifrovaný. Stalo sa to, že AI pomohla nájsť nové matematické postupy a úrady povedali, že s prechodom na novú kryptografiu treba pohnúť. Na nervóznom trhu to stačilo na pád o viac ako desatinu za deň.</p>
+  <p>Skutočné riziko má meno <strong>kvantový počítač</strong> a týka sa podpisov, nie „šifry“. Nie je to koniec kryptomien. Je to veľká, pomalá oprava, ktorá sa práve začala brať vážne. Či ju Bitcoin zvládne včas a ako sa komunita rozhodne o starých minciach, bude pre cenu dôležitejšie ako ktorákoľvek jedna správa.</p>
+  <p>A ak ti niekto povie, že vie, kam presne pôjde cena budúci mesiac, nevie.</p>
+
+  <h3>Slovníček</h3>
+  <dl>
+    <dt>Hash (SHA-256)</dt><dd>Jednosmerný „odtlačok“ dát. Z rovnakého vstupu vždy rovnaký výsledok, späť sa ísť nedá.</dd>
+    <dt>Súkromný / verejný kľúč</dt><dd>Súkromným podpisuješ, verejným ostatní overia podpis. Zo súkromného sa dá vypočítať verejný, opačne nie.</dd>
+    <dt>ECDSA, Schnorr, secp256k1</dt><dd>Podpisové schémy Bitcoinu a eliptická krivka, na ktorej stoja.</dd>
+    <dt>Shorov algoritmus</dt><dd>Kvantový postup, ktorý by z verejného kľúča vedel vypočítať súkromný. Potrebuje veľký kvantový počítač.</dd>
+    <dt>Groverov algoritmus</dt><dd>Kvantové zrýchlenie hádania. Pri hashoch pomôže len málo.</dd>
+    <dt>Qubit</dt><dd>Základná jednotka kvantového počítača. „Logický“ qubit sa skladá zo stoviek „fyzických“, ktoré sa navzájom opravujú.</dd>
+    <dt>Postkvantová kryptografia (PQC)</dt><dd>Šifry a podpisy navrhnuté tak, aby odolali aj kvantovým počítačom (napr. ML-DSA, SLH-DSA).</dd>
+    <dt>Mriežková kryptografia</dt><dd>Matematika, na ktorej stojí veľa postkvantových štandardov. Bitcoin ju dnes nepoužíva.</dd>
+    <dt>Mempool</dt><dd>Čakáreň platieb, ktoré ešte nie sú v bloku.</dd>
+    <dt>Soft fork</dt><dd>Spätne kompatibilná zmena pravidiel Bitcoinu, ktorú musia prijať používatelia a ťažiari.</dd>
+    <dt>BIP</dt><dd>Bitcoin Improvement Proposal, verejný návrh zmeny Bitcoinu.</dd>
+    <dt>Likvidácia</dt><dd>Automatický predaj pozície na úver, keď cena prekročí určitú hranicu.</dd>
+    <dt>FUD</dt><dd>Fear, Uncertainty, Doubt: strach, neistota a pochybnosti šírené často bez dôkazov.</dd>
+  </dl>
+
+  <p class="src" style="margin-top:28px">Zdroje: <a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities">CISA, NSA, ONCD – spoločné vyhlásenie (2. 12. 2026)</a> · <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">NSA – výzva na prechod na PQC</a> · <a href="https://therecord.media/cisa-oncd-nsa-cryptography-warnings-quantum-resistance-guidance">The Record – úrady a 8 technologických firiem</a> · <a href="https://www.bbc.com/news/articles/c6y80vl349zko">BBC – Anthropic a slabiny mriežok</a> · <a href="https://github.com/anthropics/formal-math/tree/main/lattices/">Anthropic – práce o mriežkach (GitHub)</a> · <a href="https://decrypt.co/384540/your-coins-are-fine-openai-anthropic-havent-broken-encryption">Decrypt podľa FT – RSA-2048 nezlomené</a> · <a href="https://www.coindesk.com/tech/2026/11/30/anthropic-s-claude-discovers-major-cryptography-breakthrough-but-researchers-say-bitcoin-and-ethereum-are-safe">CoinDesk – výskumníci: Bitcoin je v bezpečí (30. 11.)</a> · <a href="https://www.coindesk.com/business/2026/12/03/bitcoin-slid-on-a-cryptography-warning-that-never-said-which-systems-were-at-risk">CoinDesk – pád na varovaní bez detailov (3. 12.)</a> · <a href="https://www.coindesk.com/tech/2026/12/04/could-someone-steal-your-bitcoin-without-your-keys-the-math-behind-the-nsa-warning">CoinDesk – matematika za varovaním (4. 12.)</a> · <a href="https://u.today/did-ai-crack-bitcoin-researcher-reveals-how-rumor-went-viral">U.Today – ako sa šírila fáma</a> · <a href="https://news.bitcoin.com/market-updates/anthropic-claude-lattice-papers-bitcoin-58k/">Bitcoin.com – pád pod 58 000 USD</a> · <a href="https://news.bitcoin.com/market-updates/bitcoin-reclaims-61000-ai-encryption-scare-november-plunge/">Bitcoin.com – návrat nad 61 000 USD</a> · <a href="https://www.cnbc.com/2026/12/03/bitcoin-btc-crypto-quantum-security-risks.html">CNBC – pád o 12 % (3. 12.)</a> · <a href="https://www.investing.com/news/stock-market-news/bitcoin-price-outlook-how-will-quantum-cryptography-concerns-play-out-93CH-5066183">Investing.com – výhľad ceny (názor)</a> · <a href="https://www.theblock.co/news/markets/2026-12-01-spot-bitcoin-etfs-report-worst-month-on-record-november-447656">The Block – rekordný odliv z ETF</a> · <a href="https://finance.yahoo.com/quote/BTC-USD/history/">Yahoo Finance – historické ceny BTC</a> · <a href="https://www.coinbase.com/price/bitcoin">Coinbase – cena BTC</a> · <a href="https://mirror.b10c.me/lists/bitcoindev/c95c51cb-3826-40c8-9945-f6487ccfaeaf@murch.one/T/">bitcoindev – vyhlásenie vývojárov (3. 12. 2026)</a> · <a href="https://www.coindesk.com/markets/2026/12/03/bitcoin-core-developers-promise-quantum-fix-proposals-by-end-january-2027">CoinDesk – návrhy do januára 2027</a> · <a href="https://bitcoin.org/bip/360/">BIP-360 (P2MR)</a> · <a href="https://bitcoin.org/bip/361/">BIP-361</a> · <a href="https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/">Google Research – kvantové odhady pre kryptomeny</a> · <a href="https://arxiv.org/html/2603.28846">Google – štúdia (arXiv)</a> · <a href="https://csrc.nist.gov/pubs/fips/204/final">NIST FIPS 204 (ML-DSA)</a> · <a href="https://csrc.nist.gov/pubs/fips/205/final">NIST FIPS 205 (SLH-DSA)</a></p>
+</div>
+</article>
 
 <!-- ===== TÉMA 11 ===== -->
 <article class="band" id="ble-pasivne" data-title="Bluetooth Low Energy a etický hacking" data-date="4. 12. 2026" data-tags="tech">
@@ -2315,6 +2556,181 @@ Nakoniec mi vysvetli, ako to spustiť na Windows a Macu a aké sú limity.</code
     }
   });
   drawQ();
+})();
+</script>
+<script>
+/* TÉMA 12: ukážky k Bitcoinu, AI a kvantovým počítačom (len vysvetľujúce príklady, žiadne útoky) */
+(()=>{
+  const $=id=>document.getElementById(id);
+  if(!$('bitcoin-ai-kvantum'))return;
+  const nf=n=>Math.round(n).toLocaleString('sk-SK');
+  const pills=(el,items,cur)=>{el.innerHTML=items.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===cur}">${x.l}</button>`).join('')};
+  const press=(el,i)=>el.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+
+  /* 1. Časová os: fámy, vyhlásenia a cena */
+  const P=[
+    {d:'4. 11.',v:78335,k:'cena pred mesiacom',s:'The Block, údaj k 4. 12.'},
+    {d:'30. 11.',v:57794,k:'denné minimum',s:'Bitcoin.com'},
+    {d:'1. 12.',v:61428,k:'denné maximum',s:'Bitcoin.com'},
+    {d:'2. 12.',v:58868,k:'cena na konci dňa',s:'Yahoo Finance'},
+    {d:'3. 12.',v:50785,k:'denné minimum',s:'Yahoo Finance'},
+    {d:'4. 12.',v:51545,k:'cena o 11:34 SEČ',s:'Coinbase'}
+  ];
+  const E=[
+    {d:'15. 11.',p:-1,t:'Fáma na X: vraj „nejaké AI laboratórium“ zlomilo ECDSA.',x:'Najstarší príspevok, ktorý našiel Alex Thorn z Galaxy Digital. Tvrdenie bez dôkazu malo vysvetliť, prečo kryptomeny padajú. Nikto nič také neukázal.'},
+    {d:'24. 11.',p:-1,t:'Scott Aaronson píše, že počul o chystanom výsledku v kryptografii.',x:'Známy informatik neskôr svoj komentár prečiarkol a požiadal, aby ho nikto nebral ako dôkaz o prelomení. Podľa neho nešlo o bezprostredné nebezpečenstvo.'},
+    {d:'28.–29. 11.',p:-1,t:'Fámu o RSA-2048 opakuje Elon Musk, Chamath Palihapitiya varuje pred AI.',x:'Kryptografi jednohlasne oponovali. Fáma sa však dostala až do The Guardian a pridala na nervozite.'},
+    {d:'30. 11.',p:1,t:'Anthropic zverejní štyri teoretické práce o mriežkovej kryptografii.',x:'Bitcoin cez deň klesol na 57 794 USD a deň zavrel na ~59 500 USD. Práce sa Bitcoinu netýkajú, ten mriežky nepoužíva. Za celý november bitcoin stratil okolo 22 %, najviac od roku 2022.'},
+    {d:'1. 12.',p:2,t:'Úľava: „nič sa nezlomilo“.',x:'Po vysvetleniach kryptografov sa bitcoin vrátil nad 61 000 USD (maximum 61 428 USD).'},
+    {d:'2. 12.',p:3,t:'NSA, CISA a úrad Bieleho domu: AI firmy nahlásili objavy v kryptografii.',x:'Vraj nejde o „bezprostrednú a rozsiahlu hrozbu“, ale treba urýchliť prechod na postkvantovú kryptografiu. Ktorých algoritmov sa to týka, nepovedali. Osem veľkých firiem sa k výzve pridalo.'},
+    {d:'3. 12.',p:4,t:'Pád o ~12 % a nútené predaje. Večer vývojári sľúbia riešenie.',x:'Minimum okolo 50 800 USD, najnižšie od augusta 2024. Likvidácie za viac ako 2 miliardy USD. FT napísali, že RSA-2048 zlomené nie je. Vývojári Bitcoinu vyhlásili postkvantové podpisy za najvyššiu prioritu a cena sa odrazila asi o 2 000 USD.'},
+    {d:'4. 12.',p:5,t:'Dnes: okolo 51 500 USD.',x:'Ráno cena znovu padla na ~50 100 USD a potom sa mierne zdvihla. Od začiatku roka je bitcoin dole asi 41 %. Detaily objavov stále nie sú verejné.'}
+  ];
+  const ch=$('btcChart'),ev=$('btcEv'),max=Math.max(...P.map(p=>p.v));
+  ch.style.setProperty('--n',P.length);
+  ch.innerHTML=P.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="false" aria-label="${p.d}: ${nf(p.v)} USD, ${p.k}"><b>${(p.v/1000).toLocaleString('sk-SK',{maximumFractionDigits:1})} tis.</b><i style="height:${Math.round(p.v/max*100*0.72)}%"></i><small>${p.d}</small></button>`).join('');
+  ev.innerHTML=E.map((e,i)=>`<button type="button" data-i="${i}" aria-pressed="false"><span>${e.d}</span><span>${e.t}</span></button>`).join('');
+  const drawT=(ei,pi)=>{
+    ev.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===ei));
+    ch.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===pi));
+    const e=E[ei],p=pi>=0?P[pi]:null;
+    $('btcEvDet').innerHTML=(e?`<small>${e.d}</small><h4>${e.t}</h4><p style="margin:6px 0 0">${e.x}</p>`:'')+
+      (p?`<p style="margin:8px 0 0"><strong>${nf(p.v)} USD</strong> <span class="mut">· ${p.d} · ${p.k} · zdroj: ${p.s}</span></p>`:'<p class="mut" style="margin:8px 0 0">K tomuto dňu tu nie je cenový bod.</p>');
+  };
+  ch.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const pi=+b.dataset.i;const ei=E.findIndex(x=>x.p===pi);drawT(ei,pi)});
+  ev.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const ei=+b.dataset.i;drawT(ei,E[ei].p)});
+  drawT(6,4);
+
+  /* 2. Tvrdenia vs. fakty */
+  const C=[
+    {c:'„AI rozlúskla Bitcoin.“',v:'Nepravda.',x:'Nikto verejne neukázal sfalšovaný bitcoinový podpis ani ukradnuté mince. Aj CoinShares a Coinbase hovoria, že žiadny útok nebol predvedený.'},
+    {c:'„Anthropic zlomil šifrovanie internetu.“',v:'Nepravda.',x:'Anthropic zverejnil teoretické práce o mriežkach (ML-KEM, ML-DSA). Postup funguje len na nereálne veľkých kľúčoch a na skutočných je pomalší ako známe metódy. Bitcoin mriežky nepoužíva.'},
+    {c:'„NSA potvrdila, že Bitcoin je prelomený.“',v:'Nepravda.',x:'Úrady Bitcoin vôbec nespomenuli. Napísali, že objavy sa týkajú „niektorej“ kryptografie a nejde o bezprostrednú a rozsiahlu hrozbu.'},
+    {c:'„AI firmy našli niečo skutočné.“',v:'Pravda.',y:1,x:'Britské NCSC potvrdilo, že objav je „nový a platný“. Podľa FT nejde o RSA-2048. Čoho presne sa týka, zatiaľ verejné nie je.'},
+    {c:'„Satoshiho mince sa hýbu, takže ich niekto predáva.“',v:'Nepreukázané.',x:'Pohlo sa 16 starých ťažobných odmien, spolu asi 800 BTC (0,004 % ponuky). Nie je dôkaz, že ich niekto predal ani kto to bol.'},
+    {c:'„Kvantový počítač raz bude vedieť ukradnúť niektoré bitcoiny.“',v:'Pravda, ak ho niekto postaví a Bitcoin sa dovtedy nezmení.',y:1,x:'Hrozí to minciam, ktorých verejný kľúč je viditeľný. Preto vývojári pripravujú postkvantové podpisy.'},
+    {c:'„Bitcoin sa už nedá opraviť.“',v:'Nepravda.',x:'Postkvantové podpisy existujú a Bitcoin už viackrát zmenil pravidlá cez soft fork (SegWit, Taproot). Ťažké je dohodnúť sa a presunúť mince, nie samotná technika.'}
+  ];
+  const cl=$('btcClaims');
+  cl.innerHTML=C.map((x,i)=>`<button type="button" aria-expanded="false" data-i="${i}">${x.c}<span class="v" hidden><b${x.y?' class="y"':''}>${x.v}</b> ${x.x}</span></button>`).join('');
+  cl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);b.querySelector('.v').hidden=!o});
+
+  /* 3. SHA-256 v prehliadači (vlastná implementácia, nič sa neodosiela) */
+  const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  const sha256=str=>{
+    const u=unescape(encodeURIComponent(str)),b=[];for(let i=0;i<u.length;i++)b.push(u.charCodeAt(i));
+    const l=b.length*8;b.push(0x80);while(b.length%64!==56)b.push(0);
+    for(let i=7;i>=0;i--)b.push(i>3?0:(l>>>(i*8))&255);
+    const H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19],W=new Array(64),r=(x,n)=>(x>>>n)|(x<<(32-n));
+    for(let o=0;o<b.length;o+=64){
+      for(let t=0;t<16;t++)W[t]=(b[o+4*t]<<24)|(b[o+4*t+1]<<16)|(b[o+4*t+2]<<8)|b[o+4*t+3];
+      for(let t=16;t<64;t++){const s0=r(W[t-15],7)^r(W[t-15],18)^(W[t-15]>>>3),s1=r(W[t-2],17)^r(W[t-2],19)^(W[t-2]>>>10);W[t]=(W[t-16]+s0+W[t-7]+s1)|0}
+      let [a,bb,c,d,e,f,g,h]=H;
+      for(let t=0;t<64;t++){const S1=r(e,6)^r(e,11)^r(e,25),t1=(h+S1+((e&f)^(~e&g))+K[t]+W[t])|0,S0=r(a,2)^r(a,13)^r(a,22),t2=(S0+((a&bb)^(a&c)^(bb&c)))|0;h=g;g=f;f=e;e=(d+t1)|0;d=c;c=bb;bb=a;a=(t1+t2)|0}
+      H[0]=(H[0]+a)|0;H[1]=(H[1]+bb)|0;H[2]=(H[2]+c)|0;H[3]=(H[3]+d)|0;H[4]=(H[4]+e)|0;H[5]=(H[5]+f)|0;H[6]=(H[6]+g)|0;H[7]=(H[7]+h)|0;
+    }
+    return H.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('');
+  };
+  const hin=$('btcHashIn');let prev=null;
+  const drawH=()=>{
+    const h=sha256(hin.value);
+    $('btcHashOut').innerHTML=h.split('').map((ch,i)=>prev&&prev[i]!==ch?`<span class="d">${ch}</span>`:ch).join('');
+    if(prev&&prev!==h){let n=0;for(let i=0;i<64;i++){let x=parseInt(h[i],16)^parseInt(prev[i],16);while(x){n+=x&1;x>>=1}}$('btcHashBits').textContent=`${n} z 256`}
+    else if(!prev)$('btcHashBits').textContent='zmeň písmeno';
+    prev=h;
+  };
+  hin.addEventListener('input',drawH);drawH();
+  const G={c:'<strong>~1,16 × 10<sup>77</sup> pokusov</strong> (2<sup>256</sup>). Keby každý z ~10<sup>50</sup> atómov Zeme skúšal miliardu pokusov za sekundu, trvalo by to asi 37 miliárd rokov, takmer trikrát dlhšie, ako existuje vesmír.',
+           q:'<strong>~3,4 × 10<sup>38</sup> krokov</strong> (2<sup>128</sup>). Groverov algoritmus hádanie zrýchli „len“ do odmocniny. Aj pri miliarde krokov za sekundu by to trvalo okolo 10<sup>22</sup> rokov. Preto hashom v Bitcoine kvantové počítače prakticky neublížia.'};
+  const gp=$('btcGuessP');
+  const drawG=k=>{gp.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));$('btcGuess').innerHTML=G[k]};
+  gp.addEventListener('click',e=>{const b=e.target.closest('button');if(b)drawG(b.dataset.k)});drawG('c');
+
+  /* 4. Typy adries a viditeľnosť verejného kľúča */
+  const A=[
+    {l:'P2PK (najstaršie)',p:'—',w:'Výstup obsahuje priamo verejný kľúč. Takto vyzerajú ťažobné odmeny z rokov 2009–2010 vrátane mincí pripisovaných Satoshimu.',vis:'Áno, hneď a natrvalo.',lg:1,sh:1,tip:'Ak sú mince tvoje a máš kľúč, presuň ich na novú adresu.'},
+    {l:'1… nepoužitá',p:'1…',w:'Na blockchaine je len hash verejného kľúča. Kľúč sa ukáže až v platbe, ktorou mince míňaš.',vis:'Nie, až pri míňaní.',lg:0,sh:1,tip:'V pokoji je dobre skrytá.'},
+    {l:'Opakovane použitá',p:'1… / bc1q…',w:'Z adresy si už raz posielal, takže verejný kľúč je na blockchaine. Zvyšok mincí, ktorý na nej ostal, je vystavený.',vis:'Áno, od prvého míňania.',lg:1,sh:1,tip:'Nepoužívaj adresy opakovane. Zvyšok presuň na novú adresu.'},
+    {l:'SegWit nepoužitá',p:'bc1q…',w:'Rovnako ako pri adrese 1…: na blockchaine je len hash, kľúč sa ukáže až pri míňaní.',vis:'Nie, až pri míňaní.',lg:0,sh:1,tip:'Dnes jedna z najlepších volieb na dlhodobé držanie.'},
+    {l:'Taproot',p:'bc1p…',w:'Výstup obsahuje (upravený) verejný kľúč. Je to kvôli súkromiu a úspore miesta, ale kľúč je tak viditeľný hneď.',vis:'Áno, hneď.',lg:1,sh:1,tip:'Z pohľadu kvantového rizika horšie ako SegWit, kým nepríde oprava.'},
+    {l:'P2MR (návrh BIP-360)',p:'bc1z…',w:'Navrhovaný typ adresy bez viditeľného kľúča, na blockchaine je len koreň stromu skriptov. Zatiaľ nie je aktivovaný.',vis:'Nie.',lg:0,sh:1,tip:'Proti krátkej expozícii pomôžu až postkvantové podpisy, ktoré sa dajú pridať neskôr.'}
+  ];
+  const ap=$('btcAddrP');pills(ap,A,0);
+  const yn=(v,t)=>`<span style="color:var(${v?'--red':'--blue'});font-weight:600">${v?'áno':'nie'}</span> <span class="mut">${t}</span>`;
+  const drawA=i=>{press(ap,i);const a=A[i];$('btcAddrDet').innerHTML=`<small>Začiatok adresy: ${a.p}</small><h4>${a.l}</h4><p style="margin:6px 0 10px">${a.w}</p>
+    <p style="margin:0 0 4px"><strong>Verejný kľúč viditeľný:</strong> ${a.vis}</p>
+    <p style="margin:0 0 4px"><strong>Riziko dlhej expozície:</strong> ${yn(a.lg,a.lg?'útočník by mal čas':'kým adresu nepoužiješ')}</p>
+    <p style="margin:0 0 8px"><strong>Riziko krátkej expozície:</strong> ${yn(a.sh,'pri každom míňaní dnešnými podpismi')}</p>
+    <p style="margin:0"><strong>Čo s tým:</strong> ${a.tip}</p>`};
+  ap.addEventListener('click',e=>{const b=e.target.closest('button');if(b)drawA(+b.dataset.i)});drawA(0);
+
+  /* 5. Hypotetický kvantový počítač */
+  const S=[{l:'1 rok',m:525600},{l:'1 mesiac',m:43200},{l:'1 deň',m:1440},{l:'6 hodín',m:360},{l:'1 hodina',m:60},{l:'20 minút',m:20},{l:'9 minút (odhad Google)',m:9},{l:'2 minúty',m:2},{l:'10 sekúnd',m:1/6}];
+  const qs=$('btcQs');
+  const lamp=(c,s,t,p)=>`<div class="${c}"><small>${s}</small><strong>${t}</strong><p>${p}</p></div>`;
+  const drawQ2=()=>{
+    const s=S[+qs.value],m=s.m,y=525600/m;
+    $('btcQl').textContent=s.l;
+    const keys=y<1.5?'jeden kľúč za rok':`asi ${nf(y)} kľúčov ročne`;
+    let mp;
+    if(m<10)mp=lamp('bad','Platba čakajúca v mempoole','Reálne riziko','Kľúč by sa dal zistiť skôr, ako sa platba potvrdí (blok ~10 min). Pomôžu až postkvantové podpisy.');
+    else if(m<=60)mp=lamp('','Platba čakajúca v mempoole','Malé riziko','Hrozilo by len platbám, ktoré čakajú dlho, napríklad pre nízky poplatok.');
+    else mp=lamp('ok','Platba čakajúca v mempoole','Bez rizika','Platba sa potvrdí skôr, ako by útočník kľúč zistil.');
+    $('btcQout').innerHTML=
+      lamp('bad','Mince s už viditeľným kľúčom (odhad ~7 mil. BTC)',m>=43200?'Ohrozené, pomaly':'Ohrozené',`Útočník má čas, koľko chce. Tento stroj by zvládol ${keys}, takže by si vyberal najväčšie kôpky.`)+
+      mp+
+      lamp('ok','Nepoužitá adresa so skrytým kľúčom','V pokoji v bezpečí',m<10?'Kým z nej neposielaš. Pri míňaní platí riadok o mempoole.':'Kľúč nie je vidieť, takže nie je čo počítať.')+
+      lamp('ok','Ťažba (SHA-256)','Prakticky bez zmeny','Grover zrýchli hádanie len do odmocniny a obtiažnosť sa prispôsobí.');
+  };
+  qs.addEventListener('input',drawQ2);drawQ2();
+
+  /* 6. Tri scenáre pre cenu */
+  const R=[
+    {l:'Cena pôjde nižšie',w:'Môže, ale nikto to nevie isto.',f:['Trh bol slabý už pred správami: deväť týždňov poklesu v rade, vyššie úroky a rekordný odliv z ETF (Investing.com, The Block).','Kým úrady nezverejnia, ktorých algoritmov sa objavy týkajú, neistota ostáva.','Niektorí investori znižujú podiel: stratég Jefferies Christopher Wood vyradil bitcoin z modelového portfólia.','Obchodníci kupujú ochranu proti poklesu na úrovniach 44 až 48 tisíc USD s januárovou splatnosťou (Wintermute). Je to stávka, nie predpoveď.'],a:['Veľkú časť pádu tvorili nútené predaje na úver. Tie sa raz vyčerpajú.','Žiadny útok na Bitcoin nebol predvedený.','Niektorí počas paniky kupovali (Twenty One Capital kúpil 93,59 BTC pri ~53 400 USD).'],s:'Či úrady a AI firmy zverejnia detaily, a hlavne, či sa týkajú eliptických kriviek.'},
+    {l:'Ľudia opustia kryptomeny',w:'Žiadny z citovaných zdrojov to nečaká, ale riziko straty dôvery existuje.',f:['Ak by sa ukázalo, že eliptické krivky padnú skôr, ako Bitcoin prejde na nové podpisy, dôvera by utrpela.','Veľká krádež starých mincí by mohla cenu zraziť (Investing.com).','Bitcoin sa mení pomaly. Rýchly objav by mohol predbehnúť dohodu komunity.'],a:['Rovnaký problém majú banky, internet aj aktualizácie softvéru. Nie je to problém len kryptomien.','Riešenia existujú, ide o ich nasadenie.','Veľké firmy a vývojári hovoria o príprave, nie o konci (Strategy, Binance, Coinbase, vývojári Bitcoin Core).'],s:'Či vznikne dohoda o nových adresách a o starých minciach skôr, ako príde dosť silný kvantový počítač.'},
+    {l:'Príde nové šifrovanie',w:'Technicky najpravdepodobnejšia cesta. Otázka je, ako rýchlo.',f:['Postkvantové podpisy sú štandardizované (NIST, 2024).','Deväť vývojárov Bitcoinu sľúbilo návrhy do konca januára 2027: podpis, jeho zapojenie do skriptu a nový typ výstupu.','Existujú koncepty BIP-360 a BIP-361. Fireblocks už ponúka hashový podpis v rámci dnešných pravidiel.'],a:['Návrh nie je aktivácia. Prijatie závisí od používateľov a môže trvať roky.','Väčšie podpisy znamenajú menej platieb v bloku a vyššie poplatky.','Spor o zmrazenie stratených mincí môže komunitu rozdeliť.'],s:'Text návrhov v januári 2027, reakcie peňaženiek a búrz a prípadný termín aktivácie.'}
+  ];
+  const rp=$('btcScenP');pills(rp,R,0);
+  const li=a=>`<ul style="margin:4px 0 10px;padding-left:20px;font-size:15px">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+  const drawR=i=>{press(rp,i);const r=R[i];$('btcScenDet').innerHTML=`<small>Scenár ${i+1} z 3 · nie je to investičné odporúčanie</small><h4>${r.l}</h4><p style="margin:6px 0 8px">${r.w}</p>
+    <p style="margin:0"><strong>Čo hovorí za:</strong></p>${li(r.f)}<p style="margin:0"><strong>Čo hovorí proti:</strong></p>${li(r.a)}<p style="margin:0"><strong>Čo sledovať:</strong> ${r.s}</p>`};
+  rp.addEventListener('click',e=>{const b=e.target.closest('button');if(b)drawR(+b.dataset.i)});drawR(0);
+
+  /* 7. Kvíz */
+  const Q=[
+    {q:'Je Bitcoin zašifrovaný?',o:['Áno, AI ho rozšifrovala','Nie, blockchain je verejný a chránia ho podpisy a hashe','Áno, ale len staré bloky'],a:1,e:'Platby sú verejné. Chránené je len to, kto ich smie podpísať.'},
+    {q:'Čoho sa týkali práce Anthropicu z 30. 11.?',o:['Bitcoinových podpisov','Mriežkovej kryptografie (ML-KEM, ML-DSA)','Ťažby SHA-256'],a:1,e:'Bitcoin mriežky nepoužíva. A aj tam išlo o teoretický výsledok na nereálne veľkých kľúčoch.'},
+    {q:'Čo by kvantový počítač potreboval, aby ukradol mince?',o:['Vidieť verejný kľúč','Poznať heslo k burze','Ovládnuť polovicu ťažiarov'],a:0,e:'Shorov algoritmus počíta súkromný kľúč z verejného. Bez viditeľného kľúča nemá z čoho.'},
+    {q:'Ktorá adresa ukazuje verejný kľúč hneď?',o:['Nepoužitá SegWit (bc1q…)','Taproot (bc1p…)','Nepoužitá 1…'],a:1,e:'Taproot má kľúč priamo vo výstupe. SegWit a 1… ukazujú len hash, kým z nich neposielaš.'},
+    {q:'Ako by Bitcoin prešiel na nové podpisy?',o:['Rozhodnutím Satoshiho','Soft forkom, ak ho prijmú používatelia a ťažiari','Nedá sa to'],a:1,e:'Podobne prišli SegWit a Taproot. Vývojári sľúbili prvé návrhy do konca januára 2027.'},
+    {q:'Čo spoľahlivo vieme o cene na budúci mesiac?',o:['Pôjde na 40 000 USD','Vráti sa nad 70 000 USD','Spoľahlivo nič'],a:2,e:'Analytici majú názory a scenáre, ale istú predpoveď nemá nikto.'}
+  ];
+  const qEl=$('btcQuiz');let qi=0,score=0,answered=false;
+  const drawQz=()=>{
+    if(qi>=Q.length){
+      qEl.innerHTML=`<p class="dr-q">Hotovo: ${score} z ${Q.length}</p><p style="margin:0">${score===Q.length?'Bezchybne. Môžeš to vysvetliť kamarátovi.':score>=4?'Dobre. Ak chceš, prejdi si ukážky ešte raz.':'Vráť sa k ukážkam vyššie a skús to znova.'}</p><div class="dr-nav"><span></span><button type="button" data-act="again">Skúsiť znova</button></div>`;
+      return;
+    }
+    const x=Q[qi];
+    qEl.innerHTML=`<p class="mut" style="margin:0;font-size:14px">Otázka ${qi+1} z ${Q.length}</p><p class="dr-q">${x.q}</p>
+      <div class="dr-opts">${x.o.map((t,i)=>`<button type="button" class="dr-opt" data-i="${i}">${t}</button>`).join('')}</div>
+      <p class="dr-fb" id="btcFb"></p><div class="dr-nav"><span class="mut" style="font-size:14px">Správne zatiaľ: ${score}</span><button type="button" data-act="next" hidden>${qi===Q.length-1?'Výsledok':'Ďalšia'}</button></div>`;
+    answered=false;
+  };
+  qEl.addEventListener('click',e=>{
+    const o=e.target.closest('.dr-opt'),b=e.target.closest('[data-act]');
+    if(o&&!answered){
+      answered=true;const x=Q[qi],i=+o.dataset.i;
+      if(i===x.a)score++;
+      qEl.querySelectorAll('.dr-opt').forEach((el,j)=>{el.disabled=true;if(j===x.a)el.classList.add('ok');else if(j===i)el.classList.add('bad')});
+      $('btcFb').innerHTML=`<strong>${i===x.a?'Správne.':'Nie celkom.'}</strong> ${x.e}`;
+      const nb=qEl.querySelector('[data-act=next]');nb.hidden=false;nb.focus();
+    }else if(b){
+      if(b.dataset.act==='again'){qi=0;score=0}else qi++;
+      drawQz();
+    }
+  });
+  drawQz();
 })();
 </script>
 </body>

@@ -269,6 +269,54 @@ footer{color:var(--mut);font-size:14px}
 .life-chk-i input{width:20px;height:20px;accent-color:var(--blue);flex:none}
 .life-chk-i.ok span::after{content:" ✔ správne";color:var(--blue);font-size:14px}
 .life-chk-i.bad span::after{content:" ✖ nie celkom";color:var(--red);font-size:14px}
+/* TÉMA 14: Sfinga, voda a konšpirácie – len nové triedy sfx-*, ostatné témy sa nemenia */
+.sfx-part{margin-top:44px;padding-top:18px;border-top:1px solid var(--line)}
+.sfx-fix{font-size:15px;background:var(--soft);border-left:3px solid var(--blue);border-radius:0 10px 10px 0;padding:10px 14px;margin:18px 0}
+#sfinga-voda .box a,#sfinga-voda .dr-fb a{color:var(--blue)}
+.sfx-track{position:relative;height:calc(34px + var(--r,3)*30px);border:1px solid var(--line);border-radius:12px;background:var(--soft);overflow:hidden}
+.sfx-band{position:absolute;top:0;height:28px;padding:0;border:0;border-radius:6px;font:inherit;font-size:12px;line-height:28px;color:#fff;text-align:center;overflow:hidden;white-space:nowrap;cursor:pointer;min-width:6px;opacity:.9}
+.sfx-band.w{background:var(--blue)}
+.sfx-band.d{background:var(--mut)}
+.sfx-band.c{background:var(--red)}
+.sfx-band[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px;opacity:1}
+.sfx-mark{position:absolute;width:28px;height:28px;margin-left:-14px;padding:0;border-radius:50%;border:2px solid var(--red);background:var(--bg);color:var(--red);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.sfx-mark::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:var(--h,10px);margin-left:-1px;background:var(--red);opacity:.5}
+.sfx-mark[aria-pressed=true]{background:var(--red);color:var(--bg)}
+.sfx-band:focus-visible,.sfx-mark:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.sfx-axis{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:-8px}
+.sfx-ev{display:grid;gap:6px}
+.sfx-ev button{display:grid;grid-template-columns:7.2em 1fr;gap:10px;text-align:left;min-height:44px;padding:8px 10px;border:1px solid transparent;border-radius:10px;background:none;color:var(--ink);font:inherit;font-size:15px;line-height:1.35;cursor:pointer}
+.sfx-ev button:hover{border-color:var(--line)}
+.sfx-ev button[aria-pressed=true]{border-color:var(--blue);background:var(--soft)}
+.sfx-ev button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.sfx-ev button span:first-child{color:var(--mut);font-size:14px}
+.sfx-ev button i{font-style:normal;display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:baseline}
+.sfx-ev button i.w{background:var(--blue)}.sfx-ev button i.d{background:var(--mut)}.sfx-ev button i.c{background:var(--red)}
+.sfx-lines p{margin:8px 0 0;font-size:15px}
+.sfx-lines b{color:var(--blue)}
+.sfx-lines b.r{color:var(--red)}
+.sfx-claims{display:grid;gap:8px}
+.sfx-claims button{display:block;width:100%;text-align:left;min-height:44px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:16px;cursor:pointer}
+.sfx-claims button:hover{border-color:var(--blue)}
+.sfx-claims button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.sfx-claims button[aria-expanded=true]{background:var(--soft);border-color:var(--blue)}
+.sfx-meter{display:flex;align-items:center;gap:4px;margin-top:8px;font-size:13px;color:var(--mut)}
+.sfx-meter i{display:inline-block;width:22px;height:8px;border-radius:3px;background:var(--line)}
+.sfx-meter i.on{background:var(--mut)}
+.sfx-meter.hi i.on{background:var(--blue)}
+.sfx-meter.lo i.on{background:var(--red)}
+.sfx-meter span{margin-left:6px}
+.sfx-claims .v{display:block;margin-top:10px;font-size:15px;line-height:1.5}
+.sfx-claims .v b{color:var(--red)}
+.sfx-claims .v b.y{color:var(--blue)}
+.sfx-claims .v em{display:block;color:var(--mut);font-style:normal;font-size:13px;margin-top:6px}
+@media(max-width:600px){.sfx-ev button{grid-template-columns:1fr;gap:2px}.sfx-band{font-size:11px}.sfx-meter i{width:18px}}
+.sfx-mark.w{border-color:var(--blue);color:var(--blue)}
+.sfx-mark.d{border-color:var(--mut);color:var(--mut)}
+.sfx-mark.w[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+.sfx-mark.d[aria-pressed=true]{background:var(--mut);color:var(--bg)}
+.sfx-mark::after{display:none}
+.sfx-claims .v[hidden]{display:none}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -286,6 +334,219 @@ footer{color:var(--mut);font-size:14px}
   <div class="cards" id="cards"></div>
   <div class="empty" id="empty" hidden><p>Nič som nenašiel. Skús iné slovo alebo inú tému.</p><button type="button" id="reset">Zobraziť všetky otázky</button></div>
 </div></header>
+
+<!-- ===== TÉMA 14 ===== -->
+<article class="band" id="sfinga-voda" data-title="Je Sfinga staršia, než si myslíme? Voda, hlava a konšpirácie" data-date="5. 12. 2026" data-tags="veda">
+<div class="wrap">
+  <p class="q">Je Sfinga zvetraná vodou, a ak áno, kedy tam pršalo? Mohla mať pôvodne inú hlavu a mohli ju Egypťania len nájsť? A čo sú to za reči o medených kábloch, rezonancii a rampe pre rakety?</p>
+  <p class="mut meta"></p>
+  <h2>Zvetrala Sfingu voda? Čo je na teóriách o staršej Sfinge doložené, čo je len domnienka a čo je výmysel</h2>
+
+  <div class="sum">
+    <p><b>V skratke:</b> Sfinga je naozaj silno zvetraná a časť zvetrania <strong>vyzerá ako od vody</strong>. To je pozorovanie, nie konšpirácia. Spor je o to, <strong>čo to spôsobilo a ako dávno</strong>. Geológ Robert Schoch tvrdí, že išlo o dlhé dažde a že Sfinga je stará 7 000 až 12 000 rokov. Egyptológovia (Mark Lehner, Zahi Hawass) ju dávajú k faraónovi Chafrovi, okolo <strong>2 500 pred n. l.</strong>, a eróziu vysvetľujú soľou, mäkkým vápencom a občasnými prívalmi.</p>
+    <p><strong>Kedy pršalo?</strong> Posledná „zelená Sahara“ trvala zhruba <strong>14 800 až 5 500 rokov dozadu</strong>. Číslo 40 000 rokov sa so štandardným zoznamom vlhkých období nezhoduje. A pralesy to neboli, skôr savana, step a jazerá.</p>
+    <p style="margin:0"><strong>Medené káble nikto nenašiel.</strong> Reči o nich majú pravdepodobne tri zdroje: medené úchytky na kamenných „dverách“ v šachtách Cheopsovej pyramídy (skutočné, z roku 1993), virálne počítačové obrázky k tvrdeniam z roku 2025 a kniha o „elektrárni v Gíze“. Pod Sfingou ani pod pyramídami zatiaľ nikto žiadne káble, cievky ani odpaľovaciu rampu nenašiel.</p>
+  </div>
+
+  <h3>Povedz to kamarátovi v štyroch vetách</h3>
+  <div class="board" style="gap:8px">
+    <p style="margin:0">1. Sfinga a jej priekopa sú zvetrané a nikto to nepopiera. Spor je o príčinu: dážď, soľ, vrstvy kameňa alebo prirodzené praskliny.</p>
+    <p style="margin:0">2. Posledné zelené obdobie Sahary skončilo pred ~5 500 rokmi, pred pyramídami (~4 500 rokov dozadu). Preto Schoch tvrdí, že Sfinga je staršia. Egyptológovia odpovedajú, že mokré epizódy boli aj neskôr a soľ zvládne zvyšok.</p>
+    <p style="margin:0">3. Iná hlava, „našli ju hotovú“, Siene záznamov aj podzemné mestá: každé z toho má zástancov, ale žiadne nemá pevný dôkaz. A zástancovia sa medzi sebou nezhodnú.</p>
+    <p style="margin:0">4. Medené káble, rezonančná elektráreň a raketová rampa sú na konci rebríčka. Reálne sú len medené úchytky, simulácia rádiových vĺn a dobre rozbehnutá fantázia.</p>
+  </div>
+
+  <h3>Najprv fakty, na ktorých sa zhodnú všetci</h3>
+  <ul>
+    <li><strong>Veľkosť:</strong> približne 66 stôp na výšku a 240 stôp na dĺžku (zhruba 20 × 73 m). Je vytesaná z jedného bloku skaly v podkovovitom lome na Gízskej plošine.</li>
+    <li><strong>Kameň:</strong> miestny vápenec z formácie Mokkatam z eocénu. More sa tam stiahlo pred asi 50 miliónmi rokov. To je vek skaly, nie vek sochy.</li>
+    <li><strong>Vrstvy:</strong> najspodnejšia vrstva (Člen I) je tvrdý útes. Telo je väčšinou vo vrstve Člen II (sedem striedajúcich sa mäkších a tvrdších vrstiev), krk a hlava vo vrstve Člen III, ktorá je pri hlave tvrdšia. Preto je tvár zachovaná lepšie než telo.</li>
+    <li><strong>Opravy:</strong> od Nového kráľovstva (okolo 1400 pred n. l.) sa Sfinga opravovala najmenej päťkrát. Stéla Thutmose IV. medzi labami rozpráva legendu, že ho Sfinga v sne požiadala o obnovu.</li>
+    <li><strong>Piesok:</strong> tisíce rokov bola zasypaná po plecia. Úplne ju odkryl až Selim Hassan koncom 30. rokov 20. storočia.</li>
+    <li><strong>Pôvodný názov nepoznáme.</strong> Slovo „sfinga“ je grécke a prišlo asi 2 000 rokov po vzniku sochy. Ani jedna z hrobiek v Gíze sa o nej nezmieňuje.</li>
+    <li><strong>Dnes:</strong> Sfinga sa rozpadá ďalej. Vrty z roku 2008 ukázali hladinu spodnej vody len ~15 stôp pod sochou. Vlhkosť stúpala aj kvôli odpadu v blízkom kanáli a odlupovala z nej veľké šupiny vápenca.</li>
+  </ul>
+
+  <h3 class="sfx-part">Téma 1: Zvetrala ju voda?</h3>
+
+  <h3>Čo tvrdí hypotéza o vodnej erózii</h3>
+  <p>Myšlienka je staršia než Schoch. Francúzsky mystik R. A. Schwaller de Lubicz naznačil eróziu vodou už v polovici 20. storočia a John Anthony West ju rozvinul v knihe <em>Serpent in the Sky</em> (1979). V roku 1990 vzal West do Egypta geológa Roberta Schocha a ten svoju verziu predstavil o rok neskôr. Schoch tvrdí:</p>
+  <ul>
+    <li>Telo Sfingy a steny jej priekopy majú <strong>zvlnený profil</strong> a hlboké zvislé žľaby. Podľa neho to robí <strong>dážď a stekajúca voda</strong>, nie vietor. Vietor vraj robí vodorovné pásy a hranatý profil.</li>
+    <li>Stavby, ktoré sú spoľahlivo zo Starej ríše, majú podľa neho len veternú eróziu.</li>
+    <li>Erózia je <strong>silnejšia na západnom konci</strong> priekopy a smerom na východ slabne. To sedí s vodou stekajúcou zo svahu plošiny.</li>
+    <li>Seizmické meranie (kladivo na oceľovú dosku a zvuk odrazený od skaly) ukázalo <strong>hlbšie zvetranie pod dnom</strong> priekopy než v lome z Chafrovej doby. Schochovi z toho vyšlo minimálne 7 000 rokov, „realistickejšie“ okolo 12 000.</li>
+    <li>Odhad najprv znel <strong>7 000 až 5 000 pred n. l.</strong> a neskôr ho posunul na koniec poslednej doby ľadovej, <strong>okolo 10 000 pred n. l.</strong></li>
+  </ul>
+  <p>Ak by to bola pravda, ostáva veľká otázka: <strong>kto ju vtedy vytesal?</strong> Schoch dnes odkazuje na Göbekli Tepe v Turecku (asi 12 000 rokov), ktoré podľa neho ukazuje, že vyspelá kultúra mohla existovať skôr, než sa čakalo. V Gíze samotnej taký nález chýba.</p>
+
+  <h3>Kedy tam vlastne pršalo? Skús si to na osi času</h3>
+  <p>Klikni na obdobie alebo na značku. Modré pásy sú klimatické údaje, červené sú tvrdenia o veku Sfingy. Prepínač priblíži alebo oddiali os.</p>
+  <div class="board" id="sfxTime">
+    <div class="dr-pills" id="sfxTimeP" role="group" aria-label="Rozsah osi"></div>
+    <div class="sfx-track" id="sfxTrack" role="group" aria-label="Os času, roky dozadu"></div>
+    <div class="sfx-axis" id="sfxAxis" aria-hidden="true"></div>
+    <div class="sfx-ev" id="sfxEv" role="group" aria-label="Obdobia a tvrdenia"></div>
+    <div class="dr-det"><div class="box" id="sfxTimeDet" aria-live="polite"></div></div>
+    <p class="mut" style="margin:0">Roky „dozadu“ sú zaokrúhlené odo dneška (2026). Letopočty pred n. l. som prepočítal pripočítaním ~2 026. Hranice vlhkých období sa v rôznych štúdiách mierne líšia. Údaje sú z uvedených zdrojov.</p>
+  </div>
+
+  <p class="sfx-fix"><strong>Upresnenie k číslu 40 000 rokov:</strong> číslo sa ľahko zaokrúhli alebo pomieša. Podľa zoznamu zelených období Sahary za posledných 200 000 rokov (Larrasoaña a kol. 2013) boli vlhké fázy okolo 6–10, 77–81, 102–108 a 122–128 tisíc rokov dozadu. <strong>Medzi nimi 40 000 nie je.</strong> Ani sám Schoch nejde vyššie než ~12 000 rokov. A <strong>pralesy to neboli</strong>: podľa zdrojov išlo o krajinu pokrytú vegetáciou s jazerami (savana, step), kde ľudia chovali dobytok. Pre Schochovu teóriu pralesy ani netreba, stačí viac dažďa než dnes.</p>
+
+  <h3>Prečo sa zelená Sahara skončila</h3>
+  <p>Nie je to náhoda. Zmenu spôsobuje <strong>precesia</strong>, pomalé „kývanie“ zemskej osi s periódou okolo 20 000 rokov. Keď je leto na severnej pologuli bližšie k Slnku, monzún sa posunie ďalej na sever a Sahara zozelenie. Vlhké obdobia sa vracajú približne každých 20 000 rokov a boli ich stovky. Posledné trvalo podľa jednej štúdie 14 800 až 5 500 rokov dozadu. Koniec nebol všade naraz: <strong>v Egypte sa vysušilo skôr než na juhu</strong>. Kuper a Kröpelin (2006) kladú začiatok sucha v egyptskej Sahare okolo 5300 pred n. l.</p>
+  <p>Gíza dnes dostane len asi 20 mm zrážok za rok (climate-data.org, orientačne). Pozor na jednu vec: nílske rameno pri Gíze malo v 3. tisícročí pred n. l. dosť vody, aby po ňom vozili stavebný materiál (PNAS 2022). To je ale voda z Nílu, nie dážď.</p>
+
+  <h3>Čo na to hovoria geológovia a egyptológovia</h3>
+  <p>Hlavná odpoveď znie, že <strong>nikto netvrdí, že voda tam nebola</strong>. Spor je o to, či na vysvetlenie treba 7 000 pred n. l. Hlavné argumenty:</p>
+  <ul>
+    <li><strong>Vrstvy kameňa (Gauri a kol., 1995).</strong> Zvlnený profil vzniká aj v suchom podnebí, keď sa tvrdé a mäkké vrstvy vápenca rozpadajú rôznou rýchlosťou. Hlboké žľaby v stenách podľa nich nie sú od dažďa, ale sú to <strong>staré krasové javy</strong> (spred pliocénu), ktoré odkryl až výkop priekopy.</li>
+    <li><strong>Soľ (Lehner, Hawass, Getty Conservation Institute).</strong> Vlhkosť a spodná voda rozpúšťajú soľ vo vápenci, tá na povrchu kryštalizuje a odlupuje tenké vrstvy. Mäkké vrstvy sa rozpadnú, tvrdšie sa lámu na šupiny, ktoré odfúkne vietor. Getty (1990–1992) usúdil, že kryštalizácia soli vysvetľuje <em>aspoň časť</em> poškodenia. Hawass dodáva, že pri dnešnej rýchlosti erózie by 1 100 rokov od Chafra po prvú opravu (18. dynastia) stačilo na hlboké výklenky v mäkkej vrstve.</li>
+    <li><strong>Mokrejšie obdobia aj neskôr (Lehner, Welc a Marks 2014).</strong> Lehner v Smithsonian hovorí o „zlomovom bode“ medzi vlhšími časmi Chufua a Chafra a oveľa suchším prostredím v posledných storočiach Starej ríše. Geoarcheologický výskum zo Sakkáry ukazuje okolo 4 200 rokov dozadu vysušenie aj silné prívalové dažde v severnom Egypte.</li>
+    <li><strong>Piesok a odtok.</strong> Sfinga bola väčšinu času zasypaná, a vlhkosť v piesku poháňa soľné zvetrávanie (James Harrell). Mastaby zo Sakkáry, ktoré Schoch uvádza ako nedotknuté, stoja podľa Readera na vyvýšenom mieste mimo odtoku vody a podľa Lehnera ich chránil piesok.</li>
+    <li><strong>Debehenova hrobka (AERA).</strong> Schochov porovnávací príklad leží asi 418 m od Sfingy a asi 27 m vyššie, v iných vrstvách. Iná erózia teda nemusí znamenať iný vek.</li>
+    <li><strong>Praskliny už predtým (Christiansen).</strong> Voda mohla presakovať prasklinami skôr, než sa Sfinga vytesala, a steny priekopy tak vyzerajú staršie, než sú.</li>
+  </ul>
+  <p>Zaujímavý je aj Colin Reader, geológ, ktorý mainstreamu odporuje. Podľa jeho článku z roku 2001 je erózia priekopy výsledkom <strong>odtoku vody z prívalových dažďov</strong>, ktorý sa skončil, keď Chufuovi robotníci vyťažili okolité lomy a zmenili odtok. Z toho vyvodil, že Sfinga je staršia než Chufu. Nie o 7 000 pred n. l., ale o pár storočí. K tomu sa vrátime nižšie.</p>
+
+  <h4 style="margin:26px 0 6px;font-size:18px">Skús si to: päť vysvetlení erózie vedľa seba</h4>
+  <p>Vyber vysvetlenie a pozri, ako by malo vyzerať, kto ho hovorí a čo mu pomáha alebo škodí. Nie je to meranie, je to zhrnutie argumentov z uvedených zdrojov.</p>
+  <div class="board" id="sfxEro">
+    <div class="dr-pills" id="sfxEroP" role="group" aria-label="Vysvetlenie erózie"></div>
+    <div class="dr-det"><div class="box" id="sfxEroDet" aria-live="polite"></div></div>
+  </div>
+
+  <h3>Čo hovorí archeológia o veku Sfingy</h3>
+  <p>Egyptológovia nestavajú dôkaz na erózii, ale na tom, ako Sfinga zapadá do Chafrovho komplexu:</p>
+  <ul>
+    <li><strong>Poloha.</strong> Sfinga stojí pri dolnom konci Chafrovej cesty (causeway), ktorá spája jeho pyramídu a údolný chrám. Južná stena priekopy sleduje jej šikmý smer.</li>
+    <li><strong>Skamenelý odtlačok.</strong> Geológ Tom Aigner porovnal skamenelé zložky vápenca z chrámu pri Sfinge a z jej priekopy. Bloky chrámu pochádzajú z priekopy, takže sa vytesávali naraz.</li>
+    <li><strong>Poradie stavieb.</strong> Chrám pri Sfinge stojí na základoch severného múru údolného chrámu. Podľa Lehnera teda údolný chrám vznikol skôr a Sfinga až po ňom.</li>
+    <li><strong>Socha Chafra.</strong> Auguste Mariette vykopal v roku 1853 v údolnom chráme Chafrovu sochu z čierneho vulkanického kameňa.</li>
+    <li><strong>Datovanie chrámov.</strong> Luminiscenčné datovanie chrámov dalo stredné až neskoré 3. tisícročie pred n. l.</li>
+    <li><strong>Nedokončený areál.</strong> Severná a východná stena priekopy sú vyrezané nerovnomerne a chrám pri Sfinge nie je dokončený. Podľa Lehnera sa práce zrejme prerušili.</li>
+    <li><strong>Chýba stará civilizácia.</strong> Archeológ Kenneth Feder píše, že pre čas pred 2500 pred n. l. nie sú doložené osady s veľkou populáciou, hierarchia, sklady, pekárne ani cintoríny pre robotníkov, ktoré by taký projekt potreboval.</li>
+  </ul>
+  <p class="sfx-fix"><strong>Poctivá poznámka:</strong> väčšina týchto dôkazov je nepriama. Žiadny nápis nehovorí „Chafra dal vytesať túto sochu“. Je to súhrn okolností, ktoré do seba zapadajú. Práve na ne útočí Reader (pozri nižšie).</p>
+
+  <h3 class="sfx-part">Téma 2: Iná hlava a „našli ju hotovú“</h3>
+
+  <h3>Päť rôznych príbehov</h3>
+  <p>Tu je zaujímavá vec: tí, čo hovoria, že dnešná hlava nie je pôvodná, <strong>spolu nesúhlasia</strong>. Pozri tabuľku:</p>
+  <table class="stack">
+    <thead><tr><th>Kto</th><th>Pôvodná podoba</th><th>Kedy</th><th>Čo sa stalo s hlavou</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Mainstream</strong> (Lehner, Hawass)</td><td>Lev s hlavou kráľa Chafra</td><td>Chafra, okolo 2 500 pred n. l.</td><td>Hlava je pôvodná, ale viackrát poškodená a opravovaná (v roku 1402 ju vraj znetvoril sufijský fanatik).</td></tr>
+      <tr><td><strong>Schoch a West</strong></td><td>Možno lev, najnovšie podľa Schocha lvica</td><td>7 000 až 12 000 rokov dozadu</td><td>Pôvodná hlava zvetrala a v dynastickej dobe ju pretesali na menšiu.</td></tr>
+      <tr><td><strong>Hancock a Bauval</strong></td><td>Lev, ktorý hľadí na súhvezdie Lev</td><td>Okolo 10 500 pred n. l.</td><td>Ústredná je astronómia a vek, nie výmena hlavy.</td></tr>
+      <tr><td><strong>Robert Temple</strong></td><td>Šakal Anubis, obklopený vodnou priekopou</td><td>Stará ríša</td><td>Tvár Amenemheta II. dostala v Strednej ríši pretesaním.</td></tr>
+      <tr><td><strong>Colin Reader</strong> (kniha 2026)</td><td>Levie božstvo Mafdet</td><td>2. dynastia, pár storočí pred Chufuom</td><td>Hlavu pretesal Chufu na svoju podobu.</td></tr>
+    </tbody>
+  </table>
+  <p class="mut">Hancock a Bauval sa opierajú o myšlienku, že pyramídy kopírujú Orionov pás a Sfinga súhvezdie Lev v roku 10 500 pred n. l. Temple navyše tvrdí, že Sfinga stála vo vode („Šakalie jazero“ z Textov pyramíd) a že na nej vidno stopy stavidiel. Schoch vo svojich textoch odmieta Temploveho Anubisa aj vodnú priekopu: Anubis by mal hľadieť na západ, nie na východ, a priekopa vytesaná do krasového vápenca by držala vodu „ako sito“.</p>
+
+  <h3>Malá hlava: pozorovanie je reálne</h3>
+  <p>Hlava je voči telu naozaj malá. Schoch a Temple z toho vyvodzujú, že pôvodná hlava bola väčšia a neskôr sa pretesala. Lehner odpovedá, že hlava je malá najmä voči <strong>dĺžke</strong> tela. Telo sa podľa neho muselo predĺžiť, lebo ním prechádza veľká prirodzená trhlina v skale. Navyše podľa AERA je hlava z tvrdšej vrstvy (Člen III), čo vysvetľuje, že tvár prežila lepšie než telo.</p>
+  <p>Hlava ale <strong>nie je v pôvodnom stave</strong>: je na nej červený pigment (tvár bola pôvodne červená), našli sa úlomky kamennej brady aj kobra z čelenky a viaceré opravy. Tvrdenie, že pod ňou je iná, ale potrebuje dôkaz o predošlom tvare. Taký dôkaz zatiaľ nikto neukázal.</p>
+
+  <h3>Našli ju Egypťania hotovú?</h3>
+  <p>Najčastejšie sa uvádza <strong>Inventárna stéla</strong> z Gízy. Hovorí, že Chufu „našiel“ Isidin chrám pri „dome Hor-em-achet“ (Horus na horizonte, takto sa Sfinga volala neskôr). Mariette ju našiel v 19. storočí v chráme Isis pri pyramídach Chufuovho komplexu. Väčšina egyptológov ju však kladie do <strong>Neskorého obdobia</strong> (zvyčajne 26. dynastia, asi 7. storočie pred n. l.), teda stovky rokov po Chufuovi. Berú ju ako neskorší text, nie ako očitého svedka. Niektorí autori ju vnímajú vážnejšie (napríklad článok <em>The Inventory Stele: More Fact than Fiction</em>), ale odborný konsenzus sa tým nezmenil. Stéla Thutmose IV. (okolo 1400 pred n. l.) hovorí o obnove poškodenej sochy, nie o objave.</p>
+  <p>Proti myšlienke „našli ju hotovú“ hovorí podľa egyptológov to, že Sfinga bola vytesaná z priekopy, z ktorej sa lámali bloky pre jej chrám, a že chrámy a cesta k Chafrovej pyramíde s ňou tvoria jeden plán.</p>
+
+  <h3>Reader (2026): serióznejšia verzia „staršej Sfingy“</h3>
+  <p>Stojí za to poznať aktuálnu knihu <em>Rewriting the History of the Great Sphinx</em> (Archaeopress, 2026). Colin Reader je geológ a Sfingu skúma takmer 30 rokov. Tvrdí, že Sfinga bola vytesaná v <strong>2. dynastii</strong>, pár storočí pred Chufuom, a že jej hlava spočiatku zobrazovala levie božstvo Mafdet. Chufu ju vraj neskôr pretesal na svoju podobu. Údolný chrám je podľa neho oveľa mladší. Opiera sa aj o tvrdenie, že plošina bola osídlená kultúrou Ma’adi okolo 3500 pred n. l.</p>
+  <p>Je to <strong>menšinový názor</strong>. Časopis <em>Ancient Egypt</em> knihu v apríli 2026 pochválil. V <em>American Journal of Archaeology</em> vyšla recenzia Petra Lacovaru (online október 2026), ale jej plný text som nemohol prečítať, takže nepíšem, čo v nej je. Treba počkať na ďalšie hodnotenia od odborníkov.</p>
+
+  <h3 class="sfx-part">Téma 3: Medené káble, rezonancia, rakety a podzemie</h3>
+  <p>Tu je najviac vymyslených vecí. Pozrime sa, čo sa naozaj tvrdí a odkiaľ to pochádza.</p>
+
+  <h3>Medené káble: odkiaľ sa to vzalo?</h3>
+  <p><strong>Nenašiel som žiadny zdroj, ktorý by hovoril, že pod Sfingou alebo pyramídami našli medené káble.</strong> Nevedel som preto potvrdiť ani to, že to niekto tvrdí presne v tejto podobe. Našiel som ale tri veci, z ktorých to môže pochádzať:</p>
+  <ol>
+    <li><strong>Medené úchytky z roku 1993 (reálne).</strong> Robot Rudolfa Gantenbrinka vyšiel v marci 1993 južnou šachtou Kráľovninej komory v Cheopsovej pyramíde a asi 60 metrov od komory (zdroje uvádzajú 59 až 63 m) narazil na hladkú vápencovú dosku. Z nej trčali <strong>dve ohnuté medené úchytky</strong>. Hawass ich prirovnáva k úchytkám na debničke s kanopami Tutanchamóna a myslí si, že za ne sa ťahalo lanom. Podľa metalurga Hugha Tyrera je to meď alebo bronz, ale sú to krátke ohnuté kúsky, nie káble.</li>
+    <li><strong>Virálne obrázky z roku 2025.</strong> Po tvrdeniach Biondiho a Malangu (nižšie) kolovali počítačové vizualizácie s kovovými cievkami omotanými okolo stĺpov. Podľa zhrnutia Biondiho rozhovoru z decembra 2025 sám upozornil, že tomogramy podporujú len <strong>špirálový tvar</strong>, nie materiál: či ide o meď alebo iný vodič, nevedno.</li>
+    <li><strong>Elektráreň v Gíze.</strong> Kniha Christophera Dunna <em>The Giza Power Plant</em> (1998) tvrdí, že Cheopsova pyramída bola stroj. O nej hneď nižšie.</li>
+  </ol>
+
+  <h3>Rezonancia a „elektráreň“</h3>
+  <p><strong>Teória:</strong> podľa zhrnutí Dunnovej knihy mala byť Veľká pyramída spojený rezonátor naladený na vibrácie Zeme. Veľká galéria mala slúžiť ako rezonátor, žulová Kráľova komora ako piezoelektrická a v Kráľovninej komore mal vznikať vodík, ktorý pohlcoval energiu a vyrábal mikrovlny.</p>
+  <p><strong>Čo je reálne:</strong> v roku 2018 vyšla v <em>Journal of Applied Physics</em> práca (Balezin, Baryshnikova, Kapitanova, Evlyukhin; ITMO a Laser Zentrum Hannover), podľa ktorej by Veľká pyramída pri rádiových vlnách dĺžky 200 až 600 m <strong>mohla sústreďovať elektromagnetickú energiu v komorách</strong>. Je to ale <strong>čisto teoretický model</strong>: autori predpokladali rovnomerný vápenec bez neznámych dutín. Nikto netvrdil, že to Egypťania zamýšľali. ScienceAlert k tomu píše, že je veľmi nepravdepodobné, že o tom vedeli, a že ide o zaujímavú zhodu okolností. Autori chceli princíp využiť na pyramídové nanočastice pre senzory a solárne články.</p>
+  <p><strong>Čo chýba:</strong> nie je známy žiadny nález zariadení, drôtov ani zásobníkov, ktoré Dunn opisuje. Verdikt: fyzika rezonancie je reálna, zámer nie.</p>
+
+  <h3>Podzemie: Siene záznamov, tunely a „mesto pod Chafrom“</h3>
+  <ul>
+    <li><strong>Siene záznamov.</strong> Pochádza od jasnovidca Edgara Cayceho (zomrel 1945), podľa ktorého utečenci z Atlantídy ukryli záznamy pod Sfingou. Mark Lehner sa k Egyptu dostal práve cez Cayceho nadáciu, no neskôr o skrytej knižnici zapochyboval. V roku 1977 Stanford Research Institute našiel pod Sfingou len praskliny a trhliny, aké sa čakajú v bežnom vápenci. Robert Temple opisuje svedectvá cestovateľov o komorách a tunel v zadnej časti Sfingy.</li>
+    <li><strong>Seizmika a radar.</strong> Schochov tím našiel pod ľavou labou „dutinu“ a ďalšie menšie. Podľa Al-Ahram Weekly tím z Florida State University v roku 1996 tvrdil, že pod Sfingou je tunel, a žiadal o vŕtanie, čo mu nepovolili. Podľa toho istého článku radar ukázal len trhlinu v kameni. Chodba v zadnej časti Sfingy existuje, ale Lehner s Hawassom ju považujú za výkop zlatokopov po dokončení sochy.</li>
+    <li><strong>2025, Chafrova pyramída.</strong> Taliani Filippo Biondi, Corrado Malanga a Armando Mei na YouTube 22.–23. marca 2025 tvrdili, že radar zo satelitov (SAR) odhalil pod Chafrovou pyramídou päť prepojených stavieb a <strong>osem zvislých šácht s točitými schodiskami hlbokých až 648 m</strong>. V neskorších verziách sa objavili kilometrové hĺbky a veľké komory. Biondi ich obhajoval aj v decembri 2025.</li>
+  </ul>
+  <p><strong>Čo na to odborníci:</strong> Hawass povedal, že je to nepravda a bez vedeckého základu, že žiadne povolenie nebolo udelené a že v pyramíde sa radar nepoužil. AFP poznamenala, že trojica nemá egyptologické ani archeologické zázemie. Radarový odborník Lawrence Conyers z University of Denver: radarové vlny sa v zemi postupne tlmia, do takej hĺbky sa takto dostať nedá. NASA píše, že SAR „nie je určený na sondovanie extrémnych hĺbok“. National Geographic dodáva, že išlo o interpretáciu signálov, nie o nový spôsob videnia pod zemou. Nezávislé pokusy zopakovať metódu (nerecenzované preprinty na Zenodo, 2026) v dátach žiadny skutočný podzemný objekt nenašli.</p>
+
+  <h3>Raketová rampa a „Anunnaki“</h3>
+  <p><strong>Teória:</strong> Zecharia Sitchin v knihe <em>The Stairway to Heaven</em> (1980) tvrdil, že na Sinaji bol <strong>vesmírny prístav Anunnakov</strong> a pyramídy v Gíze slúžili ako navigačné značky. <strong>Nenašiel som autora, ktorý by tvrdil presne „Sfinga bola odpaľovacia rampa“.</strong> Najbližšie je Sitchin, ktorý hovorí o prístave na Sinaji a pyramídach ako značkách.</p>
+  <p><strong>Čo hovorí dôkaz:</strong> pyramídy majú lomové značky s menami čiat, osady robotníkov a administratívne papyrusy. V roku 2013 tím Pierra Talleta objavil vo Wadi al-Jarf papyrusy s tzv. Merervým denníkom, v ktorom posádka zapisuje, ako vozila biely vápenec z lomov v Tura loďou k Chufuovej pyramíde v Gíze. Žiadne odpaľovacie zariadenia, nádrže ani zvyšky kozmických lodí sa nenašli.</p>
+
+  <h3>Sila dôkazov: karty tvrdení</h3>
+  <p>Klikni na tvrdenie a uvidíš môj verdikt. <strong>Stupnica 0 až 5 je môj odhad podľa uvedených zdrojov, nie vedecká jednotka.</strong> Ukazuje, ako dobre je tvrdenie podložené, nie či je „zaujímavé“. Filtrom zúžiš výber.</p>
+  <div class="board" id="sfxClaimsBox">
+    <div class="dr-pills" id="sfxClaimsP" role="group" aria-label="Filter tvrdení"></div>
+    <div class="sfx-claims" id="sfxClaims"></div>
+    <p class="mut" style="margin:0">Stupnica: 0 nič to nepodporuje · 1 veľmi slabé · 2 sporné · 3 dobre podložené · 4 silné · 5 overené.</p>
+  </div>
+
+  <h3>Čo by tie tvrdenia potvrdilo</h3>
+  <p>Dobrá hypotéza vie povedať, čo by ju vyvrátilo alebo potvrdilo. Pozri, čo by rozhodlo:</p>
+  <table class="stack">
+    <thead><tr><th>Tvrdenie</th><th>Čo by ho podporilo</th><th>Čo mu dnes chýba</th></tr></thead>
+    <tbody>
+      <tr><td>Sfinga z 7 000 – 12 000 rokov dozadu</td><td>Priame datovanie odkrytého povrchu skaly alebo nález osady či nástrojov z toho obdobia pri Gíze</td><td>Taký nález nie je. Opravy, piesok a odlupovanie povrchu čisté meranie sťažujú</td></tr>
+      <tr><td>Sfinga z 2. dynastie (Reader)</td><td>Nezávislé datovanie chrámov a vrstiev, ktoré by údolný chrám posunulo neskôr</td><td>Zatiaľ jedna kniha a málo nezávislých hodnotení</td></tr>
+      <tr><td>Iná pôvodná hlava</td><td>Stopy po predošlom tvare na samotnej hlave alebo krku</td><td>Jasný dôkaz o pretesaní. Proporcie vysvetľuje aj trhlina v skale</td></tr>
+      <tr><td>Komora pod Sfingou</td><td>Vŕtanie alebo skúmanie s povolením Egypta, viac nezávislých meraní</td><td>Zatiaľ sú doložené len praskliny, chodba v zadnej časti a prirodzené trhliny</td></tr>
+      <tr><td>Podzemné šachty pod Chafrom</td><td>Fyzický výkop alebo zopakovateľné meranie inou metódou</td><td>Žiadna nezávislá reprodukcia, SAR do takej hĺbky nedosiahne</td></tr>
+      <tr><td>Medené káble, elektráreň</td><td>Aspoň jeden kus kábla, cievky alebo zápis o ňom</td><td>Nič z toho sa nenašlo</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Časté otázky (FAQ)</h3>
+  <dl>
+    <dt>Je pravda, že Sfinga je zvetraná vodou?</dt><dd>Sú na nej znaky, ktoré vyzerajú ako od vody (zvislé žľaby, zvlnený profil), ale podobne ich vysvetlí soľ, vrstvy vápenca a prirodzený kras. Dážď a prívalový odtok sa zvažujú tiež, najmä Readerom pre čas pred Chufuom. Konsenzus o príčine nie je.</dd>
+    <dt>Bol v Egypte prales?</dt><dd>Podľa zdrojov nie. Zelená Sahara bola skôr savana a step s jazerami, a aj to pred viac než 5 500 rokmi.</dd>
+    <dt>Prečo nikto jednoducho nezdatuje, kedy sa Sfinga vytesala?</dt><dd>Skala má okolo 50 miliónov rokov, takže to nejde jej vekom. Dalo by sa skúsiť datovať odkrytie povrchu, ale na Sfinge to komplikujú tisícročia pod pieskom, opravy z kamenných blokov a stále odlupovanie. Toto je moje zhrnutie, nie citát odborníka.</dd>
+    <dt>Prečo sa nevŕta pod Sfingou?</dt><dd>Každý výskum v Egypte vyžaduje povolenie úradu pre pamiatky. Florida State University podľa Al-Ahram Weekly povolenie na vŕtanie nedostala. Vrty z roku 2008 slúžili na meranie spodnej vody.</dd>
+    <dt>Je Reader dôveryhodný?</dt><dd>Je to geológ, ktorého práca vyšla už v roku 2001 v časopise Archaeometry. Jeho názor je ale menšinový a kým ho nepotvrdia ďalší, ostáva hypotézou.</dd>
+    <dt>Čo čítať ďalej?</dt><dd>Začni zdrojmi nižšie: Schochova stránka, Lehner v Smithsonian, AERA a Readerova kniha. Prečítaj obe strany, nielen tú, ktorá sa ti viac páči.</dd>
+  </dl>
+
+  <h3>Kvíz: čo si z toho zapamätal</h3>
+  <div class="board" id="sfxQuiz" aria-live="polite"></div>
+
+  <h3>Záver: voda tam bola, otázka je kedy</h3>
+  <p>Sfinga je zvetraná a časť zvetrania vyzerá ako od vody. To ešte neznamená, že je stará 12 000 rokov: rovnaké stopy vedia vysvetliť soľ, vrstvy vápenca a občasné prívaly. Najpoctivejšia odpoveď znie: <strong>pravdepodobne je z čias Chafra</strong>, ale <strong>nie je to nepopierateľné</strong>, najmä preto, že dôkazy sú nepriame. Najbližšie k vážnej alternatíve je Readerova hypotéza o 2. dynastii, ale tá je zatiaľ menšinová.</p>
+  <p>Zelená Sahara bola skutočná, no skončila sa tisíce rokov pred pyramídami a 40 000 rokov v zozname vlhkých období nie je. Iná hlava a „našli ju hotovú“ nie sú doložené a keď si človek prečíta všetky varianty vedľa seba, vidí, že sa navzájom vylučujú. Medené káble, rezonančná elektráreň, podzemné mesto a raketová rampa sú na konci rebríčka: tvrdenia sa tam opierajú o výklad obrázkov, nie o nález.</p>
+  <p>Konšpiračné teórie vedia jedno: nútia pýtať sa. Najlepšia otázka znie: <strong>čo by ma presvedčilo o opaku?</strong></p>
+
+  <h3>Slovníček</h3>
+  <dl>
+    <dt>Egyptológ</dt><dd>Odborník na starý Egypt (jeho dejiny, jazyk a archeológiu).</dd>
+    <dt>Zelená Sahara (African Humid Period)</dt><dd>Vlhké obdobie, keď bola Sahara pokrytá vegetáciou a jazerami. Posledné trvalo zhruba 14 800 až 5 500 rokov dozadu.</dd>
+    <dt>Precesia</dt><dd>Pomalé „kývanie“ zemskej osi (~20 000 rokov). Riadi, kam sa posúvajú monzúny.</dd>
+    <dt>Mokkatam (formácia)</dt><dd>Eocénny vápenec Gízskej plošiny, z ktorého sú pyramídy aj Sfinga.</dd>
+    <dt>Člen I, II, III</dt><dd>Vrstvy vápenca pri Sfinge. Člen II je striedanie mäkkých a tvrdých vrstiev, Člen III je pri hlave tvrdší.</dd>
+    <dt>Haloklastia</dt><dd>Rozpad kameňa, keď kryštály soli v póroch rastú a odlupujú povrch.</dd>
+    <dt>Kras</dt><dd>Dutiny a žľaby v rozpustnom kameni, ktoré vytvorila podzemná voda.</dd>
+    <dt>Údolný chrám a chrám pri Sfinge</dt><dd>Dve stavby pri Sfinge. Bloky chrámu pri Sfinge pochádzajú z jej priekopy, údolný chrám je obložený asuánskou žulou.</dd>
+    <dt>Siene záznamov (Hall of Records)</dt><dd>Legendárna knižnica pod Sfingou z výrokov Edgara Cayceho.</dd>
+    <dt>SAR</dt><dd>Radar so syntetickou apertúrou. Satelitný radar na mapovanie povrchu, nie na sondovanie stoviek metrov pod zemou.</dd>
+    <dt>Tomografia</dt><dd>Spôsob, ako z meraní poskladať trojrozmerný obraz vnútra niečoho (napríklad lekárske CT).</dd>
+    <dt>Inventárna stéla</dt><dd>Neskorý nápis z Gízy, podľa ktorého Chufu „našiel“ Isidin chrám pri „dome Hor-em-achet“.</dd>
+    <dt>Stéla sna (Thutmose IV.)</dt><dd>Nápis medzi labami Sfingy z Nového kráľovstva o obnove poškodenej sochy.</dd>
+    <dt>Rezonancia</dt><dd>Jav, keď systém silno reaguje na vlnenie určitej frekvencie.</dd>
+    <dt>Anunnaki</dt><dd>Mezopotámske božstvá, ktoré Sitchin vykladal ako mimozemšťanov.</dd>
+  </dl>
+
+  <p class="src" style="margin-top:28px">Zdroje: <a href="https://www.robertschoch.com/sphinx.html">R. Schoch – The Great Sphinx</a> · <a href="https://web.archive.org/web/20090414155220/www.robertschoch.com/Sphinx_Geology.html">R. Schoch – Sphinx Geology (archív)</a> · <a href="https://doi.org/10.1002/gea.3340100203">Gauri a kol. 1995 (Geoarchaeology)</a> · <a href="https://www.smithsonianmag.com/history/uncovering-secrets-of-the-sphinx-5053442/">Smithsonian – Uncovering Secrets of the Sphinx (Lehner)</a> · <a href="https://aeraweb.org/geology-of-the-sphinx/">AERA – Geology of the Sphinx</a> · <a href="https://doi.org/10.1111/1475-4754.00009">Reader 2001 (Archaeometry)</a> · <a href="https://the-past.com/review/books/rewriting-the-history-of-the-great-sphinx/">The Past – recenzia Readerovej knihy 2026</a> · <a href="https://antiquity.ac.uk/open/books/6281">Antiquity – Reader 2026 (Archaeopress)</a> · <a href="https://doi.org/10.1086/744239">AJA – recenzia (Lacovara, 2026; plný text som nečítal)</a> · <a href="https://www.sphinxmystery.com/">R. Temple – The Sphinx Mystery</a> · <a href="https://grahamhancock.com/keeper-of-genesis/">Hancock a Bauval – Keeper of Genesis</a> · <a href="https://en.wikipedia.org/wiki/Orion_correlation_theory">Wikipedia – Orion correlation theory</a> · <a href="https://en.wikipedia.org/wiki/Sphinx_water_erosion_hypothesis">Wikipedia – Sphinx water erosion hypothesis (prehľad s odkazmi)</a> · <a href="https://www.nature.com/scitable/knowledge/library/green-sahara-african-humid-periods-paced-by-82884405/">Nature Scitable – Green Sahara</a> · <a href="https://www.personal.kent.edu/~jortiz/home/papers/deMenocal_etalQSR2000.pdf">deMenocal a kol. 2000</a> · <a href="https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0076514">Larrasoaña a kol. 2013 (PLOS ONE)</a> · <a href="https://doi.org/10.1126/science.1130989">Kuper a Kröpelin 2006 (Science)</a> · <a href="https://doi.org/10.1016/j.quaint.2013.07.035">Welc a Marks 2014 (Quaternary International)</a> · <a href="https://www.pnas.org/doi/10.1073/pnas.2202530119">PNAS 2022 – Nile waterscapes a pyramídy</a> · <a href="https://en.climate-data.org/africa/egypt/giza-governorate/giza-551/">Climate-data.org – podnebie Gíza</a> · <a href="https://english.ahram.org.eg/NewsContent/9/40/543433/Antiquities/Ancient-Egypt/No-discoveries-were-made-beneath-Pyramid-of-Khafre.aspx">Ahram Online – Hawass k Chafrovej pyramíde</a> · <a href="https://factcheck.afp.com/doc.afp.com.42LQ7G3">AFP Fact Check – „obrovské štruktúry“ pod pyramídami</a> · <a href="https://www.nationalgeographic.com/history/article/is-there-a-secret-city-under-the-pyramids-">National Geographic – tajné mesto pod pyramídami?</a> · <a href="https://doi.org/10.5281/zenodo.19574700">Zenodo – nezávislý pokus o reprodukciu (preprint)</a> · <a href="https://doi.org/10.5281/zenodo.21066657">Zenodo – reprodukcia SAR metódy (preprint)</a> · <a href="https://www.uapdrop.com/l/view/zrmG2jBckgk.html">UAP Drop – zhrnutie rozhovoru s Biondim (12/2025)</a> · <a href="https://english.ahram.org.eg/NewsContent/50/1207/419762/AlAhram-Weekly/Heritage/The-magic-of-the-Giza-Plateau.aspx">Al-Ahram Weekly – The magic of the Giza Plateau</a> · <a href="https://isida-project.org/upuaut-project/thefindings/thelowersouthshaft/lowersouth.html">ISIDA – Upuaut, dolná južná šachta (medené úchytky)</a> · <a href="https://gizamedia.rc.fas.harvard.edu/documents/hawass_treasures_156-159.pdf">Hawass – The Treasures of the Pyramids (výňatok)</a> · <a href="https://doi.org/10.1063/1.5026556">Balezin a kol. 2018 (J. Appl. Phys.)</a> · <a href="https://www.sciencealert.com/the-great-pyramid-of-giza-might-be-able-to-focus-electromagnetic-energy-in-its-chambers">ScienceAlert – pyramída a elektromagnetická energia</a> · <a href="https://kb42.info/index.php/Zecharia_Sitchin_Mythology_--_The_Spaceport_at_Sinai_and_the_Pyramids">KB42 – Sitchinov vesmírny prístav (skeptický prehľad)</a> · <a href="https://www.smithsonianmag.com/history/ancient-egypt-shipping-mining-farming-economy-pyramids-180956619/">Smithsonian – papyrusy z Wadi al-Jarf</a> · <a href="https://www.jasoncolavito.com/inventory-stela.html">Colavito – Inventory Stela</a> · <a href="https://ancientneareast.org/2018/09/04/inventory-stela-pious-fraud/">Ancient Near East – Inventory Stela: Pious fraud?</a> · <a href="https://doi.org/10.4236/ad.2018.62007">The Inventory Stele: More Fact than Fiction</a></p>
+</div>
+</article>
 
 <!-- ===== TÉMA 13 ===== -->
 <article class="band" id="zivot-vo-vesmire" data-title="Zložky života na asteroidoch a hádanka K2-18b" data-date="5. 12. 2026" data-tags="veda">
@@ -3107,6 +3368,157 @@ Nakoniec mi vysvetli, ako to spustiť na Windows a Macu a aké sú limity.</code
       if(i===x.a)score++;
       qEl.querySelectorAll('.dr-opt').forEach((el,j)=>{el.disabled=true;if(j===x.a)el.classList.add('ok');else if(j===i)el.classList.add('bad')});
       $('lifeFb').innerHTML=`<strong>${i===x.a?'Správne.':'Nie celkom.'}</strong> ${x.e}`;
+      const nb=qEl.querySelector('[data-act=next]');nb.hidden=false;nb.focus();
+    }else if(b){
+      if(b.dataset.act==='again'){qi=0;score=0}else qi++;
+      drawQz();
+    }
+  });
+  drawQz();
+})();
+</script>
+<script>
+/* TÉMA 14: ukážky k Sfinge (zhrnutia argumentov zo zdrojov; stupnica sily dôkazov je odhad autora) */
+(()=>{
+  const $=id=>document.getElementById(id);
+  if(!$('sfinga-voda'))return;
+  const nf=n=>Math.round(n).toLocaleString('sk-SK');
+  const pills=(el,items,cur)=>{el.innerHTML=items.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===cur}">${x.l}</button>`).join('')};
+  const press=(el,i)=>el.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+
+  /* 1. Os času: vlhké obdobia a tvrdenia o veku Sfingy (roky dozadu od 2026) */
+  const Z=[
+    {l:'Posledných 15 000 rokov',max:15000,ticks:['15 000','10 000','5 000','dnes'],rows:5,items:[
+      {k:'b',t:'w',row:0,a:14800,b:5500,lab:'Zelená Sahara',d:'14 800 – 5 500 rokov dozadu',title:'Zelená Sahara (African Humid Period)',x:'Posledné veľké vlhké obdobie. Podľa záznamu prachu v morských sedimentoch (deMenocal a kol. 2000) sa začalo aj skončilo v priebehu pár storočí. Vlhkosť vrcholila medzi 9 000 a 6 000 rokmi dozadu. Na Sahare boli jazerá a vegetácia a na skalách sú kresby slonov, žiráf a dobytka. Koniec nebol všade naraz: v Egypte sa vysušilo skôr než na juhu.',s:'deMenocal a kol. 2000; Nature Scitable'},
+      {k:'b',t:'d',row:1,a:12700,b:11500,lab:'sucho',d:'12 700 – 11 500 rokov dozadu',title:'Mladší dryas: dočasné sucho',x:'Studený výkyv na severnej pologuli oslabil monzún a veľká časť severnej a východnej Afriky vyschla. Tvrdenia o dlhých dažďoch okolo 10 000 pred n. l. (asi 12 000 rokov dozadu) tak zasahujú do obdobia, ktoré tieto záznamy ukazujú ako suché. Regionálne rozdiely sú možné, preto ide o otázku, ktorú treba rozriešiť, nie o hotový dôkaz.',s:'Nature Scitable (zhrnutie výskumov)'},
+      {k:'b',t:'c',row:1,a:9000,b:7000,lab:'Schoch 1991',d:'~9 000 – 7 000 rokov dozadu',title:'Schoch 1991: 7 000 – 5 000 pred n. l.',x:'Prvý Schochov odhad: jadro Sfingy vzniklo v tomto období, keď bolo v Egypte vlhšie. Opiera sa o zvlnený profil priekopy a o seizmické meranie hĺbky zvetrania.',s:'R. Schoch, robertschoch.com'},
+      {k:'m',t:'w',row:2,a:4200,lab:'1',d:'~4 200 rokov dozadu',title:'Koniec Starej ríše: sucho a občasné prívaly',x:'Geoarcheologické dáta zo Sakkáry ukazujú v tom čase vysušenie, nízke záplavy Nílu a zároveň silné prívalové dažde v severnom Egypte. To je jeden z dôvodov, prečo sa dá povedať, že dážď nepadal len pred 7 000 rokmi.',s:'Welc a Marks 2014'},
+      {k:'m',t:'c',row:3,a:4500,lab:'2',d:'~4 500 rokov dozadu (~2 500 pred n. l.)',title:'Sfinga podľa egyptológov: Chafra',x:'Lehner, Hawass a väčšina egyptológov kladú vytesanie Sfingy do čias Chafra v 4. dynastii. Dôkazy sú nepriame: poloha pri jeho ceste, bloky chrámu z priekopy, jeho socha v údolnom chráme a datovanie chrámov.',s:'Smithsonian (Lehner); AERA'},
+      {k:'m',t:'c',row:4,a:4800,lab:'3',d:'~4 800 rokov dozadu (~2 800 pred n. l., orientačne)',title:'Reader 2026: 2. dynastia',x:'Colin Reader tvrdí, že Sfinga je z 2. dynastie, pár storočí pred Chufuom, a že hlavu neskôr pretesal Chufu. Dátum na osi je orientačný (2. dynastia sa kladie približne do 29.–27. storočia pred n. l.). Je to menšinový názor.',s:'Reader 2026; The Past'},
+      {k:'m',t:'w',row:2,a:7300,lab:'4',d:'~7 300 rokov dozadu (~5 300 pred n. l.)',title:'Sucho v egyptskej Sahare',x:'Podľa Kupera a Kröpelina sa v egyptskej Sahare začalo sucho okolo 5300 pred n. l. a smerom na juh sa rozširovalo postupne (severný Sudán až okolo 1500 pred n. l.). Tento údaj uvádza prehľad na Wikipédii, ktorý odkazuje na Science 2006.',s:'Kuper a Kröpelin 2006 (cez Wikipedia)'},
+      {k:'m',t:'c',row:3,a:12000,lab:'5',d:'~12 000 rokov dozadu (~10 000 pred n. l.)',title:'Schoch neskôr: koniec doby ľadovej',x:'Schoch dnes hovorí o konci poslednej doby ľadovej, okolo 10 000 pred n. l. Seizmika mu dáva „minimum 7 000, realistickejšie okolo 12 000 rokov“.',s:'R. Schoch, robertschoch.com'},
+      {k:'m',t:'c',row:4,a:12500,lab:'6',d:'~12 500 rokov dozadu (10 500 pred n. l.)',title:'Hancock a Bauval: Orion a Lev',x:'Autori tvrdia, že pyramídy kopírujú Orionov pás a Sfinga súhvezdie Lev v roku 10 500 pred n. l. Eróziu pripisujú dažďom na konci doby ľadovej (10 000 – 9 000 pred n. l.). Mainstream to neprijíma.',s:'G. Hancock, grahamhancock.com; Wikipedia – Orion correlation'}
+    ]},
+    {l:'Posledných 135 000 rokov',max:135000,ticks:['135 000','90 000','45 000','dnes'],rows:3,items:[
+      {k:'b',t:'w',row:0,a:128000,b:122000,lab:'',d:'128 000 – 122 000 rokov dozadu',title:'Zelená Sahara č. 4',x:'Najstaršie z vlhkých období v zozname Larrasoañu a kol. za posledných 200 000 rokov.',s:'Larrasoaña a kol. 2013'},
+      {k:'b',t:'w',row:0,a:108000,b:102000,lab:'',d:'108 000 – 102 000 rokov dozadu',title:'Zelená Sahara č. 3',x:'Ďalšia vlhká fáza podľa rovnakého zoznamu.',s:'Larrasoaña a kol. 2013'},
+      {k:'b',t:'w',row:0,a:81000,b:77000,lab:'',d:'81 000 – 77 000 rokov dozadu',title:'Zelená Sahara č. 2',x:'Tretia vlhká fáza podľa rovnakého zoznamu.',s:'Larrasoaña a kol. 2013'},
+      {k:'b',t:'w',row:0,a:10000,b:6000,lab:'',d:'10 000 – 6 000 rokov dozadu',title:'Zelená Sahara č. 1 (posledná)',x:'V tejto štúdii vychádza posledná fáza na 6–10 tisíc rokov dozadu. Iné štúdie (napríklad deMenocal 2000) dávajú širšie rozpätie 14 800 – 5 500. Rozdiely vznikajú tým, ako sa hranica definuje.',s:'Larrasoaña a kol. 2013'},
+      {k:'b',t:'c',row:1,a:15000,b:0,lab:'',d:'0 – 15 000 rokov dozadu',title:'Všetky tvrdenia o veku Sfingy',x:'Celá os z predošlého zobrazenia (Chafra, Reader, Schoch, Hancock a Bauval) sa na tejto stupnici zmestí do úzkeho pásu úplne vpravo. Žiadne z týchto tvrdení nesiaha ďalej než ~12 500 rokov.',s:'pozri predošlé zobrazenie'},
+      {k:'m',t:'c',row:2,a:40000,lab:'?',d:'~40 000 rokov dozadu',title:'Odhad 40 000 rokov',x:'Nezhoduje sa so žiadnym zo štyroch vlhkých období v zozname. Neznamená to, že niekde na Sahare v tom čase nikdy nepršalo, lebo regionálne záznamy sa líšia. Ale ani Schoch, ani Hancock a Bauval s takým dátumom nepracujú.',s:'porovnanie s Larrasoaña a kol. 2013'}
+    ]}
+  ];
+  let zi=0,sel=null;
+  const zp=$('sfxTimeP'),tr=$('sfxTrack'),ax=$('sfxAxis'),evl=$('sfxEv');
+  pills(zp,Z,0);
+  const pos=(z,y)=>(1-y/z.max)*100;
+  const drawZ=(keepSel)=>{
+    const z=Z[zi];press(zp,zi);
+    tr.style.setProperty('--r',z.rows);
+    tr.innerHTML=z.items.map((it,i)=>{
+      const lbl=`${it.title}: ${it.d}`;
+      if(it.k==='b'){const l=pos(z,it.a),w=(it.a-it.b)/z.max*100;
+        return `<button type="button" class="sfx-band ${it.t}" data-i="${i}" aria-pressed="false" aria-label="${lbl}" title="${lbl}" style="left:${l}%;width:${w}%;top:${6+it.row*30}px">${w>16?it.lab:''}</button>`}
+      const l=pos(z,it.a);
+      return `<button type="button" class="sfx-mark ${it.t}" data-i="${i}" aria-pressed="false" aria-label="${lbl}" title="${lbl}" style="left:${l}%;top:${6+it.row*30}px">${it.lab}</button>`}).join('');
+    ax.innerHTML=z.ticks.map(t=>`<span>${t}</span>`).join('');
+    const order=z.items.map((it,i)=>i).sort((p,q)=>z.items[q].a-z.items[p].a);
+    evl.innerHTML=order.map(i=>{const it=z.items[i];return `<button type="button" data-i="${i}" aria-pressed="false"><span>${it.d.split(' (')[0]}</span><span><i class="${it.t}"></i>${it.title}</span></button>`}).join('');
+    const def=zi===0?4:5;
+    pick(keepSel!==undefined?keepSel:def);
+  };
+  const pick=i=>{
+    const z=Z[zi],it=z.items[i];if(!it)return;sel=i;
+    tr.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));
+    evl.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));
+    $('sfxTimeDet').innerHTML=`<small>${it.d} · zdroj: ${it.s}</small><h4>${it.title}</h4><p style="margin:6px 0 0">${it.x}</p>`;
+  };
+  zp.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;zi=+b.dataset.i;drawZ()});
+  tr.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)});
+  evl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)});
+  drawZ();
+
+  /* 2. Päť vysvetlení erózie */
+  const E=[
+    {l:'Vietor a piesok',look:'Vodorovné pásy, vyfúkané mäkšie vrstvy, hranatý profil.',who:'Všetci ako základ. Schoch tvrdí, že tak vyzerajú stavby zo Starej ríše v Gíze.',pro:['AERA: na stenách lomu je vidieť, ako vietor odfukuje šupiny vápenca.','Stavby zo Starej ríše v Gíze majú podľa Schocha prevažne veterný vzor.'],con:['Schoch: zvislé žľaby a zvlnený profil vietor nerobí.'],age:'Zlučiteľné s vekom okolo 4 500 rokov.'},
+    {l:'Soľ (haloklastia)',look:'Odlupovanie tenkých šupín, rozpad mäkkých vrstiev, plytké výklenky.',who:'Lehner, Hawass, Harrell a Getty Conservation Institute. Gauri a kol. pridávajú vlhkosť z rosy.',pro:['Getty (1990–1992): kryštalizácia soli vysvetľuje aspoň časť poškodenia.','Dnes stúpajúca spodná voda odlupuje zo Sfingy šupiny.','Aj Schoch uznáva, že tento jav je v Gíze bežný.'],con:['Schoch: soľ by mala pôsobiť rovnomerne, no žľaby sú sústredené tam, kde by tiekla voda.'],age:'Stačí okolo 4 500 rokov.'},
+    {l:'Dážď a prívalový odtok',look:'Zvislé žľaby a zvlnený profil, silnejšie na západnej strane, kde stekala voda z plošiny.',who:'Schoch a West (dlhé dažde), Reader (prívalové záplavy), čiastočne Lehner a Welc a Marks (mokrejšie obdobia aj v Starej ríši).',pro:['Silnejšia erózia na západe priekopy (Schoch).','Hlbšie zvetranie pod dnom než v lome z Chafrovej doby (Schochova seizmika).','Silné prívalové dažde v severnom Egypte okolo 4 200 rokov dozadu (Welc a Marks).'],con:['Gauri: žľaby sú staré krasové javy.','Podľa Lehnera a Hawassa stačili aj občasné dažde v Starej ríši.','Porovnávacie stavby ležia inde a vyššie (AERA).'],age:'Podľa autora: od Starej ríše (Lehner) cez 2. dynastiu (Reader) po 7 000 – 12 000 rokov dozadu (Schoch).'},
+    {l:'Prirodzený kras a praskliny',look:'Úzke zvislé žľaby pozdĺž pukliniek a zlomov, ktoré v skale boli už pred vytesaním Sfingy.',who:'Gauri a kol. 1995 a Christiansen. Schoch uznáva, že mnohé žľaby sledujú pukliny.',pro:['Podľa Gauriho sú žľaby staré krasové javy, odkryté výkopom priekopy.','Aj Schoch píše, že mnohé z nich sledujú pukliny a zlomy v skale.'],con:['Schoch: také žľaby podľa neho vznikli vodou, hlavne zrážkami, a tak súvisia s vekom Sfingy.'],age:'O veku Sfingy nehovorí nič, lebo voda pôsobila už pred vytesaním.'},
+    {l:'Voda v priekope (Temple)',look:'Erózia od stojatej vody a stavidiel, ak Sfinga stála v umelej vodnej nádrži.',who:'Robert Temple (The Sphinx Mystery, 2009).',pro:['Temple uvádza fotografie stôp po stavidlách.','Nepotrebuje staršiu Sfingu, vysvetľuje eróziu v čase Starej ríše.'],con:['Schoch ju odmieta: erózia je silnejšia na vyššom západnom konci, voda hľadá vlastnú hladinu, krasová skala by presakovala a spodná voda bola hlboko pod dnom priekopy.'],age:'Stará ríša (podľa Templa).'}
+  ];
+  const ep=$('sfxEroP');pills(ep,E,2);
+  const ul=a=>`<ul style="margin:4px 0 10px;padding-left:20px;font-size:15px">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+  const drawE=i=>{press(ep,i);const e=E[i];
+    $('sfxEroDet').innerHTML=`<small>Vysvetlenie ${i+1} z ${E.length}</small><h4>${e.l}</h4>
+    <p style="margin:6px 0 4px"><strong>Ako by to malo vyzerať:</strong> ${e.look}</p>
+    <p style="margin:0 0 4px"><strong>Kto to hovorí:</strong> ${e.who}</p>
+    <p style="margin:8px 0 0"><strong>Čo tomu nasvedčuje:</strong></p>${ul(e.pro)}
+    <p style="margin:0"><strong>Čo hovorí proti:</strong></p>${ul(e.con)}
+    <p style="margin:0"><strong>Vek Sfingy podľa toho:</strong> ${e.age}</p>`};
+  ep.addEventListener('click',e=>{const b=e.target.closest('button');if(b)drawE(+b.dataset.i)});drawE(2);
+
+  /* 3. Karty tvrdení so stupnicou sily dôkazov (odhad autora) */
+  const LAB=['Nič to nepodporuje.','Veľmi slabé.','Sporné.','Dobre podložené.','Silné.','Overené.'];
+  const C=[
+    {g:'v',c:'„Sfinga a jej priekopa sú silno zvetrané, vrátane zvislých žľabov.“',s:5,x:'Vidieť to voľným okom a nikto to nepopiera. Spor je len o príčinu a o čas.'},
+    {g:'v',c:'„Sahara bola kedysi zelená: jazerá, vegetácia a dážď.“',s:5,x:'Záznamy z morských sedimentov, hladín jazier aj skalné kresby sa zhodujú. Posledné obdobie trvalo zhruba 14 800 až 5 500 rokov dozadu. Rôzne štúdie dávajú mierne iné hranice.'},
+    {g:'v',c:'„Časť zvetrania Sfingy spôsobila voda (dážď a prívalový odtok).“',s:3,x:'Pripúšťajú to aj niektorí egyptológovia (Lehner o vlhších časoch, Welc a Marks o prívaloch). Konkurujú jej soľ, vrstvy kameňa a krasové žľaby. Ktorý faktor prevažuje, nie je uzavreté.'},
+    {g:'v',c:'„Chafra dal Sfingu vytesať okolo 2 500 pred n. l.“ (mainstream)',s:4,v:'Silné, ale nepriame.',y:1,x:'Poloha pri Chafrovej ceste, bloky chrámu z priekopy, Chafrova socha v údolnom chráme a luminiscenčné datovanie chrámov do 3. tisícročia pred n. l. Chýba však priamy nápis a pôvodný názov Sfingy, preto nie je 5.'},
+    {g:'v',c:'„Sfinga vznikla v 2. dynastii, pár storočí pred Chufuom.“ (Reader, 2026)',s:2,v:'Sporné.',x:'Autor je geológ a kniha je nová. Časopis Ancient Egypt ju hodnotí pozitívne a odborné posúdenie ešte len prichádza. Tvrdenie stojí proti bežnému datovaniu chrámov, preto je v strede stupnice.'},
+    {g:'v',c:'„Sfinga vznikla 7 000 – 5 000 pred n. l. alebo skôr, lebo dážď musel padať dlho.“ (Schoch)',s:1,x:'Soľ a vrstvy kameňa vysvetľujú podobný vzhľad bez takého veku. Chrám pri Sfinge je z blokov z jej priekopy a v Gíze nie je doložená kultúra, ktorá by ju vtedy vytesala. Schoch odkazuje na Göbekli Tepe ako dôkaz, že vyspelá kultúra mohla existovať.'},
+    {g:'v',c:'„Sfinga má viac než 12 000 rokov a súvisí s hviezdami z roku 10 500 pred n. l.“ (Hancock, Bauval)',s:1,x:'Opiera sa o výklad zarovnaní a o Schochovu eróziu. Priamy fyzický dôkaz, ako nástroje, osady či nápisy, nie je. Záznamy navyše ukazujú, že okolo 12 000 rokov dozadu bolo v Afrike obdobie sucha (mladší dryas).'},
+    {g:'h',c:'„Hlava je voči telu malá, takže bola prerobená.“',s:2,x:'Pozorovanie je reálne, výklad sporný. Lehner vysvetľuje proporcie trhlinou, ktorá prechádza skalou, a predĺženým telom. Hlava je navyše z tvrdšej vrstvy. Dôkaz o predošlom tvare hlavy chýba.'},
+    {g:'h',c:'„Sfinga bola pôvodne Anubis a tvár patrí Amenemhetovi II.“ (Temple)',s:1,x:'Nemá priamy nápis ani nález. Schoch tento príbeh aj vodnú priekopu odmieta (Anubis by hľadel na západ, nie na východ).'},
+    {g:'h',c:'„Egypťania Sfingu len našli.“ (Inventárna stéla)',s:1,x:'Stéla pochádza z Neskorého obdobia, stovky rokov po Chufuovi. Väčšina egyptológov ju nepovažuje za priamy dôkaz, niektorí autori ju berú vážnejšie.'},
+    {g:'p',c:'„Pod Sfingou je komora alebo Siene záznamov.“',s:1,x:'Pôvod: Cayce (1930. roky). Schochova seizmika našla „dutinu“ pod labou a radar z roku 1996 tunel. Stanford Research Institute v roku 1977 našiel len praskliny a podľa Al-Ahram radar ukázal trhlinu. Chodba v zadnej časti je podľa Lehnera a Hawassa výkop zlatokopov. Povolenie na vŕtanie pre FSU nebolo udelené.'},
+    {g:'p',c:'„Pod Chafrovou pyramídou je až 648 m hlboký komplex šácht.“ (2025)',s:0,x:'Vychádza z interpretácie satelitného radaru, ktorý sa do takej hĺbky nedostane. Hawass: žiadne povolenie a žiadny radar v pyramíde. Nezávislé pokusy o reprodukciu ju nepotvrdili (nerecenzované preprinty).'},
+    {g:'p',c:'„Pod Sfingou alebo pyramídami sú medené káble alebo cievky.“',s:0,x:'Žiadny nález ani meranie. Reálne sú len medené úchytky na dverách v šachtách Kráľovninej komory (1993) a virálne obrázky z roku 2025. Biondi sám hovorí, že tomogramy materiál neurčujú.'},
+    {g:'p',c:'„Veľká pyramída vie v simulácii sústrediť rádiové vlny v komorách.“',s:3,v:'Dobre podložené ako simulácia.',y:1,x:'Práca z roku 2018 v Journal of Applied Physics. Je to model s predpokladmi (rovnomerný vápenec bez neznámych dutín) a nehovorí nič o zámere staviteľov.'},
+    {g:'p',c:'„Egypťania postavili pyramídu ako elektráreň alebo rezonátor.“ (Dunn)',s:1,x:'Nenašli sa zariadenia, drôty ani zásobníky. Jediné, čo sa tomu približuje, je simulácia z roku 2018, ktorá o zámere nič netvrdí.'},
+    {g:'p',c:'„Giza alebo Sfinga bola raketová rampa alebo vesmírny prístav.“ (Sitchin)',s:0,x:'Sitchin hovoril o prístave na Sinaji a o pyramídach ako značkách. Nenašli sa zariadenia, nádrže ani zvyšky lodí. Pyramídy sú doložené lomovými značkami, osadami robotníkov a papyrusmi (Merer).'}
+  ];
+  const GR=[{l:'Všetko'},{l:'Voda a vek'},{l:'Hlava a pôvod'},{l:'Podzemie a energia'}],GK=['','v','h','p'];
+  const cp=$('sfxClaimsP'),cl=$('sfxClaims');pills(cp,GR,0);
+  const drawC=gi=>{press(cp,gi);
+    const L=C.filter(x=>!GK[gi]||x.g===GK[gi]);
+    cl.innerHTML=L.map((x,i)=>{
+      const m=Array.from({length:5},(_,k)=>`<i class="${k<x.s?'on':''}"></i>`).join('');
+      const cls=x.s>=3?'hi':x.s<=1?'lo':'';
+      return `<button type="button" aria-expanded="false" data-i="${i}">${x.c}<span class="sfx-meter ${cls}" aria-label="Sila dôkazov ${x.s} z 5">${m}<span>${x.s} / 5</span></span><span class="v" hidden><b${x.y?' class="y"':''}>${x.v||LAB[x.s]}</b> ${x.x}</span></button>`}).join('');
+  };
+  cp.addEventListener('click',e=>{const b=e.target.closest('button');if(b)drawC(+b.dataset.i)});
+  cl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);b.querySelector('.v').hidden=!o});
+  drawC(0);
+
+  /* 4. Kvíz */
+  const Q=[
+    {q:'Kedy skončila posledná zelená Sahara?',o:['Pred ~40 000 rokmi','Pred ~5 500 rokmi (v Egypte skôr než na juhu)','Pred ~500 rokmi'],a:1,e:'Štúdie dávajú rozpätie 14 800 až 5 500 rokov dozadu. Číslo 40 000 sa v zozname vlhkých období Sahary nenachádza.'},
+    {q:'Čo je podľa Schocha príčinou zvlneného profilu priekopy a zvislých žľabov?',o:['Dážď a stekajúca voda','Zemetrasenie','Soľné kryštály'],a:0,e:'Podľa neho dážď. Gauri, Lehner a ďalší uprednostňujú vrstvy kameňa, soľ a občasné prívaly.'},
+    {q:'Čo je haloklastia?',o:['Rozpad kameňa od mrazu','Rozpad kameňa od rastúcich solných kryštálov','Rozpad kameňa od dažďa'],a:1,e:'Soľ sa rozpustí, v póroch kryštalizuje a rastúce kryštály odlupujú povrch.'},
+    {q:'Odkiaľ pochádzajú bloky chrámu pri Sfinge?',o:['Z Asuánu','Z priekopy okolo Sfingy','Z lomov v Tura'],a:1,e:'Aigner a Lehner porovnali skamenelé zložky vápenca a ukázali zhodu medzi chrámom a priekopou.'},
+    {q:'Aké skutočné medené predmety sa našli v šachtách Cheopsovej pyramídy?',o:['Elektrické káble','Dve ohnuté medené úchytky na kamennej doske (1993)','Medené cievky okolo stĺpov'],a:1,e:'Robot ich objavil v marci 1993. Podľa Hawassa sa za ne ťahalo lanom, rovnako ako pri debničke s kanopami Tutanchamóna.'},
+    {q:'Čo hovoria odborníci k tvrdeniu, že satelitný radar (SAR) ukázal šachty hlboké 648 m?',o:['Radar sa do takej hĺbky nedostane a nezávislé pokusy to nepotvrdili','NASA to potvrdila','Potvrdili to výkopy v roku 2025'],a:0,e:'Conyers aj NASA upozorňujú, že SAR nie je určený na sondovanie takých hĺbok. Preprinty s reprodukciou metódy nenašli v dátach žiadny skutočný objekt.'},
+    {q:'Čo ukázala práca z roku 2018 o Veľkej pyramíde a rádiových vlnách?',o:['Simuláciu, že komory môžu sústreďovať energiu. O zámere staviteľov nič nehovorí','Že Egypťania postavili elektráreň','Že pyramída vysiela rádiové signály'],a:0,e:'Je to teoretický model s predpokladmi. ScienceAlert píše, že je veľmi nepravdepodobné, že o tom Egypťania vedeli.'}
+  ];
+  const qEl=$('sfxQuiz');let qi=0,score=0,answered=false;
+  const drawQz=()=>{
+    if(qi>=Q.length){
+      qEl.innerHTML=`<p class="dr-q">Hotovo: ${score} z ${Q.length}</p><p style="margin:0">${score===Q.length?'Bezchybne. Môžeš to vysvetliť kamarátovi.':score>=5?'Dobre. Ak chceš, prejdi si ukážky ešte raz.':'Vráť sa k ukážkam vyššie a skús to znova.'}</p><div class="dr-nav"><span></span><button type="button" data-act="again">Skúsiť znova</button></div>`;
+      return;
+    }
+    const x=Q[qi];
+    qEl.innerHTML=`<p class="mut" style="margin:0;font-size:14px">Otázka ${qi+1} z ${Q.length}</p><p class="dr-q">${x.q}</p>
+      <div class="dr-opts">${x.o.map((t,i)=>`<button type="button" class="dr-opt" data-i="${i}">${t}</button>`).join('')}</div>
+      <p class="dr-fb" id="sfxFb"></p><div class="dr-nav"><span class="mut" style="font-size:14px">Správne zatiaľ: ${score}</span><button type="button" data-act="next" hidden>${qi===Q.length-1?'Výsledok':'Ďalšia'}</button></div>`;
+    answered=false;
+  };
+  qEl.addEventListener('click',e=>{
+    const o=e.target.closest('.dr-opt'),b=e.target.closest('[data-act]');
+    if(o&&!answered){
+      answered=true;const x=Q[qi],i=+o.dataset.i;
+      if(i===x.a)score++;
+      qEl.querySelectorAll('.dr-opt').forEach((el,j)=>{el.disabled=true;if(j===x.a)el.classList.add('ok');else if(j===i)el.classList.add('bad')});
+      $('sfxFb').innerHTML=`<strong>${i===x.a?'Správne.':'Nie celkom.'}</strong> ${x.e}`;
       const nb=qEl.querySelector('[data-act=next]');nb.hidden=false;nb.focus();
     }else if(b){
       if(b.dataset.act==='again'){qi=0;score=0}else qi++;

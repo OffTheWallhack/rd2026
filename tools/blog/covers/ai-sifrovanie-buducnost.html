@@ -1,0 +1,50 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#0B0C0B}canvas{display:block}</style></head><body>
+<canvas id="c" width="1600" height="900"></canvas>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d'),W=1600,H=900;
+let seed=41;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
+let g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#0D1418');g.addColorStop(.6,'#121A22');g.addColorStop(1,'#0B0C0B');x.fillStyle=g;x.fillRect(0,0,W,H);
+// lattice background
+for(let i=0;i<26;i++)for(let j=0;j<14;j++){const px=i*64+(j%2)*32,py=j*60+20;x.fillStyle=`rgba(90,180,255,${.06+r()*.12})`;x.beginPath();x.arc(px,py,2.4,0,7);x.fill()}
+x.strokeStyle='rgba(90,180,255,.07)';x.lineWidth=1;
+for(let i=-10;i<30;i++){x.beginPath();x.moveTo(i*64,0);x.lineTo(i*64+500,H);x.stroke();x.beginPath();x.moveTo(i*64,0);x.lineTo(i*64-500,H);x.stroke()}
+function rr(px,py,w,h,rad){x.beginPath();x.moveTo(px+rad,py);x.arcTo(px+w,py,px+w,py+h,rad);x.arcTo(px+w,py+h,px,py+h,rad);x.arcTo(px,py+h,px,py,rad);x.arcTo(px,py,px+w,py,rad);x.closePath()}
+const cx=800;
+// shackle
+x.strokeStyle='#C9CED6';x.lineWidth=46;x.lineCap='round';x.beginPath();x.moveTo(cx-150,400);x.lineTo(cx-150,280);x.arc(cx,280,150,Math.PI,0);x.lineTo(cx+150,400);x.stroke();
+x.strokeStyle='rgba(11,12,11,.35)';x.lineWidth=10;x.beginPath();x.arc(cx,280,150,Math.PI,0);x.stroke();
+// body
+let bg=x.createLinearGradient(0,380,0,760);bg.addColorStop(0,'#2A3446');bg.addColorStop(1,'#1A2130');x.fillStyle=bg;rr(cx-260,380,520,380,36);x.fill();x.strokeStyle='rgba(245,245,242,.55)';x.lineWidth=4;rr(cx-260,380,520,380,36);x.stroke();
+// lattice dots on body
+const pts=[];for(let i=0;i<9;i++)for(let j=0;j<6;j++){const px=cx-210+i*52+(j%2)*26,py=425+j*56;pts.push([px,py]);}
+x.strokeStyle='rgba(90,180,255,.35)';x.lineWidth=2;
+pts.forEach(([a,b],k)=>{pts.forEach(([p,q])=>{const d=Math.hypot(a-p,b-q);if(d>0&&d<62){x.beginPath();x.moveTo(a,b);x.lineTo(p,q);x.stroke()}})});
+pts.forEach(([a,b])=>{x.fillStyle='#5AB4FF';x.beginPath();x.arc(a,b,5,0,7);x.fill()});
+// keyhole
+x.fillStyle='#0B0C0B';x.beginPath();x.arc(cx,540,34,0,7);x.fill();x.beginPath();x.moveTo(cx-18,560);x.lineTo(cx+18,560);x.lineTo(cx+30,650);x.lineTo(cx-30,650);x.closePath();x.fill();
+// green crack
+x.strokeStyle='#1FBF62';x.lineWidth=5;x.shadowColor='#1FBF62';x.shadowBlur=22;
+x.beginPath();x.moveTo(cx+90,380);x.lineTo(cx+60,440);x.lineTo(cx+105,490);x.lineTo(cx+70,560);x.lineTo(cx+120,620);x.lineTo(cx+95,690);x.stroke();
+x.lineWidth=3;x.beginPath();x.moveTo(cx+105,490);x.lineTo(cx+165,520);x.stroke();x.shadowBlur=0;
+// side labels
+x.font='500 26px monospace';x.fillStyle='rgba(245,245,242,.75)';
+
+x.fillStyle='rgba(245,245,242,.35)';x.font='500 20px monospace';
+// qubit sphere
+x.strokeStyle='rgba(199,155,255,.75)';x.lineWidth=3;x.beginPath();x.arc(250,470,80,0,7);x.stroke();
+x.setLineDash([8,8]);x.beginPath();x.ellipse(250,470,80,24,0,0,7);x.stroke();x.setLineDash([]);
+x.strokeStyle='#C79BFF';x.lineWidth=4;x.beginPath();x.moveTo(250,470);x.lineTo(295,415);x.stroke();x.fillStyle='#C79BFF';x.beginPath();x.arc(295,415,9,0,7);x.fill();
+// AI chip right
+x.strokeStyle='rgba(255,216,74,.8)';x.lineWidth=3;rr(1290,410,140,140,14);x.stroke();
+for(let k=0;k<4;k++){x.beginPath();x.moveTo(1310+k*33,410);x.lineTo(1310+k*33,385);x.moveTo(1310+k*33,550);x.lineTo(1310+k*33,575);x.stroke()}
+x.fillStyle='#FFD84A';x.font='700 44px monospace';x.fillText('AI',1330,495);
+// glitch
+for(let k=0;k<8;k++){const y0=Math.floor(r()*H*.85),hh=4+Math.floor(r()*18),sh=Math.floor((r()-.5)*60);const band=x.getImageData(0,y0,W,hh);x.putImageData(band,sh,y0)}
+x.font='500 22px monospace';x.fillStyle='rgba(199,155,255,.8)';x.fillText('|0⟩',232,375);x.fillText('|1⟩',232,585);
+// ASCII columns
+x.font='500 15px monospace';const chars='01{}<>#=/\\·';
+for(let yy=20;yy<800;yy+=19)for(let xx=10;xx<W;xx+=12){const fade=Math.max(0,(200-xx)/200)+Math.max(0,(xx-1460)/140);if(r()>fade*.6)continue;x.fillStyle=`rgba(31,191,98,${.06+r()*.2*fade})`;x.fillText(chars[Math.floor(r()*chars.length)],xx,yy)}
+let vg=x.createRadialGradient(W/2,H/2,300,W/2,H/2,1000);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.5)');x.fillStyle=vg;x.fillRect(0,0,W,H);
+x.fillStyle='rgba(31,191,98,.9)';x.fillRect(0,812,W,3);
+x.fillStyle='#1FBF62';x.fillRect(60,836,14,14);x.fillStyle='#F5F5F2';x.font='500 26px monospace';x.fillText('ŠIFROVANIE · trhlina na papieri · aktualizuj a nepanikár',90,850);
+</script></body></html>

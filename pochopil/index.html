@@ -317,6 +317,53 @@ footer{color:var(--mut);font-size:14px}
 .sfx-mark.d[aria-pressed=true]{background:var(--mut);color:var(--bg)}
 .sfx-mark::after{display:none}
 .sfx-claims .v[hidden]{display:none}
+/* TÉMA 15: Svetlo a učenie – len nové triedy sv-*, ostatné témy sa nemenia */
+.sv-h4{margin:26px 0 6px;font-size:18px;line-height:1.3}
+.sv-fix{font-size:15px;background:var(--soft);border-left:3px solid var(--blue);border-radius:0 10px 10px 0;padding:10px 14px;margin:18px 0}
+#svetlo-ucenie .bar .t span:first-child{font-size:14px}
+#svetlo-ucenie .bar .t span:last-child{flex:none}
+#svetlo-ucenie button{transition:transform .1s ease}
+#svetlo-ucenie button:active:not(:disabled){transform:scale(.97)}
+.sv-fig{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--soft)}
+.sv-fig svg{display:block;width:100%;height:auto}
+.sv-fig svg .sv-g{transition:opacity .25s ease}
+.sv-met{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.sv-met div{background:var(--soft);border-radius:12px;padding:10px 12px}
+.sv-met small{display:block;color:var(--mut);font-size:13px}
+.sv-met strong{display:block;font-size:16px;line-height:1.3;margin-top:2px}
+.sv-met .ok strong{color:var(--blue)}.sv-met .bad strong{color:var(--red)}
+.sv-verd{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;margin-bottom:6px;color:#fff;background:var(--mut)}
+.sv-verd.ok{background:var(--blue)}.sv-verd.bad{background:var(--red)}
+.sv-tgt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:14px 0 8px}
+.sv-tgt div{background:var(--soft);border-radius:12px;padding:12px 14px;border-left:4px solid var(--mut)}
+.sv-tgt div.ok{border-left-color:var(--blue)}.sv-tgt div.bad{border-left-color:var(--red)}
+.sv-tgt small{display:block;color:var(--mut);font-size:13px}
+.sv-tgt strong{display:block;font-size:22px;margin:2px 0 4px}
+.sv-tgt p{margin:0;font-size:15px}
+.sv-gauge{position:relative;height:16px;background:var(--soft);border-radius:8px;overflow:hidden}
+.sv-gauge i{position:absolute;left:0;top:0;bottom:0;border-radius:8px;background:var(--blue);transition:width .2s ease}
+.sv-gauge b{position:absolute;top:-2px;bottom:-2px;width:3px;background:var(--ink);border-radius:2px;transition:left .2s ease}
+.sv-chk{display:grid;gap:4px}
+.sv-chk label{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:8px 0;cursor:pointer}
+.sv-chk input{width:20px;height:20px;margin-top:3px;accent-color:var(--blue);flex:none}
+.sv-chk small{display:block;color:var(--mut);font-size:14px;line-height:1.45;margin-top:2px}
+.sv-chk small[hidden]{display:none}
+.sv-claims{display:grid;gap:8px;margin-bottom:10px}
+.sv-claims button{display:block;width:100%;text-align:left;min-height:44px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:16px;cursor:pointer}
+.sv-claims button:hover{border-color:var(--blue)}
+.sv-claims button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.sv-claims button[aria-expanded=true]{background:var(--soft);border-color:var(--blue)}
+.sv-claims .v{display:block;margin-top:8px;font-size:15px;line-height:1.5}
+.sv-claims .v[hidden]{display:none}
+.sv-claims .v b{color:var(--red)}.sv-claims .v b.y{color:var(--blue)}.sv-claims .v b.m{color:var(--mut)}
+.sv-k2{color:var(--blue)}.sv-k1{color:var(--mut)}.sv-k0{color:var(--red)}
+.sv-card{background:var(--soft);border-radius:12px;padding:12px 14px;border-left:4px solid var(--mut);animation:in .2s ease both}
+.sv-card.k2{border-left-color:var(--blue)}.sv-card.k0{border-left-color:var(--red)}
+.sv-card h4{margin:0 0 2px;font-size:16px;line-height:1.3}
+.sv-card .d{font-size:13px;color:var(--mut);margin:0 0 8px}
+.sv-card p{margin:0 0 6px;font-size:14px;line-height:1.45}
+.sv-card p.w{color:var(--mut);padding-top:6px;border-top:1px solid var(--line);margin:0}
+.sv-card a{color:var(--blue);font-size:13px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -334,6 +381,253 @@ footer{color:var(--mut);font-size:14px}
   <div class="cards" id="cards"></div>
   <div class="empty" id="empty" hidden><p>Nič som nenašiel. Skús iné slovo alebo inú tému.</p><button type="button" id="reset">Zobraziť všetky otázky</button></div>
 </div></header>
+
+<!-- ===== TÉMA 15 ===== -->
+<article class="band" id="svetlo-ucenie" data-title="Svetlo a učenie: jedno biele stropné, alebo viac teplých svetiel?" data-date="6. 12. 2026" data-tags="zdravie veda">
+<div class="wrap">
+  <p class="q">Ako vplýva svetlo na človeka pri učení? Aké osvetlenie je na učenie najlepšie: jedno biele svetlo na strope, alebo viac teplých svetiel po izbe?</p>
+  <p class="mut meta"></p>
+  <h2>Svetlo a učenie: čo hovoria experimenty zo škôl, kancelárií a spánkových laboratórií</h2>
+
+  <div class="sum">
+    <p><b>V skratke:</b> Ani jedna z tých dvoch možností nie je sama osebe ideálna. <strong>Cez deň</strong> mozgu pri učení pomáha <strong>veľa svetla</strong>, ideálne denného z okna. Doplň ho <strong>rovnomerným bielym svetlom</strong> (neutrálne, okolo 4 000 K) a <strong>stolnou lampou</strong>. <strong>Večer</strong>, v posledných troch hodinách pred spaním, je lepšie mať <strong>málo a teplé svetlo</strong> nízko v izbe. Na papier stačí teplá stolná lampa.</p>
+    <p><strong>Jedno biele stropné svetlo</strong> ťa cez deň prebudí, ale robí ostré tiene, oslňuje a večer ti kazí spánok. <strong>Viac teplých svetiel</strong> je príjemných a šetria spánok, no na sústredené čítanie bývajú príliš slabé.</p>
+    <p style="margin:0"><strong>Najlepšie je teda kombinovať</strong> svetlá vo vrstvách a meniť ich podľa času dňa. Pozor však: veľa štúdií je malých a časť z nich platili výrobcovia svietidiel. Účinky sú reálne, ale menšie a menej isté, než sľubuje reklama.</p>
+  </div>
+
+  <h3>Povedz to kamarátovi v štyroch vetách</h3>
+  <div class="board" style="gap:8px">
+    <p style="margin:0">1. Oko nemá len bunky na videnie. Má aj špeciálne bunky, ktoré mozgu hlásia, či je deň, alebo noc, a najviac ich dráždi modrastá zložka svetla.</p>
+    <p style="margin:0">2. Keď je cez deň veľa svetla, človek je bdelší a lepšie mu idú jednoduché úlohy na pozornosť. Pri zložitom myslení sú výsledky nejednoznačné.</p>
+    <p style="margin:0">3. Svetlo večer, aj obyčajná izbová lampa, posúva vnútorné hodiny a kazí spánok. A zlý spánok kazí učenie viac než akákoľvek žiarovka.</p>
+    <p style="margin:0">4. Preto: cez deň okno, jasné biele svetlo a stolná lampa. Večer teplé, tlmené a nízko. V noci tma.</p>
+  </div>
+
+  <h3>Svetlo robí v tele dve úplne odlišné veci</h3>
+  <p>Keď sa povie „dobré svetlo na učenie“, väčšina ľudí myslí na to, aby <strong>dobre videli písmená</strong>. To je prvá úloha svetla, <strong>zraková</strong>. Starajú sa o ňu čapíky a tyčinky v sietnici.</p>
+  <p>Druhá úloha je <strong>nevizuálna</strong>. V sietnici sú aj zvláštne bunky, ktoré nepomáhajú vidieť tvar. Volajú sa <strong>ipRGC</strong> (vnútorne svetlocitlivé gangliové bunky) a obsahujú pigment <strong>melanopsín</strong>. Sú napojené priamo na hlavné hodiny mozgu v hypotalame (SCN). Tie riadia, kedy sa vylučuje hormón spánku <strong>melatonín</strong>, kedy je človek bdelý a kedy ospalý. Ich citlivosť má vrchol pri modrozelenom svetle okolo <strong>490 nm</strong>.</p>
+
+  <div class="board">
+    <div class="flow">
+      <div class="st"><small>1</small>Svetlo dopadne do oka</div>
+      <div class="ar">→</div>
+      <div class="st"><small>2a</small>Čapíky a tyčinky: vidíš text</div>
+      <div class="ar">→</div>
+      <div class="st"><small>2b</small>ipRGC s melanopsínom: „je deň“</div>
+      <div class="ar">→</div>
+      <div class="st"><small>3</small>Hodiny v mozgu (SCN)</div>
+      <div class="ar">→</div>
+      <div class="st hot"><small>4</small>Melatonín, bdelosť, spánok → učenie a pamäť</div>
+    </div>
+    <p class="mut" style="margin:0">Pre učenie sú dôležité obe cesty. Prvá rozhoduje, či vidíš pohodlne. Druhá rozhoduje, či si bdelý cez deň a či sa v noci dobre vyspíš. Spánok je pritom čas, keď si mozog ukladá naučené do pamäti.</p>
+  </div>
+
+  <p>Z toho vyplýva dôležitá vec: <strong>to isté svetlo môže byť ráno užitočné a večer škodlivé</strong>. Ráno a cez deň chceš, aby ipRGC dostali silný signál „je deň“. Večer chceš opak.</p>
+
+  <h3>Päť pojmov, bez ktorých sa v tom stratíš</h3>
+  <dl>
+    <dt>Lux (lx): koľko svetla dopadá</dt><dd>Meria sa na ploche, napríklad na stole. Pozor: luxy na stole nie sú to isté ako luxy, ktoré dopadajú do oka. Pre hodiny v mozgu rozhoduje to, čo ide <strong>do oka</strong>.</dd>
+    <dt>Kelvin (K): farba bieleho svetla</dt><dd>Okolo 2 700 K je teplá, žltkastá (ako stará žiarovka). Okolo 4 000 K je neutrálna biela. 5 000 až 6 500 K je studená, modrastá (ako zamračená obloha). Odborne sa to volá náhradná teplota chromatickosti (CCT).</dd>
+    <dt>Melanopický EDI: koľko svetla „vidia“ hodiny v mozgu</dt><dd>Nová jednotka (CIE S 026, 2018). Hovorí, koľkým luxom denného svetla zodpovedá tvoje svetlo z pohľadu melanopsínu. Závisí od <strong>množstva aj farby</strong>. Teplé svetlo má na jeden lux menej „melanopickej“ sily ako studené.</dd>
+    <dt>CRI (Ra): ako verne svetlo ukazuje farby</dt><dd>Index od 0 do 100. Norma pre písanie a čítanie v kancelárii žiada aspoň 80.</dd>
+    <dt>Oslnenie a blikanie</dt><dd>Oslnenie vzniká, keď je zdroj príliš jasný oproti okoliu (holá žiarovka, odraz v lesklom papieri). Blikanie (flicker) je rýchle kolísanie svetla. Často ho nevidíš, ale mozog naň reaguje.</dd>
+  </dl>
+
+  <h3>Koľko svetla je „veľa“? Rebríček luxov</h3>
+  <p>Ľudské oko sa výborne prispôsobuje, takže si rozdiely neuvedomuješ. V skutočnosti je izba večer stokrát až tisíckrát tmavšia než vonku cez deň. Pruhy sú na logaritmickej stupnici, inak by sa izbové hodnoty vedľa slnka ani neukázali.</p>
+  <div class="bars sv-lad" aria-label="Rebríček osvetlenia v luxoch, logaritmická stupnica">
+    <div class="bar"><div class="t"><span>Spálňa počas spánku – odporúčané maximum (melanopický EDI)</span><span>≤ 1 lx</span></div><div class="tr"><div class="f" style="width:3%;background:var(--blue)"></div></div></div>
+    <div class="bar"><div class="t"><span>Posledné 3 h pred spaním – odporúčané maximum (melanopický EDI)</span><span>≤ 10 lx</span></div><div class="tr"><div class="f" style="width:20%;background:var(--blue)"></div></div></div>
+    <div class="bar"><div class="t"><span>Bežné izbové svetlo doma večer (japonská štúdia s deťmi)</span><span>~140 lx</span></div><div class="tr"><div class="f" style="width:43%;background:var(--mut)"></div></div></div>
+    <div class="bar"><div class="t"><span>„Izbové svetlo“ v štúdii Gooley 2011</span><span>&lt; 200 lx</span></div><div class="tr"><div class="f" style="width:46%;background:var(--mut)"></div></div></div>
+    <div class="bar"><div class="t"><span>Cez deň – odporúčané minimum do oka (melanopický EDI)</span><span>≥ 250 lx</span></div><div class="tr"><div class="f" style="width:48%;background:var(--blue)"></div></div></div>
+    <div class="bar"><div class="t"><span>Čítanie a písanie, trieda – norma EN 12464-1 (na stole)</span><span>500 lx</span></div><div class="tr"><div class="f" style="width:54%;background:var(--mut)"></div></div></div>
+    <div class="bar"><div class="t"><span>Kreslenie a náročná zraková práca</span><span>750 lx</span></div><div class="tr"><div class="f" style="width:58%;background:var(--mut)"></div></div></div>
+    <div class="bar"><div class="t"><span>„Focus“ svetlo v školských pokusoch / jasné svetlo v labákoch</span><span>~1 000 lx</span></div><div class="tr"><div class="f" style="width:60%;background:var(--red)"></div></div></div>
+    <div class="bar"><div class="t"><span>Zamračená obloha vonku</span><span>~10 000 lx</span></div><div class="tr"><div class="f" style="width:80%;background:var(--red)"></div></div></div>
+    <div class="bar"><div class="t"><span>Priame slnko</span><span>~100 000 lx</span></div><div class="tr"><div class="f" style="width:100%;background:var(--red)"></div></div></div>
+  </div>
+  <p class="mut">Modré pruhy sú odporúčania pre hodiny v mozgu (Brown a kol. 2022), sivé sú bežné izby a normy, červené jasné svetlo a vonkajšie prostredie. Hodnoty sú orientačné.</p>
+
+  <h3>Skús si to: tvoja izba podľa osvetlenia a času</h3>
+  <p>Vyber, ako svietiš, a kedy sa učíš. Obrázok ukáže, kde vzniká svetlo a tieň. Pod ním je zhrnutie, čo z toho podľa výskumu vyplýva. Luxy sú hrubý odhad pre bežnú izbu, nie meranie.</p>
+  <div class="board" id="svRoom">
+    <div class="dr-pills" id="svRoomS" role="group" aria-label="Typ osvetlenia"></div>
+    <div class="dr-pills" id="svRoomT" role="group" aria-label="Čas dňa"></div>
+    <div class="sv-fig"><svg id="svRoomSvg" viewBox="0 0 600 300" role="img" aria-label="Schéma izby s osvetlením"></svg></div>
+    <div class="sv-met" id="svRoomM"></div>
+    <div class="dr-det"><div class="box" id="svRoomV" aria-live="polite"></div></div>
+  </div>
+
+  <h3>Jedno biele stropné vs. viac teplých svetiel: priame porovnanie</h3>
+  <p>Tvoja otázka mieša dve rôzne veci: <strong>koľko je zdrojov</strong> (jeden bod vs. viac) a <strong>akú majú farbu</strong> (biela vs. teplá). Obe majú vlastné plusy a mínusy.</p>
+  <table class="stack">
+    <thead><tr><th>Čo sledujeme</th><th>1 biele stropné</th><th>Viac teplých svetiel</th><th>Najlepšie riešenie</th></tr></thead>
+    <tbody>
+      <tr><td>Svetlo na papieri</td><td>Stredne veľa, závisí od žiarovky a výšky stropu</td><td>Často málo. Bežná izba večer má rádovo 100 lx, norma pre čítanie je 500</td><td>Stolná lampa, ktorá svieti priamo na úlohu</td></tr>
+      <tr><td>Bdelosť cez deň</td><td>Dobrá, ak je svetlo jasné</td><td>Slabá, budí menej</td><td>Denné svetlo z okna + biele svetlo</td></tr>
+      <tr><td>Spánok, keď sa učíš večer</td><td>Zlá. Potláča melatonín a posúva hodiny</td><td>Dobrá. Šetrí spánok</td><td>Teplé a tlmené posledné 3 h pred spaním</td></tr>
+      <tr><td>Tiene</td><td>Ostré. Hlava a ruka tienia na papier, ak je svetlo za tebou</td><td>Mäkké, svetlo prichádza z viacerých strán</td><td>Viac zdrojov, lampa zboku</td></tr>
+      <tr><td>Oslnenie</td><td>Holá žiarovka v zornom poli alebo odraz v lesklom papieri</td><td>Menšie, ak sú lampy tienené</td><td>Tienidlá, nepriame svetlo, lampa nie oproti očiam</td></tr>
+      <tr><td>Kontrast izba vs. stôl</td><td>Kúty a steny tmavšie</td><td>Izba vyrovnaná, stôl tmavý</td><td>Svetlá izba + svetlejší stôl, nie čierna izba s bodovým svetlom</td></tr>
+      <tr><td>Nálada a útulnosť</td><td>Skôr „kancelárske“ a chladné</td><td>Útulné, uvoľnené</td><td>Večer teplé, cez deň nech je to akurát</td></tr>
+      <tr><td>Tvorivé úlohy</td><td>Neutrálne</td><td>Tlmené svetlo môže pomáhať (Steidle a Werth 2013)</td><td>Na brainstorming kľudne stlm</td></tr>
+    </tbody>
+  </table>
+
+  <h4 class="sv-h4">Prečo je jeden bod na strope problém, aj keď je jasný</h4>
+  <ul>
+    <li><strong>Tiene.</strong> Bodový zdroj robí ostré tiene. Ak visí nad tebou trochu za chrbtom, tvoja hlava a ruka hádžu tieň presne na zošit.</li>
+    <li><strong>Oslnenie.</strong> Holá žiarovka je v porovnaní s okolím veľmi jasná. Keď zdvihneš oči od knihy, oko sa musí znova prispôsobovať. Norma EN 12464-1 preto pre čítanie a písanie neurčuje len luxy, ale aj limit oslnenia (UGR 19).</li>
+    <li><strong>Nerovnomernosť.</strong> Jeden zdroj v strede nechá kúty tmavšie. Svetlo je síce „všade“, ale nikde poriadne.</li>
+    <li><strong>Žiadna voľba.</strong> Jedno svetlo má jedno nastavenie. Nedá sa ráno zapnúť naplno a večer stlmiť na teplé, ak to nie je stmievateľná žiarovka s nastaviteľnou farbou.</li>
+  </ul>
+
+  <h4 class="sv-h4">Prečo viac teplých lámp nestačí na sústredené učenie</h4>
+  <ul>
+    <li><strong>Málo luxov.</strong> Útulné izbové lampy dávajú zvyčajne len desiatky až nízke stovky luxov. To je asi pätina toho, čo norma pýta na čítanie.</li>
+    <li><strong>Slabý signál „je deň“.</strong> Teplé svetlo má na jeden lux menej melanopickej sily. Pri rovnakej svietivosti budí menej.</li>
+    <li><strong>Ale:</strong> presne preto sú večer lepšou voľbou. A v pokusoch Knez (2001) sa ľuďom v teplom bielom svetle darilo v krátkodobej pamäti a riešení problémov lepšie než v studenom. Nie je to teda „zlé svetlo“, len svetlo na iný čas a iné úlohy.</li>
+  </ul>
+
+  <h3>Čo ukázali experimenty: školy</h3>
+  <p>Školy sú najlepšie miesto na skúmanie, lebo deti tam sedia veľa hodín, často v zlom svetle. Najviac sa skúmalo <strong>„dynamické“ osvetlenie</strong>: svetlo, pri ktorom učiteľ prepína programy ako „Sústredenie“ (jasné, studené) a „Upokojenie“ (tlmené, teplé).</p>
+  <ul>
+    <li><strong>USA, Mott a kol. 2012:</strong> 84 tretiakov. Časť sa učila v režime „Focus“ (6 000 K, okolo 1 000 lx), časť v bežnom svetle. Plynulosť čítania nahlas stúpla o <strong>36 %</strong> pri Focus svetle oproti <strong>17 %</strong> v kontrolnej skupine. Na motiváciu a sústredenie (podľa dotazníkov) vplyv nenašli.</li>
+    <li><strong>USA, Mott a kol. 2014:</strong> 172 rizikových tretiakov počas celého školského roka. Pri Focus svetle sa ich skóre čítania zlepšovalo rýchlejšie. Bežné svetlo v triede tu malo 500 lx a 3 500 K. Šlo o kvázi-experiment, teda deti neboli rozdelené náhodne.</li>
+    <li><strong>Nemecko (Hamburg), Barkmann a kol. 2012:</strong> dve školy, deväť mesiacov. V programe „Koncentrácia“ robili žiaci menej chýb v teste pozornosti, najmä menej vynechaní. Rýchlosť čítania stúpla. Porozumenie textu sa zlepšilo len mierne, štatisticky nevýznamne.</li>
+    <li><strong>Hamburg, Wessolowski 2014:</strong> dizertácia so 116 žiakmi. Pri dynamickom svetle bolo menej chýb, rýchlejšie čítanie a <strong>menej motorického nepokoja</strong> (vrtenia), merané analýzou videa. Laboratórne zopakovanie s 95 ľuďmi dopadlo podobne.</li>
+    <li><strong>Holandsko, Sleegers a kol. 2013:</strong> tri štúdie vrátane laboratória bez okien (55 detí). Záver: osvetlenie má pozitívny vplyv na sústredenie.</li>
+    <li><strong>Nemecko (Ulm), Keis a kol. 2014:</strong> 58 stredoškolákov ráno v triede s bielymi a modrými LED. V teste sústredenia urobili zhruba o tretinu menej chýb.</li>
+  </ul>
+  <p class="sv-fix"><strong>Na čo si dať pozor:</strong> takmer všetky tieto pokusy menili <strong>naraz jas aj farbu</strong>. Nevieme teda, či pomohla „modrá“, alebo jednoducho „viac svetla“. Systémy dodávali výrobcovia (Philips, Osram) a vzorky sú malé. Ide skôr o sľubné náznaky než o hotový dôkaz.</p>
+
+  <h3>Okná: najlacnejšie „svetlo na učenie“</h3>
+  <ul>
+    <li><strong>USA, Heschong Mahone Group 1999:</strong> výsledky vyše 21 000 žiakov z troch okresov. V kalifornskom okrese postupovali žiaci v triedach s najviac denným svetlom o <strong>20 % rýchlejšie v matematike</strong> a <strong>o 26 % rýchlejšie v čítaní</strong> než žiaci v triedach s najmenej denným svetlom. Je to však korelácia. Lepšie budovy môžu mať aj iných učiteľov či žiakov, čo štúdia sama spomína ako možný vplyv učiteľa.</li>
+    <li><strong>Švédsko, Küller a Lindsten 1992:</strong> okolo 90 detí, jeden školský rok, štyri triedy. Deti v triede bez okien a bez žiariviek s denným spektrom mali narušený ročný rytmus stresového hormónu kortizolu. Autori odporúčajú triedy bez okien natrvalo nepoužívať.</li>
+    <li><strong>Taiwan, Wu a kol. 2013 a 2018:</strong> keď deti trávili prestávky vonku, menej z nich dostalo krátkozrakosť a krátkozrakosť menej postupovala. Vo väčšej náhodnej štúdii (2018) deťom odporúčali 11 hodín týždenne vonku. Za „vonku“ považovali svetlo aspoň <strong>1 000 lx</strong>. Deti s aspoň 200 minútami vonku v škole mali menší posun ku krátkozrakosti.</li>
+  </ul>
+
+  <h3>Čo ukázali experimenty: kancelárie a laboratóriá</h3>
+  <ul>
+    <li><strong>Anglicko, Viola a kol. 2008:</strong> 104 kancelárskych zamestnancov, vždy po 4 týždne pod svetlom 17 000 K (veľmi modrastým) a 4 000 K. Pri modrastom svetle hlásili lepšiu bdelosť, výkon a menšiu únavu večer. Cez deň boli menej ospalí a lepšie spali. Ide však o vlastné hodnotenie (dotazníky). Štúdiu robili v spolupráci s Philips Lighting.</li>
+    <li><strong>Holandsko, Smolders a kol. 2012:</strong> 1 000 lx do oka oproti 200 lx (oboje 4 000 K), cez deň. Ľudia boli bdelší, mali viac energie, lepšie udržali pozornosť a menil sa aj tep.</li>
+    <li><strong>Phipps-Nelson a kol. 2003:</strong> po dvoch nociach krátkeho spánku znížilo jasné svetlo (1 000 lx oproti &lt; 5 lx) ospalosť a zlepšilo test pozornosti.</li>
+    <li><strong>USA (Harvard), Grant a kol. 2021:</strong> vysokoškoláci, ktorí týždeň spali najviac 7 hodín. Celý deň pod svetlom s vyšším melanopickým obsahom. Zlepšila sa rýchlosť spracovania, pracovná pamäť aj učenie pohybovej sekvencie.</li>
+    <li><strong>Švajčiarsko (Bazilej), Chellappa a kol. 2011:</strong> 16 mladých mužov, dve hodiny večer pri iba 40 lx. Svetlo 6 500 K potlačilo melatonín viac a zrýchlilo reakcie v úlohách na udržanie pozornosti. Na zložitejšie (exekutívne) úlohy vplyv nemalo.</li>
+    <li><strong>Choi a kol. 2019 (Scientific Reports):</strong> 15 vysokoškolákov, hodina ráno pri 500 lx. Pri 6 500 K klesal melatonín rýchlejšie a študenti sa cítili bdelší, v lepšej nálade a s väčším zrakovým pohodlím než pri 3 500 K.</li>
+  </ul>
+  <h4 class="sv-h4">A teraz výsledky, ktoré nadšenie brzdia</h4>
+  <ul>
+    <li><strong>Holandsko, Lok a kol. 2018:</strong> 50 ľudí, ktorí neboli nevyspatí, cez deň pod svetlom od 24 do 2 000 lx. Bdelosť sa výrazne <strong>nezlepšila</strong>.</li>
+    <li><strong>Smolders a kol. 2018:</strong> pri hodinovom svetle cez deň nenašli jasný vzťah „viac svetla = bdelší“.</li>
+    <li><strong>Prehľad Souman a kol. 2018 (68 štúdií):</strong> silnejšie biele svetlo zvyčajne zlepší pocit bdelosti, no veľa štúdií účinok nenašlo. Vplyv farebnej teploty je ešte menej jasný. Prehľad mimochodom financoval Philips.</li>
+    <li><strong>Prehľad Siraji a kol. 2022 (59 štúdií):</strong> jasné aj modrasté svetlo zvyšuje bdelosť a pomáha pri jednoduchých úlohách (reakčný čas). <strong>Pri zložitých úlohách to neplatí.</strong> Výsledok závisí od úlohy, času dňa aj od toho, s čím sa porovnáva.</li>
+    <li><strong>Metaanalýza 2022 (29 štúdií, 1 210 ľudí):</strong> svetlo celkovo zvyšuje subjektívnu aj meranú bdelosť.</li>
+  </ul>
+  <p>Zhrnuté: svetlo cez deň <strong>spoľahlivo pomáha bdelosti</strong>, hlavne keď si unavený alebo nevyspatý. Že by ťa samo osebe urobilo <strong>múdrejším v zložitých veciach</strong>, zatiaľ dokázané nie je.</p>
+
+  <h3>Večer: kde svetlo škodí najviac</h3>
+  <ul>
+    <li><strong>USA, Gooley a kol. 2011:</strong> 116 mladých ľudí. Obyčajné izbové svetlo (&lt; 200 lx) v hodinách pred spaním posunulo začiatok tvorby melatonínu neskôr u <strong>99 %</strong> ľudí a skrátilo „biologickú noc“ približne o <strong>90 minút</strong>.</li>
+    <li><strong>USA, Chang a kol. 2015:</strong> čítanie z iPadu oproti tlačenej knihe pred spaním. S tabletom zaspávali ľudia asi o 10 minút dlhšie, mali menej REM spánku, menej melatonínu, posunuté hodiny a <strong>horšiu bdelosť na druhý deň ráno</strong>.</li>
+    <li><strong>Deti a tínedžeri sú citlivejší.</strong> Japonské štúdie (Higuchi 2014, Lee 2018) ukázali, že u detí svetlo potláča melatonín viac než u dospelých a pri 6 200 K viac než pri 3 000 K. U tínedžerov bolo potlačenie 43 % pri 5 600 K oproti 29 % pri 2 700 K, u dospelých rozdiel nebol (Nagare 2019). U predškolákov stačilo aj 5 až 40 lx.</li>
+    <li><strong>Ráno to funguje opačne.</strong> Úradníci, ktorí dostali ráno veľa „cirkadiánneho“ svetla, zaspávali rýchlejšie, spali lepšie a mali menej príznakov depresie (Figueiro 2017).</li>
+  </ul>
+
+  <h3>Čísla, ktoré stoja za zapamätanie</h3>
+  <p>V roku 2022 sa skupina 18 popredných vedcov zo spánkovej medicíny a chronobiológie zhodla na prvých konkrétnych odporúčaniach (Brown a kol., PLOS Biology). Merajú sa <strong>v melanopickom EDI pri očiach</strong>, v smere pohľadu:</p>
+  <div class="sv-tgt">
+    <div class="ok"><small>Cez deň</small><strong>aspoň 250 lx</strong><p>Ideálne denným svetlom. Ak treba umelé, tak bielym svetlom s vysokým podielom „denného“ spektra.</p></div>
+    <div class="mid"><small>Večer, 3 h pred spaním</small><strong>najviac 10 lx</strong><p>To je naozaj málo. Bežná izbová lampa to ľahko prekročí.</p></div>
+    <div class="bad"><small>Počas spánku</small><strong>najviac 1 lx</strong><p>Čo najväčšia tma. Ak musíš v noci niečo vidieť, najviac 10 lx.</p></div>
+  </div>
+
+  <h4 class="sv-h4">Skús si to: zvládne tvoje svetlo tieto čísla?</h4>
+  <p>Nastav, koľko svetla ti ide do očí, akú má farbu a kedy to je. Kalkulačka prepočíta luxy na melanopický EDI. Prepočet je orientačný, lebo dve žiarovky s rovnakými kelvinmi môžu mať odlišné spektrum.</p>
+  <div class="board" id="svCalc">
+    <div class="dr-pills" id="svCalcP" role="group" aria-label="Rýchle nastavenia"></div>
+    <div class="ctl"><label for="svLux">Svetlo pri očiach: <b id="svLuxV"></b></label><input type="range" id="svLux" min="0" max="100" step="1" value="55"></div>
+    <div class="dr-pills" id="svCalcK" role="group" aria-label="Farba svetla"></div>
+    <div class="dr-pills" id="svCalcT" role="group" aria-label="Čas"></div>
+    <div class="out"><div><small>melanopický EDI</small><strong id="svMel"></strong></div><div><small>odporúčanie pre tento čas</small><strong id="svTgtV"></strong></div></div>
+    <div class="sv-gauge" aria-hidden="true"><i id="svGauge"></i><b id="svGaugeT"></b></div>
+    <p id="svCalcV" style="margin:0" aria-live="polite"></p>
+  </div>
+
+  <h3>Pohodlie očí: nie len koľko, ale aj ako</h3>
+  <ul>
+    <li><strong>Papier potrebuje viac svetla než obrazovka.</strong> Obrazovka svieti sama, papier svetlo len odráža. Podľa ergonomických odporúčaní Kalifornskej univerzity potrebuje čítanie z papiera 4 až 5-krát viac svetla.</li>
+    <li><strong>Stolná lampa zboku, nie spredu.</strong> Priestor priamo pred tebou je „zóna odrazu“: svetlo sa tam odráža od papiera do očí. Lampu daj nabok, ideálne na stranu oproti ruke, ktorou píšeš (pravák vľavo), aby ruka netienila. Do žiarovky nesmieš vidieť a nesmie sa odrážať v monitore.</li>
+    <li><strong>Neuč sa v čiernej izbe s jednou lampou.</strong> Keď oči skáču medzi jasným stolom a tmavou izbou alebo jasnou obrazovkou a tmou, unavujú sa. Nechaj svietiť aj tlmené svetlo v izbe.</li>
+    <li><strong>Blikanie.</strong> V známej dvojito zaslepenej štúdii (Wilkins a kol. 1989) klesli bolesti hlavy a únava očí v kancelárii <strong>na menej ako polovicu</strong>, keď staré žiarivky blikajúce na 100 Hz vymenili za vysokofrekvenčné. Dnes blikajú hlavne lacné LED a stmievače. Rýchly test: pozri sa na svetlo cez fotoaparát mobilu v slow-motion. Ak vidíš pruhy, svetlo bliká.</li>
+    <li><strong>Nálada.</strong> V štúdii zo štyroch krajín (Küller 2006) bola nálada pracujúcich najhoršia, keď im svetlo pripadalo príliš tmavé, a najlepšia, keď bolo „akurát“.</li>
+  </ul>
+
+  <h3>A čo teplé svetlo a tvorivosť?</h3>
+  <p>Tu výskum ide opačným smerom. Nemecké psychologičky <strong>Steidle a Werth (2013)</strong> robili šesť pokusov. V jednom sedelo 114 študentov pri 150, 500 alebo 1 500 lx. V tlmenom svetle sa cítili slobodnejší a menej obmedzovaní, čo zlepšilo tvorivé úlohy. Pomohlo dokonca aj to, keď si len pár minút spomínali na zážitok v tme.</p>
+  <p>Platí to však pre <strong>vymýšľanie nápadov</strong>, nie pre presnú prácu. Samy autorky radia tvorivosť síce začať v šere, ale dotiahnuť ju pri jasnejšom svetle.</p>
+  <p class="sv-fix"><strong>Kruithofova krivka:</strong> v roku 1941 holandský fyzik Kruithof tvrdil, že pri malom množstve svetla pôsobí príjemne len teplé svetlo a pri veľkom studené. Dodnes sa to v dizajne často opakuje. Novší rozbor dôkazov (Fotios 2017) ale ukázal, že to dôveryhodné štúdie nepotvrdzujú. Jediná spoľahlivá rada je <strong>vyhnúť sa príliš slabému svetlu</strong>. Konkrétnu farbu z toho vyvodiť nejde.</p>
+
+  <h3>Ako na to v praxi: tvoj deň so svetlom</h3>
+  <div class="board">
+    <div class="flow">
+      <div class="st"><small>Ráno</small>Von alebo k oknu aspoň na 20–30 min. Žalúzie hore.</div>
+      <div class="ar">→</div>
+      <div class="st"><small>Učenie cez deň</small>Stôl bokom k oknu. Biele svetlo okolo 4 000 K + stolná lampa.</div>
+      <div class="ar">→</div>
+      <div class="st"><small>Prestávky</small>Na chvíľu von alebo k oknu. Pomáha bdelosti aj očiam.</div>
+      <div class="ar">→</div>
+      <div class="st"><small>Večer (−3 h)</small>Strop vypnúť. 2–3 teplé lampy nízko, teplá stolná lampa len na papier.</div>
+      <div class="ar">→</div>
+      <div class="st hot"><small>Noc</small>Tma. Mobil mimo postele alebo aspoň stlmený a teplý.</div>
+    </div>
+  </div>
+
+  <h4 class="sv-h4">Skontroluj si svoje miesto na učenie</h4>
+  <p>Zaškrtni, čo už máš. Pri každej položke sa ukáže, prečo na nej záleží.</p>
+  <div class="board" id="svChk">
+    <div class="sv-chk" id="svChkL"></div>
+    <p class="dr-q" id="svChkS" style="margin:0" aria-live="polite"></p>
+  </div>
+
+  <h3>Mýty a polopravdy</h3>
+  <p>Klikni na tvrdenie a uvidíš, čo na to hovoria štúdie.</p>
+  <div class="sv-claims" id="svClaims"></div>
+
+  <h3>Všetky štúdie na jednom mieste</h3>
+  <p>Filtruj podľa oblasti. Farba okraja ukazuje, ako silný je dôkaz podľa typu a veľkosti štúdie: <b class="sv-k2">modrá</b> = silnejší, <b class="sv-k1">sivá</b> = stredný, <b class="sv-k0">červená</b> = slabý alebo len korelácia. Hodnotenie je môj odhad podľa dizajnu štúdie, nie oficiálna známka.</p>
+  <div class="board" id="svSt">
+    <div class="dr-pills" id="svStP" role="group" aria-label="Filtrovať štúdie"></div>
+    <p class="mut" id="svStC" style="margin:0" aria-live="polite"></p>
+    <div class="dr-grid" id="svStG"></div>
+  </div>
+
+  <h3>Otestuj sa</h3>
+  <div class="board" id="svQuiz"></div>
+
+  <h3>Slovníček</h3>
+  <dl>
+    <dt>ipRGC</dt><dd>Vnútorne svetlocitlivé gangliové bunky sietnice. Nepomáhajú vidieť tvary, hlásia mozgu, koľko je svetla.</dd>
+    <dt>Melanopsín</dt><dd>Svetlocitlivý pigment v ipRGC. Najcitlivejší na modrozelené svetlo okolo 490 nm.</dd>
+    <dt>SCN (suprachiazmatické jadro)</dt><dd>Hlavné biologické hodiny v mozgu, v hypotalame.</dd>
+    <dt>Melatonín</dt><dd>Hormón tmy. Večer stúpa a pripravuje telo na spánok. Svetlo ho potláča.</dd>
+    <dt>Cirkadiánny rytmus</dt><dd>Približne 24-hodinový vnútorný rytmus tela (spánok, teplota, hormóny). Svetlo ho nastavuje.</dd>
+    <dt>Lux (lx)</dt><dd>Jednotka osvetlenia, teda koľko svetla dopadá na plochu.</dd>
+    <dt>Kelvin (K), CCT</dt><dd>Udáva farbu bieleho svetla. Nižšie číslo = teplejšie, vyššie = studenejšie.</dd>
+    <dt>Melanopický EDI</dt><dd>Koľkým luxom denného svetla zodpovedá tvoje svetlo z pohľadu melanopsínu (CIE S 026).</dd>
+    <dt>mel-DER</dt><dd>Prepočítavací faktor: melanopický EDI = luxy × mel-DER. Pre denné svetlo je 1, pre teplé LED okolo 0,4.</dd>
+    <dt>UGR</dt><dd>Číslo, ktoré vyjadruje mieru oslnenia. Nižšie = menej oslňuje.</dd>
+    <dt>Flicker</dt><dd>Rýchle kolísanie svetla, často neviditeľné. Môže spôsobovať bolesti hlavy a únavu očí.</dd>
+    <dt>Dynamické osvetlenie</dt><dd>Svetlo, ktorému sa mení jas a farba podľa programu alebo času dňa.</dd>
+  </dl>
+
+  <p class="mut">Nie je to lekárska rada. Ak máš problémy so spánkom, zrakom alebo bolesti hlavy, poraď sa s lekárom alebo optometristom.</p>
+
+  <p class="src" style="margin-top:28px">Zdroje: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8929548">Brown a kol. 2022, PLOS Biology – odporúčania</a> · <a href="https://files.cie.co.at/CIE_TN_015_2023.pdf">CIE TN 015:2023</a> · <a href="https://mavmatrix.uta.edu/curriculuminstruction_facpubs/20">Mott a kol. 2012, SAGE Open</a> · <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3921344/">Mott a kol. 2014, SpringerPlus</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/22001491/">Barkmann a kol. 2012</a> · <a href="https://www.innerscene.com/papers/wirksamkeit-von-dynamischem-licht-im-schulunterricht">Wessolowski 2014 – zhrnutie dizertácie</a> · <a href="https://www.usailighting.com/stuff/contentmgr/files/1/d4a5e8097a28dd56c9843c79750baf9e/misc/lightingstudentsconcentration_sleegers.pdf">Sleegers a kol. 2013</a> · <a href="https://www.edweek.org/leadership/blue-spectrum-light-may-boost-classroom-cognition-study-says/2014/10">Education Week o Keis a kol. 2014</a> · <a href="https://www.ledsmagazine.com/articles/2012/06/optimized-lighting-conditions-help-students-improve-performance.html">LEDs Magazine – štúdia v Ulme</a> · <a href="https://www.aceee.org/files/proceedings/2000/data/papers/SS00_Panel8_Paper12.pdf">Heschong 1999/2000</a> · <a href="https://docs.opendeved.net/lib/NF3XVF82">Küller a Lindsten 1992</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/23462271/">Wu a kol. 2013</a> · <a href="https://www.pubmed.gov/29371008/">Wu a kol. 2018</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/18815716/">Viola a kol. 2008</a> · <a href="https://research.tue.nl/en/publications/a-higher-illuminance-induces-alertness-even-during-office-hours-f/">Smolders a kol. 2012</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/14572122/">Phipps-Nelson a kol. 2003</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7937889">Grant a kol. 2021</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/21298068/">Chellappa a kol. 2011</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/30674951/">Choi a kol. 2019</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6236585">Lok a kol. 2018</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6236584">Smolders a kol. 2018</a> · <a href="https://repository.tilburguniversity.edu/items/a28715a0-0b8b-4df3-9e95-ad4246666564">Souman a kol. 2018</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8766646">Siraji a kol. 2022</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8848614">Metaanalýza 2022</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3047226">Gooley a kol. 2011</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/25535358/">Chang a kol. 2015</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/24840814/">Higuchi a kol. 2014</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6295443">Lee a kol. 2018</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6561500">Nagare a kol. 2019</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8933063">Hartstein a kol. 2022</a> · <a href="https://scholars.mssm.edu/en/publications/the-impact-of-daytime-light-exposures-on-sleep-and-mood-in-office-2/">Figueiro a kol. 2017</a> · <a href="https://scilit.com/publications/a0b8e16dfec537ec9f08974d8b45ff29">Wilkins a kol. 1989</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/17050390/">Küller a kol. 2006</a> · <a href="https://www.salon.com/2013/06/20/dim_lighting_sparks_creativity/">Steidle a Werth 2013 (Pacific Standard)</a> · <a href="https://acnpsearch.tweb-dev.unibo.it/singlejournalindex/87503285">Knez 2001</a> · <a href="https://swov.nl/en/publicatie/effects-indoor-lighting-mood-and-cognition">Knez 1995</a> · <a href="https://eprints.whiterose.ac.uk/id/eprint/98531">Fotios 2017 – Kruithof</a> · <a href="https://cibsejournal.com/?p=20184">CIBSE Journal – EN 12464-1:2021</a> · <a href="https://issuu.com/lightonline/docs/lighting-handbook-en124641">EN 12464-1 – tabuľka hodnôt</a> · <a href="https://www.ucop.edu/local-human-resources/_files/leave-accommodation/task-lighting.pdf">UC – ergonómia stolnej lampy</a> · <a href="https://www.lrc.rpi.edu/programs/NLPIP/lightingAnswers/pdf/print/LAtask.pdf">LRC – Task Lighting</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9684473">CCT nie je spoľahlivý ukazovateľ (2022)</a> · <a href="https://www.assets.signify.com/is/content/Signify/Assets/signify/united-states/20230628-sgn-2311br-signify-melanopic-lighting-brochure.pdf">Signify – mel-DER</a> · <a href="https://www.trilux.com/fileadmin/Downloads/Brochures/HCL/23_26-TwoPager_HCL_EN_230321.pdf">Trilux – mel-DER</a></p>
+</div>
+</article>
 
 <!-- ===== TÉMA 14 ===== -->
 <article class="band" id="sfinga-voda" data-title="Je Sfinga staršia, než si myslíme? Voda, hlava a konšpirácie" data-date="5. 12. 2026" data-tags="veda">
@@ -3519,6 +3813,248 @@ Nakoniec mi vysvetli, ako to spustiť na Windows a Macu a aké sú limity.</code
       if(i===x.a)score++;
       qEl.querySelectorAll('.dr-opt').forEach((el,j)=>{el.disabled=true;if(j===x.a)el.classList.add('ok');else if(j===i)el.classList.add('bad')});
       $('sfxFb').innerHTML=`<strong>${i===x.a?'Správne.':'Nie celkom.'}</strong> ${x.e}`;
+      const nb=qEl.querySelector('[data-act=next]');nb.hidden=false;nb.focus();
+    }else if(b){
+      if(b.dataset.act==='again'){qi=0;score=0}else qi++;
+      drawQz();
+    }
+  });
+  drawQz();
+})();
+</script>
+<script>
+/* TÉMA 15: Svetlo a učenie (hodnoty v simulátore sú orientačné odhady; tvrdenia sú zhrnutia uvedených zdrojov) */
+(()=>{
+  const $=id=>document.getElementById(id);
+  if(!$('svetlo-ucenie'))return;
+  const pills=(el,items,cur)=>{el.innerHTML=items.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===cur}">${x.l}</button>`).join('')};
+  const press=(el,i)=>el.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+  const nf=(n,d=0)=>n.toLocaleString('sk-SK',{maximumFractionDigits:d,minimumFractionDigits:0});
+
+  /* 1. Simulátor izby */
+  const COL={cool:'#d6e6ff',neut:'#fff0d2',warm:'#ffb24f',day:'#e6f4ff'};
+  const SKY=['#bfe0ff','#22345a','#090e1c'];
+  const S=[{l:'1 biele stropné'},{l:'Viac teplých lámp'},{l:'Stropné + stolná lampa'},{l:'Ladené podľa času'}];
+  const T=[{l:'Deň'},{l:'Večer (3 h pred spaním)'},{l:'Noc'}];
+  const D=[
+    [ /* 1 biele stropné */
+      {L:[['ceil','cool',1]],dark:.05,sh:.45,stol:'~200–400 lx',farba:'studená biela',hod:['budí ↑','ok'],oci:'ostré tiene, holá žiarovka oslňuje',vc:'mid',vt:'Použiteľné',v:'Na prebudenie a jednoduché úlohy dobré. Svetlo však visí za tebou, takže hlava a ruka tienia na zošit, a kúty izby ostávajú tmavšie. Pridaj stolnú lampu zboku a tienidlo na žiarovku.'},
+      {L:[['ceil','cool',1]],dark:.45,sh:.5,stol:'~200–400 lx',farba:'studená biela',hod:['brzdí melatonín ✖','bad'],oci:'ostré tiene, veľký kontrast s tmou za oknom',vc:'bad',vt:'Najhoršia voľba večer',v:'Jasné studené svetlo v čase, keď sa má telo chystať na spánok. Izbové svetlo pred spaním posúva melatonín neskôr (Gooley 2011) a studená farba ho potláča ešte viac (Chellappa 2011). Zaspíš neskôr a ráno budeš menej svieži.'},
+      {L:[['ceil','cool',1]],dark:.6,sh:.5,stol:'~200–400 lx',farba:'studená biela',hod:['ruší spánok ✖','bad'],oci:'oslnenie po prebudení',vc:'bad',vt:'Zhasni',v:'Počas spánku sa odporúča najviac 1 lx. Ak musíš v noci vstať, stačí slabé teplé svetlo nízko pri zemi, nie strop naplno.'}
+    ],
+    [ /* viac teplých */
+      {L:[['side','warm',1],['floor','warm',1],['sconce','warm',.8]],dark:.12,sh:.12,stol:'~50–150 lx',farba:'teplá (~2 700 K)',hod:['slabý signál dňa','mid'],oci:'mäkké tiene, ale na papier málo svetla',vc:'mid',vt:'Útulné, ale tmavé',v:'Na oddych, debatu alebo tvorivé písanie fajn. Na sústredené čítanie cez deň je to málo: norma pre čítanie a písanie je 500 lx na stole a cez deň sa do očí odporúča aspoň 250 lx melanopického EDI.'},
+      {L:[['side','warm',1],['floor','warm',1],['sconce','warm',.8]],dark:.5,sh:.12,stol:'~50–150 lx',farba:'teplá (~2 700 K)',hod:['šetrí spánok ✔','ok'],oci:'príjemné; na čítanie málo',vc:'ok',vt:'Správny smer',v:'Na večer dobrá voľba: málo svetla a málo modrej zložky. Ak sa ešte učíš, pridaj teplú stolnú lampu, ktorá svieti len na papier. Oči nebudú namáhané a hodiny v mozgu dostanú len slabý signál.'},
+      {L:[['side','warm',.8],['floor','warm',.8]],dark:.62,sh:.1,stol:'~50–100 lx',farba:'teplá',hod:['stále priveľa na spánok','mid'],oci:'—',vc:'mid',vt:'Na spánok stále priveľa',v:'Teplé svetlo je lepšie než studené, ale počas spánku má byť izba čo najtmavšia. Zhasni všetky lampy.'}
+    ],
+    [ /* stropné + stolná */
+      {L:[['panel','neut',1],['desk','neut',1]],dark:.03,sh:.12,stol:'~500–750 lx',farba:'neutrálna (~4 000 K)',hod:['budí ↑','ok'],oci:'rovnomerné, lampa vyrovnáva tiene',vc:'ok',vt:'Výborné cez deň',v:'Dosť svetla na papier aj do očí, mäkší tieň a menej oslnenia vďaka širšiemu svietidlu. Najlepšie, keď k tomu pribudne okno. Hodí sa najmä v zime alebo v izbe s malým oknom.'},
+      {L:[['panel','neut',1],['desk','neut',1]],dark:.4,sh:.12,stol:'~500–750 lx',farba:'neutrálna (~4 000 K)',hod:['oneskoruje spánok','bad'],oci:'pohodlné',vc:'mid',vt:'Večer stlm',v:'Pre oči v poriadku, pre spánok priveľa. Posledné 3 h pred spaním vypni alebo stlm strop a stolnú lampu prepni na teplú. Odporúčané maximum je 10 lx melanopického EDI pri očiach.'},
+      {L:[['panel','neut',1],['desk','neut',1]],dark:.55,sh:.12,stol:'~500–750 lx',farba:'neutrálna',hod:['ruší spánok ✖','bad'],oci:'—',vc:'bad',vt:'Zhasni',v:'V noci nič z toho nepotrebuješ. Tma je pre spánok najlepšia.'}
+    ],
+    [ /* ladené podľa času */
+      {L:[['win','day',1],['panel','neut',.6],['desk','neut',1]],dark:0,sh:.06,stol:'~500–1 000+ lx',farba:'denné + neutrálna',hod:['budí ↑↑, nastavuje hodiny','ok'],oci:'svetlo zboku od okna, bez ostrých tieňov',vc:'ok',vt:'Ideál cez deň',v:'Sadni si bokom k oknu a monitor otoč kolmo na okno. Stolnú lampu daj na stranu oproti ruke, ktorou píšeš. Denné svetlo je aj pri zamračenej oblohe okolo 10 000 lx, čo žiadna izbová lampa nedá.'},
+      {L:[['floor','warm',.9],['sconce','warm',.6],['desk','warm',.9]],dark:.5,sh:.08,stol:'~300 lx len na papieri',farba:'teplá (~2 700 K)',hod:['šetrí spánok ✔','ok'],oci:'papier dobre vidno, izba nie je čierna',vc:'ok',vt:'Ideál večer',v:'Strop je vypnutý, svietia teplé lampy nízko a teplá stolná lampa mieri len na papier. Do očí ide málo svetla a málo modrej, ale text vidíš pohodlne.'},
+      {L:[['nite','warm',.6]],dark:.85,sh:0,stol:'—',farba:'tma',hod:['spánok ✔','ok'],oci:'—',vc:'ok',vt:'Spi',v:'Tma, najviac slabé teplé nočné svetielko pri zemi. Mobil mimo postele. Ráno potom hneď k oknu alebo von.'}
+    ]
+  ];
+  let rs=3,rt=0;
+  const svg=$('svRoomSvg');
+  const glow=(c,cx,cy,r,a,ry)=>`<ellipse class="sv-g" cx="${cx}" cy="${cy}" rx="${r}" ry="${ry||r}" fill="url(#svG-${c})" opacity="${a}"/>`;
+  const drawLight=([k,c,a])=>{
+    const f=COL[c];
+    if(k==='ceil')return `<polygon points="290,34 140,232 440,232" fill="${f}" opacity="${.22*a}"/>${glow(c,290,60,140,a)}`;
+    if(k==='panel')return `<polygon points="235,22 345,22 470,232 110,232" fill="${f}" opacity="${.16*a}"/>${glow(c,290,110,230,.75*a,150)}`;
+    if(k==='desk')return `<polygon points="418,150 326,197 402,197" fill="${f}" opacity="${.45*a}"/>${glow(c,364,195,78,a,20)}`;
+    if(k==='floor')return glow(c,560,118,150,a);
+    if(k==='side')return glow(c,195,165,105,a);
+    if(k==='sconce')return glow(c,470,86,90,a);
+    if(k==='nite')return glow(c,585,224,42,a);
+    if(k==='win')return `<polygon points="150,56 150,168 330,198 520,198" fill="${f}" opacity="${.45*a}"/>${glow('day',150,112,170,.7*a)}`;
+    return '';
+  };
+  const drawBody=([k,c])=>{
+    const f=COL[c];
+    if(k==='ceil')return `<line x1="290" y1="0" x2="290" y2="27" stroke="#5b5348" stroke-width="2"/><circle cx="290" cy="33" r="7" fill="${f}" stroke="#fff" stroke-width="1.5"/>`;
+    if(k==='panel')return `<line x1="250" y1="0" x2="250" y2="16" stroke="#5b5348" stroke-width="1.5"/><line x1="330" y1="0" x2="330" y2="16" stroke="#5b5348" stroke-width="1.5"/><rect x="232" y="15" width="116" height="8" rx="3" fill="${f}" stroke="#8d8478"/>`;
+    if(k==='desk')return `<ellipse cx="470" cy="197" rx="16" ry="4" fill="#4a4440"/><path d="M470 197 L456 152 L426 144" fill="none" stroke="#4a4440" stroke-width="4" stroke-linecap="round"/><polygon points="430,138 412,146 420,156 436,148" fill="#4a4440"/><ellipse cx="418" cy="151" rx="6" ry="3" fill="${f}"/>`;
+    if(k==='floor')return `<line x1="560" y1="232" x2="560" y2="118" stroke="#4a4440" stroke-width="3"/><ellipse cx="560" cy="232" rx="14" ry="3" fill="#4a4440"/><polygon points="540,120 580,120 572,96 548,96" fill="${f}" stroke="#8d6a3c"/>`;
+    if(k==='side')return `<rect x="180" y="190" width="30" height="42" fill="#7a6650"/><rect x="192" y="172" width="6" height="18" fill="#4a4440"/><polygon points="181,174 209,174 203,156 187,156" fill="${f}" stroke="#8d6a3c"/>`;
+    if(k==='sconce')return `<path d="M458 92 A12 12 0 0 1 482 92 Z" fill="${f}" stroke="#8d6a3c"/>`;
+    if(k==='nite')return `<circle cx="585" cy="224" r="4" fill="${f}"/>`;
+    return '';
+  };
+  const drawRoom=()=>{
+    const d=D[rs][rt];
+    svg.innerHTML=`<defs>${Object.keys(COL).map(c=>`<radialGradient id="svG-${c}"><stop offset="0" stop-color="${COL[c]}" stop-opacity=".9"/><stop offset=".45" stop-color="${COL[c]}" stop-opacity=".35"/><stop offset="1" stop-color="${COL[c]}" stop-opacity="0"/></radialGradient>`).join('')}</defs>
+      <rect width="600" height="300" fill="#e8e2d8"/>
+      <rect x="40" y="50" width="110" height="120" rx="4" fill="${SKY[rt]}" stroke="#8d8478" stroke-width="5"/>
+      <line x1="95" y1="50" x2="95" y2="170" stroke="#8d8478" stroke-width="3"/><line x1="40" y1="110" x2="150" y2="110" stroke="#8d8478" stroke-width="3"/>
+      <rect y="232" width="600" height="68" fill="#c9bca9"/>
+      <rect width="600" height="300" fill="#05070c" opacity="${d.dark}"/>
+      ${d.L.map(drawLight).join('')}
+      <rect x="226" y="118" width="7" height="68" rx="2" fill="#5e4b39"/><rect x="226" y="178" width="56" height="7" rx="2" fill="#5e4b39"/>
+      <line x1="232" y1="185" x2="232" y2="232" stroke="#5e4b39" stroke-width="4"/><line x1="276" y1="185" x2="276" y2="232" stroke="#5e4b39" stroke-width="4"/>
+      <rect x="300" y="198" width="222" height="8" rx="2" fill="#8a6f52"/>
+      <rect x="308" y="206" width="8" height="26" fill="#8a6f52"/><rect x="506" y="206" width="8" height="26" fill="#8a6f52"/>
+      <rect x="330" y="192" width="52" height="6" rx="1" fill="#fbfaf6" stroke="#b9b1a4"/>
+      <path d="M268 180 L318 182 L322 232" fill="none" stroke="#353b47" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M266 136 L294 136 L298 180 L262 180 Z" fill="#353b47"/>
+      <path d="M290 144 L326 170 L350 192" fill="none" stroke="#353b47" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="282" cy="118" r="15" fill="#353b47"/>
+      <ellipse cx="352" cy="196" rx="34" ry="5" fill="#000" opacity="${d.sh}"/>
+      ${d.L.map(drawBody).join('')}`;
+    svg.setAttribute('aria-label',`Schéma izby: ${S[rs].l}, ${T[rt].l}`);
+    $('svRoomM').innerHTML=[['Svetlo na stole',d.stol,''],['Farba',d.farba,''],['Hodiny v mozgu',d.hod[0],d.hod[1]],['Oči',d.oci,'']].map(([a,b,c])=>`<div class="${c}"><small>${a}</small><strong>${b}</strong></div>`).join('');
+    $('svRoomV').innerHTML=`<span class="sv-verd ${d.vc}">${d.vt}</span><p style="margin:0">${d.v}</p>`;
+  };
+  pills($('svRoomS'),S,rs);pills($('svRoomT'),T,rt);
+  $('svRoomS').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rs=+b.dataset.i;press($('svRoomS'),rs);drawRoom()});
+  $('svRoomT').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rt=+b.dataset.i;press($('svRoomT'),rt);drawRoom()});
+  drawRoom();
+
+  /* 2. Kalkulačka melanopického EDI (mel-DER sú orientačné hodnoty pre bežné LED) */
+  const K=[{l:'2 700 K',f:.42},{l:'3 000 K',f:.48},{l:'4 000 K',f:.65},{l:'5 000 K',f:.8},{l:'6 500 K',f:.87},{l:'Denné svetlo',f:1}];
+  const TT=[{l:'Deň',min:250},{l:'Večer',max:10},{l:'Noc',max:1}];
+  const P=[{l:'Lampa v izbe večer',lux:60,k:0,t:1},{l:'Trieda, 300 lx do oka',lux:300,k:2,t:0},{l:'Pri okne cez deň',lux:2000,k:5,t:0},{l:'Nočné svetielko',lux:3,k:0,t:2}];
+  const lx=$('svLux');let ck=2,ct=0;
+  const toLux=v=>Math.round(Math.pow(10,v/100*3.3));
+  const toV=l=>Math.round(Math.log10(l)/3.3*100);
+  const pos=x=>Math.max(0,Math.min(100,Math.log10(Math.max(x,1))/3.3*100));
+  pills($('svCalcK'),K,ck);pills($('svCalcT'),TT,ct);
+  $('svCalcP').innerHTML=P.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="false">${x.l}</button>`).join('');
+  const calc=()=>{
+    const lux=Math.max(1,toLux(+lx.value)),f=K[ck].f,mel=lux*f,t=TT[ct];
+    $('svLuxV').textContent=`${nf(lux)} lx`;
+    $('svMel').textContent=`${nf(mel,mel<10?1:0)} lx`;
+    $('svTgtV').textContent=t.min?`≥ ${t.min} lx`:`≤ ${t.max} lx`;
+    const ok=t.min?mel>=t.min:mel<=t.max;
+    const g=$('svGauge');g.style.width=pos(mel)+'%';g.style.background=ok?'var(--blue)':'var(--red)';
+    $('svGaugeT').style.left=`calc(${pos(t.min||t.max)}% - 1px)`;
+    let txt;
+    if(t.min)txt=ok?`<strong>Spĺňa denné odporúčanie.</strong> Hodiny v mozgu dostávajú jasný signál „je deň“.`:`<strong>Pod denným odporúčaním.</strong> Chýba ešte asi ${nf(t.min-mel)} lx melanopického EDI. Pri tejto farbe by si potreboval približne ${nf(t.min/f)} lx do oka. Pomôže sadnúť si bližšie k oknu, pridať svetlo alebo zvoliť studenšiu bielu.`;
+    else if(ct===1)txt=ok?`<strong>Na večer v poriadku.</strong> Spánok to výrazne neovplyvní.`:`<strong>Na večer priveľa.</strong> Pri tejto farbe by si mal byť pod ${nf(t.max/f)} lx do oka. Stlm svetlo, prepni na teplé alebo vypni strop a nechaj len lampu, ktorá nesvieti do očí.`;
+    else txt=ok?`<strong>Dosť tma na spánok.</strong>`:`<strong>Na spánok priveľa svetla.</strong> Odporúča sa najviac 1 lx, čiže prakticky tma.`;
+    $('svCalcV').innerHTML=txt+` <span class="mut" style="font-size:14px">(prepočet: ${nf(lux)} lx × ${String(f).replace('.',',')} = ${nf(mel,1)} lx)</span>`;
+  };
+  lx.addEventListener('input',()=>{press($('svCalcP'),-1);calc()});
+  $('svCalcK').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ck=+b.dataset.i;press($('svCalcK'),ck);press($('svCalcP'),-1);calc()});
+  $('svCalcT').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ct=+b.dataset.i;press($('svCalcT'),ct);press($('svCalcP'),-1);calc()});
+  $('svCalcP').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=P[+b.dataset.i];lx.value=toV(p.lux);ck=p.k;ct=p.t;press($('svCalcK'),ck);press($('svCalcT'),ct);press($('svCalcP'),+b.dataset.i);calc()});
+  calc();
+
+  /* 3. Kontrolný zoznam */
+  const CK=[
+    ['Sedím bokom k oknu, nie chrbtom ani čelom.','Chrbtom k oknu si tieniš na stôl. Čelom k nemu ťa okno oslňuje a obrazovka je oproti jasu.'],
+    ['Cez deň sa učím aj pri dennom svetle, nie len pri žiarovke.','Aj zamračená obloha dáva okolo 10 000 lx. Je to najsilnejší signál „je deň“, aký mozog môže dostať.'],
+    ['Mám stolnú lampu zboku, na strane oproti ruke, ktorou píšem.','Ruka potom netieni a svetlo sa neodráža od papiera rovno do očí.'],
+    ['Do žiarovky nevidím a neodráža sa v monitore ani v papieri.','Holý jasný bod v zornom poli spôsobuje oslnenie a únavu očí.'],
+    ['Keď svieti lampa, izba okolo nie je úplne tmavá.','Oči sa neustále prispôsobujú medzi jasným stolom a tmou. To unavuje.'],
+    ['Večer viem svetlo stlmiť a prepnúť na teplé.','Stmievač, teplé lampy alebo žiarovka s nastaviteľnou farbou. Jedno svetlo s jedným nastavením nestačí na deň aj večer.'],
+    ['Posledné 3 hodiny pred spaním nesvieti strop naplno.','Odporúčané maximum je len 10 lx melanopického EDI. Izbové svetlo pod 200 lx skrátilo melatonínovú noc asi o 90 minút.'],
+    ['Mobil mám v noci mimo postele alebo stlmený.','Čítanie z tabletu pred spaním predĺžilo zaspávanie a zhoršilo bdelosť na druhý deň ráno.'],
+    ['Svetlo nebliká ani v slow-motion videu z mobilu.','Neviditeľné blikanie súvisí s bolesťami hlavy a únavou očí.'],
+    ['Aspoň raz denne som za svetla vonku.','Vonku je svetla stokrát viac. Pri deťoch to navyše chráni pred krátkozrakosťou.']
+  ];
+  $('svChkL').innerHTML=CK.map((x,i)=>`<label><input type="checkbox" data-i="${i}"><span>${x[0]}<small hidden>${x[1]}</small></span></label>`).join('');
+  const chk=()=>{
+    const n=[...$('svChkL').querySelectorAll('input')].filter(x=>x.checked).length;
+    $('svChkS').textContent=n===0?'Zatiaľ nič. Začni hocičím, čo ide hneď.':`Máš ${n} z ${CK.length}. `+(n===CK.length?'Lepšie sa to už nedá.':n>=7?'Veľmi dobré, dolaď zvyšok.':n>=4?'Dobrý základ. Najviac pomôžu okno, lampa zboku a tlmený večer.':'Začni oknom cez deň a teplým, tlmeným svetlom večer.');
+  };
+  $('svChkL').addEventListener('change',e=>{const c=e.target;if(!c.matches('input'))return;c.closest('label').querySelector('small').hidden=!c.checked;chk()});
+  chk();
+
+  /* 4. Mýty */
+  const M=[
+    ['Studené biele svetlo je na učenie vždy najlepšie.','<b>Nie vždy.</b> Cez deň a ráno zvyšuje bdelosť (Choi 2019, Viola 2008). Večer však viac potláča melatonín (Chellappa 2011). A v pokusoch Knez (2001) dopadli úlohy na krátkodobú pamäť a riešenie problémov lepšie v teplom bielom svetle.'],
+    ['Teplé svetlo je zdravšie, tak ho daj všade.','<b class="m">Polopravda.</b> Večer áno. Cez deň má teplé svetlo slabší signál „je deň“ a izbové lampy dávajú často len zlomok luxov potrebných na čítanie. Cez deň sa odporúča do oka aspoň 250 lx melanopického EDI.'],
+    ['Čím viac svetla, tým lepšie sa učíš.','<b>Nie.</b> Príliš jasný zdroj oslňuje. U vyspatých ľudí neprinieslo svetlo do 2 000 lx výrazne vyššiu bdelosť (Lok 2018). Pri zložitých úlohách sa prínos nepotvrdil (Siraji 2022). A tlmené svetlo pomáhalo tvorivosti (Steidle a Werth 2013).'],
+    ['Stačí na mobile zapnúť nočný režim a spánok je v poriadku.','<b class="m">Pomôže len čiastočne.</b> Nočný režim mení farbu, nie množstvo svetla, a nevypne svetlo v izbe. V štúdii Gooley (2011) stačilo obyčajné izbové svetlo pod 200 lx, aby sa melatonínová noc skrátila asi o 90 minút.'],
+    ['Dynamické svetlo v triedach je dokázané a zlepší známky.','<b class="m">Sľubné, ale nie dokázané.</b> Väčšina pokusov je malá, často bez náhodného rozdelenia a so systémami od výrobcov. Menili naraz jas aj farbu. Pri porozumení textu bolo zlepšenie nevýznamné (Barkmann 2012).'],
+    ['Okno je len na výhľad.','<b>Nie.</b> V triedach s najviac denným svetlom postupovali žiaci rýchlejšie (Heschong 1999, korelácia). Bez okien sa deťom narušil rytmus kortizolu (Küller a Lindsten 1992). Čas vonku na svetle chráni deti pred krátkozrakosťou (Wu 2013, 2018).'],
+    ['Lampa má svietiť spredu, aby bolo na papieri najviac svetla.','<b>Nie.</b> Priestor priamo pred tebou je „zóna odrazu“: svetlo sa odráža od papiera do očí. Lampa patrí nabok a nemala by sa odrážať ani v obrazovke (LRC).'],
+    ['Deti a tínedžeri reagujú na svetlo rovnako ako dospelí.','<b>Nie.</b> Majú väčšie zreničky a čistejšiu šošovku. Svetlo im večer potláča melatonín výraznejšie, pri modrastom svetle ešte viac (Higuchi 2014, Lee 2018, Nagare 2019). Pre nich je tlmený a teplý večer ešte dôležitejší.'],
+    ['Na jeden lux je jedno, či je svetlo teplé alebo studené.','<b>Nie.</b> Pre hodiny v mozgu má teplé LED na jeden lux zhruba len 40–50 % sily denného svetla, studené okolo 85 %. Preto sa zaviedol melanopický EDI. Ani kelviny to však nepovedia presne, rozhoduje celé spektrum.']
+  ];
+  const cl=$('svClaims');
+  cl.innerHTML=M.map(x=>`<button type="button" aria-expanded="false">„${x[0]}“<span class="v" hidden>${x[1]}</span></button>`).join('');
+  cl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);b.querySelector('.v').hidden=!o});
+
+  /* 5. Štúdie */
+  const CAT=[{l:'Všetko',c:''},{l:'Školy',c:'skola'},{l:'Okná a vonku',c:'okno'},{l:'Práca a labák',c:'praca'},{l:'Večer a spánok',c:'vecer'},{l:'Oči a pohodlie',c:'oci'},{l:'Prehľady',c:'prehlad'}];
+  const ST=[
+    {c:'skola',k:1,t:'Focus svetlo a čítanie',d:'Mott a kol. 2012 · USA · 84 detí (3. ročník)',r:'Focus (6 000 K, ~1 000 lx): plynulosť čítania +36 %, kontrola +17 %.',w:'Malá vzorka, menil sa jas aj farba naraz. Na motiváciu ani sústredenie vplyv nenašli.',u:'https://mavmatrix.uta.edu/curriculuminstruction_facpubs/20'},
+    {c:'skola',k:1,t:'Focus svetlo u rizikových detí',d:'Mott a kol. 2014 · USA · 172 detí, celý rok',r:'Pri Focus svetle rástlo skóre čítania rýchlejšie než pri bežnom (500 lx, 3 500 K).',w:'Kvázi-experiment, triedy neboli rozdelené náhodne.',u:'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3921344/'},
+    {c:'skola',k:1,t:'Premenlivé svetlo v triedach',d:'Barkmann a kol. 2012 · Nemecko · 2 školy, 9 mesiacov',r:'Program „Koncentrácia“: menej chýb v teste pozornosti, rýchlejšie čítanie.',w:'Porozumenie textu sa zlepšilo len nevýznamne. Malý počet tried.',u:'https://pubmed.ncbi.nlm.nih.gov/22001491/'},
+    {c:'skola',k:1,t:'Dynamické svetlo a nepokoj',d:'Wessolowski 2014 · Nemecko · 116 žiakov + 95 v labáku',r:'Menej chýb, rýchlejšie čítanie, menej vrtenia (analýza videa).',w:'Dizertácia, kvázi-experiment; laboratórne zopakovanie podobné.',u:'https://www.innerscene.com/papers/wirksamkeit-von-dynamischem-licht-im-schulunterricht'},
+    {c:'skola',k:1,t:'Tri holandské štúdie',d:'Sleegers a kol. 2013 · Holandsko · školy + labák (55 detí)',r:'Osvetlenie pozitívne ovplyvnilo sústredenie žiakov.',w:'Výsledky v triedach a v labáku sa podľa neskoršieho prehľadu líšili.',u:'https://www.usailighting.com/stuff/contentmgr/files/1/d4a5e8097a28dd56c9843c79750baf9e/misc/lightingstudentsconcentration_sleegers.pdf'},
+    {c:'skola',k:1,t:'Modrasté svetlo v triede',d:'Keis a kol. 2014 · Nemecko (Ulm) · 58 stredoškolákov',r:'V teste sústredenia asi o tretinu menej chýb pri bielom + modrom LED svetle.',w:'Systém od Osramu, malá vzorka, jedna škola.',u:'https://www.edweek.org/leadership/blue-spectrum-light-may-boost-classroom-cognition-study-says/2014/10'},
+    {c:'okno',k:0,t:'Denné svetlo a testy',d:'Heschong Mahone Group 1999 · USA · 21 000+ žiakov',r:'Najviac denného svetla: o 20 % rýchlejší pokrok v matematike, o 26 % v čítaní.',w:'Korelácia, nie pokus. Možný vplyv učiteľov a budov.',u:'https://www.aceee.org/files/proceedings/2000/data/papers/SS00_Panel8_Paper12.pdf'},
+    {c:'okno',k:1,t:'Triedy s oknami a bez nich',d:'Küller a Lindsten 1992 · Švédsko · ~90 detí, 1 rok',r:'V triede bez okien a bez denných žiariviek bol narušený ročný rytmus kortizolu.',w:'Len štyri triedy.',u:'https://docs.opendeved.net/lib/NF3XVF82'},
+    {c:'okno',k:2,t:'Prestávky vonku a krátkozrakosť',d:'Wu a kol. 2013 a 2018 · Taiwan · stovky detí',r:'Prestávky vonku znížili vznik aj postup krátkozrakosti. Prah „vonku“: aspoň 1 000 lx.',w:'Týka sa očí, nie priamo učenia.',u:'https://www.pubmed.gov/29371008/'},
+    {c:'praca',k:1,t:'Modrasté svetlo v kancelárii',d:'Viola a kol. 2008 · Anglicko · 104 ľudí, 2 × 4 týždne',r:'17 000 K vs. 4 000 K: lepšia bdelosť, výkon, menšia únava večer, lepší spánok.',w:'Hodnotenia sú subjektívne; spolupráca s Philips.',u:'https://pubmed.ncbi.nlm.nih.gov/18815716/'},
+    {c:'praca',k:1,t:'1 000 vs. 200 lx cez deň',d:'Smolders a kol. 2012 · Holandsko',r:'Viac bdelosti, energie, lepšia udržaná pozornosť, zmeny tepu.',w:'Krátke expozície v labáku.',u:'https://research.tue.nl/en/publications/a-higher-illuminance-induces-alertness-even-during-office-hours-f/'},
+    {c:'praca',k:1,t:'Jasné svetlo po krátkom spánku',d:'Phipps-Nelson a kol. 2003',r:'Po 2 nociach krátkeho spánku: 1 000 lx znížilo ospalosť a zlepšilo test pozornosti.',w:'Platí hlavne pre nevyspatých.',u:'https://pubmed.ncbi.nlm.nih.gov/14572122/'},
+    {c:'praca',k:2,t:'Melanopické svetlo a učenie',d:'Grant a kol. 2021 · USA (Harvard) · nevyspatí vysokoškoláci',r:'Rýchlejšie spracovanie, lepšia pracovná pamäť a učenie pohybovej sekvencie.',w:'Účastníci spali týždeň najviac 7 h; u vyspatých môže byť efekt menší.',u:'https://pmc.ncbi.nlm.nih.gov/articles/PMC7937889'},
+    {c:'praca',k:1,t:'Ráno 6 500 K vs. 3 500 K',d:'Choi a kol. 2019 · 15 vysokoškolákov · 500 lx, 1 h',r:'Rýchlejší pokles melatonínu, viac bdelosti, lepšia nálada a zrakové pohodlie.',w:'Malá vzorka, subjektívne hodnotenia.',u:'https://pubmed.ncbi.nlm.nih.gov/30674951/'},
+    {c:'praca',k:1,t:'Bez efektu u vyspatých',d:'Lok a kol. 2018 · Holandsko · 50 ľudí',r:'Svetlo od 24 do 2 000 lx cez deň výrazne nezvýšilo bdelosť.',w:'Dôležitá protiváha k nadšeným štúdiám.',u:'https://pmc.ncbi.nlm.nih.gov/articles/PMC6236585'},
+    {c:'praca',k:1,t:'Žiadna jasná dávka-odpoveď',d:'Smolders a kol. 2018 · Holandsko',r:'Hodina silnejšieho svetla cez deň systematicky nezlepšila bdelosť ani exekutívne funkcie.',w:'Krátka, hodinová expozícia.',u:'https://pmc.ncbi.nlm.nih.gov/articles/PMC6236584'},
+    {c:'praca',k:1,t:'Tlmené svetlo a tvorivosť',d:'Steidle a Werth 2013 · Nemecko · 6 pokusov (jeden so 114 študentmi)',r:'Pri 150 lx boli ľudia tvorivejší než pri 500 alebo 1 500 lx.',w:'Platí pre nápady, nie pre presnú prácu.',u:'https://www.salon.com/2013/06/20/dim_lighting_sparks_creativity/'},
+    {c:'praca',k:0,t:'Teplé vs. studené a pamäť',d:'Knez 1995, 2001 · Švédsko',r:'V teplom bielom svetle lepšie výsledky v krátkodobej pamäti a riešení problémov; rozdiely medzi mužmi a ženami.',w:'Staršie, menšie laboratórne pokusy.',u:'https://acnpsearch.tweb-dev.unibo.it/singlejournalindex/87503285'},
+    {c:'vecer',k:2,t:'Izbové svetlo pred spaním',d:'Gooley a kol. 2011 · USA · 116 ľudí',r:'&lt; 200 lx večer: melatonín neskôr u 99 % ľudí, „noc“ kratšia asi o 90 min.',w:'Mladí dospelí v laboratóriu.',u:'https://pmc.ncbi.nlm.nih.gov/articles/PMC3047226'},
+    {c:'vecer',k:2,t:'iPad vs. kniha pred spaním',d:'Chang a kol. 2015 · USA · 12 ľudí, 2 týždne',r:'S tabletom ~10 min dlhšie zaspávanie, menej REM, horšia bdelosť ráno.',w:'Malá, ale veľmi presne kontrolovaná štúdia.',u:'https://pubmed.ncbi.nlm.nih.gov/25535358/'},
+    {c:'vecer',k:2,t:'40 lx večer stačí',d:'Chellappa a kol. 2011 · Švajčiarsko · 16 mužov',r:'6 500 K potlačilo melatonín viac a zrýchlilo reakcie; zložité úlohy bez zmeny.',w:'Len muži, krátka expozícia.',u:'https://pubmed.ncbi.nlm.nih.gov/21298068/'},
+    {c:'vecer',k:1,t:'Deti sú citlivejšie',d:'Higuchi 2014, Lee 2018 · Japonsko · Nagare 2019 · USA',r:'Deti potláčajú melatonín viac než dospelí; tínedžeri 43 % pri 5 600 K vs. 29 % pri 2 700 K.',w:'Menšie vzorky.',u:'https://pmc.ncbi.nlm.nih.gov/articles/PMC6295443'},
+    {c:'vecer',k:1,t:'Ranné svetlo a spánok',d:'Figueiro a kol. 2017 · USA · úradníci, 7 dní',r:'Viac ranného svetla: rýchlejšie zaspávanie, lepší spánok, menej depresie.',w:'Pozorovacia štúdia.',u:'https://scholars.mssm.edu/en/publications/the-impact-of-daytime-light-exposures-on-sleep-and-mood-in-office-2/'},
+    {c:'oci',k:2,t:'Blikanie a bolesti hlavy',d:'Wilkins a kol. 1989 · Anglicko · kancelária',r:'Bez blikania (vysokofrekvenčné predradníky) klesli bolesti hlavy a únava očí na menej ako polovicu.',w:'Staré žiarivky; dnes sa týka lacných LED a stmievačov.',u:'https://scilit.com/publications/a0b8e16dfec537ec9f08974d8b45ff29'},
+    {c:'oci',k:1,t:'Nálada a jas',d:'Küller a kol. 2006 · 4 krajiny',r:'Nálada najhoršia pri príliš tmavom svetle, najlepšia pri „akurát“.',w:'Dotazníková štúdia.',u:'https://pubmed.ncbi.nlm.nih.gov/17050390/'},
+    {c:'oci',k:1,t:'Kruithofova krivka',d:'Fotios 2017 · rozbor dôkazov',r:'Pravidlo „málo svetla = len teplé“ dôveryhodné štúdie nepotvrdzujú. Treba sa vyhnúť príliš slabému svetlu.',w:'Týka sa pocitu príjemnosti, nie výkonu.',u:'https://eprints.whiterose.ac.uk/id/eprint/98531'},
+    {c:'prehlad',k:2,t:'Odporúčania 18 expertov',d:'Brown a kol. 2022 · PLOS Biology',r:'Deň ≥ 250 lx, večer ≤ 10 lx, spánok ≤ 1 lx melanopického EDI pri očiach.',w:'Pre zdravých dospelých; konsenzus, nie jeden pokus.',u:'https://pmc.ncbi.nlm.nih.gov/articles/PMC8929548'},
+    {c:'prehlad',k:2,t:'Svetlo a bdelosť: 68 štúdií',d:'Souman a kol. 2018',r:'Silnejšie biele svetlo zvyčajne zvýši pocit bdelosti; vplyv farby nejasný.',w:'Financoval Philips; veľa malých štúdií.',u:'https://repository.tilburguniversity.edu/items/a28715a0-0b8b-4df3-9e95-ad4246666564'},
+    {c:'prehlad',k:2,t:'Svetlo a zložité myslenie: 59 štúdií',d:'Siraji a kol. 2022',r:'Pomáha bdelosti a jednoduchým úlohám, pri zložitých úlohách efekt nedrží.',w:'Štúdie sú veľmi rôzne.',u:'https://pmc.ncbi.nlm.nih.gov/articles/PMC8766646'},
+    {c:'prehlad',k:2,t:'Metaanalýza bdelosti',d:'2022 · 29 štúdií · 1 210 ľudí',r:'Svetlo významne zvyšuje subjektívnu aj meranú bdelosť.',w:'Bdelosť, nie priamo výsledky v učení.',u:'https://pmc.ncbi.nlm.nih.gov/articles/PMC8848614'},
+    {c:'prehlad',k:2,t:'Norma pre pracoviská a školy',d:'EN 12464-1:2021 (STN EN 12464-1)',r:'Čítanie a písanie 500 lx, kreslenie 750 lx; v triedach zvýšené z 300 na 500 lx.',w:'Rieši videnie, nie biologické hodiny.',u:'https://cibsejournal.com/?p=20184'}
+  ];
+  let sc='';
+  const nSt=n=>n===1?'štúdia':n>=2&&n<=4?'štúdie':'štúdií';
+  const drawSt=()=>{
+    const l=ST.filter(x=>!sc||x.c===sc);
+    $('svStC').textContent=`${l.length} ${nSt(l.length)}`;
+    $('svStG').innerHTML=l.map((x,i)=>`<div class="sv-card k${x.k}" style="animation-delay:${Math.min(i,8)*25}ms"><h4>${x.t}</h4><p class="d">${x.d}</p><p>${x.r}</p><p class="w">Slabina: ${x.w} <a href="${x.u}" rel="noopener">zdroj</a></p></div>`).join('');
+  };
+  pills($('svStP'),CAT,0);
+  $('svStP').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;sc=CAT[i].c;press($('svStP'),i);drawSt()});
+  drawSt();
+
+  /* 6. Kvíz */
+  const Q=[
+    {q:'Ktoré bunky v oku hlásia mozgu, či je deň?',o:['Čapíky','ipRGC s melanopsínom','Tyčinky'],a:1,e:'ipRGC nepomáhajú vidieť tvary, ale sú napojené na hodiny v mozgu (SCN). Najcitlivejšie sú na modrozelené svetlo okolo 490 nm.'},
+    {q:'Koľko melanopického EDI pri očiach sa odporúča cez deň?',o:['Aspoň 25 lx','Aspoň 250 lx','Aspoň 2 500 lx'],a:1,e:'Brown a kol. 2022: cez deň aspoň 250 lx, večer najviac 10 lx, v noci najviac 1 lx.'},
+    {q:'Čo urobilo obyčajné izbové svetlo (pod 200 lx) pred spaním v štúdii Gooley 2011?',o:['Nemalo žiadny vplyv','Skrátilo melatonínovú noc asi o 90 minút','Zlepšilo spánok'],a:1,e:'Melatonín začal neskôr u 99 % ľudí. Aj bežná lampa je pre hodiny v mozgu signál „ešte je deň“.'},
+    {q:'Kam patrí stolná lampa pri písaní rukou?',o:['Priamo pred teba','Nabok, na stranu oproti ruke, ktorou píšeš','Za chrbát'],a:1,e:'Spredu sa svetlo odráža od papiera do očí, zozadu tieniš sám sebe. Zboku oproti píšucej ruke je tieňov najmenej.'},
+    {q:'Čo zistil prehľad 59 štúdií (Siraji 2022)?',o:['Svetlo pomáha bdelosti a jednoduchým úlohám, pri zložitých to neplatí','Jasné svetlo zvyšuje IQ','Svetlo nemá na myslenie žiadny vplyv'],a:0,e:'Prínos pre bdelosť je dobre doložený, pre zložité myslenie nie.'},
+    {q:'Prečo samotné teplé lampy cez deň na učenie zvyčajne nestačia?',o:['Teplé svetlo kazí zrak','Dávajú málo luxov a slabý signál „je deň“','Teplé LED vždy blikajú'],a:1,e:'Útulné lampy dávajú desiatky až nízke stovky luxov a teplé spektrum má na jeden lux menej melanopickej sily.'},
+    {q:'Kto je na večerné svetlo citlivejší?',o:['Deti a tínedžeri','Ľudia nad 60 rokov','Všetci rovnako'],a:0,e:'Deti majú väčšie zreničky a čistejšiu šošovku. Melatonín im svetlo potláča viac, modrasté ešte viac.'}
+  ];
+  const qEl=$('svQuiz');let qi=0,score=0,answered=false;
+  const drawQz=()=>{
+    if(qi>=Q.length){
+      qEl.innerHTML=`<p class="dr-q">Hotovo: ${score} z ${Q.length}</p><p style="margin:0">${score===Q.length?'Bezchybne. Môžeš si ísť prestaviť lampu.':score>=5?'Dobre. Prejdi si ešte porovnanie a kalkulačku.':'Vráť sa k ukážkam vyššie a skús to znova.'}</p><div class="dr-nav"><span></span><button type="button" data-act="again">Skúsiť znova</button></div>`;
+      return;
+    }
+    const x=Q[qi];
+    qEl.innerHTML=`<p class="mut" style="margin:0;font-size:14px">Otázka ${qi+1} z ${Q.length}</p><p class="dr-q">${x.q}</p>
+      <div class="dr-opts">${x.o.map((t,i)=>`<button type="button" class="dr-opt" data-i="${i}">${t}</button>`).join('')}</div>
+      <p class="dr-fb" id="svFb"></p><div class="dr-nav"><span class="mut" style="font-size:14px">Správne zatiaľ: ${score}</span><button type="button" data-act="next" hidden>${qi===Q.length-1?'Výsledok':'Ďalšia'}</button></div>`;
+    answered=false;
+  };
+  qEl.addEventListener('click',e=>{
+    const o=e.target.closest('.dr-opt'),b=e.target.closest('[data-act]');
+    if(o&&!answered){
+      answered=true;const x=Q[qi],i=+o.dataset.i;
+      if(i===x.a)score++;
+      qEl.querySelectorAll('.dr-opt').forEach((el,j)=>{el.disabled=true;if(j===x.a)el.classList.add('ok');else if(j===i)el.classList.add('bad')});
+      $('svFb').innerHTML=`<strong>${i===x.a?'Správne.':'Nie celkom.'}</strong> ${x.e}`;
       const nb=qEl.querySelector('[data-act=next]');nb.hidden=false;nb.focus();
     }else if(b){
       if(b.dataset.act==='again'){qi=0;score=0}else qi++;

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="si/pochopil – zložité témy vysvetlené jednoducho: financie a trhy, veda a výskum, technológie, zdravie a šport. Každá téma začína otázkou.">
+<meta name="description" content="si/pochopil – zložité témy vysvetlené jednoducho: financie a trhy, veda a výskum, technológie, zdravie a šport, práca a kariéra. Každá téma začína otázkou.">
 <meta property="og:title" content="si/pochopil">
 <meta property="og:description" content="Zložité témy vysvetlené jednoducho. Každá začína otázkou.">
 <link rel="canonical" href="https://durica.si/pochopil/">
@@ -364,6 +364,14 @@ footer{color:var(--mut);font-size:14px}
 .sv-card p{margin:0 0 6px;font-size:14px;line-height:1.45}
 .sv-card p.w{color:var(--mut);padding-top:6px;border-top:1px solid var(--line);margin:0}
 .sv-card a{color:var(--blue);font-size:13px}
+/* TÉMA 16–21: séria IT roly – len nové triedy it-*, ostatné témy sa nemenia */
+.it-link{display:block;color:var(--ink);text-decoration:none;transition:transform .15s ease,border-color .15s ease}
+.it-link:hover{transform:translateY(-2px)}
+.it-link:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.it-link .d{margin-bottom:6px}
+#itWho span{font-size:15px;padding:4px 12px;color:var(--blue)}
+@media(max-width:600px){:is(#it-roly,#it-vyvojari,#it-prevadzka,#it-kvalita-dizajn,#it-riadenie,#it-data-sap) .flow .st{flex:none}}
+:is(#it-roly,#it-vyvojari,#it-prevadzka,#it-kvalita-dizajn,#it-riadenie,#it-data-sap) :is(button,.ai-series a,.it-link):active{transform:scale(.97)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -381,6 +389,641 @@ footer{color:var(--mut);font-size:14px}
   <div class="cards" id="cards"></div>
   <div class="empty" id="empty" hidden><p>Nič som nenašiel. Skús iné slovo alebo inú tému.</p><button type="button" id="reset">Zobraziť všetky otázky</button></div>
 </div></header>
+
+<!-- ===== TÉMA 16 – séria IT roly 1/6 ===== -->
+<article class="band" id="it-roly" data-title="IT roly 1/6 · Mapa: kto čo robí" data-date="7. 12. 2026" data-tags="tech praca">
+<div class="wrap">
+  <p class="q">Čo vlastne robia všetky tie IT roly – back-end, DevOps, QA, Scrum Master, SAP…?</p>
+  <p class="mut meta"></p>
+  <h2>IT roly: kto čo robí, keď vzniká softvér</h2>
+
+  <div class="sum">
+    <p><b>V skratke:</b> Softvér vzniká podobne ako dom. Niekto zistí, čo majiteľ potrebuje (<strong>analytik</strong>), niekto nakreslí plány (<strong>architekt</strong>, <strong>UX/UI dizajnér</strong>), niekto stavia (<strong>vývojári</strong>), niekto kontroluje kvalitu (<strong>tester</strong>), niekto riadi stavbu (<strong>projektový manažér</strong>, <strong>Scrum Master</strong>) a niekto sa stará o dom, keď v ňom už ľudia bývajú (<strong>DevOps</strong>, <strong>administrátor</strong>, <strong>security</strong>).</p>
+    <p style="margin:0">Na inzerátoch to vyzerá ako 16 rôznych svetov. V skutočnosti je to <strong>6 skupín</strong> a väčšina rolí sa navzájom prekrýva.</p>
+  </div>
+
+  <h3>Povedz to kamarátovi v troch vetách</h3>
+  <div class="board" style="gap:8px">
+    <p style="margin:0">1. Jedni ľudia v IT zisťujú, <em>čo</em> sa má postaviť, druhí to <em>stavajú</em> a tretí to <em>udržiavajú</em> v chode.</p>
+    <p style="margin:0">2. Programuje sa len v časti rolí. Analytik, projektový manažér, Scrum Master či UX dizajnér kód písať nemusia.</p>
+    <p style="margin:0">3. Názvy pozícií sa vo firmách líšia, preto pri inzeráte vždy čítaj, čo budeš robiť, nie ako sa to volá.</p>
+  </div>
+
+  <h3>Softvér ako stavba domu</h3>
+  <table class="stack">
+    <thead><tr><th>Rola v IT</th><th>Na stavbe domu</th><th>Čo odovzdá</th></tr></thead>
+    <tbody>
+      <tr><td>Business analytik</td><td>Ten, kto sa porozpráva s rodinou, čo potrebuje.</td><td>Zoznam požiadaviek.</td></tr>
+      <tr><td>Architekt</td><td>Statik a autor projektu.</td><td>Technický návrh celku.</td></tr>
+      <tr><td>UX/UI dizajnér</td><td>Interiérový dizajnér.</td><td>Návrhy obrazoviek.</td></tr>
+      <tr><td>Front-end / back-end / mobil</td><td>Murári, elektrikári, inštalatéri.</td><td>Fungujúci kód.</td></tr>
+      <tr><td>Test / QA</td><td>Stavebný dozor.</td><td>Nájdené chyby a potvrdenie, že to funguje.</td></tr>
+      <tr><td>Projektový manažér</td><td>Stavbyvedúci.</td><td>Plán, termíny, rozpočet.</td></tr>
+      <tr><td>Scrum Master</td><td>Tréner partie, ktorý odstraňuje prekážky.</td><td>Tím, ktorý pracuje plynulo.</td></tr>
+      <tr><td>DevOps</td><td>Ten, kto postaví žeriav a cestu na stavenisko.</td><td>Automatické nasadzovanie.</td></tr>
+      <tr><td>Administrátor</td><td>Správca domu.</td><td>Systémy, ktoré bežia.</td></tr>
+      <tr><td>Security</td><td>Zámky, alarm a SBS.</td><td>Ochrana pred útokmi.</td></tr>
+      <tr><td>Data / BI</td><td>Ten, kto sleduje spotrebu a účty za energie.</td><td>Reporty a predpovede.</td></tr>
+      <tr><td>SAP</td><td>Špecialista na jeden obrovský hotový systém budovy.</td><td>Nastavený firemný systém.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Cesta jednej appky</h3>
+  <p>Predstav si, že pražiareň kávy chce e-shop s appkou. Ťukni na fázu a pozri, kto vtedy pracuje:</p>
+  <div class="board">
+    <div class="dr-pills" id="itSt" role="group" aria-label="Fáza vzniku appky"></div>
+    <div class="dr-det">
+      <p class="dr-q" id="itWhat" style="margin:0"></p>
+      <div class="dr-chips" id="itWho" aria-live="polite"></div>
+      <div class="box" id="itOut"></div>
+    </div>
+    <p class="mut" style="margin:0">Projektový manažér a Scrum Master sú pri všetkých fázach. Security by tiež mala byť od začiatku, nie až na konci.</p>
+  </div>
+
+  <h3>Šesť skupín rolí</h3>
+  <p>Každá skupina má vlastný článok:</p>
+  <div class="dr-grid">
+    <a class="dr-card s2 it-link" href="#it-vyvojari"><h4>2 · Vývojári</h4><p class="d">Back-end, front-end, full-stack, mobile developer</p><p style="margin:0;font-size:14px">Tí, čo píšu kód appiek a webov.</p></a>
+    <a class="dr-card s2 it-link" href="#it-prevadzka"><h4>3 · Prevádzka a bezpečnosť</h4><p class="d">Dev/Ops, administrátor, security</p><p style="margin:0;font-size:14px">Tí, čo to nasadia, udržia v chode a ochránia.</p></a>
+    <a class="dr-card s2 it-link" href="#it-kvalita-dizajn"><h4>4 · Kvalita a dizajn</h4><p class="d">Test / QA, UX/UI</p><p style="margin:0;font-size:14px">Tí, čo navrhnú, ako sa to používa, a skontrolujú, že to funguje.</p></a>
+    <a class="dr-card s2 it-link" href="#it-riadenie"><h4>5 · Riadenie a analýza</h4><p class="d">Project management, Scrum Master, business analysis, analyst</p><p style="margin:0;font-size:14px">Tí, čo zistia, čo treba, a riadia, aby to vzniklo.</p></a>
+    <a class="dr-card s2 it-link" href="#it-data-sap"><h4>6 · Dáta, architektúra a SAP</h4><p class="d">Data science / DWH / BI, architekt, SAP</p><p style="margin:0;font-size:14px">Tí, čo pracujú s dátami, navrhujú celok a nastavujú veľké firemné systémy.</p></a>
+  </div>
+
+  <h3>Koľko kódu v ktorej role</h3>
+  <div class="bars">
+    <div class="bar"><div class="t"><span>Back-end, front-end, full-stack, mobile</span><span>každý deň</span></div><div class="tr"><div class="f" style="width:100%;background:var(--red)"></div></div></div>
+    <div class="bar"><div class="t"><span>DevOps, data engineer, architekt</span><span>veľa</span></div><div class="tr"><div class="f" style="width:75%;background:var(--red)"></div></div></div>
+    <div class="bar"><div class="t"><span>Automatizovaný tester, security, administrátor, SAP</span><span>stredne</span></div><div class="tr"><div class="f" style="width:50%;background:var(--blue)"></div></div></div>
+    <div class="bar"><div class="t"><span>Manuálny tester, BI, analytik</span><span>málo (hlavne SQL)</span></div><div class="tr"><div class="f" style="width:25%;background:var(--blue)"></div></div></div>
+    <div class="bar"><div class="t"><span>Projektový manažér, Scrum Master, UX/UI</span><span>skoro žiadny</span></div><div class="tr"><div class="f" style="width:6%;background:var(--mut)"></div></div></div>
+  </div>
+  <p class="mut">Orientačne. Vo veľkých firmách sú roly užšie, v malých robí jeden človek viac vecí naraz.</p>
+
+  <h3>Junior, medior, senior</h3>
+  <ul>
+    <li><strong>Junior</strong> – začiatočník (zhruba 0–2 roky). Robí menšie úlohy a potrebuje vedenie.</li>
+    <li><strong>Medior</strong> – samostatný (zhruba 2–5 rokov). Úlohu dostane a dotiahne ju sám.</li>
+    <li><strong>Senior</strong> – skúsený. Rieši zložité veci, radí ostatným a vidí dopady rozhodnutí.</li>
+    <li><strong>Lead</strong> – vedie tím ľudí, často menej sám robí a viac koordinuje.</li>
+  </ul>
+
+  <h3>V akom poradí sa to učiť</h3>
+  <p>Ak chceš mať prehľad o všetkom, toto poradie dáva zmysel, lebo každý krok stavia na predošlom:</p>
+  <ol>
+    <li><strong>Ako funguje web</strong> – prehliadač, server, API, databáza (článok 2).</li>
+    <li><strong>SQL základy</strong> – jazyk na prácu s dátami. Hodí sa takmer v každej role.</li>
+    <li><strong>Git</strong> – ako tímy ukladajú a zlučujú kód.</li>
+    <li><strong>Agile a Scrum</strong> – ako tímy plánujú prácu (článok 5).</li>
+    <li><strong>Testovanie a UX</strong> – ako sa overuje kvalita a použiteľnosť (článok 4).</li>
+    <li><strong>Cloud a DevOps základy</strong> – kde a ako appky bežia (článok 3).</li>
+    <li><strong>Bezpečnosť</strong> – základné útoky a ochrana (článok 3).</li>
+    <li><strong>Dáta a BI</strong> – reporty a dashboardy (článok 6).</li>
+    <li><strong>SAP</strong> – až keď ťa zaujímajú veľké firmy a ich procesy (článok 6).</li>
+  </ol>
+
+  <h3>Slovníček</h3>
+  <dl>
+    <dt>Softvér</dt><dd>Program: appka, web, firemný systém.</dd>
+    <dt>Kód</dt><dd>Text v programovacom jazyku, z ktorého vznikne program.</dd>
+    <dt>Produkt</dt><dd>Softvér, ktorý firma ponúka a dlhodobo rozvíja.</dd>
+    <dt>Požiadavka</dt><dd>Čo má softvér vedieť („zákazník si vie zobraziť históriu objednávok“).</dd>
+    <dt>Nasadenie (deploy)</dt><dd>Keď sa nová verzia dostane k používateľom.</dd>
+    <dt>Agile</dt><dd>Spôsob práce po malých krokoch s častou spätnou väzbou namiesto jedného veľkého plánu.</dd>
+    <dt>Junior / medior / senior</dt><dd>Úroveň skúseností v danej role.</dd>
+  </dl>
+
+  <p class="src" style="margin-top:28px">Zdroje: <a href="https://roadmap.sh/">roadmap.sh – mapy rolí a zručností</a> · <a href="https://www.scrumguides.org/scrum-guide.html">The 2020 Scrum Guide</a> · <a href="https://en.wikipedia.org/wiki/Software_development_process">Wikipedia – Software development process</a></p>
+  <p class="ai-series">Séria IT roly: <b>1 Mapa</b> <a href="#it-vyvojari">2 Vývojári</a> <a href="#it-prevadzka">3 Prevádzka</a> <a href="#it-kvalita-dizajn">4 Kvalita a dizajn</a> <a href="#it-riadenie">5 Riadenie</a> <a href="#it-data-sap">6 Dáta a SAP</a></p>
+</div>
+</article>
+
+<!-- ===== TÉMA 17 – séria IT roly 2/6 ===== -->
+<article class="band" id="it-vyvojari" data-title="IT roly 2/6 · Vývojári" data-date="7. 12. 2026" data-tags="tech praca">
+<div class="wrap">
+  <p class="q">Aký je rozdiel medzi back-endom, front-endom, full-stackom a mobilným vývojárom?</p>
+  <p class="mut meta"></p>
+  <h2>Vývojári: kto píše ktorú časť appky</h2>
+
+  <div class="sum">
+    <p><b>V skratke:</b> <strong>Front-end</strong> je to, čo vidíš a na čo klikáš. <strong>Back-end</strong> je to, čo beží na serveri: logika, dáta, platby. <strong>Full-stack</strong> robí oboje. <strong>Mobilný vývojár</strong> robí appky do iPhonu a Androidu.</p>
+    <p style="margin:0">Všetci píšu kód, len každý na inom mieste tej istej cesty od tvojho prsta po databázu.</p>
+  </div>
+
+  <h3>Povedz to kamarátovi v troch vetách</h3>
+  <div class="board" style="gap:8px">
+    <p style="margin:0">1. Appka je ako reštaurácia: front-end je sála s menu, back-end je kuchyňa, databáza je sklad.</p>
+    <p style="margin:0">2. Čašník medzi sálou a kuchyňou je API – nosí objednávky tam a jedlo späť.</p>
+    <p style="margin:0">3. Full-stack vie robiť v sále aj v kuchyni, mobilný vývojár robí sálu do telefónu.</p>
+  </div>
+
+  <h3>Cesta jedného kliknutia</h3>
+  <div class="board">
+    <div class="flow">
+      <div class="st"><small>ty</small>Ťukneš „Objednať“</div><span class="ar">→</span>
+      <div class="st"><small>front-end / mobil</small>Appka pošle požiadavku</div><span class="ar">→</span>
+      <div class="st hot"><small>API</small>„Čašník“ ju odnesie</div><span class="ar">→</span>
+      <div class="st"><small>back-end</small>Server overí a spracuje</div><span class="ar">⇄</span>
+      <div class="st"><small>databáza</small>Uloží objednávku</div>
+    </div>
+    <p class="mut" style="margin:0">Odpoveď ide rovnakou cestou späť a appka ti ukáže „Ďakujeme za objednávku“.</p>
+  </div>
+
+  <h3>Štyri roly</h3>
+  <div class="dr-grid">
+    <div class="dr-card s2">
+      <h4>Front-end vývojár</h4>
+      <p class="d">Časť, ktorú vidíš v prehliadači.</p>
+      <ul>
+        <li>Z návrhu dizajnéra spraví fungujúcu stránku.</li>
+        <li>Rieši, aby to bolo rýchle a fungovalo na mobile aj PC.</li>
+        <li>Napojí stránku na API z back-endu.</li>
+        <li>Stará sa o prístupnosť (aby to vedeli používať aj ľudia so zníženým zrakom).</li>
+      </ul>
+      <div class="dr-chips" style="margin-bottom:8px"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>TypeScript</span><span>React</span><span>Vue</span><span>Angular</span></div>
+      <p class="n"><b>Ako začať:</b> HTML a CSS → JavaScript → jeden framework (najčastejšie React).</p>
+    </div>
+    <div class="dr-card s2">
+      <h4>Back-end vývojár</h4>
+      <p class="d">Časť, ktorá beží na serveri a nie je ju vidieť.</p>
+      <ul>
+        <li>Píše logiku: výpočet ceny, overenie platby, poslanie e-mailu.</li>
+        <li>Navrhuje databázu a pracuje s dátami.</li>
+        <li>Vytvára API, cez ktoré s ním hovorí web aj mobil.</li>
+        <li>Rieši prihlasovanie, oprávnenia a výkon pri veľa používateľoch.</li>
+      </ul>
+      <div class="dr-chips" style="margin-bottom:8px"><span>Java</span><span>C#/.NET</span><span>Python</span><span>Node.js</span><span>PHP</span><span>Go</span><span>SQL</span><span>PostgreSQL</span></div>
+      <p class="n"><b>Ako začať:</b> jeden jazyk (Python alebo JavaScript) → SQL a databázy → ako postaviť jednoduché API.</p>
+    </div>
+    <div class="dr-card s1">
+      <h4>Full-stack vývojár</h4>
+      <p class="d">Front-end aj back-end naraz.</p>
+      <ul>
+        <li>Postaví celú funkciu od tlačidla po databázu.</li>
+        <li>Častý v startupoch a malých firmách, kde nie je veľký tím.</li>
+        <li>Obvykle je v jednej časti silnejší než v druhej.</li>
+      </ul>
+      <div class="dr-chips" style="margin-bottom:8px"><span>JavaScript/TypeScript</span><span>React</span><span>Node.js</span><span>Next.js</span><span>SQL</span><span>Supabase</span></div>
+      <p class="n"><b>Ako začať:</b> najprv front-end alebo back-end poriadne, až potom tú druhú časť.</p>
+    </div>
+    <div class="dr-card s1">
+      <h4>Mobilný vývojár (iOS / Android)</h4>
+      <p class="d">Appky, ktoré si stiahneš z App Store alebo Google Play.</p>
+      <ul>
+        <li><strong>Natívne</strong>: zvlášť pre iPhone (Swift) a zvlášť pre Android (Kotlin). Najlepší výkon.</li>
+        <li><strong>Multiplatformovo</strong>: jeden kód pre obe (React Native, Flutter). Rýchlejšie a lacnejšie.</li>
+        <li>Rieši notifikácie, fotoaparát, GPS, offline režim.</li>
+        <li>Prechádza schvaľovaním obchodov s appkami.</li>
+      </ul>
+      <div class="dr-chips" style="margin-bottom:8px"><span>Swift</span><span>SwiftUI</span><span>Kotlin</span><span>Jetpack Compose</span><span>React Native</span><span>Flutter</span></div>
+      <p class="n"><b>Ako začať:</b> vyber jednu platformu, alebo rovno React Native, ak už poznáš JavaScript.</p>
+    </div>
+  </div>
+
+  <h3>Ako sa to prekrýva</h3>
+  <table class="stack">
+    <thead><tr><th>Rola</th><th>Kde pracuje</th><th>Typická úloha</th></tr></thead>
+    <tbody>
+      <tr><td>Front-end</td><td>Prehliadač</td><td>„Sprav košík podľa návrhu z Figmy.“</td></tr>
+      <tr><td>Back-end</td><td>Server a databáza</td><td>„Pri objednávke skontroluj sklad a pošli faktúru.“</td></tr>
+      <tr><td>Full-stack</td><td>Oboje</td><td>„Pridaj zľavové kódy – políčko aj ich overenie.“</td></tr>
+      <tr><td>Mobile</td><td>Telefón</td><td>„Pošli notifikáciu, keď je káva na ceste.“</td></tr>
+    </tbody>
+  </table>
+
+  <h3>A čo AI a vibe coding?</h3>
+  <p>Nástroje ako Claude Code, Cursor alebo Lovable dnes napíšu veľkú časť kódu. Vývojári ich používajú bežne. Firmy však stále hľadajú ľudí, ktorí <strong>rozumejú, čo kód robí</strong>: vedia skontrolovať bezpečnosť, nájsť chybu a rozhodnúť, ako má systém vyzerať. Preto má zmysel učiť sa základy, aj keď kód píše AI.</p>
+
+  <h3>Slovníček</h3>
+  <dl>
+    <dt>API</dt><dd>Dohodnutý spôsob, ako sa dva programy rozprávajú. „Čašník“ medzi appkou a serverom.</dd>
+    <dt>Server</dt><dd>Počítač (často v cloude), na ktorom beží back-end.</dd>
+    <dt>Databáza</dt><dd>Miesto, kde sú uložené dáta: používatelia, objednávky, produkty.</dd>
+    <dt>Framework</dt><dd>Hotová kostra a pravidlá, na ktorých sa stavia appka (React, Django…).</dd>
+    <dt>Responzívny dizajn</dt><dd>Stránka sa prispôsobí veľkosti obrazovky.</dd>
+    <dt>Natívna appka</dt><dd>Napísaná priamo pre jednu platformu (iOS alebo Android).</dd>
+    <dt>Git</dt><dd>Systém na ukladanie verzií kódu a spoluprácu v tíme.</dd>
+  </dl>
+
+  <p class="src" style="margin-top:28px">Zdroje: <a href="https://roadmap.sh/frontend">roadmap.sh – Frontend</a> · <a href="https://roadmap.sh/backend">roadmap.sh – Backend</a> · <a href="https://roadmap.sh/full-stack">roadmap.sh – Full Stack</a> · <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development">MDN – Learn web development</a></p>
+  <p class="ai-series">Séria IT roly: <a href="#it-roly">1 Mapa</a> <b>2 Vývojári</b> <a href="#it-prevadzka">3 Prevádzka</a> <a href="#it-kvalita-dizajn">4 Kvalita a dizajn</a> <a href="#it-riadenie">5 Riadenie</a> <a href="#it-data-sap">6 Dáta a SAP</a></p>
+</div>
+</article>
+
+<!-- ===== TÉMA 18 – séria IT roly 3/6 ===== -->
+<article class="band" id="it-prevadzka" data-title="IT roly 3/6 · DevOps, administrátor, security" data-date="7. 12. 2026" data-tags="tech praca">
+<div class="wrap">
+  <p class="q">Čo robí DevOps, administrátor a človek na security?</p>
+  <p class="mut meta"></p>
+  <h2>Prevádzka a bezpečnosť: aby to bežalo a nikto sa nenabúral</h2>
+
+  <div class="sum">
+    <p><b>V skratke:</b> <strong>DevOps</strong> automatizuje cestu kódu od vývojára až k používateľom. <strong>Administrátor</strong> sa stará o servery, siete a počítače vo firme. <strong>Security</strong> chráni systémy a dáta pred útokmi.</p>
+    <p style="margin:0">Vývojári stavajú, títo ľudia zaručia, že to, čo je postavené, <strong>beží 24/7, dá sa obnoviť a je zamknuté</strong>.</p>
+  </div>
+
+  <h3>Povedz to kamarátovi v troch vetách</h3>
+  <div class="board" style="gap:8px">
+    <p style="margin:0">1. DevOps postaví „pás“, ktorý nový kód automaticky otestuje a nasadí, aby to nerobil nikto ručne.</p>
+    <p style="margin:0">2. Administrátor je správca budovy: servery, Wi-Fi, účty zamestnancov, zálohy.</p>
+    <p style="margin:0">3. Security je strážnik aj zámočník: hľadá diery skôr než útočník a reaguje, keď sa niečo stane.</p>
+  </div>
+
+  <h3>Cesta kódu k ľuďom (CI/CD)</h3>
+  <div class="board">
+    <div class="flow">
+      <div class="st"><small>1</small>Vývojár uloží kód</div><span class="ar">→</span>
+      <div class="st"><small>2 · CI</small>Automatické testy</div><span class="ar">→</span>
+      <div class="st"><small>3</small>Zostavenie (build)</div><span class="ar">→</span>
+      <div class="st hot"><small>4 · CD</small>Nasadenie</div><span class="ar">→</span>
+      <div class="st"><small>5</small>Monitoring</div>
+    </div>
+    <p class="mut" style="margin:0">Toto celé navrhuje a udržiava DevOps. Keď niečo zlyhá, monitoring pošle upozornenie skôr, než si to všimnú zákazníci.</p>
+  </div>
+
+  <h3>Tri roly</h3>
+  <div class="dr-grid">
+    <div class="dr-card s2">
+      <h4>Dev/Ops inžinier</h4>
+      <p class="d">Most medzi vývojom (Dev) a prevádzkou (Ops).</p>
+      <ul>
+        <li>Stavia CI/CD pipeline – automatické testovanie a nasadzovanie.</li>
+        <li>Spravuje cloud (AWS, Azure, Google Cloud) a infraštruktúru ako kód.</li>
+        <li>Balí appky do kontajnerov (Docker) a riadi ich (Kubernetes).</li>
+        <li>Nastavuje monitoring a upozornenia.</li>
+      </ul>
+      <div class="dr-chips" style="margin-bottom:8px"><span>Linux</span><span>Git</span><span>Docker</span><span>Kubernetes</span><span>Terraform</span><span>GitHub Actions</span><span>AWS</span></div>
+      <p class="n"><b>Ako začať:</b> Linux a príkazový riadok → Git → Docker → jeden cloud. Pomáha mať za sebou aspoň trochu vývoja alebo administrácie.</p>
+    </div>
+    <div class="dr-card s1">
+      <h4>Administrátor</h4>
+      <p class="d">Správca systémov, sietí alebo databáz.</p>
+      <ul>
+        <li><strong>Systémový admin</strong>: servery s Windows alebo Linuxom, aktualizácie, zálohy.</li>
+        <li><strong>Sieťový admin</strong>: routre, firewally, Wi-Fi, VPN.</li>
+        <li><strong>Databázový admin (DBA)</strong>: výkon, zálohy a obnova databáz.</li>
+        <li>Účty zamestnancov, prístupy, licencie (často Microsoft 365).</li>
+      </ul>
+      <div class="dr-chips" style="margin-bottom:8px"><span>Windows Server</span><span>Linux</span><span>Active Directory</span><span>Microsoft 365</span><span>PowerShell</span><span>Bash</span></div>
+      <p class="n"><b>Ako začať:</b> helpdesk alebo IT podpora → certifikáty ako CompTIA A+/Network+ alebo Microsoft → špecializácia.</p>
+    </div>
+    <div class="dr-card s0">
+      <h4>Security (kybernetická bezpečnosť)</h4>
+      <p class="d">Ochrana systémov, dát a ľudí.</p>
+      <ul>
+        <li><strong>Blue team / SOC</strong>: sleduje upozornenia a reaguje na útoky.</li>
+        <li><strong>Red team / pentester</strong>: legálne útočí na systémy, aby našiel diery.</li>
+        <li><strong>Security engineer</strong>: navrhuje ochranu, šifrovanie, prístupy.</li>
+        <li><strong>GRC</strong>: pravidlá, audity, zákony (v EÚ napríklad smernica NIS2).</li>
+      </ul>
+      <div class="dr-chips" style="margin-bottom:8px"><span>siete</span><span>Linux</span><span>SIEM</span><span>Burp Suite</span><span>Nmap</span><span>OWASP Top 10</span></div>
+      <p class="n"><b>Ako začať:</b> základy sietí a Linuxu → CompTIA Security+ → prakticky na platformách ako TryHackMe alebo Hack The Box.</p>
+    </div>
+  </div>
+
+  <h3>Ako ich rozlíšiť</h3>
+  <table class="stack">
+    <thead><tr><th>Rola</th><th>Hlavná otázka</th><th>Keď to nefunguje</th></tr></thead>
+    <tbody>
+      <tr><td>DevOps</td><td>Ako dostať nový kód k ľuďom rýchlo a bezpečne?</td><td>Nové verzie sa nasadzujú ručne a často padajú.</td></tr>
+      <tr><td>Administrátor</td><td>Beží všetko, čo firma potrebuje?</td><td>Nejde e-mail, Wi-Fi alebo server.</td></tr>
+      <tr><td>Security</td><td>Kto by sa mohol dostať tam, kam nemá?</td><td>Únik dát, vydieračský vírus, zastavená firma.</td></tr>
+    </tbody>
+  </table>
+  <p>Príbuzná rola je <strong>SRE</strong> (Site Reliability Engineer), ktorú vymyslel Google. Je to DevOps so silným dôrazom na spoľahlivosť a merateľnú dostupnosť služby.</p>
+
+  <h3>Slovníček</h3>
+  <dl>
+    <dt>CI / CD</dt><dd>Continuous Integration / Delivery: kód sa po každej zmene automaticky otestuje a pripraví na nasadenie.</dd>
+    <dt>Cloud</dt><dd>Servery, ktoré si prenajmeš od AWS, Microsoftu či Googlu namiesto vlastných.</dd>
+    <dt>Kontajner (Docker)</dt><dd>Krabica, v ktorej je appka so všetkým, čo potrebuje. Beží rovnako všade.</dd>
+    <dt>Kubernetes</dt><dd>Systém, ktorý riadi veľa kontajnerov: spúšťa ich, reštartuje, pridáva pri záťaži.</dd>
+    <dt>Infraštruktúra ako kód</dt><dd>Servery a siete opísané v súbore, takže sa dajú vytvoriť znova jedným príkazom.</dd>
+    <dt>Firewall</dt><dd>Filter, ktorý púšťa len povolenú komunikáciu.</dd>
+    <dt>Pentest</dt><dd>Dohodnutý, legálny útok na systém, aby sa našli slabiny.</dd>
+    <dt>SOC</dt><dd>Bezpečnostné centrum, ktoré nonstop sleduje, čo sa deje v systémoch.</dd>
+  </dl>
+
+  <p class="src" style="margin-top:28px">Zdroje: <a href="https://roadmap.sh/devops">roadmap.sh – DevOps</a> · <a href="https://roadmap.sh/cyber-security">roadmap.sh – Cyber Security</a> · <a href="https://en.wikipedia.org/wiki/DevOps">Wikipedia – DevOps</a> · <a href="https://sre.google/">Google – Site Reliability Engineering</a> · <a href="https://owasp.org/www-project-top-ten/">OWASP Top 10</a> · <a href="https://eur-lex.europa.eu/eli/dir/2022/2555/oj">Smernica NIS2 (EÚ) 2022/2555</a></p>
+  <p class="ai-series">Séria IT roly: <a href="#it-roly">1 Mapa</a> <a href="#it-vyvojari">2 Vývojári</a> <b>3 Prevádzka</b> <a href="#it-kvalita-dizajn">4 Kvalita a dizajn</a> <a href="#it-riadenie">5 Riadenie</a> <a href="#it-data-sap">6 Dáta a SAP</a></p>
+</div>
+</article>
+
+<!-- ===== TÉMA 19 – séria IT roly 4/6 ===== -->
+<article class="band" id="it-kvalita-dizajn" data-title="IT roly 4/6 · Test / QA a UX/UI" data-date="7. 12. 2026" data-tags="tech praca">
+<div class="wrap">
+  <p class="q">Čo robí tester (QA) a aký je rozdiel medzi UX a UI?</p>
+  <p class="mut meta"></p>
+  <h2>Kvalita a dizajn: aby sa to dobre používalo a nepadalo</h2>
+
+  <div class="sum">
+    <p><b>V skratke:</b> <strong>UX</strong> rieši, <em>ako sa appka používa</em> – či človek ľahko nájde, čo hľadá. <strong>UI</strong> rieši, <em>ako vyzerá</em> – farby, písmo, tlačidlá. <strong>Tester (QA)</strong> overuje, že appka robí to, čo má, a hľadá chyby skôr než zákazník.</p>
+    <p style="margin:0">Dizajnér pracuje na začiatku, tester na konci každého kroku. Obaja hovoria za používateľa.</p>
+  </div>
+
+  <h3>Povedz to kamarátovi v troch vetách</h3>
+  <div class="board" style="gap:8px">
+    <p style="margin:0">1. UX je pôdorys bytu – kde sú dvere a ako sa ide z kuchyne do obývačky.</p>
+    <p style="margin:0">2. UI je zariadenie a farby stien.</p>
+    <p style="margin:0">3. Tester je ten, kto skúsi všetky vypínače, kohútiky a zámky, či naozaj fungujú.</p>
+  </div>
+
+  <h3>UX vs. UI na jednom tlačidle</h3>
+  <table class="stack">
+    <thead><tr><th>Otázka</th><th>UX dizajnér</th><th>UI dizajnér</th></tr></thead>
+    <tbody>
+      <tr><td>Rieši</td><td>Či má tlačidlo „Zaplatiť“ vôbec byť na tejto obrazovke a čo sa stane po ňom.</td><td>Akú má farbu, veľkosť, písmo a ako reaguje na dotyk.</td></tr>
+      <tr><td>Robí</td><td>Rozhovory s ľuďmi, wireframy (čiernobiele náčrty), testy použiteľnosti.</td><td>Finálne obrazovky, ikony, design systém.</td></tr>
+      <tr><td>Meria</td><td>Koľko ľudí nákup dokončí.</td><td>Či je to pekné, jednotné a čitateľné.</td></tr>
+      <tr><td>Nástroje</td><td>Figma, FigJam, Maze, Hotjar</td><td>Figma, Adobe Illustrator</td></tr>
+    </tbody>
+  </table>
+  <p>V malých firmách je to väčšinou jeden človek – <strong>UX/UI dizajnér</strong> alebo <strong>produktový dizajnér</strong>.</p>
+
+  <h3>Dve roly</h3>
+  <div class="dr-grid">
+    <div class="dr-card s2">
+      <h4>UX/UI dizajnér</h4>
+      <p class="d">Navrhuje, ako sa appka používa a ako vyzerá.</p>
+      <ul>
+        <li>Zisťuje, čo používatelia potrebujú a kde sa trápia.</li>
+        <li>Kreslí wireframy a klikateľné prototypy.</li>
+        <li>Testuje návrhy na skutočných ľuďoch.</li>
+        <li>Odovzdá vývojárom hotové obrazovky a komponenty.</li>
+      </ul>
+      <div class="dr-chips" style="margin-bottom:8px"><span>Figma</span><span>prototypy</span><span>user research</span><span>design systém</span><span>prístupnosť</span></div>
+      <p class="n"><b>Ako začať:</b> základy UX (Nielsenových 10 pravidiel) → Figma → 2–3 vlastné projekty do portfólia s popisom, prečo si sa rozhodol tak, ako si sa rozhodol.</p>
+    </div>
+    <div class="dr-card s1">
+      <h4>Tester / QA</h4>
+      <p class="d">Overuje kvalitu, hľadá a popisuje chyby.</p>
+      <ul>
+        <li><strong>Manuálny tester</strong>: preklikáva appku podľa testovacích scenárov aj „naslepo“.</li>
+        <li><strong>Automatizovaný tester</strong>: píše kód, ktorý appku testuje sám pri každej zmene.</li>
+        <li>Zapisuje chyby tak, aby ich vývojár vedel zopakovať a opraviť.</li>
+        <li>QA (Quality Assurance) znamená aj nastaviť procesy, aby chyby vôbec nevznikali.</li>
+      </ul>
+      <div class="dr-chips" style="margin-bottom:8px"><span>Jira</span><span>Postman</span><span>Playwright</span><span>Selenium</span><span>Cypress</span><span>SQL</span></div>
+      <p class="n"><b>Ako začať:</b> základy testovania (ISTQB Foundation) → manuálne testovanie → postupne automatizácia v Playwrighte.</p>
+    </div>
+  </div>
+
+  <h3>Dobré hlásenie chyby</h3>
+  <div class="board">
+    <div class="flow">
+      <div class="st"><small>1</small>Čo som robil (kroky)</div><span class="ar">→</span>
+      <div class="st"><small>2</small>Čo som čakal</div><span class="ar">→</span>
+      <div class="st hot"><small>3</small>Čo sa stalo</div><span class="ar">→</span>
+      <div class="st"><small>4</small>Kde (zariadenie, verzia)</div><span class="ar">→</span>
+      <div class="st"><small>5</small>Screenshot alebo video</div>
+    </div>
+    <p class="mut" style="margin:0">„Nefunguje košík“ vývojárovi nepomôže. „Na iPhone 14 v Safari po pridaní 2 kusov a zľavového kódu skočí cena na 0 €“ áno.</p>
+  </div>
+
+  <h3>Pyramída testov</h3>
+  <p>Automatizované testy sa robia v troch vrstvách. Dole je ich veľa a sú rýchle, hore málo a sú pomalé:</p>
+  <ul>
+    <li><strong>Unit testy</strong> (najviac) – skúšajú jednu malú funkciu, napríklad výpočet DPH. Píšu ich hlavne vývojári.</li>
+    <li><strong>Integračné testy</strong> – či si dve časti rozumejú, napríklad appka a API.</li>
+    <li><strong>End-to-end testy</strong> (najmenej) – robot preklikne celý nákup ako človek.</li>
+  </ul>
+
+  <h3>Slovníček</h3>
+  <dl>
+    <dt>UX (User Experience)</dt><dd>Celý zážitok z používania: ako ľahko a príjemne dosiahneš cieľ.</dd>
+    <dt>UI (User Interface)</dt><dd>Používateľské rozhranie: to, čo vidíš na obrazovke.</dd>
+    <dt>Wireframe</dt><dd>Jednoduchý náčrt obrazovky bez farieb, len rozloženie.</dd>
+    <dt>Prototyp</dt><dd>Klikateľná ukážka appky, ktorá ešte nemá kód.</dd>
+    <dt>Design systém</dt><dd>Spoločná knižnica farieb, písma a komponentov, aby všetko vyzeralo jednotne.</dd>
+    <dt>Bug</dt><dd>Chyba v softvéri.</dd>
+    <dt>Testovací scenár</dt><dd>Presný postup, čo skúsiť a aký má byť výsledok.</dd>
+    <dt>Regresné testy</dt><dd>Kontrola, že nová zmena nepokazila niečo, čo predtým fungovalo.</dd>
+  </dl>
+
+  <p class="src" style="margin-top:28px">Zdroje: <a href="https://www.nngroup.com/articles/ten-usability-heuristics/">Nielsen Norman Group – 10 usability heuristics</a> · <a href="https://roadmap.sh/ux-design">roadmap.sh – UX Design</a> · <a href="https://roadmap.sh/qa">roadmap.sh – QA</a> · <a href="https://www.istqb.org/">ISTQB</a> · <a href="https://martinfowler.com/articles/practical-test-pyramid.html">Martin Fowler – The Practical Test Pyramid</a></p>
+  <p class="ai-series">Séria IT roly: <a href="#it-roly">1 Mapa</a> <a href="#it-vyvojari">2 Vývojári</a> <a href="#it-prevadzka">3 Prevádzka</a> <b>4 Kvalita a dizajn</b> <a href="#it-riadenie">5 Riadenie</a> <a href="#it-data-sap">6 Dáta a SAP</a></p>
+</div>
+</article>
+
+<!-- ===== TÉMA 20 – séria IT roly 5/6 ===== -->
+<article class="band" id="it-riadenie" data-title="IT roly 5/6 · Projektový manažér, Scrum Master, analytici" data-date="7. 12. 2026" data-tags="tech praca">
+<div class="wrap">
+  <p class="q">Čo robí projektový manažér, Scrum Master, business analytik a analytik v IT?</p>
+  <p class="mut meta"></p>
+  <h2>Riadenie a analýza: aby sa stavalo to správne a načas</h2>
+
+  <div class="sum">
+    <p><b>V skratke:</b> <strong>Business analytik</strong> zistí, čo firma naozaj potrebuje. <strong>Analytik</strong> (systémový) to preloží do presného zadania pre vývojárov. <strong>Projektový manažér</strong> stráži termín, rozpočet a rozsah. <strong>Scrum Master</strong> pomáha tímu pracovať podľa Scrumu a odstraňuje prekážky.</p>
+    <p style="margin:0">Programovať tu netreba. Treba vedieť počúvať, pýtať sa, písať jasne a udržať veľa vecí naraz pod kontrolou.</p>
+  </div>
+
+  <h3>Povedz to kamarátovi v troch vetách</h3>
+  <div class="board" style="gap:8px">
+    <p style="margin:0">1. Business analytik sa pýta „prečo a čo“, analytik „ako presne“.</p>
+    <p style="margin:0">2. Projektový manažér sa pýta „dokedy a za koľko“.</p>
+    <p style="margin:0">3. Scrum Master sa pýta „čo vám bráni pracovať“ – nie je to šéf, ale tréner tímu.</p>
+  </div>
+
+  <h3>Od požiadavky k zadaniu</h3>
+  <div class="board">
+    <div class="flow">
+      <div class="st"><small>firma</small>„Zákazníci sa sťažujú na dlhé dodanie.“</div><span class="ar">→</span>
+      <div class="st"><small>business analytik</small>Treba sledovanie zásielky v appke.</div><span class="ar">→</span>
+      <div class="st hot"><small>analytik</small>Napojiť API kuriéra, stav každých 15 min, 4 stavy.</div><span class="ar">→</span>
+      <div class="st"><small>vývojári</small>Postavia to.</div>
+    </div>
+    <p class="mut" style="margin:0">Projektový manažér medzitým stráži, aby to bolo hotové do Vianoc a v rozpočte.</p>
+  </div>
+
+  <h3>Štyri roly</h3>
+  <div class="dr-grid">
+    <div class="dr-card s2">
+      <h4>Projektový manažér (PM)</h4>
+      <p class="d">Zodpovedá, aby projekt dopadol: načas, v rozpočte, v dohodnutom rozsahu.</p>
+      <ul>
+        <li>Plánuje, rozdeľuje úlohy, sleduje postup.</li>
+        <li>Komunikuje so zákazníkom a vedením.</li>
+        <li>Rieši riziká a zmeny („klient chce ešte toto“).</li>
+        <li>Pracuje <strong>vodopádovo</strong> (pevný plán) alebo <strong>agilne</strong> (po krokoch).</li>
+      </ul>
+      <div class="dr-chips" style="margin-bottom:8px"><span>Jira</span><span>MS Project</span><span>Asana</span><span>Basecamp</span><span>Ganttov diagram</span></div>
+      <p class="n"><b>Ako začať:</b> skúsenosti s riadením čohokoľvek (aj eventov) → základy agilu → certifikát ako PRINCE2, IPMA alebo PMP.</p>
+    </div>
+    <div class="dr-card s2">
+      <h4>Scrum Master</h4>
+      <p class="d">Pomáha tímu pracovať podľa Scrumu a byť stále lepší.</p>
+      <ul>
+        <li>Vedie scrumové stretnutia, aby boli krátke a užitočné.</li>
+        <li>Odstraňuje prekážky, ktoré brzdia tím.</li>
+        <li>Učí tím aj firmu, ako Scrum funguje.</li>
+        <li>Neprideľuje úlohy a nie je šéf – tím sa riadi sám.</li>
+      </ul>
+      <div class="dr-chips" style="margin-bottom:8px"><span>Scrum</span><span>Kanban</span><span>Jira</span><span>Miro</span><span>facilitácia</span></div>
+      <p class="n"><b>Ako začať:</b> prečítať Scrum Guide (má asi 13 strán) → certifikát PSM I alebo CSM → prax v tíme.</p>
+    </div>
+    <div class="dr-card s1">
+      <h4>Business analytik (BA)</h4>
+      <p class="d">Most medzi biznisom a IT.</p>
+      <ul>
+        <li>Robí rozhovory a workshopy s ľuďmi z firmy.</li>
+        <li>Mapuje, ako procesy fungujú dnes a ako majú fungovať.</li>
+        <li>Píše požiadavky a user stories.</li>
+        <li>Overuje, že výsledok naozaj rieši pôvodný problém.</li>
+      </ul>
+      <div class="dr-chips" style="margin-bottom:8px"><span>BPMN</span><span>user stories</span><span>Confluence</span><span>Miro</span><span>Excel</span></div>
+      <p class="n"><b>Ako začať:</b> poznať jeden obor (financie, logistika…) → modelovanie procesov v BPMN → certifikát IIBA (ECBA).</p>
+    </div>
+    <div class="dr-card s1">
+      <h4>Analytik (IT / systémový)</h4>
+      <p class="d">Preloží požiadavky do technického zadania.</p>
+      <ul>
+        <li>Opíše, ako má systém presne fungovať: obrazovky, pravidlá, výnimky.</li>
+        <li>Navrhuje dátový model a rozhrania (API) s vývojármi.</li>
+        <li>Kreslí diagramy (UML, sekvenčné, use case).</li>
+        <li>Pod „Analyst“ firmy niekedy myslia aj <strong>dátového analytika</strong> – vtedy ide o reporty a čísla (článok 6).</li>
+      </ul>
+      <div class="dr-chips" style="margin-bottom:8px"><span>UML</span><span>SQL</span><span>API (REST)</span><span>Enterprise Architect</span><span>Confluence</span></div>
+      <p class="n"><b>Ako začať:</b> SQL a ako funguje API → UML diagramy → prax ako junior analytik alebo tester.</p>
+    </div>
+  </div>
+
+  <h3>Scrum za minútu</h3>
+  <p>Scrum je najrozšírenejší agilný spôsob práce. Podľa Scrum Guide z roku 2020 má tím tri zodpovednosti: <strong>Product Owner</strong> (rozhoduje, čo sa robí ako prvé), <strong>Scrum Master</strong> a <strong>Developers</strong> (všetci, čo robia prácu – aj testeri či dizajnéri).</p>
+  <table class="stack">
+    <thead><tr><th>Udalosť</th><th>Čo to je</th><th>Ako dlho</th></tr></thead>
+    <tbody>
+      <tr><td>Šprint</td><td>Krátke obdobie, na konci ktorého je hotový kus produktu.</td><td>najviac 1 mesiac, často 2 týždne</td></tr>
+      <tr><td>Sprint Planning</td><td>Čo spravíme v tomto šprinte a ako.</td><td>na začiatku šprintu</td></tr>
+      <tr><td>Daily Scrum</td><td>Krátke denné zosúladenie tímu.</td><td>15 minút</td></tr>
+      <tr><td>Sprint Review</td><td>Ukážeme, čo vzniklo, a zbierame spätnú väzbu.</td><td>na konci šprintu</td></tr>
+      <tr><td>Retrospektíva</td><td>Čo zlepšíme v tom, ako spolu pracujeme.</td><td>úplne na konci</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Na rozlíšenie</h3>
+  <table class="stack">
+    <thead><tr><th>Rola</th><th>Hlavná otázka</th><th>Výstup</th></tr></thead>
+    <tbody>
+      <tr><td>Business analytik</td><td>Aký problém riešime?</td><td>Požiadavky, procesné mapy.</td></tr>
+      <tr><td>Analytik</td><td>Ako presne to má systém robiť?</td><td>Špecifikácia, diagramy, dátový model.</td></tr>
+      <tr><td>Projektový manažér</td><td>Stihneme to v čase a rozpočte?</td><td>Plán, reporty, riadenie rizík.</td></tr>
+      <tr><td>Scrum Master</td><td>Pracuje tím dobre?</td><td>Plynulé šprinty, zlepšenia procesu.</td></tr>
+      <tr><td>Product Owner</td><td>Čo prinesie najväčšiu hodnotu ako prvé?</td><td>Zoradený backlog.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Slovníček</h3>
+  <dl>
+    <dt>Vodopád (waterfall)</dt><dd>Najprv celý plán, potom celá realizácia. Zmeny sú drahé.</dd>
+    <dt>Agile</dt><dd>Práca po malých kúskoch s častou spätnou väzbou.</dd>
+    <dt>Backlog</dt><dd>Zoradený zoznam všetkého, čo sa má spraviť.</dd>
+    <dt>User story</dt><dd>Požiadavka z pohľadu človeka: „Ako zákazník chcem vidieť, kde je zásielka, aby som vedel, kedy budem doma.“</dd>
+    <dt>BPMN</dt><dd>Štandardný spôsob, ako nakresliť firemný proces.</dd>
+    <dt>UML</dt><dd>Sada diagramov na opis softvéru.</dd>
+    <dt>Stakeholder</dt><dd>Každý, koho sa projekt týka: zákazník, vedenie, používatelia.</dd>
+    <dt>Kanban</dt><dd>Agilná metóda s tabuľou „Čaká – Robí sa – Hotovo“, bez šprintov.</dd>
+  </dl>
+
+  <p class="src" style="margin-top:28px">Zdroje: <a href="https://www.scrumguides.org/scrum-guide.html">The 2020 Scrum Guide</a> · <a href="https://www.scrum.org/resources/blog/scrum-guide-2020-update-role-accountabilities">Scrum.org – Role to Accountabilities</a> · <a href="https://www.iiba.org/business-analysis/">IIBA – What is business analysis</a> · <a href="https://www.pmi.org/about/learn-about-pmi/what-is-project-management">PMI – What is project management</a> · <a href="https://www.omg.org/bpmn/">OMG – BPMN</a></p>
+  <p class="ai-series">Séria IT roly: <a href="#it-roly">1 Mapa</a> <a href="#it-vyvojari">2 Vývojári</a> <a href="#it-prevadzka">3 Prevádzka</a> <a href="#it-kvalita-dizajn">4 Kvalita a dizajn</a> <b>5 Riadenie</b> <a href="#it-data-sap">6 Dáta a SAP</a></p>
+</div>
+</article>
+
+<!-- ===== TÉMA 21 – séria IT roly 6/6 ===== -->
+<article class="band" id="it-data-sap" data-title="IT roly 6/6 · Dáta, architekt a SAP" data-date="7. 12. 2026" data-tags="tech praca">
+<div class="wrap">
+  <p class="q">Čo je data science, DWH a BI, čo robí IT architekt a čo je vlastne SAP?</p>
+  <p class="mut meta"></p>
+  <h2>Dáta, architektúra a SAP: veľký obraz firmy</h2>
+
+  <div class="sum">
+    <p><b>V skratke:</b> <strong>DWH</strong> (dátový sklad) zbiera dáta z celej firmy na jedno miesto. <strong>BI</strong> z nich robí reporty a dashboardy – čo sa stalo. <strong>Data science</strong> hľadá vzory a predpovedá – čo sa stane. <strong>Architekt</strong> navrhuje, ako do seba zapadnú všetky systémy. <strong>SAP</strong> je obrovský firemný systém na účtovníctvo, sklad, predaj a výrobu a okolo neho je celé samostatné povolanie.</p>
+  </div>
+
+  <h3>Povedz to kamarátovi v troch vetách</h3>
+  <div class="board" style="gap:8px">
+    <p style="margin:0">1. BI je spätné zrkadlo firmy, data science je navigácia, ktorá odhaduje, čo príde.</p>
+    <p style="margin:0">2. Architekt je urbanista – nerieši jeden dom, ale ako budú stáť a spájať sa všetky.</p>
+    <p style="margin:0">3. SAP je ako operačný systém veľkej firmy a SAP konzultant ho nastavuje na mieru.</p>
+  </div>
+
+  <h3>Cesta dát vo firme</h3>
+  <div class="board">
+    <div class="flow">
+      <div class="st"><small>zdroje</small>E-shop, pokladne, SAP, CRM</div><span class="ar">→</span>
+      <div class="st"><small>ETL / ELT</small>Vytiahnuť, vyčistiť, spojiť</div><span class="ar">→</span>
+      <div class="st hot"><small>DWH</small>Dátový sklad</div><span class="ar">→</span>
+      <div class="st"><small>BI</small>Dashboardy a reporty</div><span class="ar">→</span>
+      <div class="st"><small>data science</small>Predpovede a modely</div>
+    </div>
+    <p class="mut" style="margin:0">Data engineer stavia prvé tri kroky, BI analytik štvrtý, data scientist piaty.</p>
+  </div>
+
+  <h3>Roly okolo dát</h3>
+  <table class="stack">
+    <thead><tr><th>Rola</th><th>Čo robí</th><th>Nástroje</th></tr></thead>
+    <tbody>
+      <tr><td>Data engineer / DWH vývojár</td><td>Stavia potrubia, ktoré dáta zbierajú a čistia, a navrhuje dátový sklad.</td><td>SQL, Python, dbt, Airflow, Snowflake, BigQuery</td></tr>
+      <tr><td>BI developer / BI analytik</td><td>Robí dashboardy a reporty pre vedenie: tržby, marža, trendy.</td><td>Power BI, Tableau, Looker, SQL, Excel</td></tr>
+      <tr><td>Dátový analytik</td><td>Odpovedá na otázky z dát: „Prečo klesol predaj v marci?“</td><td>SQL, Excel, Python, Power BI</td></tr>
+      <tr><td>Data scientist</td><td>Pomocou štatistiky a strojového učenia predpovedá a odporúča.</td><td>Python, pandas, scikit-learn, Jupyter</td></tr>
+    </tbody>
+  </table>
+  <p><b>Spoločný základ všetkých je SQL.</b> Kto začína, najrýchlejšie sa dostane k BI alebo dátovej analytike; data science chce aj viac matematiky a štatistiky.</p>
+
+  <h3>Architekt</h3>
+  <div class="dr-card s2" style="margin-bottom:14px">
+    <h4>IT architekt</h4>
+    <p class="d">Navrhuje celok a robí rozhodnutia, ktoré sa neskôr ťažko menia.</p>
+    <ul>
+      <li><strong>Softvérový architekt</strong>: vnútorná stavba jednej appky (časti, vrstvy, technológie).</li>
+      <li><strong>Solution architekt</strong>: ako vyriešiť jeden biznisový problém naprieč viacerými systémami.</li>
+      <li><strong>Enterprise architekt</strong>: mapa všetkých systémov firmy a smer na roky dopredu.</li>
+      <li>Vždy váži kompromisy: cena vs. výkon, rýchlosť vývoja vs. spoľahlivosť, cloud vs. vlastné servery.</li>
+    </ul>
+    <div class="dr-chips" style="margin-bottom:8px"><span>C4 diagramy</span><span>cloud</span><span>API</span><span>mikroslužby</span><span>bezpečnosť</span><span>TOGAF</span></div>
+    <p class="n"><b>Ako sa ním stať:</b> nie je to vstupná pozícia. Obvykle po rokoch ako senior vývojár, DevOps alebo analytik.</p>
+  </div>
+
+  <h3>SAP</h3>
+  <p><strong>SAP</strong> je nemecká firma a zároveň názov jej <strong>ERP systému</strong> – jedného veľkého programu, v ktorom má firma účtovníctvo, nákup, sklad, predaj, výrobu aj ľudí. Používajú ho hlavne veľké firmy. Aktuálna verzia sa volá <strong>SAP S/4HANA</strong>.</p>
+  <p>Systém je rozdelený na moduly. Najznámejšie:</p>
+  <table class="stack">
+    <thead><tr><th>Modul</th><th>Oblasť</th><th>Príklad</th></tr></thead>
+    <tbody>
+      <tr><td>FI</td><td>Finančné účtovníctvo</td><td>Faktúry, hlavná kniha, súvaha.</td></tr>
+      <tr><td>CO</td><td>Controlling</td><td>Náklady podľa oddelení a projektov.</td></tr>
+      <tr><td>SD</td><td>Predaj a distribúcia</td><td>Objednávka zákazníka → dodanie → faktúra.</td></tr>
+      <tr><td>MM</td><td>Materiál a nákup</td><td>Objednávky od dodávateľov, sklad.</td></tr>
+      <tr><td>PP</td><td>Plánovanie výroby</td><td>Čo a kedy vyrobiť.</td></tr>
+      <tr><td>HCM</td><td>Ľudia</td><td>Zamestnanci, mzdy, dochádzka.</td></tr>
+    </tbody>
+  </table>
+  <p>Ľudia okolo SAP:</p>
+  <ul>
+    <li><strong>Funkčný konzultant</strong> – pozná firemné procesy (napr. účtovníctvo) a nastavuje podľa nich modul. Programovať netreba.</li>
+    <li><strong>Technický konzultant / ABAP vývojár</strong> – programuje doplnky v jazyku ABAP.</li>
+    <li><strong>SAP Basis</strong> – administrátor samotného SAP systému.</li>
+  </ul>
+  <p>SAP ľudí je stále nedostatok: staršia verzia SAP ECC končí so štandardnou podporou koncom roka 2027, takže veľa firiem teraz prechádza na S/4HANA.</p>
+  <p><b>Ako začať:</b> vybrať si oblasť, ktorej rozumieš (financie, logistika, predaj) → kurz a certifikát na SAP Learning → junior konzultant v SAP partnerskej firme.</p>
+
+  <h3>Slovníček</h3>
+  <dl>
+    <dt>DWH (Data Warehouse)</dt><dd>Dátový sklad: jedno miesto s vyčistenými dátami z celej firmy, pripravenými na analýzu.</dd>
+    <dt>ETL / ELT</dt><dd>Extract, Transform, Load: dáta vytiahni, uprav a nahraj do skladu (pri ELT najprv nahraj, potom uprav).</dd>
+    <dt>BI (Business Intelligence)</dt><dd>Reporty a dashboardy, z ktorých vedenie vidí, ako sa firme darí.</dd>
+    <dt>Dashboard</dt><dd>Obrazovka s grafmi a číslami na jeden pohľad.</dd>
+    <dt>KPI</dt><dd>Kľúčové číslo, ktoré firma sleduje (tržby, počet zákazníkov…).</dd>
+    <dt>Strojové učenie</dt><dd>Program sa naučí vzory z dát namiesto toho, aby mu ich niekto napísal.</dd>
+    <dt>ERP</dt><dd>Systém na riadenie celej firmy: financie, sklad, predaj, výroba, ľudia.</dd>
+    <dt>ABAP</dt><dd>Programovací jazyk, v ktorom sa robia úpravy SAP.</dd>
+  </dl>
+
+  <p class="src" style="margin-top:28px">Zdroje: <a href="https://www.tableau.com/business-intelligence/benefits-of-bi-data-warehouse">Tableau – Data warehousing a BI</a> · <a href="https://roadmap.sh/data-engineer">roadmap.sh – Data Engineer</a> · <a href="https://roadmap.sh/bi-analyst">roadmap.sh – BI Analyst</a> · <a href="https://roadmap.sh/software-architect">roadmap.sh – Software Architect</a> · <a href="https://c4model.com/">C4 model</a> · <a href="https://www.techtarget.com/enterprise-software/tip/A-short-guide-to-primary-SAP-S-4HANA-modules-and-LOBs">TechTarget – SAP S/4HANA moduly</a> · <a href="https://sapinsider.org/blogs/sap-support-deadlines-2027-2030-2033/">SAPinsider – termíny podpory ECC</a> · <a href="https://learning.sap.com/">SAP Learning</a></p>
+  <p class="ai-series">Séria IT roly: <a href="#it-roly">1 Mapa</a> <a href="#it-vyvojari">2 Vývojári</a> <a href="#it-prevadzka">3 Prevádzka</a> <a href="#it-kvalita-dizajn">4 Kvalita a dizajn</a> <a href="#it-riadenie">5 Riadenie</a> <b>6 Dáta a SAP</b></p>
+</div>
+</article>
 
 <!-- ===== TÉMA 15 ===== -->
 <article class="band" id="svetlo-ucenie" data-title="Svetlo a učenie: jedno biele stropné, alebo viac teplých svetiel?" data-date="6. 12. 2026" data-tags="zdravie veda">
@@ -2758,7 +3401,7 @@ Nakoniec mi vysvetli, ako to spustiť na Windows a Macu a aké sú limity.</code
 
 <script>
 {
-  const TAGS={financie:'Financie a trhy',veda:'Veda a výskum',zdravie:'Zdravie a šport',tech:'Technológie'};
+  const TAGS={financie:'Financie a trhy',veda:'Veda a výskum',zdravie:'Zdravie a šport',tech:'Technológie',praca:'Práca a kariéra'};
   const arts=[...document.querySelectorAll('article[id]')];
   const home=document.getElementById('home'),cards=document.getElementById('cards'),tg=document.getElementById('tags');
   const qIn=document.getElementById('q'),cnt=document.getElementById('count'),empty=document.getElementById('empty');
@@ -4062,6 +4705,34 @@ Nakoniec mi vysvetli, ako to spustiť na Windows a Macu a aké sú limity.</code
     }
   });
   drawQz();
+})();
+</script>
+<script>
+/* TÉMA 16: IT roly 1/6 – cesta jednej appky */
+(()=>{
+  const $=id=>document.getElementById(id);
+  if(!$('it-roly'))return;
+  const S=[
+    {l:'1 Zadanie',w:'Pražiareň povie, čo chce: predávať kávu online a mať predplatné.',r:['Business analytik','Projektový manažér','Product Owner'],o:'<small>výstup</small>Zoznam požiadaviek: katalóg, košík, platba kartou, predplatné každý mesiac.'},
+    {l:'2 Návrh',w:'Rozhodne sa, ako to bude fungovať a vyzerať.',r:['Architekt','UX/UI dizajnér','Analytik'],o:'<small>výstup</small>Technický návrh (web + appka + jeden back-end) a klikateľný prototyp vo Figme.'},
+    {l:'3 Vývoj',w:'Píše sa kód po malých častiach v dvojtýždňových šprintoch.',r:['Front-end','Back-end','Mobile developer','Full-stack'],o:'<small>výstup</small>Fungujúci e-shop a appka, zatiaľ na testovacom serveri.'},
+    {l:'4 Testovanie',w:'Overuje sa, či všetko funguje na rôznych zariadeniach.',r:['Test / QA'],o:'<small>výstup</small>Nájdené a opravené chyby, napríklad zľavový kód, ktorý dal cenu 0 €.'},
+    {l:'5 Nasadenie',w:'Nová verzia ide k zákazníkom.',r:['Dev/Ops'],o:'<small>výstup</small>Automatické nasadenie jedným klikom, appka schválená v App Store a Google Play.'},
+    {l:'6 Prevádzka',w:'Všetko musí bežať nonstop a byť zabezpečené.',r:['Administrátor','Dev/Ops','Security'],o:'<small>výstup</small>Zálohy, monitoring, aktualizácie, ochrana platobných údajov.'},
+    {l:'7 Dáta',w:'Firma chce vedieť, čo sa predáva a čo zlepšiť.',r:['Data / BI','Analytik'],o:'<small>výstup</small>Dashboard tržieb a odhad, koľko kávy objednať na budúci mesiac.'},
+    {l:'Veľká firma',w:'Ak je pražiareň veľká, sklad a účtovníctvo má v SAP.',r:['SAP konzultant','Architekt','Back-end'],o:'<small>výstup</small>E-shop napojený na SAP: objednávka sa sama objaví v sklade aj v účtovníctve.'}
+  ];
+  const pills=$('itSt');let cur=0;
+  pills.innerHTML=S.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===cur}">${x.l}</button>`).join('');
+  const show=i=>{
+    cur=i;const d=S[i];
+    pills.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+    $('itWhat').textContent=d.w;
+    $('itWho').innerHTML=d.r.map(r=>`<span>${r}</span>`).join('');
+    $('itOut').innerHTML=d.o;
+  };
+  pills.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+  show(0);
 })();
 </script>
 <script src="/cta.js" defer data-app="si/pochopil"></script>

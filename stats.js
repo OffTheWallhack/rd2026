@@ -1,6 +1,6 @@
 /* RD stats: verejný live counter návštevnosti.
    Vlož na stránku:  <script src="stats.js" defer></script>
-   Každý návštevník vidí v rohu malý odznak "● N online · M tento mesiac".
+   Každý návštevník vidí dole tenkú lištu (12 px) "● N online · M tento mesiac".
    Číslo "tento mesiac" (unikátni ľudia od 1. v mesiaci) sa pri načítaní pripočítava
    po jednom ako kilometrovník a keď príde nový návštevník, cvakne o jedno vyššie.
    Počíta sa zvlášť pre každú stránku. Klik na odznak ukáže aj dnes a týždeň. */
@@ -54,13 +54,13 @@
     var css = document.createElement("style");
     css.textContent =
       "@keyframes rdpulse{0%,100%{opacity:1}50%{opacity:.35}}" +
-      "#rd-stats{position:fixed;left:10px;bottom:10px;z-index:2147483647;max-width:calc(100vw - 20px);" +
-      "font:12px/1 system-ui,-apple-system,Segoe UI,sans-serif;color:#fff;" +
-      "background:rgba(10,14,30,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);" +
-      "padding:7px 11px;border-radius:999px;cursor:pointer;user-select:none;" +
-      "border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;gap:6px;" +
-      "white-space:nowrap;overflow:hidden;-webkit-tap-highlight-color:transparent}" +
-      "#rd-stats i{width:7px;height:7px;border-radius:50%;background:#3ddc84;flex:none;" +
+      "#rd-stats{position:fixed;left:0;right:0;bottom:0;z-index:2147483647;height:12px;" +
+      "font:500 9px/12px system-ui,-apple-system,Segoe UI,sans-serif;letter-spacing:.02em;color:rgba(255,255,255,.82);" +
+      "background:rgba(12,12,12,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);" +
+      "padding:0 max(10px,env(safe-area-inset-left,0px));cursor:pointer;user-select:none;-webkit-user-select:none;" +
+      "display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden;-webkit-tap-highlight-color:transparent}" +
+      "#rd-stats:focus-visible{outline:1px solid #3ddc84;outline-offset:-1px}" +
+      "#rd-stats i{width:5px;height:5px;border-radius:50%;background:#3ddc84;flex:none;" +
       "animation:rdpulse 2s ease-in-out infinite}" +
       "#rd-stats .rd-sep{opacity:.4}" +
       "#rd-stats .rd-odo{display:inline-flex;height:" + H + "em;overflow:hidden;font-weight:600;" +

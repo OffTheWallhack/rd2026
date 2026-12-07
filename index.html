@@ -125,6 +125,12 @@ h2 { font-weight: 700; font-size: clamp(2rem, 5.5vw, 3.2rem); line-height: 1.05;
 .card li { padding: .5rem 0 .5rem 1.4rem; border-top: 1px solid var(--line); position: relative; }
 .card li::before { content: ""; position: absolute; left: 0; top: 1.05rem; width: 6px; height: 6px; border-radius: 50%; background: var(--pulse); }
 .card-foot { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+.built-live { margin: -.5rem 0 1.5rem; font: .85rem/1.4 var(--mono); color: #A3A39B; text-wrap: balance; }
+.built-live b { color: #fff; font-weight: 600; white-space: nowrap; }
+.boss { margin: -.75rem 0 1.75rem; color: #6B6B63; font-size: .95rem; }
+.boss button { min-height: 44px; padding: 0 .25rem; border: 0; background: none; font: inherit; font-weight: 600; color: var(--pulse-ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.boss button:active { transform: scale(.97); }
+.boss small { display: block; color: var(--pulse-ink); }
 .chaos { margin: 0 0 1.5rem; display: grid; gap: 1.25rem 2.5rem; grid-template-columns: 1fr; border-color: var(--ink); }
 .chaos h3 { margin-top: .4rem; }
 .chaos-txt p { margin-bottom: 0; }
@@ -1017,6 +1023,7 @@ html.tabs-hide .tabbar { transform: translateY(130%); opacity: 0; pointer-events
     <div class="built rv">
       <p class="label"><span data-en="Projects">Na čom robím</span></p>
       <h2 id="pr-title" data-en="Not demos. I use these myself.">Nie sú to demá. Používam to sám.</h2>
+      <p class="built-live" id="builtLive" aria-live="polite" hidden></p>
       <div class="built-row stg rv">
         <a class="bcard" href="blog/event-hub-appka-na-vlastnu-robotu/"><img src="img/eh-calendar.webp" width="700" height="972" loading="lazy" alt="Event Hub v2"><span><b>Event Hub v2</b><small data-en="Rebuilt from scratch on my own database. In progress.">Prestavaný od nuly na vlastnej databáze. V príprave.</small></span></a>
         <!--apps:titulka:start-->
@@ -1068,6 +1075,7 @@ html.tabs-hide .tabbar { transform: translateY(130%); opacity: 0; pointer-events
         <small class="chaos-note" id="chaosNote" data-en="I’ll send the video back where you write from.">Video ti pošlem tam, odkiaľ mi napíšeš.</small>
       </div>
     </div>
+    <p class="boss rv"><span data-en="Not your call?">Nerozhoduješ o tom ty?</span> <button type="button" id="bossBtn" data-en="Send it to your boss">Pošli to šéfovi</button><small id="bossDone" hidden></small></p>
     <div class="svc ways stg rv">
       <article class="card rv">
         <h3 data-en="I’ll show you">Ukážem ti to</h3>
@@ -1478,6 +1486,75 @@ html.tabs-hide .tabbar { transform: translateY(130%); opacity: 0; pointer-events
     wa.addEventListener("click", guard, true); mail.addEventListener("click", guard, true);
     txt.addEventListener("input", links);
     RD.onLang(function (l) { txt.placeholder = l === "en" ? txt.getAttribute("data-en-ph") : "napr. každý týždeň ručne prepisujem objednávky z mailov do Excelu"; links(); if (!box.classList.contains("need")) note.textContent = NOTE[l]; });
+  })();
+
+  // "Send it to your boss": share sheet on phones, WhatsApp without a number elsewhere
+  (function () {
+    var b = document.getElementById("bossBtn"); if (!b) return;
+    var done = document.getElementById("bossDone"), URL_ = "https://durica.si/chaos";
+    function text() {
+      return RD.lang === "sk"
+        ? "Pozri toto. Robert Ďurica pomáha s AI. Napíšeš mu jednou vetou, čo nás v práci otravuje robiť dookola, a do 24 hodín pošle zadarmo 60-sekundové video, ako by to vyriešil."
+        : "Check this out. Robert Ďurica helps with AI. You write in one sentence what we keep doing over and over at work, and within 24 hours he sends a free 60-second video of how he’d solve it.";
+    }
+    function count() { try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({ path: "send-to-boss", title: "send-to-boss", event: true }); } catch (e) {} }
+    b.addEventListener("click", function () {
+      count();
+      if (navigator.share) {
+        navigator.share({ title: RD.lang === "sk" ? "Ukáž mi svoj chaos" : "Show me your chaos", text: text(), url: URL_ }).catch(function () {});
+        return;
+      }
+      window.open("https://wa.me/?text=" + encodeURIComponent(text() + " " + URL_), "_blank", "noopener");
+      try { navigator.clipboard && navigator.clipboard.writeText(text() + " " + URL_); done.textContent = RD.lang === "sk" ? "Správu som ti aj skopíroval, môžeš ju vložiť kamkoľvek." : "I also copied the message, paste it anywhere."; done.hidden = false; } catch (e) {}
+    });
+  })();
+
+  // "Latest build": when I last pushed something to GitHub (public repos), refreshed for each visitor
+  (function () {
+    var el = document.getElementById("builtLive"); if (!el || !window.fetch) return;
+    var KEY = "rd_built_v1", data = null;
+    try { data = JSON.parse(sessionStorage.getItem(KEY) || "null"); } catch (e) {}
+    function ago(t, l) {
+      var m = Math.max(1, Math.round((Date.now() - t) / 60000)), h = Math.round(m / 60), d = Math.round(h / 24);
+      if (l === "en") return m < 60 ? m + " min ago" : h < 24 ? h + (h === 1 ? " hour" : " hours") + " ago" : d + (d === 1 ? " day" : " days") + " ago";
+      if (m < 60) return "pred " + m + " min";
+      if (h < 24) return "pred " + h + (h === 1 ? " hodinou" : " hodinami");
+      return d === 1 ? "včera" : "pred " + d + " dňami";
+    }
+    function show(l) {
+      if (!data || !data.t) return;
+      var w = ago(data.t, l);
+      el.innerHTML = "";
+      el.appendChild(document.createTextNode(l === "en" ? "Last time I built something: " + w + " · " : "Naposledy som niečo staval " + w + " · "));
+      var b = document.createElement("b"); b.textContent = data.what; el.appendChild(b);
+      el.hidden = false;
+    }
+    function label(msg, repo, apps) {
+      var line = (msg || "").split("\n")[0].replace(/\s*\(#\d+\)\s*$/, "").trim();
+      var m = line.match(/\bsi\/[a-z0-9-]+/i); if (m) return m[0].toLowerCase();
+      var c = line.indexOf(":"); if (c > 2 && c <= 32) return line.slice(0, c);
+      for (var i = 0; i < apps.length; i++) if ((apps[i].url || "").indexOf("/" + repo + "/") > -1) return apps[i].name;
+      return repo === "rd2026" ? "durica.si" : repo;
+    }
+    function load() {
+      var gh = "https://api.github.com", ev;
+      fetch(gh + "/users/OffTheWallhack/events/public?per_page=30").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (list) {
+        for (var i = 0; i < list.length; i++) if (list[i].type === "PushEvent") { ev = list[i]; break; }
+        if (!ev) throw 0;
+        var repo = ev.repo.name.split("/")[1];
+        return Promise.all([
+          fetch(gh + "/repos/" + ev.repo.name + "/commits?per_page=1").then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; }),
+          fetch("apps.json").then(function (r) { return r.ok ? r.json() : { apps: [] }; }).catch(function () { return { apps: [] }; })
+        ]).then(function (res) {
+          var c = res[0] && res[0][0], t = Date.parse(c && c.commit && c.commit.committer ? c.commit.committer.date : ev.created_at);
+          data = { t: t, what: label(c && c.commit && c.commit.message, repo, res[1].apps || []) };
+          try { sessionStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
+          show(RD.lang);
+        });
+      }).catch(function () {});
+    }
+    RD.onLang(show);
+    if (!data) load();
   })();
 
   // page transition to/from "who I am": the photo of me flies across

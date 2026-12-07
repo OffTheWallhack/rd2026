@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#0B0C0B}canvas{display:block}</style></head><body>
+<canvas id="c" width="1600" height="900"></canvas>
+<script src="_base.js"></script>
+<script>
+seed=404;
+bg('#15111C','#0B0C0B');
+const cx=800,cy=420,R=300;
+// vinyl record
+x.save();x.beginPath();x.arc(cx,cy,R,0,Math.PI*2);x.fillStyle='#121214';x.fill();
+for(let k=R-12;k>95;k-=7){x.beginPath();x.arc(cx,cy,k,0,Math.PI*2);x.strokeStyle=`rgba(255,255,255,${.03+(k%3)*.012})`;x.lineWidth=2;x.stroke();}
+x.restore();
+// left half warm (human), right half green (AI)
+x.save();x.beginPath();x.moveTo(cx,cy-R-10);x.lineTo(cx,cy+R+10);x.lineTo(cx-R-10,cy+R+10);x.lineTo(cx-R-10,cy-R-10);x.closePath();x.clip();
+x.beginPath();x.arc(cx,cy,R,0,Math.PI*2);x.fillStyle='rgba(255,170,70,.10)';x.fill();
+x.beginPath();x.arc(cx,cy,95,0,Math.PI*2);x.fillStyle='#FFB04A';x.fill();x.restore();
+x.save();x.beginPath();x.moveTo(cx,cy-R-10);x.lineTo(cx,cy+R+10);x.lineTo(cx+R+10,cy+R+10);x.lineTo(cx+R+10,cy-R-10);x.closePath();x.clip();
+x.beginPath();x.arc(cx,cy,R,0,Math.PI*2);x.fillStyle='rgba(31,191,98,.10)';x.fill();
+x.beginPath();x.arc(cx,cy,95,0,Math.PI*2);x.fillStyle='#1FBF62';x.fill();x.restore();
+x.beginPath();x.arc(cx,cy,R,0,Math.PI*2);x.strokeStyle='rgba(245,245,242,.35)';x.lineWidth=4;x.stroke();
+x.beginPath();x.arc(cx,cy,12,0,Math.PI*2);x.fillStyle='#0B0C0B';x.fill();
+// split line
+x.strokeStyle='rgba(245,245,242,.6)';x.lineWidth=3;x.setLineDash([14,10]);x.beginPath();x.moveTo(cx,cy-R-40);x.lineTo(cx,cy+R+40);x.stroke();x.setLineDash([]);
+// labels on center
+// left: smooth hand waveform
+x.strokeStyle='#FFB04A';x.lineWidth=6;x.lineCap='round';x.beginPath();
+for(let px=70;px<=440;px+=3){const yy=cy+Math.sin(px*.05)*Math.sin(px*.013)*90;px==70?x.moveTo(px,yy):x.lineTo(px,yy)}x.stroke();
+// right: blocky AI waveform
+x.fillStyle='#1FBF62';
+for(let px=1160;px<1530;px+=18){const h=20+Math.floor(r()*150);x.fillRect(px,cy-h/2,11,h)}
+glitch(8,50);
+x.font='700 48px monospace';x.fillStyle='#FFB04A';x.fillText('ĽUDIA',185,620);x.fillStyle='#1FBF62';x.fillText('100 % AI',1235,620);
+// coins flowing to left
+function coin(px,py,col){x.beginPath();x.arc(px,py,26,0,Math.PI*2);x.fillStyle=col;x.fill();x.strokeStyle='rgba(0,0,0,.35)';x.lineWidth=4;x.stroke();x.fillStyle='rgba(0,0,0,.45)';x.font='700 28px monospace';x.fillText('€',px-9,py+10);}
+coin(250,170,'#FFD84A');coin(330,120,'#FFD84A');coin(170,110,'#FFD84A');
+// crossed coin on right
+coin(1340,150,'#5E6468');
+x.strokeStyle='#FF5A5A';x.lineWidth=8;x.beginPath();x.moveTo(1302,112);x.lineTo(1378,188);x.stroke();
+x.beginPath();x.arc(1340,150,40,0,Math.PI*2);x.stroke();
+x.font='500 24px monospace';x.fillStyle='rgba(245,245,242,.75)';x.fillText('predplatné',190,240);x.fillText('predplatné',1272,240);
+ascii(.22,240);
+// right-edge ascii
+x.font='500 15px monospace';const chs='01{}<>#=/';for(let yy=20;yy<800;yy+=19)for(let xx=1460;xx<W;xx+=12){const f=(xx-1460)/140;if(r()>f*.6)continue;x.fillStyle=`rgba(31,191,98,${.06+r()*.2*f})`;x.fillText(chs[Math.floor(r()*chs.length)],xx,yy)}
+vignette();
+tag('AI HUDBA · plne AI skladby bez podielu z predplatného');
+</script></body></html>

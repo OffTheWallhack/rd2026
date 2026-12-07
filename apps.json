@@ -10,17 +10,17 @@
   "linkySections": [
     {
       "id": "nove",
-      "title": "01 — NOVÉ",
+      "title": "NOVÉ",
       "note": "prompty na dizajn, témy, telka, USB pre CDJ, fotoeditor, terárko"
     },
     {
       "id": "hry",
-      "title": "02 — HRY",
+      "title": "HRY",
       "note": "hrateľné v prehliadači"
     },
     {
       "id": "nastroje",
-      "title": "03 — NÁSTROJE",
+      "title": "NÁSTROJE",
       "note": "malé appky",
       "robosLink": true
     }
@@ -78,7 +78,7 @@
         "h": 176,
         "dark": true,
         "shade": "linear-gradient(180deg,rgba(26,16,10,.35) 0%,rgba(26,16,10,0) 40%,rgba(26,16,10,.9) 100%)",
-        "kicker": "KARTOVÁ HRA · ONLINE",
+        "kicker": "KARTOVÁ HRA ONLINE",
         "title": "si/strelil",
         "line": "šerif, banditi a odpadlík pre partiu",
         "gc": "strelil"
@@ -122,7 +122,7 @@
         "h": 176,
         "dark": false,
         "shade": "linear-gradient(180deg,rgba(18,19,18,.25) 0%,rgba(18,19,18,0) 40%,rgba(18,19,18,.88) 100%)",
-        "kicker": "3D · WEB HRA",
+        "kicker": "3D HRA V PREHLIADAČI",
         "title": "Event Car Game",
         "line": "jazdi event autami Red Bull",
         "gc": "drift",
@@ -167,7 +167,7 @@
         "h": 150,
         "dark": false,
         "shade": "side",
-        "kicker": "3D · BRATISLAVA",
+        "kicker": "BRATISLAVA V 3D",
         "title": "Grand Theft Bratislava",
         "line": "autá, električky, polícia, pešia zóna",
         "gc": "gtb",
@@ -205,7 +205,7 @@
         "h": 150,
         "dark": false,
         "shade": "side",
-        "kicker": "RTS · PARÓDIA",
+        "kicker": "RTS PARÓDIA",
         "title": "Usage of Empires",
         "line": "RTS paródia na limity AI",
         "gc": "uoe1",
@@ -244,7 +244,7 @@
         "h": 150,
         "dark": true,
         "shade": "side",
-        "kicker": "IDLE · DEDINA",
+        "kicker": "IDLE DEDINA",
         "title": "Usage of Empires II",
         "line": "pokojná dedina, ktorá žije sama",
         "gc": "uoe2",
@@ -316,7 +316,7 @@
         "h": 176,
         "dark": true,
         "shade": "linear-gradient(180deg,rgba(9,11,12,.2) 0%,rgba(9,11,12,0) 40%,rgba(9,11,12,.88) 100%)",
-        "kicker": "USB PRE CDJ · BEZ REKORDBOXU",
+        "kicker": "USB PRE CDJ BEZ REKORDBOXU",
         "title": "si/exportoval",
         "line": "BPM, grid, tónina a waveformy na USB",
         "gc": "exportoval"
@@ -352,7 +352,7 @@
         "h": 176,
         "dark": true,
         "shade": "linear-gradient(180deg,rgba(18,19,18,.2) 0%,rgba(18,19,18,0) 40%,rgba(18,19,18,.85) 100%)",
-        "kicker": "TELKA · 4 KANÁLY · CZ/SK DABING",
+        "kicker": "4 KANÁLY S CZ/SK DABINGOM",
         "title": "si/pozeral",
         "line": "rozprávky, čo si pozeral po škole, nonstop",
         "gc": "pozeral"
@@ -388,7 +388,7 @@
         "h": 176,
         "dark": true,
         "shade": "linear-gradient(180deg,rgba(6,18,7,.1) 0%,rgba(6,18,7,0) 40%,rgba(6,18,7,.88) 100%)",
-        "kicker": "SKICÁR · VRSTVY · TEXTY · DITHER · RELIÉF",
+        "kicker": "FOTOEDITOR S EFEKTMI",
         "title": "si/editoval",
         "line": "post aj story z tvojej fotky, s efektami a fontami",
         "gc": "editoval"
@@ -423,7 +423,7 @@
         "h": 176,
         "dark": true,
         "shade": "linear-gradient(180deg,rgba(10,19,30,.15) 0%,rgba(10,19,30,0) 40%,rgba(10,19,30,.85) 100%)",
-        "kicker": "FINANCIE · VEDA · ZDRAVIE",
+        "kicker": "FINANCIE, VEDA A ZDRAVIE",
         "title": "si/pochopil",
         "line": "zložité veci vysvetlené jednoducho",
         "gc": "pochopil"
@@ -467,7 +467,7 @@
         "h": 176,
         "dark": true,
         "shade": "linear-gradient(180deg,rgba(7,10,28,.15) 0%,rgba(7,10,28,0) 40%,rgba(7,10,28,.88) 100%)",
-        "kicker": "UI/UX PROMPTY · NA SKOPÍROVANIE",
+        "kicker": "UI/UX PROMPTY NA SKOPÍROVANIE",
         "title": "si/dizajnoval",
         "line": "krajší web cez AI, prompt po prompte",
         "gc": "dizajnoval"
@@ -598,7 +598,7 @@
         "h": 176,
         "dark": true,
         "shade": "linear-gradient(180deg,rgba(6,8,14,.75) 0%,rgba(6,8,14,.05) 30%,rgba(6,8,14,0) 45%,rgba(6,8,14,.88) 100%)",
-        "kicker": "PIXELOVÉ TERÁRKO · SANDBOX",
+        "kicker": "PIXELOVÉ TERÁRKO",
         "title": "si/stvoril",
         "line": "syp, polievaj, podpaľuj a pozeraj",
         "gc": "stvoril"

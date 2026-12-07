@@ -397,6 +397,7 @@
       var a = e.target.closest && e.target.closest("a"); if (!a || !window.goatcounter || !window.goatcounter.count) return;
       var h = a.getAttribute("href") || "", ev = null;
       if (a.id === "callWa" || a.id === "callMail") ev = "call-request";
+      else if (a.id === "chaosWa" || a.id === "chaosMail") ev = "chaos-request";
       else if (/wa\.me/.test(a.href)) ev = "whatsapp";
       else if (/^mailto:/.test(h)) ev = "email";
       else if (/\.pdf$/.test(h)) ev = "cv-download";

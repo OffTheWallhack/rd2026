@@ -660,7 +660,8 @@
         "priority": 0.6
       },
       "status": "new",
-      "robos": false
+      "robos": false,
+      "cta": false
     }
   ]
 }

@@ -5,6 +5,7 @@ robOS má **jeden zoznam appiek: `apps.json`** (v koreni repa). Z neho sa samo r
 - plocha ako Windows 95 na počítači (ikony, ponuka Štart, okná)
 - iPhone na telefóne a iPad na tablete
 - karty na `durica.si/linky`
+- karta „Páči sa ti …?“ s WhatsAppom (cta.js) na stránke appky – vypneš ju cez `"cta": false`
 - projekty na titulke
 - `sitemap.xml`
 - pixel ikony v `appky/pix/`

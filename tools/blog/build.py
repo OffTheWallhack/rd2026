@@ -270,6 +270,7 @@ def build_llms(posts):
            "> Osobný web Roberta Ďuricu z Bratislavy. Stavia appky, hry a nástroje s pomocou AI (bez toho, aby bol programátor) a píše o tom po ľudsky. Ľuďom, ktorí sa v AI nevyznajú, ukáže, ako na to. Prvý rozhovor je zadarmo.", "",
            "Kontakt: WhatsApp +421 908 109 541, web https://durica.si/#kontakt. Jazyk webu: slovenčina (prepínač do angličtiny).", "",
            "## Stránky", f"- [Domov]({BASE}): čo stavia a o čom píše", f"- [Kto som]({BASE}kto-som/): príbeh, skúsenosti, životopis",
+           f"- [Ukáž mi svoj chaos]({BASE}#chaos): napíš jednou vetou, čo ťa v práci otravuje robiť dookola, a do 24 hodín dostaneš zadarmo 60-sekundové video, ako by sa to dalo vyriešiť s AI",
            f"- [Blog]({BASE}blog/): články o AI a vlastných projektoch", f"- [Na stiahnutie]({BASE}na-stiahnutie/): ťaháky a príručky o AI v PDF, zadarmo",
            f"- [robOS]({BASE}appky/): všetky appky a hry na jednom mieste", f"- [Linky]({BASE}linky/): rozcestník", "",
            "## Projekty (appky, hry, nástroje)"]

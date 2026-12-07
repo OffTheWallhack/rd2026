@@ -125,6 +125,17 @@ h2 { font-weight: 700; font-size: clamp(2rem, 5.5vw, 3.2rem); line-height: 1.05;
 .card li { padding: .5rem 0 .5rem 1.4rem; border-top: 1px solid var(--line); position: relative; }
 .card li::before { content: ""; position: absolute; left: 0; top: 1.05rem; width: 6px; height: 6px; border-radius: 50%; background: var(--pulse); }
 .card-foot { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+.chaos { margin: 0 0 1.5rem; display: grid; gap: 1.25rem 2.5rem; grid-template-columns: 1fr; border-color: var(--ink); }
+.chaos h3 { margin-top: .4rem; }
+.chaos-txt p { margin-bottom: 0; }
+.chaos-f textarea { display: block; width: 100%; min-height: 6.5rem; padding: .8rem .9rem; font: 1rem/1.45 var(--f); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: var(--r); resize: vertical; }
+.chaos-f textarea:focus { outline: 3px solid var(--pulse); outline-offset: 1px; }
+.chaos-f.need textarea { border-color: #C8442C; }
+.chaos-go { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .75rem; }
+.chaos-go .btn { flex: 1 1 12rem; justify-content: center; }
+.chaos-note { display: block; margin-top: .6rem; color: #6B6B63; font-size: .85rem; }
+.chaos-f.need .chaos-note { color: #C8442C; }
+@media (min-width: 56rem) { .chaos { grid-template-columns: 1fr 1.15fr; align-items: center; } }
 .price-big { font-size: 1.6rem; font-weight: 700; letter-spacing: -.02em; }
 .price-big small { font: 400 .85rem var(--mono); color: var(--muted); letter-spacing: 0; }
 
@@ -1041,6 +1052,22 @@ html.tabs-hide .tabbar { transform: translateY(130%); opacity: 0; pointer-events
       <h2 id="s-title" data-en="Want this too? Let’s go.">Chceš toto vedieť aj ty? Let’s go.</h2>
       <p data-en="I’m not a certified trainer. I’m someone who builds with AI every day and is happy to show you how. Especially if you know nothing about it yet.">Nie som školiteľ s certifikátom. Som človek, ktorý s AI každý deň niečo stavia, a rád ti ukážem, ako na to. Hlavne ak sa v tom zatiaľ vôbec nevyznáš.</p>
     </div>
+    <div class="card chaos rv" id="chaos">
+      <div class="chaos-txt">
+        <p class="label" data-en="Free, within 24 hours">Zadarmo do 24 hodín</p>
+        <h3 data-en="Show me your chaos">Ukáž mi svoj chaos</h3>
+        <p data-en="Write in one sentence what annoys you doing over and over again. Within 24 hours I’ll send you a 60‑second video showing how I’d solve it with AI. Free, no strings attached.">Napíš jednou vetou, čo ťa otravuje robiť stále dookola. Do 24 hodín ti pošlem 60‑sekundové video, ako by som to vyriešil s AI. Zadarmo a bez záväzkov.</p>
+      </div>
+      <div class="chaos-f" id="chaosF">
+        <label class="label" for="chaosTxt" data-en="What annoys you?">Čo ťa otravuje?</label>
+        <textarea id="chaosTxt" maxlength="500" rows="3" autocomplete="off" placeholder="napr. každý týždeň ručne prepisujem objednávky z mailov do Excelu" data-en-ph="e.g. every week I copy orders from e-mails into Excel by hand"></textarea>
+        <div class="chaos-go">
+          <a class="btn btn-green" id="chaosWa" href="#chaos" target="_blank" rel="noopener" data-en="Send on WhatsApp">Pošli na WhatsApp</a>
+          <a class="btn" id="chaosMail" href="#chaos" data-en="Send by e-mail">Pošli mailom</a>
+        </div>
+        <small class="chaos-note" id="chaosNote" data-en="I’ll send the video back where you write from.">Video ti pošlem tam, odkiaľ mi napíšeš.</small>
+      </div>
+    </div>
     <div class="svc ways stg rv">
       <article class="card rv">
         <h3 data-en="I’ll show you">Ukážem ti to</h3>
@@ -1425,6 +1452,32 @@ html.tabs-hide .tabbar { transform: translateY(130%); opacity: 0; pointer-events
     }
     if (topic) topic.addEventListener("input", links);
     RD.onLang(render);
+  })();
+
+  // "Show me your chaos": one sentence → WhatsApp or e-mail, I reply with a 60 s video
+  (function () {
+    var box = document.getElementById("chaosF"); if (!box) return;
+    var txt = document.getElementById("chaosTxt"), wa = document.getElementById("chaosWa"), mail = document.getElementById("chaosMail"), note = document.getElementById("chaosNote");
+    var NOTE = { sk: note.textContent, en: note.getAttribute("data-en") };
+    var NEED = { sk: "Najprv napíš jednou vetou, čo ťa otravuje.", en: "First write in one sentence what annoys you." };
+    function msg() {
+      var t = txt.value.trim();
+      return RD.lang === "sk" ? "Ahoj Robo, ukazujem ti svoj chaos: " + t + "\n\nPošli mi prosím 60-sekundové video, ako by si to vyriešil."
+                              : "Hi Robo, here’s my chaos: " + t + "\n\nPlease send me the 60-second video of how you’d solve it.";
+    }
+    function links() {
+      wa.href = RD.waHref("", { sk: msg(), en: msg() });
+      mail.href = "mailto:rdurica1995@gmail.com?subject=" + encodeURIComponent(RD.lang === "sk" ? "Môj chaos" : "My chaos") + "&body=" + encodeURIComponent(msg());
+      if (txt.value.trim()) { box.classList.remove("need"); note.textContent = NOTE[RD.lang]; }
+    }
+    function guard(e) {
+      if (txt.value.trim()) return;
+      e.preventDefault(); e.stopPropagation();
+      box.classList.add("need"); note.textContent = NEED[RD.lang]; txt.focus();
+    }
+    wa.addEventListener("click", guard, true); mail.addEventListener("click", guard, true);
+    txt.addEventListener("input", links);
+    RD.onLang(function (l) { txt.placeholder = l === "en" ? txt.getAttribute("data-en-ph") : "napr. každý týždeň ručne prepisujem objednávky z mailov do Excelu"; links(); if (!box.classList.contains("need")) note.textContent = NOTE[l]; });
   })();
 
   // page transition to/from "who I am": the photo of me flies across

@@ -166,6 +166,28 @@ tit = sorted([a for a in apps if a['visibility'] == 'public' and a.get('titulka'
 home = replace_between(read('index.html'), 'titulka', ''.join(bcard(a) for a in tit), '        ')
 write_if_changed('index.html', home)
 
+# ---------------------------------------------------------------- cta na stránkach appiek
+# Každá verejná appka na durica.si dostane cta.js (karta „Chceš niečo takéto aj ty?“ s WhatsAppom).
+# Vypnúť pre jednu appku: v apps.json "cta": false.
+CTA_RE = re.compile(r'\n?<script src="/cta\.js" defer data-app="[^"]*"></script>')
+for a in apps:
+    if is_ext(a['url']):
+        continue
+    p = a['url'].rstrip('/') + '/index.html'
+    if not (ROOT / p).is_file():
+        continue
+    page = read(p)
+    clean = CTA_RE.sub('', page)
+    if a['visibility'] == 'public' and a.get('cta', True):
+        label = (a.get('linky') or {}).get('title') or a['name']
+        tag = f'<script src="/cta.js" defer data-app="{esc(label)}"></script>'
+        i = clean.rfind('</body>')
+        if i < 0:
+            clean = clean.rstrip('\n') + '\n' + tag + '\n'
+        else:
+            clean = clean[:i] + tag + '\n' + clean[i:]
+    write_if_changed(p, clean)
+
 # ---------------------------------------------------------------- sitemap
 sm = read('sitemap.xml')
 old_mod = dict(re.findall(r'<loc>https://durica\.si/([^<]*)</loc><lastmod>([^<]*)</lastmod>', sm))

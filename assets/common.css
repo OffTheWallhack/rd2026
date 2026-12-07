@@ -316,3 +316,12 @@ a, button, summary, label { touch-action: manipulation; }
 @media (hover: none) {
   .socials a:hover, .prob:hover, .bubble:hover, .lang.flags button:not(.on):hover { transform: none; }
 }
+
+/* UX z si/dizajnoval, kolo 2 – vzhľad bez zmeny
+   08 mobil: polia min. 16 px, inak iPhone pri ťuknutí priblíži stránku (html má 87.5 % → 1rem = 14 px) */
+@media (pointer: coarse) {
+  html input:not([type=checkbox]):not([type=radio]):not([type=range]), html textarea, html select { font-size: max(16px, 1rem); }
+}
+/* 05 Fitts: malé textové linky v pätičke dostanú väčšiu neviditeľnú klikaciu plochu */
+.foot a { position: relative; }
+.foot a::after { content: ""; position: absolute; inset: -14px -6px; }

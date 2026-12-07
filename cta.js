@@ -62,7 +62,7 @@
   try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
 
   var css =
-    "#rd-cta{position:fixed;z-index:2147483646;left:10px;right:10px;bottom:calc(56px + env(safe-area-inset-bottom,0px));" +
+    "#rd-cta{position:fixed;z-index:2147483646;left:10px;right:10px;bottom:calc(10px + max(12px,env(safe-area-inset-bottom,0px)));" +
     "max-width:340px;margin-left:auto;box-sizing:border-box;padding:16px 16px 14px;border-radius:12px;" +
     "background:#161616;color:#F5F5F2;font:15px/1.45 'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;" +
     "box-shadow:0 1px 2px rgba(0,0,0,.2),0 8px 24px rgba(0,0,0,.28),0 24px 48px rgba(0,0,0,.18);" +

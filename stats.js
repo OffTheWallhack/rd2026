@@ -58,7 +58,7 @@
       "font:500 9px/12px system-ui,-apple-system,Segoe UI,sans-serif;letter-spacing:.02em;color:rgba(255,255,255,.82);" +
       "background:rgba(12,12,12,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);" +
       "padding:0 max(10px,env(safe-area-inset-left,0px));cursor:pointer;user-select:none;-webkit-user-select:none;" +
-      "display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden;-webkit-tap-highlight-color:transparent}" +
+      "display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;overflow:hidden;-webkit-tap-highlight-color:transparent}" +
       "#rd-stats:focus-visible{outline:1px solid #3ddc84;outline-offset:-1px}" +
       "#rd-stats i{width:5px;height:5px;border-radius:50%;background:#3ddc84;flex:none;" +
       "animation:rdpulse 2s ease-in-out infinite}" +

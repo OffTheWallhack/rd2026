@@ -88,7 +88,7 @@ pre{margin:0;font-family:'JetBrains Mono',ui-monospace,monospace}
 .sec i{flex:1;height:1px;background:var(--line)}
 
 .game .k{position:absolute;left:16px;top:14px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--bg)}
-.game .gt{position:absolute;left:16px;bottom:14px;right:50px}
+.game .gt{position:absolute;left:16px;bottom:14px;right:16px}
 .game .gt b{display:block;font-weight:700;font-size:26px;letter-spacing:-.035em;line-height:1.05}
 .game .gt em{display:block;margin-top:4px;font-style:normal;font-size:14px;color:#DCDCD4}
 .game .gt.s b{font-size:22px}

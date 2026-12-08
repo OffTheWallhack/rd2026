@@ -1,0 +1,53 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#0B0C0B}canvas{display:block}</style></head><body>
+<canvas id="c" width="1600" height="900"></canvas>
+<script src="_base.js"></script>
+<script>
+seed=77;
+bg('#101522','#0B0C0B');
+ascii(.2,360);
+const cx=800,cy=410;
+// task nodes around the phone
+const nodes=[[330,190,'plane'],[330,600,'mail'],[1270,190,'form'],[1270,600,'refund']];
+// connection lines (dashed) from phone to nodes
+x.lineWidth=4;x.setLineDash([16,12]);
+for(const [nx,ny] of nodes){x.strokeStyle='rgba(31,191,98,.55)';x.beginPath();x.moveTo(cx,cy);x.bezierCurveTo((cx+nx)/2,cy,(cx+nx)/2,ny,nx,ny);x.stroke();}
+x.setLineDash([]);
+// node circles
+function node(nx,ny){x.beginPath();x.arc(nx,ny,92,0,Math.PI*2);x.fillStyle='#151A1F';x.fill();x.strokeStyle='rgba(245,245,242,.35)';x.lineWidth=4;x.stroke();}
+x.lineCap='round';x.lineJoin='round';
+// plane
+node(330,190);x.save();x.translate(330,190);x.rotate(-Math.PI/4);x.fillStyle='#F5F5F2';
+x.beginPath();x.moveTo(0,-58);x.lineTo(10,-20);x.lineTo(52,8);x.lineTo(52,20);x.lineTo(10,8);x.lineTo(8,40);x.lineTo(22,52);x.lineTo(22,60);x.lineTo(0,52);x.lineTo(-22,60);x.lineTo(-22,52);x.lineTo(-8,40);x.lineTo(-10,8);x.lineTo(-52,20);x.lineTo(-52,8);x.lineTo(-10,-20);x.closePath();x.fill();x.restore();
+// mail
+node(330,600);x.strokeStyle='#F5F5F2';x.lineWidth=7;rr(270,560,120,82,8);x.stroke();x.beginPath();x.moveTo(274,566);x.lineTo(330,610);x.lineTo(386,566);x.stroke();
+// form
+node(1270,190);x.strokeStyle='#F5F5F2';x.lineWidth=6;rr(1225,128,90,124,8);x.stroke();
+for(let i=0;i<3;i++){x.strokeStyle='#F5F5F2';x.lineWidth=5;rr(1238,150+i*32,18,18,3);x.stroke();x.beginPath();x.moveTo(1266,159+i*32);x.lineTo(1302,159+i*32);x.stroke();}
+x.strokeStyle='#1FBF62';x.lineWidth=6;x.beginPath();x.moveTo(1240,160);x.lineTo(1246,166);x.lineTo(1256,152);x.stroke();
+x.beginPath();x.moveTo(1240,192);x.lineTo(1246,198);x.lineTo(1256,184);x.stroke();
+// refund: euro with return arrow
+node(1270,600);x.fillStyle='#FFD84A';x.font='700 84px monospace';x.fillText('€',1243,628);
+x.strokeStyle='#FFD84A';x.lineWidth=6;x.beginPath();x.arc(1270,600,64,-0.4,Math.PI*1.25);x.stroke();
+x.beginPath();x.moveTo(1325,548);x.lineTo(1330,575);x.lineTo(1306,570);x.stroke();
+// phone
+x.fillStyle='#0E1012';rr(cx-120,cy-230,240,460,34);x.fill();x.strokeStyle='rgba(245,245,242,.7)';x.lineWidth=6;x.stroke();
+x.fillStyle='#14201A';rr(cx-100,cy-200,200,400,18);x.fill();
+// chat bubbles
+x.fillStyle='rgba(245,245,242,.85)';rr(cx-84,cy-176,130,40,14);x.fill();
+x.fillStyle='#1FBF62';rr(cx-40,cy-120,124,40,14);x.fill();
+x.fillStyle='rgba(245,245,242,.85)';rr(cx-84,cy-64,100,40,14);x.fill();
+x.font='700 30px monospace';x.fillStyle='#0B0C0B';x.fillText('vybav',cx-72,cy-146);x.fillStyle='#0B0C0B';x.fillText('ok ✓',cx-26,cy-90);
+// progress dots
+for(let i=0;i<3;i++){x.beginPath();x.arc(cx-56+i*26,cy-44,7,0,Math.PI*2);x.fillStyle='#0B0C0B';x.fill();}
+// toggle "tréning"
+x.fillStyle='rgba(245,245,242,.8)';x.font='600 26px monospace';x.fillText('tréning',cx-80,cy+70);
+x.fillStyle='#FF8A3D';rr(cx-80,cy+90,120,56,28);x.fill();x.beginPath();x.arc(cx+12,cy+118,22,0,Math.PI*2);x.fillStyle='#F5F5F2';x.fill();
+x.fillStyle='#FF8A3D';x.font='700 24px monospace';x.fillText('ON',cx+52,cy+128);
+// small hint arrow to toggle
+glitch(9,46);
+x.fillStyle='rgba(245,245,242,.55)';x.font='500 22px monospace';x.fillText('→ vypni?',cx-80,cy+188);
+// right-edge ascii
+x.font='500 15px monospace';const chs='01{}<>#=/';for(let yy=20;yy<800;yy+=19)for(let xx=1460;xx<W;xx+=12){const f=(xx-1460)/140;if(r()>f*.6)continue;x.fillStyle=`rgba(31,191,98,${.06+r()*.2*f})`;x.fillText(chs[Math.floor(r()*chs.length)],xx,yy)}
+vignette();
+tag('AI AGENT · Muse v EÚ · vybaví za teba, tréning ON');
+</script></body></html>

@@ -72,7 +72,7 @@ function ic(n){return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+(
 
 /* ---------- jazyk ---------- */
 var I18N={
-sk:{h1:'Urob si zine z fotiek.',lead:'Uprav ich ako v IG storke, vytlač doma a poskladaj. Appka poukladá strany na papier a ukáže ti, ako na to.',newZine:'Nový zine',yourZines:'Tvoje ziny',howTitle:'Ako to funguje',
+sk:{h1:'Zine z tvojich fotiek.',lead:'Poskladaj strany v mobile, uprav fotky a texty a vytlač všetko na jeden papier. Doma ho prestrihneš a zložíš.',heroNote:'stačí 1 papier A4',noteCut:'ustrihni',noteCover:'obálka',noteFold:'prelož po čiarach',newZine:'Nový zine',yourZines:'Tvoje ziny',howTitle:'Ako to funguje',
 how1:'Vyber formát a počet strán. Vždy tak, aby to vyšlo na papier.',how2:'Nahraj fotky. Appka ich sama rozloží po stranách.',how3:'Hýb fotkami, pridaj filtre, pasparty a texty.',how4:'Stiahni PDF, vytlač doma, prestrihni a poskladaj podľa návodu.',
 installTip:'Tip: pridaj si appku na plochu (Zdieľať → Pridať na plochu). Inak môže iPhone po pár dňoch projekty zmazať.',privacy:'Fotky ostávajú v tvojom mobile. Nikam ich neposielame.',openFile:'Otvoriť projekt zo súboru',foldGuide:'Návod na skladanie',
 empty:'Zatiaľ tu nemáš žiadny zine. Začni tlačidlom Nový zine.',untitled:'Môj zine',print:'Tlačiť',margins:'Okraje',done:'Hotovo',
@@ -101,7 +101,7 @@ b1:'Vytlač obojstranne, otočiť po krátkej strane.',b2:'Hárky poukladaj na s
 delProj:'Zmazať zine?',delProjTxt:'Zmaže sa „{n}“ aj s fotkami v tejto appke. Nedá sa to vrátiť.',cancel:'Zrušiť',rename:'Premenovať',duplicate:'Duplikovať',open:'Otvoriť',
 importErr:'Súbor sa nepodarilo otvoriť. Vyber súbor .zine z tejto appky.',photoErr:'Niektorú fotku sa nepodarilo načítať. Skús iný formát (JPG, PNG).',storeErr:'Nepodarilo sa uložiť. V mobile asi chýba miesto.',
 removePages:'Ubrať strany zmaže obsah posledných strán. Pokračovať?',wait:'Chvíľku…',edited:'upravené',close:'Zavrieť',pageOf:'{a} / {b}',fotky:'fotky'},
-en:{h1:'Make a zine from your photos.',lead:'Edit them like an IG story, print at home and fold. The app lays the pages out on paper and shows you how.',newZine:'New zine',yourZines:'Your zines',howTitle:'How it works',
+en:{h1:'A zine from your photos.',lead:'Lay out the pages on your phone, edit photos and text, and print it all on one sheet. Cut and fold it at home.',heroNote:'just 1 sheet of paper',noteCut:'cut here',noteCover:'cover',noteFold:'fold on the lines',newZine:'New zine',yourZines:'Your zines',howTitle:'How it works',
 how1:'Pick a format and page count. It always fits the paper.',how2:'Add photos. The app spreads them across the pages.',how3:'Move photos around, add filters, frames and text.',how4:'Download the PDF, print at home, cut and fold with the guide.',
 installTip:'Tip: add the app to your home screen (Share → Add to Home Screen). Otherwise iPhone may delete projects after a few days.',privacy:'Your photos stay on your phone. We never upload them.',openFile:'Open project from file',foldGuide:'Folding guide',
 empty:'No zines yet. Start with New zine.',untitled:'My zine',print:'Print',margins:'Margins',done:'Done',
@@ -135,7 +135,7 @@ var LANG=(function(){try{var l=localStorage.getItem('zine_lang');if(l)return l;}
 function t(k,v){var s=(I18N[LANG]&&I18N[LANG][k])||I18N.sk[k]||k;if(v)for(var x in v)s=s.split('{'+x+'}').join(v[x]);return s;}
 function applyLang(){document.documentElement.lang=LANG;$$('[data-t]').forEach(function(n){n.textContent=t(n.getAttribute('data-t'));});
   $$('[data-ta]').forEach(function(n){n.setAttribute('aria-label',t(n.getAttribute('data-ta')));});
-  var b=$('#lang');b.textContent=LANG==='sk'?'EN':'SK';b.setAttribute('aria-label',LANG==='sk'?'Switch to English':'Prepnúť do slovenčiny');}
+  document.querySelector('meta[name=theme-color]').content=$('#editor').hidden?'#e6e6e1':'#1b1b1a';var b=$('#lang');b.textContent=LANG==='sk'?'EN':'SK';b.setAttribute('aria-label',LANG==='sk'?'Switch to English':'Prepnúť do slovenčiny');}
 
 /* ---------- formáty ---------- */
 var PAPERS={a4:{w:297,h:210,n:'A4'},letter:{w:279.4,h:215.9,n:'US Letter'}};
@@ -327,14 +327,14 @@ function draw(){if(!S.p||$('#editor').hidden)return;var F=fit(),c=cx,k=S.k*dpr;
   drawSpread(c,S.p,S.si,{editor:true,unitPx:k,src:editorSrc});
   var lw=1/S.k;
   if(F.n===2){c.strokeStyle='rgba(0,0,0,.18)';c.lineWidth=lw;c.beginPath();c.moveTo(F.g.W,0);c.lineTo(F.g.W,F.H);c.stroke();}
-  if(S.showGuides){var m=4*1000/F.g.mm.h;c.strokeStyle='rgba(255,176,32,.55)';c.setLineDash([4/S.k,4/S.k]);c.lineWidth=lw;for(var i=0;i<F.n;i++)c.strokeRect(i*F.g.W+m,m,F.g.W-2*m,F.H-2*m);c.setLineDash([]);}
-  S.guides.forEach(function(gd){c.strokeStyle='#ffb020';c.lineWidth=1.25/S.k;c.beginPath();if(gd[0]==='x'){c.moveTo(gd[1],-40/S.k);c.lineTo(gd[1],F.H+40/S.k);}else{c.moveTo(-40/S.k,gd[1]);c.lineTo(F.W+40/S.k,gd[1]);}c.stroke();});
+  if(S.showGuides){var m=4*1000/F.g.mm.h;c.strokeStyle='rgba(91,120,255,.55)';c.setLineDash([4/S.k,4/S.k]);c.lineWidth=lw;for(var i=0;i<F.n;i++)c.strokeRect(i*F.g.W+m,m,F.g.W-2*m,F.H-2*m);c.setLineDash([]);}
+  S.guides.forEach(function(gd){c.strokeStyle='#5b78ff';c.lineWidth=1.25/S.k;c.beginPath();if(gd[0]==='x'){c.moveTo(gd[1],-40/S.k);c.lineTo(gd[1],F.H+40/S.k);}else{c.moveTo(-40/S.k,gd[1]);c.lineTo(F.W+40/S.k,gd[1]);}c.stroke();});
   var e=selEl();if(e){var b=elBox(e);c.save();c.translate(e.x,e.y);c.rotate(e.rot*Math.PI/180);
     if(S.crop&&e.t==='photo'&&e.img){var G=frameGeo(e),CG=coverGeo(e,G.iw,G.ih),qx=G.ix+G.iw/2+e.crop.ox*CG.mx,qy=G.iy+G.ih/2+e.crop.oy*CG.my;c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=lw;c.setLineDash([5/S.k,4/S.k]);c.strokeRect(qx-CG.dw/2,qy-CG.dh/2,CG.dw,CG.dh);c.setLineDash([]);
       c.strokeStyle='rgba(255,255,255,.35)';for(var j=1;j<3;j++){c.beginPath();c.moveTo(G.ix+G.iw*j/3,G.iy);c.lineTo(G.ix+G.iw*j/3,G.iy+G.ih);c.moveTo(G.ix,G.iy+G.ih*j/3);c.lineTo(G.ix+G.iw,G.iy+G.ih*j/3);c.stroke();}}
-    c.strokeStyle='#ffb020';c.lineWidth=2/S.k;c.strokeRect(-b.w/2,-b.h/2,b.w,b.h);
-    if(!S.crop){c.fillStyle='#fff';c.strokeStyle='#ffb020';c.lineWidth=2/S.k;c.beginPath();c.arc(b.w/2,b.h/2,9/S.k,0,Math.PI*2);c.fill();c.stroke();
-      c.strokeStyle='#ffb020';c.lineWidth=1.6/S.k;c.beginPath();c.arc(b.w/2,b.h/2,4.5/S.k,-.4,2.6);c.stroke();}
+    c.strokeStyle='#5b78ff';c.lineWidth=2/S.k;c.strokeRect(-b.w/2,-b.h/2,b.w,b.h);
+    if(!S.crop){c.fillStyle='#fff';c.strokeStyle='#5b78ff';c.lineWidth=2/S.k;c.beginPath();c.arc(b.w/2,b.h/2,9/S.k,0,Math.PI*2);c.fill();c.stroke();
+      c.strokeStyle='#5b78ff';c.lineWidth=1.6/S.k;c.beginPath();c.arc(b.w/2,b.h/2,4.5/S.k,-.4,2.6);c.stroke();}
     c.restore();}}
 function elBox(e){if(e.t==='photo')return {w:e.w,h:e.h};var b=BB.get(e.id);if(!b){cx.save();var L=textLayout(cx,e);cx.restore();b={w:L.w,h:L.h};BB.set(e.id,b);}return b;}
 
@@ -422,7 +422,7 @@ function seg(opts,cur,on){var w=el('div',{class:'seg',role:'group'});opts.forEac
 function swatches(cur,on,extra){var w=el('div',{class:'hscroll swatches'});
   if(extra)w.appendChild(extra);
   COLORS.forEach(function(c){w.appendChild(el('button',{class:'sw',type:'button','aria-label':c,'aria-pressed':String(cur&&cur.toLowerCase()===c),html:'<i style="background:'+c+'"></i>',onclick:function(){on(c);}}));});
-  var inp=el('input',{type:'color',value:cur&&/^#[0-9a-f]{6}$/i.test(cur)?cur:'#ffb020','aria-label':'Vlastná farba'});inp.addEventListener('input',function(){on(inp.value,true);});inp.addEventListener('change',function(){on(inp.value);});
+  var inp=el('input',{type:'color',value:cur&&/^#[0-9a-f]{6}$/i.test(cur)?cur:'#5b78ff','aria-label':'Vlastná farba'});inp.addEventListener('input',function(){on(inp.value,true);});inp.addEventListener('change',function(){on(inp.value);});
   w.appendChild(el('span',{class:'sw'},[el('i',{class:'sw-rb'}),inp]));return w;}
 
 var SHEETS={
@@ -501,7 +501,7 @@ var PAGE_TPL=[
  {n:'lScatter',s:[[.08,.06,.62,.44,-7],[.32,.32,.6,.42,6],[.1,.56,.56,.38,-3]],fr:'polaroid'}];
 var SPREAD_TPL=[{n:'lSpan',s:[[0,0,1,1]]},{n:'lSpanMat',s:[[.05,.12,.9,.76]]},{n:'lTwoH',s:[[.04,.1,.42,.8],[.54,.1,.42,.8]]}];
 function tplSvg(tp,spread){var W=spread?120:60,H=80,ox=spread?3:33,o='<svg viewBox="0 0 126 86"><rect x="'+ox+'" y="3" width="'+W+'" height="'+H+'" fill="#f2f2ee" rx="2"/>';if(spread)o+='<line x1="63" y1="3" x2="63" y2="83" stroke="#bbb" stroke-width=".8"/>';
-  tp.s.forEach(function(r){var x=ox+r[0]*W,y=3+r[1]*H,w=r[2]*W,h=r[3]*H,cx_=x+w/2,cy_=y+h/2;o+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+(tp.fr?'#fff':'#ffb020')+'" stroke="'+(tp.fr?'#999':'none')+'" stroke-width=".8"'+(r[4]?' transform="rotate('+r[4]+' '+cx_+' '+cy_+')"':'')+'/>';if(tp.fr)o+='<rect x="'+(x+w*.08)+'" y="'+(y+h*.07)+'" width="'+w*.84+'" height="'+h*.68+'" fill="#ffb020"'+(r[4]?' transform="rotate('+r[4]+' '+cx_+' '+cy_+')"':'')+'/>';});
+  tp.s.forEach(function(r){var x=ox+r[0]*W,y=3+r[1]*H,w=r[2]*W,h=r[3]*H,cx_=x+w/2,cy_=y+h/2;o+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+(tp.fr?'#fff':'#5b78ff')+'" stroke="'+(tp.fr?'#999':'none')+'" stroke-width=".8"'+(r[4]?' transform="rotate('+r[4]+' '+cx_+' '+cy_+')"':'')+'/>';if(tp.fr)o+='<rect x="'+(x+w*.08)+'" y="'+(y+h*.07)+'" width="'+w*.84+'" height="'+h*.68+'" fill="#5b78ff"'+(r[4]?' transform="rotate('+r[4]+' '+cx_+' '+cy_+')"':'')+'/>';});
   return o+'</svg>';}
 function applyTpl(tp,tab){var g=geom(S.p),sp=S.p.spreads[S.si],n=sp.bgs.length;
   var x0=tab===2?0:tab*g.W,W=tab===2?g.W*n:g.W,inArea=function(e){return e.t==='photo'&&e.x>=x0&&e.x<=x0+W;};
@@ -562,10 +562,10 @@ function goSpread(i){if(i===S.si)return;S.si=i;S.sel=null;S.crop=false;S.view={z
 
 /* ---------- projekty ---------- */
 async function openProject(p){S.p=p;S.si=0;S.sel=null;S.crop=false;S.view={z:1,px:0,py:0};S.hist=[snapshot()];S.hi=0;
-  $('#home').hidden=true;$('#editor').hidden=false;document.body.style.overflow='hidden';$('#eNameTxt').textContent=p.name;
+  $('#home').hidden=true;$('#editor').hidden=false;document.querySelector('meta[name=theme-color]').content='#1b1b1a';document.body.style.overflow='hidden';$('#eNameTxt').textContent=p.name;
   history.replaceState(null,'','#p='+p.id);updUndo();renderStrip();renderDock();closeSheet();layout();requestRender();
   if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});}
-async function closeProject(){await saveNow();S.p=null;closeSheet();$('#editor').hidden=true;$('#home').hidden=false;document.body.style.overflow='';history.replaceState(null,'',location.pathname);renderHome();}
+async function closeProject(){await saveNow();S.p=null;closeSheet();$('#editor').hidden=true;$('#home').hidden=false;document.querySelector('meta[name=theme-color]').content='#e6e6e1';document.body.style.overflow='';history.replaceState(null,'',location.pathname);renderHome();}
 function autoFill(p,recs){var g=geom(p),N=p.pages,inner=N-2,photos=recs.slice();
   var cov=p.spreads[0];if(photos.length){var r=photos.shift(),w=g.W*.82,h=Math.min(g.H*.66,w/r.ar);w=Math.min(w,h*r.ar);var e=mkPhoto(g.W/2,g.H*.42,w,h,r.id,r.ar);cov.els.push(e);}
   cov.els.push(mkText(g.W/2,g.H*.86,t('untitled'),{size:Math.round(g.W*.15),color:'#111111'}));
@@ -605,8 +605,8 @@ function safeName(s){return (s||'zine').normalize('NFD').replace(/[̀-ͯ]/g,'').
 function saveBlob(blob,name){var u=URL.createObjectURL(blob),a=el('a',{href:u,download:name});document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},4000);}
 
 /* ---------- nový zine: sprievodca ---------- */
-function miniIcon(){return '<svg viewBox="0 0 56 56"><rect x="4" y="12" width="48" height="34" rx="2" fill="#f2f2ee"/><path d="M16 12v34M28 12v34M40 12v34M4 29h48" stroke="#bbb" stroke-dasharray="2 2"/><path d="M16 29h24" stroke="#ffb020" stroke-width="2.2"/></svg>';}
-function bookIcon(){return '<svg viewBox="0 0 56 56"><path d="M28 14c-6-3-14-3-20-1v30c6-2 14-2 20 1 6-3 14-3 20-1V13c-6-2-14-2-20 1z" fill="#f2f2ee"/><path d="M28 14v30" stroke="#ffb020" stroke-width="2"/><circle cx="28" cy="22" r="1.6" fill="#555"/><circle cx="28" cy="36" r="1.6" fill="#555"/></svg>';}
+function miniIcon(){return '<svg viewBox="0 0 56 56"><rect x="4" y="12" width="48" height="34" rx="2" fill="#f2f2ee"/><path d="M16 12v34M28 12v34M40 12v34M4 29h48" stroke="#bbb" stroke-dasharray="2 2"/><path d="M16 29h24" stroke="#5b78ff" stroke-width="2.2"/></svg>';}
+function bookIcon(){return '<svg viewBox="0 0 56 56"><path d="M28 14c-6-3-14-3-20-1v30c6-2 14-2 20 1 6-3 14-3 20-1V13c-6-2-14-2-20 1z" fill="#f2f2ee"/><path d="M28 14v30" stroke="#5b78ff" stroke-width="2"/><circle cx="28" cy="22" r="1.6" fill="#555"/><circle cx="28" cy="36" r="1.6" fill="#555"/></svg>';}
 function wizard(){var st={format:'mini',paper:/^en-US/i.test(navigator.language||'')?'letter':'a4',pages:12};
   function step1(){var body=[];['mini','booklet'].forEach(function(f){body.push(el('button',{class:'choice',type:'button','data-f':f,'aria-pressed':String(st.format===f),onclick:function(){st.format=f;$$('.choice',m.panel).forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.f===f));});}},[el('span',{html:f==='mini'?miniIcon():bookIcon()}),el('span',{},[el('b',{text:t(f)}),el('small',{text:t(f+'Desc')})])]));});
     var sg=seg([['a4','A4'],['letter','US Letter']],st.paper,function(v){st.paper=v;$$('button',sg).forEach(function(b,i){b.setAttribute('aria-pressed',String(['a4','letter'][i]===v));});});
@@ -696,7 +696,7 @@ function pageImages(p,pg){var a=pageToSpread(p,pg),o={};p.spreads[a[0]].els.forE
 function renderPage(p,pg,pw,ph,fulls){var a=pageToSpread(p,pg),g=geom(p),c=mkCanvas(pw,ph),x=c.getContext('2d'),k=ph/g.H;x.fillStyle='#fff';x.fillRect(0,0,pw,ph);
   x.setTransform(k,0,0,k,-a[1]*g.W*k,0);x.beginPath();x.rect(a[1]*g.W,0,g.W,g.H);x.clip();
   var cache={};drawSpread(x,p,a[0],{editor:false,unitPx:k,src:function(e,need){var b=fulls.get(e.img);if(!b)return null;if(fNeutral(e.f))return b;var q=Math.min(2600,Math.ceil(need/64)*64),key=e.img+'|'+fKey(e.f)+'|'+q;return cache[key]||(cache[key]=filterImage(b,e.f,q,hashStr(e.img)));}});return c;}
-function testPage(p,pg,pw,ph){var c=mkCanvas(pw,ph),x=c.getContext('2d');x.fillStyle=pg===1?'#ffb020':'#f2f2ee';x.fillRect(0,0,pw,ph);x.strokeStyle='#999';x.lineWidth=ph*.004;x.strokeRect(0,0,pw,ph);
+function testPage(p,pg,pw,ph){var c=mkCanvas(pw,ph),x=c.getContext('2d');x.fillStyle=pg===1?'#5b78ff':'#f2f2ee';x.fillRect(0,0,pw,ph);x.strokeStyle='#999';x.lineWidth=ph*.004;x.strokeRect(0,0,pw,ph);
   x.fillStyle='#111';x.textAlign='center';x.textBaseline='middle';x.font='400 '+Math.round(ph*.34)+'px "Anton", Impact, sans-serif';x.fillText(String(pg),pw/2,ph*.5);
   x.font='700 '+Math.round(ph*.055)+'px "Archivo", sans-serif';x.fillText(pg===1?t('cover'):pg===p.pages?t('back'):t('thisPage')+' '+pg,pw/2,ph*.8);
   x.beginPath();x.moveTo(pw/2,ph*.08);x.lineTo(pw/2-ph*.04,ph*.14);x.moveTo(pw/2,ph*.08);x.lineTo(pw/2+ph*.04,ph*.14);x.moveTo(pw/2,ph*.08);x.lineTo(pw/2,ph*.2);x.lineWidth=ph*.012;x.strokeStyle='#111';x.stroke();return c;}
@@ -731,18 +731,18 @@ function makePdf(imgs,pw,ph){var enc=new TextEncoder(),parts=[],off=0,xref=[];
 function gsvg(inner){return '<svg viewBox="0 0 116 84" aria-hidden="true">'+inner+'</svg>';}
 var SHEET='<rect x="10" y="12" width="96" height="60" rx="2" fill="#f2f2ee"/>';
 var GUIDE_MINI=[
- gsvg(SHEET+'<g fill="#999" font-family="Anton,Impact" font-size="13" text-anchor="middle"><text x="22" y="36" transform="rotate(180 22 32)">5</text><text x="46" y="36" transform="rotate(180 46 32)">4</text><text x="70" y="36" transform="rotate(180 70 32)">3</text><text x="94" y="36" transform="rotate(180 94 32)">2</text><text x="22" y="62">6</text><text x="46" y="62">7</text><text x="70" y="62">8</text><text x="94" y="62" fill="#ffb020">1</text></g>'),
- gsvg(SHEET+'<path d="M10 42h96" stroke="#ffb020" stroke-width="2" stroke-dasharray="4 3"/><path d="M58 20v-6M58 64v6" stroke="#666" stroke-width="1.5"/><path d="M52 24l6 6 6-6" fill="none" stroke="#ffb020" stroke-width="1.6"/>'),
- gsvg(SHEET+'<path d="M34 12v60M58 12v60M82 12v60M10 42h96" stroke="#ffb020" stroke-width="1.6" stroke-dasharray="3 3"/>'),
- gsvg(SHEET+'<path d="M34 12v60M58 12v60M82 12v60M10 42h96" stroke="#ccc" stroke-dasharray="3 3"/><path d="M34 42h48" stroke="#ffb020" stroke-width="3"/><circle cx="30" cy="38" r="3" fill="none" stroke="#111" stroke-width="1.4"/><circle cx="30" cy="46" r="3" fill="none" stroke="#111" stroke-width="1.4"/><path d="M32.5 39.5L40 44M32.5 44.5L40 40" stroke="#111" stroke-width="1.4"/>'),
- gsvg('<path d="M58 14l26 28-26 28-26-28z" fill="#f2f2ee"/><path d="M58 14v56M32 42h52" stroke="#ccc"/><path d="M14 42h14M88 42h14" stroke="#ffb020" stroke-width="2"/><path d="M24 37l5 5-5 5M92 37l-5 5 5 5" fill="none" stroke="#ffb020" stroke-width="2"/>'),
- gsvg('<rect x="40" y="14" width="36" height="56" rx="2" fill="#ffb020"/><rect x="44" y="18" width="28" height="30" fill="#f2f2ee"/><path d="M48 58h20M48 63h12" stroke="#1a1200" stroke-width="2"/>')];
+ gsvg(SHEET+'<g fill="#999" font-family="Anton,Impact" font-size="13" text-anchor="middle"><text x="22" y="36" transform="rotate(180 22 32)">5</text><text x="46" y="36" transform="rotate(180 46 32)">4</text><text x="70" y="36" transform="rotate(180 70 32)">3</text><text x="94" y="36" transform="rotate(180 94 32)">2</text><text x="22" y="62">6</text><text x="46" y="62">7</text><text x="70" y="62">8</text><text x="94" y="62" fill="#5b78ff">1</text></g>'),
+ gsvg(SHEET+'<path d="M10 42h96" stroke="#5b78ff" stroke-width="2" stroke-dasharray="4 3"/><path d="M58 20v-6M58 64v6" stroke="#666" stroke-width="1.5"/><path d="M52 24l6 6 6-6" fill="none" stroke="#5b78ff" stroke-width="1.6"/>'),
+ gsvg(SHEET+'<path d="M34 12v60M58 12v60M82 12v60M10 42h96" stroke="#5b78ff" stroke-width="1.6" stroke-dasharray="3 3"/>'),
+ gsvg(SHEET+'<path d="M34 12v60M58 12v60M82 12v60M10 42h96" stroke="#ccc" stroke-dasharray="3 3"/><path d="M34 42h48" stroke="#5b78ff" stroke-width="3"/><circle cx="30" cy="38" r="3" fill="none" stroke="#111" stroke-width="1.4"/><circle cx="30" cy="46" r="3" fill="none" stroke="#111" stroke-width="1.4"/><path d="M32.5 39.5L40 44M32.5 44.5L40 40" stroke="#111" stroke-width="1.4"/>'),
+ gsvg('<path d="M58 14l26 28-26 28-26-28z" fill="#f2f2ee"/><path d="M58 14v56M32 42h52" stroke="#ccc"/><path d="M14 42h14M88 42h14" stroke="#5b78ff" stroke-width="2"/><path d="M24 37l5 5-5 5M92 37l-5 5 5 5" fill="none" stroke="#5b78ff" stroke-width="2"/>'),
+ gsvg('<rect x="40" y="14" width="36" height="56" rx="2" fill="#5b78ff"/><rect x="44" y="18" width="28" height="30" fill="#f2f2ee"/><path d="M48 58h20M48 63h12" stroke="#ffffff" stroke-width="2"/>')];
 var GUIDE_BOOK=[
- gsvg(SHEET+'<path d="M58 12v60" stroke="#ccc" stroke-dasharray="3 3"/><text x="34" y="48" font-family="Anton,Impact" font-size="15" text-anchor="middle" fill="#999">8</text><text x="82" y="48" font-family="Anton,Impact" font-size="15" text-anchor="middle" fill="#ffb020">1</text><path d="M86 74c8 0 12-4 12-10" fill="none" stroke="#666" stroke-width="1.4"/><path d="M95 62l3 2 2-3" fill="none" stroke="#666" stroke-width="1.4"/>'),
+ gsvg(SHEET+'<path d="M58 12v60" stroke="#ccc" stroke-dasharray="3 3"/><text x="34" y="48" font-family="Anton,Impact" font-size="15" text-anchor="middle" fill="#999">8</text><text x="82" y="48" font-family="Anton,Impact" font-size="15" text-anchor="middle" fill="#5b78ff">1</text><path d="M86 74c8 0 12-4 12-10" fill="none" stroke="#666" stroke-width="1.4"/><path d="M95 62l3 2 2-3" fill="none" stroke="#666" stroke-width="1.4"/>'),
  gsvg('<rect x="18" y="22" width="80" height="48" rx="2" fill="#d9d9d4"/><rect x="14" y="17" width="80" height="48" rx="2" fill="#e8e8e3"/><rect x="10" y="12" width="80" height="48" rx="2" fill="#f2f2ee"/>'),
- gsvg('<path d="M58 14L26 22v50l32-8z" fill="#e8e8e3"/><path d="M58 14l32 8v50l-32-8z" fill="#f2f2ee"/><path d="M58 14v50" stroke="#ffb020" stroke-width="2"/>'),
+ gsvg('<path d="M58 14L26 22v50l32-8z" fill="#e8e8e3"/><path d="M58 14l32 8v50l-32-8z" fill="#f2f2ee"/><path d="M58 14v50" stroke="#5b78ff" stroke-width="2"/>'),
  gsvg('<path d="M58 14L26 22v50l32-8z" fill="#e8e8e3"/><path d="M58 14l32 8v50l-32-8z" fill="#f2f2ee"/><path d="M58 26v8M58 46v8" stroke="#111" stroke-width="3"/>'),
- gsvg('<rect x="40" y="14" width="36" height="56" rx="2" fill="#ffb020"/><rect x="44" y="18" width="28" height="30" fill="#f2f2ee"/><path d="M48 58h20M48 63h12" stroke="#1a1200" stroke-width="2"/>')];
+ gsvg('<rect x="40" y="14" width="36" height="56" rx="2" fill="#5b78ff"/><rect x="44" y="18" width="28" height="30" fill="#f2f2ee"/><path d="M48 58h20M48 63h12" stroke="#ffffff" stroke-width="2"/>')];
 function foldGuide(fmt){var tabs=fmt||'mini',wrap=el('div');
   function rd(){wrap.innerHTML='';wrap.appendChild(el('div',{class:'row'},[seg([['mini',t('gMini')],['booklet',t('gBook')]],tabs,function(v){tabs=v;rd();})]));
     var g=el('div',{class:'guide'}),svgs=tabs==='mini'?GUIDE_MINI:GUIDE_BOOK,keys=tabs==='mini'?['g1','g2','g3','g4','g5','g6']:['b1','b2','b3','b4','b5'];

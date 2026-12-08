@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
 <title>zine.sk · Urob si zine z fotiek a vytlač ho doma</title>
 <meta name="description" content="Urob si zine z fotiek priamo v mobile. Filtre, pasparty, texty ako v IG storke. Appka poukladá strany na papier a ukáže, ako ho poskladať.">
-<meta name="theme-color" content="#0c0c0b">
+<meta name="theme-color" content="#e6e6e1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -19,7 +19,7 @@
 <meta property="og:image" content="https://durica.si/zine/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Archivo:wght@500;700&family=Bebas+Neue&family=Bungee&family=Caveat:wght@600&family=Courier+Prime&family=DM+Serif+Display&family=Fraunces:wght@600&family=Instrument+Serif&family=Oswald:wght@600&family=Playfair+Display:wght@700&family=Rubik+Mono+One&family=Sedgwick+Ave&family=Shrikhand&family=Space+Mono&family=Syne:wght@800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Archivo:wght@500;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Familjen+Grotesk:wght@400;500;600;700&family=Bebas+Neue&family=Bungee&family=Caveat:wght@600&family=Courier+Prime&family=DM+Serif+Display&family=Fraunces:wght@600&family=Instrument+Serif&family=Oswald:wght@600&family=Playfair+Display:wght@700&family=Rubik+Mono+One&family=Sedgwick+Ave&family=Shrikhand&family=Space+Mono&family=Syne:wght@800&display=swap">
 <link rel="stylesheet" href="style.css">
 <script data-goatcounter="https://durica.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -34,23 +34,33 @@
   </header>
   <main id="hMain" class="hmain">
     <div class="hero">
-      <div class="hero-txt">
-        <h1 data-t="h1">Urob si zine z fotiek.</h1>
-        <p data-t="lead">Uprav ich ako v IG storke, vytlač doma a poskladaj. Appka poukladá strany na papier a ukáže ti, ako na to.</p>
-        <button id="hNew" class="btn btn-pri btn-lg" type="button" data-t="newZine">Nový zine</button>
+      <h1 data-t="h1">Zine z tvojich fotiek.</h1>
+      <p data-t="lead">Poskladaj strany v mobile, uprav fotky a texty a vytlač všetko na jeden papier. Doma ho prestrihneš a zložíš.</p>
+      <div class="hero-cta">
+        <button id="hNew" class="btn btn-pri" type="button" data-t="newZine">Nový zine</button>
+        <span class="hero-note" data-t="heroNote">stačí 1 papier A4</span>
       </div>
-      <svg class="hero-sheet" viewBox="0 0 400 284" aria-hidden="true">
-        <g class="hs-paper"><rect x="2" y="2" width="396" height="280" rx="3"/></g>
-        <g class="hs-lines">
-          <line x1="101" y1="2" x2="101" y2="282"/><line x1="200" y1="2" x2="200" y2="282"/><line x1="299" y1="2" x2="299" y2="282"/>
-          <line x1="2" y1="142" x2="101" y2="142"/><line x1="299" y1="142" x2="398" y2="142"/>
-        </g>
-        <line class="hs-cut" x1="101" y1="142" x2="299" y2="142"/>
-        <g class="hs-num">
-          <text x="51" y="72" transform="rotate(180 51 72)">5</text><text x="150" y="72" transform="rotate(180 150 72)">4</text><text x="249" y="72" transform="rotate(180 249 72)">3</text><text x="348" y="72" transform="rotate(180 348 72)">2</text>
-          <text x="51" y="214">6</text><text x="150" y="214">7</text><text x="249" y="214">8</text><text x="348" y="214" class="hs-cover">1</text>
-        </g>
-      </svg>
+      <div class="desk">
+        <svg class="hero-sheet" viewBox="0 0 440 330" role="img" aria-label="Hárok papiera s 8 stranami zinu, čiarou na strih a poznámkami">
+          <g class="hs-paper"><rect x="20" y="30" width="400" height="280"/></g>
+          <g class="hs-lines">
+            <line x1="120" y1="30" x2="120" y2="310"/><line x1="220" y1="30" x2="220" y2="310"/><line x1="320" y1="30" x2="320" y2="310"/>
+            <line x1="20" y1="170" x2="120" y2="170"/><line x1="320" y1="170" x2="420" y2="170"/>
+          </g>
+          <line class="hs-cut" x1="120" y1="170" x2="320" y2="170"/>
+          <g class="hs-num">
+            <text x="70" y="100" text-anchor="middle" dominant-baseline="middle" transform="rotate(180 70 100)">5</text><text x="170" y="100" text-anchor="middle" dominant-baseline="middle" transform="rotate(180 170 100)">4</text><text x="270" y="100" text-anchor="middle" dominant-baseline="middle" transform="rotate(180 270 100)">3</text><text x="370" y="100" text-anchor="middle" dominant-baseline="middle" transform="rotate(180 370 100)">2</text>
+            <text x="70" y="240" text-anchor="middle" dominant-baseline="middle">6</text><text x="170" y="240" text-anchor="middle" dominant-baseline="middle">7</text><text x="270" y="240" text-anchor="middle" dominant-baseline="middle">8</text><text x="370" y="240" text-anchor="middle" dominant-baseline="middle" class="hs-cover">1</text>
+          </g>
+          <rect class="hs-tape" x="-6" y="18" width="70" height="20" transform="rotate(-24 29 28)"/>
+          <rect class="hs-tape" x="380" y="292" width="70" height="20" transform="rotate(-20 415 302)"/>
+          <path class="hs-pen" d="M226 156c8-14 22-20 40-22"/><path class="hs-pen" d="M222 158l1-9M222 158l8-4"/>
+          <text class="hs-note" x="270" y="136" data-t="noteCut">ustrihni</text>
+          <path class="hs-pen" d="M392 290c10 10 14 18 10 28"/>
+          <text class="hs-note" x="352" y="326" data-t="noteCover">obálka</text>
+          <text class="hs-note" x="24" y="20" data-t="noteFold">prelož po čiarach</text>
+        </svg>
+      </div>
     </div>
 
     <section id="hProjects" class="projects" aria-labelledby="hProjTitle">

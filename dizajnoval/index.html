@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>si/dizajnoval – UI/UX prompty so živými ukážkami</title>
-<meta name="description" content="si/dizajnoval – 24 UI/UX promptov pre AI na skopírovanie, každý so živou ukážkou pred a po (Fitts, Hick, Doherty, animácie, typografia, farby, prístupnosť) a zoznam dizajnových skillov.">
+<meta name="description" content="si/dizajnoval – 25 UI/UX promptov pre AI na skopírovanie, každý so živou ukážkou pred a po (Fitts, Hick, Doherty, animácie, typografia, farby, prístupnosť) a zoznam dizajnových skillov.">
 <meta property="og:title" content="si/dizajnoval">
-<meta property="og:description" content="24 UI/UX promptov pre AI, každý so živou ukážkou pred a po.">
+<meta property="og:description" content="25 UI/UX promptov pre AI, každý so živou ukážkou pred a po.">
 <meta property="og:url" content="https://durica.si/dizajnoval/">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://durica.si/dizajnoval/">
@@ -384,6 +384,12 @@ footer p{margin:0 0 6px}
 .pane img.nar{max-width:290px;margin:0 auto}
 .neu .tag{color:var(--fg)}
 
+.gg{position:relative;isolation:isolate;min-height:220px;display:flex;align-items:flex-end;padding:16px;color:#f5f5f2;background:#0a0a0a;border-radius:8px;overflow:hidden}
+.gg b{position:relative;font:600 22px/1.15 system-ui,-apple-system,"Segoe UI",sans-serif;max-width:12ch}
+.gg-bad{background:linear-gradient(160deg,#0a0a0a 0 18%,#151324 18% 34%,#1f1b38 34% 50%,#29244c 50% 66%,#332d60 66% 82%,#3d3674 82%)}
+.gg-good{background:radial-gradient(60% 50% at 80% 15%,rgba(130,110,206,.85),rgba(130,110,206,0) 100%),radial-gradient(55% 50% at 10% 70%,rgba(72,108,168,.75),rgba(72,108,168,0) 100%),radial-gradient(50% 40% at 85% 100%,rgba(112,142,110,.6),rgba(112,142,110,0) 100%),#0a0a0a}
+.gg-good::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.35;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:160px 160px}
+.gg-good::after{z-index:0}.gg-good b{z-index:1}
 </style>
 </head>
 <body>
@@ -394,7 +400,7 @@ footer p{margin:0 0 6px}
   <ol class="steps">
     <li>Ako prvý vlož do AI <b>01 Kontext</b>.</li>
     <li>Potom prompty po jednom. Po každom web otestuj.</li>
-    <li>Pred zverejnením pusti <b>24 Finálnu kontrolu</b>.</li>
+    <li>Pred zverejnením pusti <b>25 Finálnu kontrolu</b>.</li>
   </ol>
 </header>
 
@@ -408,6 +414,7 @@ footer p{margin:0 0 6px}
     <button type="button" data-f="texty" aria-pressed="false">Texty</button>
     <button type="button" data-f="kontrola" aria-pressed="false">Kontrola</button>
     <button type="button" data-f="skilly" aria-pressed="false">Skilly</button>
+    <button type="button" data-f="zdroje" aria-pressed="false">Zdroje</button>
   </div>
 </nav>
 
@@ -499,7 +506,11 @@ Ku každému nálezu napíš, kde je, a navrhni konkrétnu náhradu, ktorá sed�
 - obrysová ikona je predvolená, plná ikona značí aktívny stav,
 - ikonu a text v tlačidle vycentruj opticky (na strane ikony o 2 px menší padding),
 - žiadne emoji namiesto ikon,
-- scrollovacie modaly a menu: overscroll-behavior: contain.</pre></article></section><section id="texty" data-cat="texty"><h2>Texty</h2><p class="sd">Slová v rozhraní sú tiež dizajn.</p><article class="card" id="p21"><h3><span class="n">21</span>Texty v rozhraní</h3><p class="what">Texty povedia, čo sa stane a čo robiť ďalej.</p><div class="demo" data-demo="copy"><div class="ba"><div class="pane bad"><span class="tag">Bez promptu</span><div class="screen tx"><button type="button" class="db">Odoslať</button><div class="toast e">Error: request failed (500)</div><div class="empty">Žiadne dáta.</div></div><p class="pn">Technické a vágne.</p></div><div class="pane good"><span class="tag">S promptom</span><div class="screen tx"><button type="button" class="db">Uložiť zmeny</button><div class="toast">Nepodarilo sa uložiť. Skontroluj pripojenie a skús znova.</div><div class="empty">Zatiaľ tu nemáš žiadny projekt.<button type="button" class="db ghost sm">Vytvoriť projekt</button></div></div><p class="pn">Povie, čo sa stalo a čo robiť.</p></div></div></div><div class="acts"><button type="button" class="cp">Kopírovať prompt</button><button type="button" class="more" aria-expanded="false">Zobraziť prompt</button></div><pre class="txt" hidden>Prepíš texty v rozhraní:
+- scrollovacie modaly a menu: overscroll-behavior: contain.</pre></article><article class="card" id="p25"><h3><span class="n">21</span>Zrnitý prechod (grainy gradient)</h3><p class="what">Pozadie má jemné farebné škvrny so zrnom ako z filmu, bez pruhov a bez neónu.</p><div class="demo" data-demo="grain"><div class="ba"><div class="pane bad"><span class="tag">Bez promptu</span><div class="gg gg-bad"><b>Viditeľné pruhy, plochá farba</b></div><p class="pn">Hladký prechod sa na tmavom láme do pruhov.</p></div><div class="pane good"><span class="tag">S promptom</span><div class="gg gg-good"><b>Mäkké škvrny a jemné zrno</b></div><p class="pn">Zrno skryje pruhy a dodá hĺbku.</p></div></div></div><div class="acts"><button type="button" class="cp">Kopírovať prompt</button><button type="button" class="more" aria-expanded="false">Zobraziť prompt</button></div><pre class="txt" hidden>Pridaj na pozadie (alebo ako akcent za hlavný prvok) zrnitý prechod – grainy gradient. Postup:
+1) spodná vrstva: 2–4 mäkké farebné škvrny cez radial-gradient na tmavom alebo svetlom podklade,
+2) nad ňou vrstva šumu: SVG feTurbulence (fractalNoise, baseFrequency 0.6–0.9) ako background-image v data URI, odfarbená cez feColorMatrix saturate 0,
+3) šum zmiešaj cez mix-blend-mode overlay alebo soft-light s opacity 0.15–0.35, background-size napr. 160 px, aby bolo zrno rovnaké na mobile aj PC.
+Farby vyber tlmené z palety webu, žiadne neónové ani plne sýte. Text nad prechodom musí mať kontrast aspoň 4.5:1. Vrstvy daj na pseudo-elementy s pointer-events: none a nech sú statické; ak chceš pohyb, len veľmi pomalý a pri prefers-reduced-motion vypnutý. Na tmavom webe použi prechod ako akcent (žiara za obrázkom, okraj tlačidla, deliaca čiara), nie všade.</pre></article></section><section id="texty" data-cat="texty"><h2>Texty</h2><p class="sd">Slová v rozhraní sú tiež dizajn.</p><article class="card" id="p21"><h3><span class="n">22</span>Texty v rozhraní</h3><p class="what">Texty povedia, čo sa stane a čo robiť ďalej.</p><div class="demo" data-demo="copy"><div class="ba"><div class="pane bad"><span class="tag">Bez promptu</span><div class="screen tx"><button type="button" class="db">Odoslať</button><div class="toast e">Error: request failed (500)</div><div class="empty">Žiadne dáta.</div></div><p class="pn">Technické a vágne.</p></div><div class="pane good"><span class="tag">S promptom</span><div class="screen tx"><button type="button" class="db">Uložiť zmeny</button><div class="toast">Nepodarilo sa uložiť. Skontroluj pripojenie a skús znova.</div><div class="empty">Zatiaľ tu nemáš žiadny projekt.<button type="button" class="db ghost sm">Vytvoriť projekt</button></div></div><p class="pn">Povie, čo sa stalo a čo robiť.</p></div></div></div><div class="acts"><button type="button" class="cp">Kopírovať prompt</button><button type="button" class="more" aria-expanded="false">Zobraziť prompt</button></div><pre class="txt" hidden>Prepíš texty v rozhraní:
 - píš z pohľadu používateľa, jednoducho, bez žargónu a bez predávania,
 - tlačidlo hovorí presne, čo sa stane („Uložiť zmeny“, nie „Odoslať“ alebo „Pokračovať“),
 - akcia má rovnaký názov v celom toku (tlačidlo „Zverejniť“ → hláška „Zverejnené“),
@@ -508,7 +519,7 @@ Ku každému nálezu napíš, kde je, a navrhni konkrétnu náhradu, ktorá sed�
 - načítanie končí „…“ („Ukladám…“),
 - čísla píš číslicami („8 projektov“),
 - žiadne zbytočné popisky nad obsahom; každý text má jednu úlohu.
-Ukáž mi pred a po pre každý zmenený text.</pre></article></section><section id="kontrola" data-cat="kontrola"><h2>Kontrola pred vydaním</h2><p class="sd">Než web pošleš von: rozbi ho, zrýchli ho a prejdi finálnu kontrolu.</p><article class="card" id="p22"><h3><span class="n">22</span>Rozbi to najhoršími dátami</h3><p class="what">Web vydrží aj dlhé mená, veľké čísla a prázdne zoznamy.</p><div class="demo" data-demo="break"><div class="dh"><button type="button" class="run replay">▶ Prehrať</button></div><div class="ba"><div class="pane bad"><span class="tag">Bez promptu</span><div class="screen pf bad"><div class="av">JN</div><div class="pt"><b class="nm">Jano Novák</b><span class="em">jano@firma.sk</span></div><div class="ct"><b class="cn">12</b><span>projektov</span></div></div><p class="pn">Dlhé meno prelezie číslo.</p></div><div class="pane good"><span class="tag">S promptom</span><div class="screen pf good"><div class="av">JN</div><div class="pt"><b class="nm">Jano Novák</b><span class="em">jano@firma.sk</span></div><div class="ct"><b class="cn">12</b><span>projektov</span></div></div><p class="pn">Zalomí, skráti, 1,2 mil.</p></div></div></div><div class="acts"><button type="button" class="cp">Kopírovať prompt</button><button type="button" class="more" aria-expanded="false">Zobraziť prompt</button></div><pre class="txt" hidden>Skús web rozbiť najhoršími dátami a oprav, čo sa rozsype: veľmi dlhé meno a e-mail, jednopísmenové meno, dlhé slovo bez medzier alebo URL, obrovské čísla (1 234 567), prázdny zoznam, chýbajúci obrázok, dlhé popisky tlačidiel (aj v nemčine), pomalé načítanie a chyba servera. Každý text musí mať riešenie: zalomenie, skrátenie s možnosťou zobraziť celé, alebo prázdny stav s jasnou akciou, čo ďalej. Ukáž mi zoznam, čo sa rozbilo a ako si to opravil.</pre></article><article class="card" id="p23"><h3><span class="n">23</span>Žiadne skákanie a rýchle načítanie</h3><p class="what">Stránka pri načítaní neposkakuje.</p><div class="demo" data-demo="cls"><div class="dh"><button type="button" class="run replay">▶ Prehrať</button></div><div class="ba"><div class="pane bad"><span class="tag">Bez promptu</span><div class="screen clsx bad"><div class="slot img"></div><p class="clt">Oprava bŕzd za 25 €. Hotové do večera.</p><button type="button" class="db sm buy">Kúpiť</button><p class="score">posun: 0.31 – text a tlačidlo odskočili</p></div><p class="pn">Obrázok odsotí text aj tlačidlo.</p></div><div class="pane good"><span class="tag">S promptom</span><div class="screen clsx good"><div class="slot img"></div><p class="clt">Oprava bŕzd za 25 €. Hotové do večera.</p><button type="button" class="db sm buy">Kúpiť</button><p class="score">posun: 0.00 – nič neskočilo</p></div><p class="pn">Miesto je rezervované vopred.</p></div></div></div><div class="acts"><button type="button" class="cp">Kopírovať prompt</button><button type="button" class="more" aria-expanded="false">Zobraziť prompt</button></div><pre class="txt" hidden>Odstráň skákanie stránky pri načítaní a zrýchli ju:
+Ukáž mi pred a po pre každý zmenený text.</pre></article></section><section id="kontrola" data-cat="kontrola"><h2>Kontrola pred vydaním</h2><p class="sd">Než web pošleš von: rozbi ho, zrýchli ho a prejdi finálnu kontrolu.</p><article class="card" id="p22"><h3><span class="n">23</span>Rozbi to najhoršími dátami</h3><p class="what">Web vydrží aj dlhé mená, veľké čísla a prázdne zoznamy.</p><div class="demo" data-demo="break"><div class="dh"><button type="button" class="run replay">▶ Prehrať</button></div><div class="ba"><div class="pane bad"><span class="tag">Bez promptu</span><div class="screen pf bad"><div class="av">JN</div><div class="pt"><b class="nm">Jano Novák</b><span class="em">jano@firma.sk</span></div><div class="ct"><b class="cn">12</b><span>projektov</span></div></div><p class="pn">Dlhé meno prelezie číslo.</p></div><div class="pane good"><span class="tag">S promptom</span><div class="screen pf good"><div class="av">JN</div><div class="pt"><b class="nm">Jano Novák</b><span class="em">jano@firma.sk</span></div><div class="ct"><b class="cn">12</b><span>projektov</span></div></div><p class="pn">Zalomí, skráti, 1,2 mil.</p></div></div></div><div class="acts"><button type="button" class="cp">Kopírovať prompt</button><button type="button" class="more" aria-expanded="false">Zobraziť prompt</button></div><pre class="txt" hidden>Skús web rozbiť najhoršími dátami a oprav, čo sa rozsype: veľmi dlhé meno a e-mail, jednopísmenové meno, dlhé slovo bez medzier alebo URL, obrovské čísla (1 234 567), prázdny zoznam, chýbajúci obrázok, dlhé popisky tlačidiel (aj v nemčine), pomalé načítanie a chyba servera. Každý text musí mať riešenie: zalomenie, skrátenie s možnosťou zobraziť celé, alebo prázdny stav s jasnou akciou, čo ďalej. Ukáž mi zoznam, čo sa rozbilo a ako si to opravil.</pre></article><article class="card" id="p23"><h3><span class="n">24</span>Žiadne skákanie a rýchle načítanie</h3><p class="what">Stránka pri načítaní neposkakuje.</p><div class="demo" data-demo="cls"><div class="dh"><button type="button" class="run replay">▶ Prehrať</button></div><div class="ba"><div class="pane bad"><span class="tag">Bez promptu</span><div class="screen clsx bad"><div class="slot img"></div><p class="clt">Oprava bŕzd za 25 €. Hotové do večera.</p><button type="button" class="db sm buy">Kúpiť</button><p class="score">posun: 0.31 – text a tlačidlo odskočili</p></div><p class="pn">Obrázok odsotí text aj tlačidlo.</p></div><div class="pane good"><span class="tag">S promptom</span><div class="screen clsx good"><div class="slot img"></div><p class="clt">Oprava bŕzd za 25 €. Hotové do večera.</p><button type="button" class="db sm buy">Kúpiť</button><p class="score">posun: 0.00 – nič neskočilo</p></div><p class="pn">Miesto je rezervované vopred.</p></div></div></div><div class="acts"><button type="button" class="cp">Kopírovať prompt</button><button type="button" class="more" aria-expanded="false">Zobraziť prompt</button></div><pre class="txt" hidden>Odstráň skákanie stránky pri načítaní a zrýchli ju:
 - každý &lt;img&gt; má width a height (alebo aspect-ratio),
 - obrázky pod prvou obrazovkou loading="lazy", hlavný obrázok fetchpriority="high", formát WebP alebo AVIF,
 - písma: preload hlavného písma a font-display: swap, preconnect na doménu s písmami,
@@ -516,7 +527,7 @@ Ukáž mi pred a po pre každý zmenený text.</pre></article></section><section
 - namiesto animovaných GIF použi &lt;video autoplay muted loop playsinline&gt;,
 - zoznam nad 50 položiek: content-visibility: auto,
 - žiadne čítanie rozmerov (getBoundingClientRect, offsetHeight) uprostred vykresľovania.
-Over na mobilnej aj desktopovej šírke na pomalom pripojení a vypíš, čo skákalo a ako si to opravil.</pre></article><article class="card" id="p24"><h3><span class="n">24</span>Finálna kontrola – všetko v jednom</h3><p class="what">AI prejde celý web a zoradí opravy podľa dôležitosti.</p><div class="demo one" data-demo="term"><div class="dh"><button type="button" class="run replay">▶ Prehrať</button></div><div class="term"><div class="ln u">&gt; [vložený prompt: Finálna kontrola]</div><div class="ln d">oblasť        problém                      priorita</div><div class="ln er">prístupnosť   3 ikony bez aria-label       VYSOKÁ</div><div class="ln er">mobil 390px   tlačidlo Menu 28×28 px       VYSOKÁ</div><div class="ln y">rýchlosť      hero.jpg bez width/height    STREDNÁ</div><div class="ln y">texty         „Odoslať“ → „Odoslať dopyt“  STREDNÁ</div><div class="ln d">AI vzhľad     eyebrow nad 4 nadpismi       NÍZKA</div><div class="ln ok">✓ animácie, SEO, prázdne stavy – bez chýb</div><div class="ln u">→ opravujem od VYSOKÁ, jednu vec naraz. Pokračovať?</div></div></div><div class="acts"><button type="button" class="cp">Kopírovať prompt</button><button type="button" class="more" aria-expanded="false">Zobraziť prompt</button></div><pre class="txt" hidden>Web idem dať von. Sprav finálnu kontrolu a nič nemeň bez potvrdenia. Prejdi:
+Over na mobilnej aj desktopovej šírke na pomalom pripojení a vypíš, čo skákalo a ako si to opravil.</pre></article><article class="card" id="p24"><h3><span class="n">25</span>Finálna kontrola – všetko v jednom</h3><p class="what">AI prejde celý web a zoradí opravy podľa dôležitosti.</p><div class="demo one" data-demo="term"><div class="dh"><button type="button" class="run replay">▶ Prehrať</button></div><div class="term"><div class="ln u">&gt; [vložený prompt: Finálna kontrola]</div><div class="ln d">oblasť        problém                      priorita</div><div class="ln er">prístupnosť   3 ikony bez aria-label       VYSOKÁ</div><div class="ln er">mobil 390px   tlačidlo Menu 28×28 px       VYSOKÁ</div><div class="ln y">rýchlosť      hero.jpg bez width/height    STREDNÁ</div><div class="ln y">texty         „Odoslať“ → „Odoslať dopyt“  STREDNÁ</div><div class="ln d">AI vzhľad     eyebrow nad 4 nadpismi       NÍZKA</div><div class="ln ok">✓ animácie, SEO, prázdne stavy – bez chýb</div><div class="ln u">→ opravujem od VYSOKÁ, jednu vec naraz. Pokračovať?</div></div></div><div class="acts"><button type="button" class="cp">Kopírovať prompt</button><button type="button" class="more" aria-expanded="false">Zobraziť prompt</button></div><pre class="txt" hidden>Web idem dať von. Sprav finálnu kontrolu a nič nemeň bez potvrdenia. Prejdi:
 1) prístupnosť: labely, alt, viditeľný focus, kontrast 4.5:1, ovládanie klávesnicou,
 2) mobil na šírke 390 px: ťukacie plochy 44×44 px, nič nepresahuje do strany, polia 16 px, bezpečné okraje,
 3) rýchlosť: obrázky s rozmermi, lazy loading, žiadne skákanie pri načítaní,
@@ -576,10 +587,38 @@ Vypíš tabuľku: oblasť – problém – kde – oprava – priorita (vysoká 
     <p class="note">Samotný skill je zadarmo. Živé hľadanie v databáze 150 000+ obrazoviek potrebuje platený Refero účet.</p>
     <a class="lk" href="https://github.com/referodesign/refero_skill">github.com/referodesign/refero_skill</a>
   </article></section>
+<section id="zdroje" data-cat="zdroje"><h2>Zrnité prechody – nástroje</h2><p class="sd">Generátory, knižnice a návody na zrnité a mesh prechody. Hodia sa na tmavé weby, titulky aj pozadia appiek.</p><article class="sk">
+    <h3>gggrain (fffuel)</h3>
+    <p>Generátor zrnitých SVG prechodov v prehliadači. Nastavíš farby, zrno a režim miešania a stiahneš SVG na pozadie.</p>
+    <a class="lk" href="https://fffuel.co/gggrain/">fffuel.co/gggrain</a>
+  </article><article class="sk">
+    <h3>Grainy Gradients – článok a ihrisko</h3>
+    <p>Pôvodný postup od Jimmyho Chiona: CSS prechod + SVG šum + filter na kontrast. Na ihrisku si posúvaš parametre a vidíš výsledok.</p>
+    <a class="lk" href="https://css-tricks.com/grainy-gradients/">css-tricks.com/grainy-gradients</a>
+    <a class="lk" href="https://grainy-gradients.vercel.app/">grainy-gradients.vercel.app</a>
+  </article><article class="sk">
+    <h3>Grainy Gradients bez zmeny farieb (Ana Tudor)</h3>
+    <p>Lepšia technika cez jeden SVG filter: zrno odstráni pruhy a nezosvetlí ani nestmaví pôvodné farby prechodu.</p>
+    <a class="lk" href="https://frontendmasters.com/blog/grainy-gradients/">frontendmasters.com/blog/grainy-gradients</a>
+  </article><article class="sk">
+    <h3>Paper Shaders</h3>
+    <p>Hotové shadery na canvas bez závislostí: Grain Gradient, Mesh Gradient, Paper Texture, Dithering a ďalšie. Vanilla JS aj React, statické aj animované.</p>
+    <div class="cmd"><code>npm i @paper-design/shaders</code></div>
+    <p class="note">Pred komerčným použitím si pozri licenciu v repozitári.</p>
+    <a class="lk" href="https://github.com/paper-design/shaders">github.com/paper-design/shaders</a>
+  </article><article class="sk">
+    <h3>Mesh Gradient Generator (Learn UI Design)</h3>
+    <p>Mesh prechody so šumom a rozmazaním, export do SVG a Figmy. Dobrý na rýchle pozadia a obrázky na sociálne siete.</p>
+    <a class="lk" href="https://learnui.design/tools/mesh-gradient-generator.html">learnui.design/tools/mesh-gradient-generator</a>
+  </article><article class="sk">
+    <h3>Mesher (CSS Hero)</h3>
+    <p>Mesh prechody poskladané čisto z CSS radial-gradientov. Skopíruješ CSS a doplníš zrno podľa promptu 21.</p>
+    <a class="lk" href="https://csshero.org/mesher/">csshero.org/mesher</a>
+  </article></section>
 </main>
 
 <footer class="wrap">
-  <p>Prompty sú voľne preložené a zhrnuté pravidlá z uvedených skillov. Vďaka: Anthropic, Paul Bakaus, Leon Lin, NextLevelBuilder, Emil Kowalski, Vercel, Jakub Krehel, Refero.</p>
+  <p>Prompty sú voľne preložené a zhrnuté pravidlá z uvedených skillov. Vďaka: Anthropic, Paul Bakaus, Leon Lin, NextLevelBuilder, Emil Kowalski, Vercel, Jakub Krehel, Refero. Zrnité prechody: Jimmy Chion, Ana Tudor, fffuel, Paper, Erik D. Kennedy, CSS Hero.</p>
   <p><a href="/">durica.si</a></p>
 </footer>
 <div class="sr" aria-live="polite" id="live"></div>

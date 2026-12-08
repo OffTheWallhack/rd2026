@@ -1,7 +1,7 @@
 /* extras.js: loaded by common.js on every page of the main site.
    1) Search (Ctrl/Cmd+K, "/" or the magnifier in the header) over pages, projects and articles.
    2) Build log on the home page: the latest public changes, straight from GitHub.
-   3) Articles: reading time, share, copy link and "listen" (the browser reads the article aloud).
+   3) Articles: reading time, share, copy link, Instagram story picture and "listen" (the browser reads the article aloud).
    Everything is optional: if a fetch fails or an element is missing, that part simply does not show. */
 (function () {
   'use strict';
@@ -200,6 +200,101 @@
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () {});
       else { var ta = doc.createElement('textarea'); ta.value = url; ta.style.cssText = 'position:fixed;opacity:0'; doc.body.appendChild(ta); ta.select(); try { doc.execCommand('copy'); done(); } catch (e) {} ta.remove(); }
     });
+
+    // Instagram story: draws a 1080x1920 picture (cover, title, a quote from the article, the link),
+    // then shares it as a file (phone → Instagram → Story) or downloads it; the link goes to the clipboard for the link sticker
+    var bStory = btn('pt-story', '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/>');
+    var labels0 = labels; labels = function () { labels0(); bStory.lastChild.textContent = T('Do IG story', 'IG story'); }; RD.onLang(labels);
+    function copyText(t) { try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).catch(function () {}); return; } } catch (e) {}
+      var ta = doc.createElement('textarea'); ta.value = t; ta.style.cssText = 'position:fixed;opacity:0'; doc.body.appendChild(ta); ta.select(); try { doc.execCommand('copy'); } catch (e) {} ta.remove(); }
+    function storyQuote() {
+      var q = prose.querySelector('blockquote'), t = q ? (q.innerText || q.textContent) : '';
+      if (!t) { var l = post.querySelector('.lead'); t = l ? l.textContent : ''; }
+      t = t.replace(/\s+/g, ' ').trim(); if (t.length > 190) t = t.slice(0, 187).replace(/\s+\S*$/, '') + '…';
+      return t;
+    }
+    function wrap(ctx, text, maxW, maxLines) {
+      var words = text.split(' '), lines = [], line = '';
+      for (var i = 0; i < words.length; i++) {
+        var test = line ? line + ' ' + words[i] : words[i];
+        if (ctx.measureText(test).width > maxW && line) { lines.push(line); line = words[i]; } else line = test;
+      }
+      if (line) lines.push(line);
+      if (lines.length > maxLines) { lines = lines.slice(0, maxLines); lines[maxLines - 1] = lines[maxLines - 1].replace(/\s*\S*$/, '') + '…'; }
+      return lines;
+    }
+    function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+    function drawStory() {
+      var W = 1080, H = 1920, cv = doc.createElement('canvas'); cv.width = W; cv.height = H; var c = cv.getContext('2d');
+      var G = '#1FBF62', INK = '#F5F5F2', SANS = '"Space Grotesk", system-ui, sans-serif', MONO = '"JetBrains Mono", ui-monospace, monospace';
+      var coverEl = post.querySelector('.post-cover img');
+      var fontsP = doc.fonts && doc.fonts.load ? Promise.all([doc.fonts.load('700 70px "Space Grotesk"'), doc.fonts.load('500 30px "JetBrains Mono"'), doc.fonts.load('500 44px "Space Grotesk"')]).catch(function () {}) : Promise.resolve();
+      var imgP = new Promise(function (res) {
+        if (!coverEl) return res(null);
+        var im = new Image(); im.onload = function () { res(im); }; im.onerror = function () { res(null); }; im.src = coverEl.currentSrc || coverEl.src;
+      });
+      return Promise.all([fontsP, imgP]).then(function (r) {
+        var im = r[1];
+        var g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0F1713'); g.addColorStop(1, '#0B0C0B'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+        // faint code rain on the right edge
+        c.font = '500 22px ' + MONO; var ch = '01{}<>/=#';
+        for (var y = 40; y < H; y += 30) for (var x = 900; x < W; x += 18) { var f = (x - 900) / 180; if (Math.random() > f * .55) continue; c.fillStyle = 'rgba(31,191,98,' + (.05 + Math.random() * .18 * f) + ')'; c.fillText(ch[Math.floor(Math.random() * ch.length)], x, y); }
+        c.fillStyle = G; c.fillRect(60, 120, 18, 18);
+        c.fillStyle = INK; c.font = '500 30px ' + MONO; c.fillText('BLOG · ROBERT ĎURICA', 96, 138);
+        var y0 = 190;
+        if (im) { c.save(); rrect(c, 60, y0, 960, 540, 28); c.clip(); c.drawImage(im, 60, y0, 960, 540); c.restore(); c.strokeStyle = 'rgba(245,245,242,.18)'; c.lineWidth = 2; rrect(c, 60, y0, 960, 540, 28); c.stroke(); y0 += 540 + 90; }
+        else y0 += 120;
+        c.fillStyle = INK; c.font = '700 70px ' + SANS;
+        wrap(c, title.trim(), 960, 4).forEach(function (l) { y0 += 82; c.fillText(l, 60, y0); });
+        var q = storyQuote();
+        if (q) {
+          y0 += 80; c.font = '500 44px ' + SANS; var ql = wrap(c, '„' + q.replace(/^[„"]|[“"]$/g, '') + '“', 900, 6), qTop = y0;
+          c.fillStyle = 'rgba(245,245,242,.88)'; ql.forEach(function (l) { y0 += 60; c.fillText(l, 108, y0); });
+          c.fillStyle = G; c.fillRect(60, qTop + 14, 8, y0 - qTop + 4);
+        }
+        // link "button" (Instagram's own link sticker goes over or next to it)
+        var link = url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+        c.font = '500 30px ' + MONO; var lw = Math.min(960, c.measureText(link).width + 80), ly = 1640;
+        c.fillStyle = 'rgba(245,245,242,.6)'; c.font = '500 30px ' + SANS; c.fillText(T('Celý článok:', 'Full article:'), 60, ly - 26);
+        c.font = '500 30px ' + MONO; rrect(c, 60, ly, lw, 76, 38); c.fillStyle = G; c.fill();
+        c.fillStyle = '#0B0C0B'; c.fillText(link.length > 52 ? link.slice(0, 51) + '…' : link, 100, ly + 49);
+        c.fillStyle = G; c.fillRect(0, H - 14, W, 14);
+        return new Promise(function (res) { cv.toBlob(function (b) { res(b); }, 'image/png'); });
+      });
+    }
+    var storyBox = null;
+    function openStory() {
+      bStory.disabled = true;
+      drawStory().then(function (blob) {
+        bStory.disabled = false; if (!blob) return;
+        var slug = (url.match(/blog\/([^\/]+)/) || [])[1] || 'clanok', name = 'durica-' + slug + '-story.png';
+        var file = null; try { file = new File([blob], name, { type: 'image/png' }); } catch (e) {}
+        var canFile = !!(file && navigator.canShare && navigator.canShare({ files: [file] }));
+        var src = URL.createObjectURL(blob);
+        if (storyBox) storyBox.remove();
+        storyBox = doc.createElement('div'); storyBox.className = 'story-modal'; storyBox.setAttribute('role', 'dialog'); storyBox.setAttribute('aria-modal', 'true');
+        storyBox.innerHTML = '<div class="sm-card"><button type="button" class="sm-x" aria-label="' + T('Zavrieť', 'Close') + '">✕</button>' +
+          '<img src="' + src + '" alt="' + esc(T('Náhľad obrázka do Instagram story', 'Instagram story preview')) + '">' +
+          '<div class="sm-side"><p class="sm-h">' + T('Zdieľaj do Instagram story', 'Share to your Instagram story') + '</p>' +
+          '<ol><li>' + (canFile ? T('Ťukni na <b>Zdieľať</b> a vyber Instagram → <b>Príbeh</b>.', 'Tap <b>Share</b> and pick Instagram → <b>Story</b>.') : T('Stiahni obrázok a v Instagrame ho pridaj do <b>príbehu</b>.', 'Download the picture and add it to your Instagram <b>story</b>.')) + '</li>' +
+          '<li>' + T('Odkaz na článok sa ti skopíruje. V story pridaj nálepku <b>Odkaz</b> a vlož ho.', 'The link gets copied. Add a <b>Link</b> sticker in the story and paste it.') + '</li></ol>' +
+          '<div class="sm-btns">' + (canFile ? '<button type="button" class="btn btn-green sm-share">' + T('Zdieľať', 'Share') + '</button>' : '') +
+          '<a class="btn sm-dl" href="' + src + '" download="' + name + '">' + T('Stiahnuť obrázok', 'Download') + '</a></div>' +
+          '<p class="sm-ok" hidden>' + T('Odkaz skopírovaný ✓', 'Link copied ✓') + '</p></div></div>';
+        doc.body.appendChild(storyBox);
+        var ok = storyBox.querySelector('.sm-ok');
+        function close() { if (!storyBox) return; storyBox.remove(); storyBox = null; URL.revokeObjectURL(src); doc.removeEventListener('keydown', onKey); bStory.focus(); }
+        function onKey(e) { if (e.key === 'Escape') close(); }
+        doc.addEventListener('keydown', onKey);
+        storyBox.addEventListener('click', function (e) { if (e.target === storyBox) close(); });
+        storyBox.querySelector('.sm-x').addEventListener('click', close);
+        var sh = storyBox.querySelector('.sm-share');
+        if (sh) sh.addEventListener('click', function () { copyText(url); ok.hidden = false; navigator.share({ files: [file] }).catch(function () {}); });
+        storyBox.querySelector('.sm-dl').addEventListener('click', function () { copyText(url); ok.hidden = false; });
+        (sh || storyBox.querySelector('.sm-dl')).focus();
+      }, function () { bStory.disabled = false; });
+    }
+    bStory.addEventListener('click', openStory);
     (tags || label || prose).insertAdjacentElement(tags || label ? 'afterend' : 'beforebegin', bar);
 
     // listen: the browser's own voice reads paragraph by paragraph (only offered when a Slovak voice exists)

@@ -61,3 +61,14 @@ dialog.sx::backdrop { background: rgba(18, 19, 18, .45); -webkit-backdrop-filter
 /* UX z si/dizajnoval: klikacia plocha vyhľadávania aspoň 44 px */
 .sx-btn { position: relative; }
 .sx-btn::after { content: ""; position: absolute; inset: -4px; }
+
+/* Instagram story share */
+.story-modal { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 16px; background: rgba(11,12,11,.72); }
+.story-modal .sm-card { position: relative; display: flex; gap: 1.25rem; align-items: center; max-width: 720px; width: 100%; max-height: calc(100dvh - 32px); overflow: auto; padding: 1.25rem; border-radius: 20px; background: var(--bg); color: var(--ink); }
+.story-modal img { width: 240px; max-width: 42vw; height: auto; border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.25); flex: none; }
+.story-modal .sm-h { font-weight: 700; font-size: 1.15rem; margin: 0 0 .5rem; }
+.story-modal ol { margin: 0 0 1rem; padding-left: 1.2rem; line-height: 1.5; }
+.story-modal .sm-btns { display: flex; flex-wrap: wrap; gap: .5rem; }
+.story-modal .sm-ok { margin: .75rem 0 0; color: #1A8F4C; font-weight: 500; }
+.story-modal .sm-x { position: absolute; top: .5rem; right: .5rem; width: 36px; height: 36px; border: 0; border-radius: 50%; background: transparent; color: var(--ink); font-size: 1.1rem; cursor: pointer; }
+@media (max-width: 560px) { .story-modal .sm-card { flex-direction: column; text-align: left; } .story-modal img { width: 200px; max-width: 60vw; } }

@@ -135,7 +135,7 @@ var LANG=(function(){try{var l=localStorage.getItem('zine_lang');if(l)return l;}
 function t(k,v){var s=(I18N[LANG]&&I18N[LANG][k])||I18N.sk[k]||k;if(v)for(var x in v)s=s.split('{'+x+'}').join(v[x]);return s;}
 function applyLang(){document.documentElement.lang=LANG;$$('[data-t]').forEach(function(n){n.textContent=t(n.getAttribute('data-t'));});
   $$('[data-ta]').forEach(function(n){n.setAttribute('aria-label',t(n.getAttribute('data-ta')));});
-  document.querySelector('meta[name=theme-color]').content=$('#editor').hidden?'#e6e6e1':'#1b1b1a';var b=$('#lang');b.textContent=LANG==='sk'?'EN':'SK';b.setAttribute('aria-label',LANG==='sk'?'Switch to English':'Prepnúť do slovenčiny');}
+  document.querySelector('meta[name=theme-color]').content=$('#editor').hidden?'#d9d8d4':'#1b1b1a';var b=$('#lang');b.textContent=LANG==='sk'?'EN':'SK';b.setAttribute('aria-label',LANG==='sk'?'Switch to English':'Prepnúť do slovenčiny');}
 
 /* ---------- formáty ---------- */
 var PAPERS={a4:{w:297,h:210,n:'A4'},letter:{w:279.4,h:215.9,n:'US Letter'}};
@@ -565,7 +565,7 @@ async function openProject(p){S.p=p;S.si=0;S.sel=null;S.crop=false;S.view={z:1,p
   $('#home').hidden=true;$('#editor').hidden=false;document.querySelector('meta[name=theme-color]').content='#1b1b1a';document.body.style.overflow='hidden';$('#eNameTxt').textContent=p.name;
   history.replaceState(null,'','#p='+p.id);updUndo();renderStrip();renderDock();closeSheet();layout();requestRender();
   if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});}
-async function closeProject(){await saveNow();S.p=null;closeSheet();$('#editor').hidden=true;$('#home').hidden=false;document.querySelector('meta[name=theme-color]').content='#e6e6e1';document.body.style.overflow='';history.replaceState(null,'',location.pathname);renderHome();}
+async function closeProject(){await saveNow();S.p=null;closeSheet();$('#editor').hidden=true;$('#home').hidden=false;document.querySelector('meta[name=theme-color]').content='#d9d8d4';document.body.style.overflow='';history.replaceState(null,'',location.pathname);renderHome();}
 function autoFill(p,recs){var g=geom(p),N=p.pages,inner=N-2,photos=recs.slice();
   var cov=p.spreads[0];if(photos.length){var r=photos.shift(),w=g.W*.82,h=Math.min(g.H*.66,w/r.ar);w=Math.min(w,h*r.ar);var e=mkPhoto(g.W/2,g.H*.42,w,h,r.id,r.ar);cov.els.push(e);}
   cov.els.push(mkText(g.W/2,g.H*.86,t('untitled'),{size:Math.round(g.W*.15),color:'#111111'}));

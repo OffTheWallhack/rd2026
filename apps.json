@@ -49,6 +49,51 @@
   ],
   "apps": [
     {
+      "id": "zine",
+      "name": "zine.sk",
+      "short": "zine.sk",
+      "group": "nastroje",
+      "url": "zine/",
+      "icon": "appky/img/zine-192.png",
+      "desc": {
+        "sk": "Urob si zine z fotiek v mobile. Filtre, pasparty, texty ako v IG storke, PDF na tlač doma a návod na skladanie.",
+        "en": "Make a photo zine on your phone. Filters, frames, IG-style text, a print-at-home PDF and a folding guide."
+      },
+      "visibility": "public",
+      "embed": false,
+      "cta": false,
+      "away": true,
+      "win": [
+        420,
+        860
+      ],
+      "sitemap": {
+        "priority": 0.6
+      },
+      "status": "new",
+      "linky": {
+        "section": "nove",
+        "order": 0,
+        "banner": "g-zine.webp",
+        "h": 176,
+        "dark": true,
+        "shade": "linear-gradient(180deg,rgba(14,14,15,.1) 0%,rgba(14,14,15,0) 40%,rgba(14,14,15,.88) 100%)",
+        "kicker": "ZINE Z FOTIEK, TLAČ DOMA",
+        "title": "zine.sk",
+        "line": "filtre, pasparty, texty ako v IG storke",
+        "gc": "zine"
+      },
+      "titulka": {
+        "order": 0,
+        "img": "zine/thumb.webp",
+        "w": 512,
+        "h": 512,
+        "alt": "zine.sk",
+        "sk": "Appka na mobil: z fotiek urobíš zine, vytlačíš ho doma a poskladáš podľa návodu.",
+        "en": "A phone app: turn photos into a zine, print it at home and fold it with the guide."
+      }
+    },
+    {
       "id": "strelil",
       "name": "Si strelil",
       "short": "Si strelil",

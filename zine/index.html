@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<title>zine.sk · Urob si zine z fotiek a vytlač ho doma</title>
+<meta name="description" content="Urob si zine z fotiek priamo v mobile. Filtre, pasparty, texty ako v IG storke. Appka poukladá strany na papier a ukáže, ako ho poskladať.">
+<meta name="theme-color" content="#0e0e0f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="zine.sk">
+<link rel="canonical" href="https://durica.si/zine/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikony/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="ikony/icon-180.png">
+<meta property="og:title" content="zine.sk – zine z fotiek, tlač doma">
+<meta property="og:description" content="Filtre, pasparty, texty ako v IG storke. Appka poukladá strany na papier a ukáže, ako ho poskladať.">
+<meta property="og:image" content="https://durica.si/zine/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Archivo:wght@500;700&family=Bebas+Neue&family=Bungee&family=Caveat:wght@600&family=Courier+Prime&family=DM+Serif+Display&family=Fraunces:wght@600&family=Instrument+Serif&family=Oswald:wght@600&family=Playfair+Display:wght@700&family=Rubik+Mono+One&family=Sedgwick+Ave&family=Shrikhand&family=Space+Mono&family=Syne:wght@800&display=swap">
+<link rel="stylesheet" href="style.css">
+<script data-goatcounter="https://durica.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip" href="#hMain">Preskočiť na obsah</a>
+
+<!-- DOMOV -->
+<section id="home" class="view home">
+  <header class="hhead">
+    <span class="logo" aria-label="zine.sk">zine<span>.sk</span></span>
+    <button id="lang" class="lang" type="button" aria-label="Switch to English">EN</button>
+  </header>
+  <main id="hMain" class="hmain">
+    <div class="hero">
+      <div class="hero-txt">
+        <h1 data-t="h1">Urob si zine z fotiek.</h1>
+        <p data-t="lead">Uprav ich ako v IG storke, vytlač doma a poskladaj. Appka poukladá strany na papier a ukáže ti, ako na to.</p>
+        <button id="hNew" class="btn btn-pri btn-lg" type="button" data-t="newZine">Nový zine</button>
+      </div>
+      <svg class="hero-sheet" viewBox="0 0 400 284" aria-hidden="true">
+        <g class="hs-paper"><rect x="2" y="2" width="396" height="280" rx="3"/></g>
+        <g class="hs-lines">
+          <line x1="101" y1="2" x2="101" y2="282"/><line x1="200" y1="2" x2="200" y2="282"/><line x1="299" y1="2" x2="299" y2="282"/>
+          <line x1="2" y1="142" x2="101" y2="142"/><line x1="299" y1="142" x2="398" y2="142"/>
+        </g>
+        <line class="hs-cut" x1="101" y1="142" x2="299" y2="142"/>
+        <g class="hs-num">
+          <text x="51" y="72" transform="rotate(180 51 72)">5</text><text x="150" y="72" transform="rotate(180 150 72)">4</text><text x="249" y="72" transform="rotate(180 249 72)">3</text><text x="348" y="72" transform="rotate(180 348 72)">2</text>
+          <text x="51" y="214">6</text><text x="150" y="214">7</text><text x="249" y="214">8</text><text x="348" y="214" class="hs-cover">1</text>
+        </g>
+      </svg>
+    </div>
+
+    <section id="hProjects" class="projects" aria-labelledby="hProjTitle">
+      <h2 id="hProjTitle" data-t="yourZines">Tvoje ziny</h2>
+      <div id="hList" class="plist"></div>
+    </section>
+
+    <section class="how" aria-labelledby="hHowTitle">
+      <h2 id="hHowTitle" data-t="howTitle">Ako to funguje</h2>
+      <ol>
+        <li data-t="how1">Vyber formát a počet strán. Vždy tak, aby to vyšlo na papier.</li>
+        <li data-t="how2">Nahraj fotky. Appka ich sama rozloží po stranách.</li>
+        <li data-t="how3">Hýb fotkami, pridaj filtre, pasparty a texty.</li>
+        <li data-t="how4">Stiahni PDF, vytlač doma, prestrihni a poskladaj podľa návodu.</li>
+      </ol>
+    </section>
+
+    <p id="hInstall" class="note" hidden data-t="installTip">Tip: pridaj si appku na plochu (Zdieľať → Pridať na plochu). Inak môže iPhone po pár dňoch projekty zmazať.</p>
+    <p class="note" data-t="privacy">Fotky ostávajú v tvojom mobile. Nikam ich neposielame.</p>
+
+    <footer class="hfoot">
+      <button id="hImport" class="btn btn-ghost" type="button" data-t="openFile">Otvoriť projekt zo súboru</button>
+      <button id="hGuide" class="btn btn-ghost" type="button" data-t="foldGuide">Návod na skladanie</button>
+      <a href="/" class="hlink">durica.si</a>
+    </footer>
+  </main>
+</section>
+
+<!-- EDITOR -->
+<section id="editor" class="view editor" hidden>
+  <header class="topbar">
+    <button id="eBack" class="ib" type="button" aria-label="Späť na projekty" data-ta="toProjects"></button>
+    <button id="eName" class="ename" type="button"><span id="eNameTxt">Môj zine</span></button>
+    <button id="eUndo" class="ib" type="button" aria-label="Späť" data-ta="undo"></button>
+    <button id="eRedo" class="ib" type="button" aria-label="Znova" data-ta="redo"></button>
+    <button id="ePreview" class="ib" type="button" aria-label="Náhľad" data-ta="preview"></button>
+    <button id="ePrint" class="btn btn-pri btn-sm" type="button" data-t="print">Tlačiť</button>
+  </header>
+  <div id="stage" class="stage">
+    <canvas id="cv" aria-label="Plocha strany"></canvas>
+    <button id="eGuides" class="stage-chip" type="button" aria-pressed="true" data-t="margins">Okraje</button>
+    <p id="hint" class="hint" aria-live="polite"></p>
+  </div>
+  <div id="sheet" class="sheet" hidden></div>
+  <nav id="strip" class="strip" aria-label="Strany"></nav>
+  <nav id="dock" class="dock" aria-label="Nástroje"></nav>
+</section>
+
+<!-- EDITOR TEXTU (ako IG storka) -->
+<div id="ted" class="ted" hidden role="dialog" aria-modal="true" aria-label="Upraviť text">
+  <div class="ted-top">
+    <button id="tedAlign" class="ib ib-round" type="button" aria-label="Zarovnanie"></button>
+    <button id="tedBg" class="ib ib-round" type="button" aria-label="Pozadie textu"></button>
+    <button id="tedOl" class="ib ib-round" type="button" aria-label="Obrys"></button>
+    <span class="grow"></span>
+    <button id="tedDone" class="btn btn-pri btn-sm" type="button" data-t="done">Hotovo</button>
+  </div>
+  <div class="ted-mid">
+    <div class="ted-size"><input id="tedSize" type="range" min="14" max="320" step="1" aria-label="Veľkosť textu"></div>
+    <div class="ted-area">
+      <div id="tedMirror" class="ted-mirror" aria-hidden="true"></div>
+      <textarea id="tedInput" rows="1" spellcheck="false" autocomplete="off" aria-label="Text"></textarea>
+    </div>
+  </div>
+  <div class="ted-bottom">
+    <div id="tedFonts" class="hscroll fonts"></div>
+    <div id="tedColors" class="hscroll swatches"></div>
+  </div>
+</div>
+
+<div id="modal" class="modal" hidden></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<input type="file" id="fileMulti" accept="image/*" multiple hidden>
+<input type="file" id="fileOne" accept="image/*" hidden>
+<input type="file" id="fileProj" accept=".zine,application/json" hidden>
+
+<script src="app.js"></script>
+<script src="/stats.js" defer></script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
-<title>zine.sk · Urob si zine z fotiek a vytlač ho doma</title>
+<title>Zine.sk · Tvoje fotky patria na papier</title>
 <meta name="description" content="Urob si zine z fotiek priamo v mobile. Filtre, pasparty, texty ako v IG storke. Appka poukladá strany na papier a ukáže, ako ho poskladať.">
 <meta name="theme-color" content="#f5f1e8">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -19,7 +19,7 @@
 <meta property="og:image" content="https://durica.si/zine/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Archivo:wght@500;700&family=Bebas+Neue&family=Bungee&family=Caveat:wght@600&family=Courier+Prime&family=DM+Serif+Display&family=Fraunces:wght@600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Oswald:wght@600&family=Playfair+Display:wght@700&family=Rubik+Mono+One&family=Sedgwick+Ave&family=Shrikhand&family=Space+Mono&family=Syne:wght@800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Archivo:wght@500;700&family=Bebas+Neue&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Bungee&family=Caveat:wght@600&family=Courier+Prime&family=DM+Serif+Display&family=Fraunces:wght@600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=Oswald:wght@600&family=Playfair+Display:wght@700&family=Rubik+Mono+One&family=Sedgwick+Ave&family=Shrikhand&family=Space+Mono&family=Syne:wght@800&display=swap">
 <link rel="stylesheet" href="style.css">
 <script data-goatcounter="https://durica.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -29,24 +29,33 @@
 <!-- DOMOV -->
 <section id="home" class="view home">
   <header class="hhead">
-    <span class="logo" aria-label="Zine.sk">Zine.sk</span>
-    <button id="lang" class="lang" type="button" aria-label="Switch to English">EN</button>
+    <span class="caps hmark"><span>Zine.sk</span><span class="hdash" aria-hidden="true">—</span><span data-t="mark">foto zine appka</span></span>
+    <button id="lang" class="lang caps" type="button" aria-label="Switch to English">EN</button>
   </header>
   <main id="hMain" class="hmain">
-    <div class="hero">
-      <p class="hero-steps caps" data-t="steps">Nahraj / Zlož / Vytlač</p>
-      <h1 data-t="h1">Zine z tvojich fotiek.</h1>
-      <p data-t="lead">Jednoduchý zine pre fotografov, dizajnérov a kreatívnych študentov.</p>
-      <div class="hero-cta">
-        <button id="hNew" class="btn btn-pri" type="button" data-t="newZine">Nový zine</button>
-        <span class="hero-note" data-t="heroNote">Vytlačíš doma na 1 papier A4</span>
+    <section class="brand" aria-labelledby="hTitle">
+      <p class="caps blabel" data-t="label">Pre fotografov / dizajnérov / študentov</p>
+      <h1 id="hTitle" class="wordmark">Zine.sk</h1>
+      <p class="tagline" data-t="tagline">Tvoje fotky patria na papier.</p>
+      <p class="lead" data-t="lead">Jednoduchá appka, ktorá z tvojich fotiek spraví zine na tlač doma. Málo nástrojov, editoriálny výsledok.</p>
+      <div class="bcta">
+        <button id="hNew" class="btn btn-pri" type="button" data-t="newZine">Vytvoriť zine</button>
+        <button id="hImport" class="btn btn-ghost" type="button" data-t="openFile">Otvoriť zo súboru</button>
       </div>
-      <div class="stack" aria-hidden="true">
-        <div class="zn zn-1"></div>
-        <div class="zn zn-2"></div>
-        <div class="zn zn-3"><span class="zt">Zine.sk</span><span class="zp"></span><span class="zn-no">No. 01</span></div>
+    </section>
+
+    <ol class="flow caps" aria-label="Postup">
+      <li data-t="fUp">Nahraj</li><li data-t="fCo">Zlož</li><li data-t="fPr">Vytlač</li>
+    </ol>
+
+    <section class="btiles" aria-label="Zine.sk v skratke">
+      <div class="bt bt-cover" aria-hidden="true">
+        <div class="mock"><span class="mk-logo">Zine.sk</span><span class="mk-photo"></span><span class="mk-foot"><span>No. 01</span><span data-t="mkSub">Foto zine</span></span></div>
       </div>
-    </div>
+      <div class="bt bt-blue"><span class="bnum">8</span><span class="bcap" data-t="t8">strán z jedného papiera A4</span></div>
+      <div class="bt bt-ink"><span class="caps bstack" data-t="tApp">Foto zine appka</span><span class="bline" aria-hidden="true"></span></div>
+      <div class="bt bt-beta"><span class="bnum bnum-ink">0 €</span><span class="bcap" data-t="tBeta">počas bety, PDF na tlač zadarmo</span></div>
+    </section>
 
     <section id="hProjects" class="projects" aria-labelledby="hProjTitle">
       <h2 id="hProjTitle" data-t="yourZines">Tvoje ziny</h2>
@@ -67,7 +76,6 @@
     <p class="note" data-t="privacy">Fotky ostávajú v tvojom mobile. Nikam ich neposielame.</p>
 
     <footer class="hfoot">
-      <button id="hImport" class="btn btn-ghost" type="button" data-t="openFile">Otvoriť projekt zo súboru</button>
       <button id="hGuide" class="btn btn-ghost" type="button" data-t="foldGuide">Návod na skladanie</button>
       <a href="/" class="hlink">durica.si</a>
     </footer>

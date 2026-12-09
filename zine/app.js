@@ -72,10 +72,10 @@ function ic(n){return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+(
 
 /* ---------- jazyk ---------- */
 var I18N={
-sk:{h1:'Zine z tvojich fotiek.',lead:'Jednoduchý zine pre fotografov, dizajnérov a kreatívnych študentov.',heroNote:'Vytlačíš doma na 1 papier A4',steps:'Nahraj / Zlož / Vytlač',noteCut:'ustrihni',noteCover:'obálka',noteFold:'prelož po čiarach',newZine:'Nový zine',yourZines:'Tvoje ziny',howTitle:'Ako to funguje',
+sk:{mark:'foto zine appka',label:'Pre fotografov / dizajnérov / študentov',tagline:'Tvoje fotky patria na papier.',fUp:'Nahraj',fCo:'Zlož',fPr:'Vytlač',mkSub:'Foto zine',t8:'strán z jedného papiera A4',tApp:'Foto zine appka',tBeta:'počas bety, PDF na tlač zadarmo',h1:'Zine z tvojich fotiek.',lead:'Jednoduchá appka, ktorá z tvojich fotiek spraví zine na tlač doma. Málo nástrojov, editoriálny výsledok.',heroNote:'Vytlačíš doma na 1 papier A4',steps:'Nahraj / Zlož / Vytlač',noteCut:'ustrihni',noteCover:'obálka',noteFold:'prelož po čiarach',newZine:'Vytvoriť zine',yourZines:'Tvoje ziny',howTitle:'Ako to funguje',
 how1:'Vyber formát a počet strán. Vždy tak, aby to vyšlo na papier.',how2:'Nahraj fotky. Appka ich sama rozloží po stranách.',how3:'Hýb fotkami, pridaj filtre, pasparty a texty.',how4:'Stiahni PDF, vytlač doma, prestrihni a poskladaj podľa návodu.',
-installTip:'Tip: pridaj si appku na plochu (Zdieľať → Pridať na plochu). Inak môže iPhone po pár dňoch projekty zmazať.',privacy:'Fotky ostávajú v tvojom mobile. Nikam ich neposielame.',openFile:'Otvoriť projekt zo súboru',foldGuide:'Návod na skladanie',
-empty:'Zatiaľ tu nemáš žiadny zine. Začni tlačidlom Nový zine.',untitled:'Môj zine',print:'Tlačiť',margins:'Okraje',done:'Hotovo',
+installTip:'Tip: pridaj si appku na plochu (Zdieľať → Pridať na plochu). Inak môže iPhone po pár dňoch projekty zmazať.',privacy:'Fotky ostávajú v tvojom mobile. Nikam ich neposielame.',openFile:'Otvoriť zo súboru',foldGuide:'Návod na skladanie',
+empty:'Zatiaľ tu nemáš žiadny zine. Začni tlačidlom Vytvoriť zine.',untitled:'Môj zine',print:'Tlačiť',margins:'Okraje',done:'Hotovo',
 toProjects:'Späť na projekty',undo:'Späť',redo:'Znova',preview:'Náhľad',
 cover:'Obálka',back:'Zadná',mini:'Mini zine',booklet:'Brožúrka A5',pages:'strán',sheets:'hárky',sheet1:'hárok',
 miniDesc:'8 strán z 1 papiera. Tlač jednostranne, 1 strih a skladanie.',bookletDesc:'8 až 40 strán. Tlač obojstranne, prelož a zošij zošívačkou.',
@@ -101,10 +101,10 @@ b1:'Vytlač obojstranne, otočiť po krátkej strane.',b2:'Hárky poukladaj na s
 delProj:'Zmazať zine?',delProjTxt:'Zmaže sa „{n}“ aj s fotkami v tejto appke. Nedá sa to vrátiť.',cancel:'Zrušiť',rename:'Premenovať',duplicate:'Duplikovať',open:'Otvoriť',
 importErr:'Súbor sa nepodarilo otvoriť. Vyber súbor .zine z tejto appky.',photoErr:'Niektorú fotku sa nepodarilo načítať. Skús iný formát (JPG, PNG).',storeErr:'Nepodarilo sa uložiť. V mobile asi chýba miesto.',
 removePages:'Ubrať strany zmaže obsah posledných strán. Pokračovať?',wait:'Chvíľku…',edited:'upravené',close:'Zavrieť',pageOf:'{a} / {b}',fotky:'fotky'},
-en:{h1:'A zine from your photos.',lead:'A simple zine maker for photographers, designers and creative students.',heroNote:'Print at home on 1 sheet of paper',steps:'Upload / Compose / Print',noteCut:'cut here',noteCover:'cover',noteFold:'fold on the lines',newZine:'New zine',yourZines:'Your zines',howTitle:'How it works',
+en:{mark:'photo zine app',label:'For photographers / designers / students',tagline:'Your photos belong on paper.',fUp:'Upload',fCo:'Compose',fPr:'Print',mkSub:'Photo zine',t8:'pages from one sheet of paper',tApp:'A photo zine app',tBeta:'during beta, print PDF is free',h1:'A zine from your photos.',lead:'A simple app that turns your photos into a zine you print at home. Minimal tools, editorial results.',heroNote:'Print at home on 1 sheet of paper',steps:'Upload / Compose / Print',noteCut:'cut here',noteCover:'cover',noteFold:'fold on the lines',newZine:'Create a zine',yourZines:'Your zines',howTitle:'How it works',
 how1:'Pick a format and page count. It always fits the paper.',how2:'Add photos. The app spreads them across the pages.',how3:'Move photos around, add filters, frames and text.',how4:'Download the PDF, print at home, cut and fold with the guide.',
 installTip:'Tip: add the app to your home screen (Share → Add to Home Screen). Otherwise iPhone may delete projects after a few days.',privacy:'Your photos stay on your phone. We never upload them.',openFile:'Open project from file',foldGuide:'Folding guide',
-empty:'No zines yet. Start with New zine.',untitled:'My zine',print:'Print',margins:'Margins',done:'Done',
+empty:'No zines yet. Start with Create a zine.',untitled:'My zine',print:'Print',margins:'Margins',done:'Done',
 toProjects:'Back to projects',undo:'Undo',redo:'Redo',preview:'Preview',
 cover:'Cover',back:'Back',mini:'Mini zine',booklet:'A5 booklet',pages:'pages',sheets:'sheets',sheet1:'sheet',
 miniDesc:'8 pages from 1 sheet. Print one side, 1 cut and fold.',bookletDesc:'8 to 40 pages. Print both sides, fold and staple.',
@@ -147,7 +147,7 @@ function pageToSpread(p,pg){if(pg===1)return [0,0];if(pg===p.pages)return [p.pag
 function emptySpread(n){var bg=[];for(var i=0;i<n;i++)bg.push({c:'#ffffff',tx:'none'});return {bgs:bg,els:[]};}
 
 /* ---------- fonty ---------- */
-var FONTS=[['Instrument Serif',400],['Anton',400],['Bebas Neue',400],['Oswald',600],['Archivo Black',400],['Bungee',400],['Rubik Mono One',400],['Syne',800],['Shrikhand',400],['DM Serif Display',400],['Instrument Serif',400],['Playfair Display',700],['Fraunces',600],['Courier Prime',400],['Space Mono',400],['Caveat',600],['Sedgwick Ave',400],['Archivo',500]];
+var FONTS=[['Bodoni Moda',400],['Inter Tight',600],['Instrument Serif',400],['Anton',400],['Bebas Neue',400],['Oswald',600],['Archivo Black',400],['Bungee',400],['Rubik Mono One',400],['Syne',800],['Shrikhand',400],['DM Serif Display',400],['Instrument Serif',400],['Playfair Display',700],['Fraunces',600],['Courier Prime',400],['Space Mono',400],['Caveat',600],['Sedgwick Ave',400],['Archivo',500]];
 var FW={};FONTS.forEach(function(f){FW[f[0]]=f[1];});
 function fontStr(e,px){return (FW[e.font]||400)+' '+px+'px "'+e.font+'"';}
 var COLORS=['#111111','#ffffff','#ff5fa8','#ff3b30','#ff8a00','#ffd60a','#34c759','#0a84ff','#1d2b8f','#7a5cff','#8e8e93','#f4efe6','#c9a37a','#5a3e2b','#0f5132','#ffb3c7'];
@@ -239,7 +239,7 @@ function editorSrc(e,needPx){var b=getPrev(e.img);if(!b)return null;if(fNeutral(
 function newFilter(){return {p:'none',s:100,br:0,ct:0,sa:0,wa:0,fa:0,gr:0,vi:0,gt:'film'};}
 function newFrame(){return {st:'none',m:.06,b:0,c:'#ffffff',sh:0,r:0,tp:0};}
 function mkPhoto(x,y,w,h,img,ar){return {id:uid(),t:'photo',x:x,y:y,w:w,h:h,rot:0,img:img||null,ar:ar||1.333,crop:{z:1,ox:0,oy:0},fl:0,f:newFilter(),fr:newFrame()};}
-function mkText(x,y,txt,o){var e={id:uid(),t:'text',x:x,y:y,rot:0,text:txt,font:'Instrument Serif',size:80,color:'#111111',bgm:0,al:'center',lh:1.1,ls:0,ol:0,sd:0};if(o)for(var k in o)e[k]=o[k];return e;}
+function mkText(x,y,txt,o){var e={id:uid(),t:'text',x:x,y:y,rot:0,text:txt,font:'Bodoni Moda',size:76,color:'#111111',bgm:0,al:'center',lh:1.1,ls:0,ol:0,sd:0};if(o)for(var k in o)e[k]=o[k];return e;}
 function frameGeo(e){var m=Math.min(e.w,e.h),fr=e.fr,pad=fr.st==='none'?0:fr.m*m,bot=fr.st==='none'?0:fr.b*m;
   return {m:m,pad:pad,bot:bot,ix:-e.w/2+pad,iy:-e.h/2+pad,iw:Math.max(1,e.w-2*pad),ih:Math.max(1,e.h-2*pad-bot)};}
 function coverGeo(e,iw,ih){var ar=e.ar,dw=Math.max(iw,ih*ar)*e.crop.z,dh=dw/ar;return {dw:dw,dh:dh,mx:(dw-iw)/2,my:(dh-ih)/2};}
@@ -327,14 +327,14 @@ function draw(){if(!S.p||$('#editor').hidden)return;var F=fit(),c=cx,k=S.k*dpr;
   drawSpread(c,S.p,S.si,{editor:true,unitPx:k,src:editorSrc});
   var lw=1/S.k;
   if(F.n===2){c.strokeStyle='rgba(0,0,0,.18)';c.lineWidth=lw;c.beginPath();c.moveTo(F.g.W,0);c.lineTo(F.g.W,F.H);c.stroke();}
-  if(S.showGuides){var m=4*1000/F.g.mm.h;c.strokeStyle='rgba(36,70,165,.55)';c.setLineDash([4/S.k,4/S.k]);c.lineWidth=lw;for(var i=0;i<F.n;i++)c.strokeRect(i*F.g.W+m,m,F.g.W-2*m,F.H-2*m);c.setLineDash([]);}
-  S.guides.forEach(function(gd){c.strokeStyle='#2446a5';c.lineWidth=1.25/S.k;c.beginPath();if(gd[0]==='x'){c.moveTo(gd[1],-40/S.k);c.lineTo(gd[1],F.H+40/S.k);}else{c.moveTo(-40/S.k,gd[1]);c.lineTo(F.W+40/S.k,gd[1]);}c.stroke();});
+  if(S.showGuides){var m=4*1000/F.g.mm.h;c.strokeStyle='rgba(31,63,196,.55)';c.setLineDash([4/S.k,4/S.k]);c.lineWidth=lw;for(var i=0;i<F.n;i++)c.strokeRect(i*F.g.W+m,m,F.g.W-2*m,F.H-2*m);c.setLineDash([]);}
+  S.guides.forEach(function(gd){c.strokeStyle='#1f3fc4';c.lineWidth=1.25/S.k;c.beginPath();if(gd[0]==='x'){c.moveTo(gd[1],-40/S.k);c.lineTo(gd[1],F.H+40/S.k);}else{c.moveTo(-40/S.k,gd[1]);c.lineTo(F.W+40/S.k,gd[1]);}c.stroke();});
   var e=selEl();if(e){var b=elBox(e);c.save();c.translate(e.x,e.y);c.rotate(e.rot*Math.PI/180);
     if(S.crop&&e.t==='photo'&&e.img){var G=frameGeo(e),CG=coverGeo(e,G.iw,G.ih),qx=G.ix+G.iw/2+e.crop.ox*CG.mx,qy=G.iy+G.ih/2+e.crop.oy*CG.my;c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=lw;c.setLineDash([5/S.k,4/S.k]);c.strokeRect(qx-CG.dw/2,qy-CG.dh/2,CG.dw,CG.dh);c.setLineDash([]);
       c.strokeStyle='rgba(255,255,255,.35)';for(var j=1;j<3;j++){c.beginPath();c.moveTo(G.ix+G.iw*j/3,G.iy);c.lineTo(G.ix+G.iw*j/3,G.iy+G.ih);c.moveTo(G.ix,G.iy+G.ih*j/3);c.lineTo(G.ix+G.iw,G.iy+G.ih*j/3);c.stroke();}}
-    c.strokeStyle='#2446a5';c.lineWidth=2/S.k;c.strokeRect(-b.w/2,-b.h/2,b.w,b.h);
-    if(!S.crop){c.fillStyle='#fff';c.strokeStyle='#2446a5';c.lineWidth=2/S.k;c.beginPath();c.arc(b.w/2,b.h/2,9/S.k,0,Math.PI*2);c.fill();c.stroke();
-      c.strokeStyle='#2446a5';c.lineWidth=1.6/S.k;c.beginPath();c.arc(b.w/2,b.h/2,4.5/S.k,-.4,2.6);c.stroke();}
+    c.strokeStyle='#1f3fc4';c.lineWidth=2/S.k;c.strokeRect(-b.w/2,-b.h/2,b.w,b.h);
+    if(!S.crop){c.fillStyle='#fff';c.strokeStyle='#1f3fc4';c.lineWidth=2/S.k;c.beginPath();c.arc(b.w/2,b.h/2,9/S.k,0,Math.PI*2);c.fill();c.stroke();
+      c.strokeStyle='#1f3fc4';c.lineWidth=1.6/S.k;c.beginPath();c.arc(b.w/2,b.h/2,4.5/S.k,-.4,2.6);c.stroke();}
     c.restore();}}
 function elBox(e){if(e.t==='photo')return {w:e.w,h:e.h};var b=BB.get(e.id);if(!b){cx.save();var L=textLayout(cx,e);cx.restore();b={w:L.w,h:L.h};BB.set(e.id,b);}return b;}
 
@@ -422,7 +422,7 @@ function seg(opts,cur,on){var w=el('div',{class:'seg',role:'group'});opts.forEac
 function swatches(cur,on,extra){var w=el('div',{class:'hscroll swatches'});
   if(extra)w.appendChild(extra);
   COLORS.forEach(function(c){w.appendChild(el('button',{class:'sw',type:'button','aria-label':c,'aria-pressed':String(cur&&cur.toLowerCase()===c),html:'<i style="background:'+c+'"></i>',onclick:function(){on(c);}}));});
-  var inp=el('input',{type:'color',value:cur&&/^#[0-9a-f]{6}$/i.test(cur)?cur:'#2446a5','aria-label':'Vlastná farba'});inp.addEventListener('input',function(){on(inp.value,true);});inp.addEventListener('change',function(){on(inp.value);});
+  var inp=el('input',{type:'color',value:cur&&/^#[0-9a-f]{6}$/i.test(cur)?cur:'#1f3fc4','aria-label':'Vlastná farba'});inp.addEventListener('input',function(){on(inp.value,true);});inp.addEventListener('change',function(){on(inp.value);});
   w.appendChild(el('span',{class:'sw'},[el('i',{class:'sw-rb'}),inp]));return w;}
 
 var SHEETS={
@@ -501,7 +501,7 @@ var PAGE_TPL=[
  {n:'lScatter',s:[[.08,.06,.62,.44,-7],[.32,.32,.6,.42,6],[.1,.56,.56,.38,-3]],fr:'polaroid'}];
 var SPREAD_TPL=[{n:'lSpan',s:[[0,0,1,1]]},{n:'lSpanMat',s:[[.05,.12,.9,.76]]},{n:'lTwoH',s:[[.04,.1,.42,.8],[.54,.1,.42,.8]]}];
 function tplSvg(tp,spread){var W=spread?120:60,H=80,ox=spread?3:33,o='<svg viewBox="0 0 126 86"><rect x="'+ox+'" y="3" width="'+W+'" height="'+H+'" fill="#f2f2ee" rx="2"/>';if(spread)o+='<line x1="63" y1="3" x2="63" y2="83" stroke="#bbb" stroke-width=".8"/>';
-  tp.s.forEach(function(r){var x=ox+r[0]*W,y=3+r[1]*H,w=r[2]*W,h=r[3]*H,cx_=x+w/2,cy_=y+h/2;o+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+(tp.fr?'#fff':'#2446a5')+'" stroke="'+(tp.fr?'#999':'none')+'" stroke-width=".8"'+(r[4]?' transform="rotate('+r[4]+' '+cx_+' '+cy_+')"':'')+'/>';if(tp.fr)o+='<rect x="'+(x+w*.08)+'" y="'+(y+h*.07)+'" width="'+w*.84+'" height="'+h*.68+'" fill="#5b78ff"'+(r[4]?' transform="rotate('+r[4]+' '+cx_+' '+cy_+')"':'')+'/>';});
+  tp.s.forEach(function(r){var x=ox+r[0]*W,y=3+r[1]*H,w=r[2]*W,h=r[3]*H,cx_=x+w/2,cy_=y+h/2;o+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+(tp.fr?'#fff':'#1f3fc4')+'" stroke="'+(tp.fr?'#999':'none')+'" stroke-width=".8"'+(r[4]?' transform="rotate('+r[4]+' '+cx_+' '+cy_+')"':'')+'/>';if(tp.fr)o+='<rect x="'+(x+w*.08)+'" y="'+(y+h*.07)+'" width="'+w*.84+'" height="'+h*.68+'" fill="#5b78ff"'+(r[4]?' transform="rotate('+r[4]+' '+cx_+' '+cy_+')"':'')+'/>';});
   return o+'</svg>';}
 function applyTpl(tp,tab){var g=geom(S.p),sp=S.p.spreads[S.si],n=sp.bgs.length;
   var x0=tab===2?0:tab*g.W,W=tab===2?g.W*n:g.W,inArea=function(e){return e.t==='photo'&&e.x>=x0&&e.x<=x0+W;};
@@ -696,7 +696,7 @@ function pageImages(p,pg){var a=pageToSpread(p,pg),o={};p.spreads[a[0]].els.forE
 function renderPage(p,pg,pw,ph,fulls){var a=pageToSpread(p,pg),g=geom(p),c=mkCanvas(pw,ph),x=c.getContext('2d'),k=ph/g.H;x.fillStyle='#fff';x.fillRect(0,0,pw,ph);
   x.setTransform(k,0,0,k,-a[1]*g.W*k,0);x.beginPath();x.rect(a[1]*g.W,0,g.W,g.H);x.clip();
   var cache={};drawSpread(x,p,a[0],{editor:false,unitPx:k,src:function(e,need){var b=fulls.get(e.img);if(!b)return null;if(fNeutral(e.f))return b;var q=Math.min(2600,Math.ceil(need/64)*64),key=e.img+'|'+fKey(e.f)+'|'+q;return cache[key]||(cache[key]=filterImage(b,e.f,q,hashStr(e.img)));}});return c;}
-function testPage(p,pg,pw,ph){var c=mkCanvas(pw,ph),x=c.getContext('2d');x.fillStyle=pg===1?'#2446a5':'#f2f2ee';x.fillRect(0,0,pw,ph);x.strokeStyle='#999';x.lineWidth=ph*.004;x.strokeRect(0,0,pw,ph);
+function testPage(p,pg,pw,ph){var c=mkCanvas(pw,ph),x=c.getContext('2d');x.fillStyle=pg===1?'#1f3fc4':'#f2f2ee';x.fillRect(0,0,pw,ph);x.strokeStyle='#999';x.lineWidth=ph*.004;x.strokeRect(0,0,pw,ph);
   x.fillStyle=pg===1?'#ffffff':'#111';x.textAlign='center';x.textBaseline='middle';x.font='400 '+Math.round(ph*.34)+'px "Anton", Impact, sans-serif';x.fillText(String(pg),pw/2,ph*.5);
   x.font='700 '+Math.round(ph*.055)+'px "Archivo", sans-serif';x.fillText(pg===1?t('cover'):pg===p.pages?t('back'):t('thisPage')+' '+pg,pw/2,ph*.8);
   x.beginPath();x.moveTo(pw/2,ph*.08);x.lineTo(pw/2-ph*.04,ph*.14);x.moveTo(pw/2,ph*.08);x.lineTo(pw/2+ph*.04,ph*.14);x.moveTo(pw/2,ph*.08);x.lineTo(pw/2,ph*.2);x.lineWidth=ph*.012;x.strokeStyle='#111';x.stroke();return c;}

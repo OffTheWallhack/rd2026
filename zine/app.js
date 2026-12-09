@@ -72,10 +72,10 @@ function ic(n){return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+(
 
 /* ---------- jazyk ---------- */
 var I18N={
-sk:{h1:'Zine z tvojich fotiek.',lead:'Poskladaj strany v mobile, uprav fotky a texty a vytlač všetko na jeden papier. Doma ho prestrihneš a zložíš.',heroNote:'stačí 1 papier A4',noteCut:'ustrihni',noteCover:'obálka',noteFold:'prelož po čiarach',newZine:'Nový zine',yourZines:'Tvoje ziny',howTitle:'Ako to funguje',
+sk:{mark:'foto zine appka',label:'Pre fotografov / dizajnérov / študentov',tagline:'Tvoje fotky patria na papier.',fUp:'Nahraj',fCo:'Zlož',fPr:'Vytlač',mkSub:'Foto zine',t8:'strán z jedného papiera A4',tApp:'Foto zine appka',tBeta:'počas bety, PDF na tlač zadarmo',h1:'Zine z tvojich fotiek.',lead:'Jednoduchá appka, ktorá z tvojich fotiek spraví zine na tlač doma. Málo nástrojov, editoriálny výsledok.',heroNote:'Vytlačíš doma na 1 papier A4',steps:'Nahraj / Zlož / Vytlač',noteCut:'ustrihni',noteCover:'obálka',noteFold:'prelož po čiarach',newZine:'Vytvoriť zine',yourZines:'Tvoje ziny',howTitle:'Ako to funguje',
 how1:'Vyber formát a počet strán. Vždy tak, aby to vyšlo na papier.',how2:'Nahraj fotky. Appka ich sama rozloží po stranách.',how3:'Hýb fotkami, pridaj filtre, pasparty a texty.',how4:'Stiahni PDF, vytlač doma, prestrihni a poskladaj podľa návodu.',
-installTip:'Tip: pridaj si appku na plochu (Zdieľať → Pridať na plochu). Inak môže iPhone po pár dňoch projekty zmazať.',privacy:'Fotky ostávajú v tvojom mobile. Nikam ich neposielame.',openFile:'Otvoriť projekt zo súboru',foldGuide:'Návod na skladanie',
-empty:'Zatiaľ tu nemáš žiadny zine. Začni tlačidlom Nový zine.',untitled:'Môj zine',print:'Tlačiť',margins:'Okraje',done:'Hotovo',
+installTip:'Tip: pridaj si appku na plochu (Zdieľať → Pridať na plochu). Inak môže iPhone po pár dňoch projekty zmazať.',privacy:'Fotky ostávajú v tvojom mobile. Nikam ich neposielame.',openFile:'Otvoriť zo súboru',foldGuide:'Návod na skladanie',
+empty:'Zatiaľ tu nemáš žiadny zine. Začni tlačidlom Vytvoriť zine.',untitled:'Môj zine',print:'Tlačiť',margins:'Okraje',done:'Hotovo',
 toProjects:'Späť na projekty',undo:'Späť',redo:'Znova',preview:'Náhľad',
 cover:'Obálka',back:'Zadná',mini:'Mini zine',booklet:'Brožúrka A5',pages:'strán',sheets:'hárky',sheet1:'hárok',
 miniDesc:'8 strán z 1 papiera. Tlač jednostranne, 1 strih a skladanie.',bookletDesc:'8 až 40 strán. Tlač obojstranne, prelož a zošij zošívačkou.',
@@ -101,10 +101,10 @@ b1:'Vytlač obojstranne, otočiť po krátkej strane.',b2:'Hárky poukladaj na s
 delProj:'Zmazať zine?',delProjTxt:'Zmaže sa „{n}“ aj s fotkami v tejto appke. Nedá sa to vrátiť.',cancel:'Zrušiť',rename:'Premenovať',duplicate:'Duplikovať',open:'Otvoriť',
 importErr:'Súbor sa nepodarilo otvoriť. Vyber súbor .zine z tejto appky.',photoErr:'Niektorú fotku sa nepodarilo načítať. Skús iný formát (JPG, PNG).',storeErr:'Nepodarilo sa uložiť. V mobile asi chýba miesto.',
 removePages:'Ubrať strany zmaže obsah posledných strán. Pokračovať?',wait:'Chvíľku…',edited:'upravené',close:'Zavrieť',pageOf:'{a} / {b}',fotky:'fotky'},
-en:{h1:'A zine from your photos.',lead:'Lay out the pages on your phone, edit photos and text, and print it all on one sheet. Cut and fold it at home.',heroNote:'just 1 sheet of paper',noteCut:'cut here',noteCover:'cover',noteFold:'fold on the lines',newZine:'New zine',yourZines:'Your zines',howTitle:'How it works',
+en:{mark:'photo zine app',label:'For photographers / designers / students',tagline:'Your photos belong on paper.',fUp:'Upload',fCo:'Compose',fPr:'Print',mkSub:'Photo zine',t8:'pages from one sheet of paper',tApp:'A photo zine app',tBeta:'during beta, print PDF is free',h1:'A zine from your photos.',lead:'A simple app that turns your photos into a zine you print at home. Minimal tools, editorial results.',heroNote:'Print at home on 1 sheet of paper',steps:'Upload / Compose / Print',noteCut:'cut here',noteCover:'cover',noteFold:'fold on the lines',newZine:'Create a zine',yourZines:'Your zines',howTitle:'How it works',
 how1:'Pick a format and page count. It always fits the paper.',how2:'Add photos. The app spreads them across the pages.',how3:'Move photos around, add filters, frames and text.',how4:'Download the PDF, print at home, cut and fold with the guide.',
 installTip:'Tip: add the app to your home screen (Share → Add to Home Screen). Otherwise iPhone may delete projects after a few days.',privacy:'Your photos stay on your phone. We never upload them.',openFile:'Open project from file',foldGuide:'Folding guide',
-empty:'No zines yet. Start with New zine.',untitled:'My zine',print:'Print',margins:'Margins',done:'Done',
+empty:'No zines yet. Start with Create a zine.',untitled:'My zine',print:'Print',margins:'Margins',done:'Done',
 toProjects:'Back to projects',undo:'Undo',redo:'Redo',preview:'Preview',
 cover:'Cover',back:'Back',mini:'Mini zine',booklet:'A5 booklet',pages:'pages',sheets:'sheets',sheet1:'sheet',
 miniDesc:'8 pages from 1 sheet. Print one side, 1 cut and fold.',bookletDesc:'8 to 40 pages. Print both sides, fold and staple.',
@@ -135,7 +135,7 @@ var LANG=(function(){try{var l=localStorage.getItem('zine_lang');if(l)return l;}
 function t(k,v){var s=(I18N[LANG]&&I18N[LANG][k])||I18N.sk[k]||k;if(v)for(var x in v)s=s.split('{'+x+'}').join(v[x]);return s;}
 function applyLang(){document.documentElement.lang=LANG;$$('[data-t]').forEach(function(n){n.textContent=t(n.getAttribute('data-t'));});
   $$('[data-ta]').forEach(function(n){n.setAttribute('aria-label',t(n.getAttribute('data-ta')));});
-  document.querySelector('meta[name=theme-color]').content=$('#editor').hidden?'#0a0a0a':'#0d0d0d';var b=$('#lang');b.textContent=LANG==='sk'?'EN':'SK';b.setAttribute('aria-label',LANG==='sk'?'Switch to English':'Prepnúť do slovenčiny');}
+  document.querySelector('meta[name=theme-color]').content=$('#editor').hidden?'#f5f1e8':'#f5f1e8';var b=$('#lang');b.textContent=LANG==='sk'?'EN':'SK';b.setAttribute('aria-label',LANG==='sk'?'Switch to English':'Prepnúť do slovenčiny');}
 
 /* ---------- formáty ---------- */
 var PAPERS={a4:{w:297,h:210,n:'A4'},letter:{w:279.4,h:215.9,n:'US Letter'}};
@@ -147,7 +147,7 @@ function pageToSpread(p,pg){if(pg===1)return [0,0];if(pg===p.pages)return [p.pag
 function emptySpread(n){var bg=[];for(var i=0;i<n;i++)bg.push({c:'#ffffff',tx:'none'});return {bgs:bg,els:[]};}
 
 /* ---------- fonty ---------- */
-var FONTS=[['Anton',400],['Bebas Neue',400],['Oswald',600],['Archivo Black',400],['Bungee',400],['Rubik Mono One',400],['Syne',800],['Shrikhand',400],['DM Serif Display',400],['Instrument Serif',400],['Playfair Display',700],['Fraunces',600],['Courier Prime',400],['Space Mono',400],['Caveat',600],['Sedgwick Ave',400],['Archivo',500]];
+var FONTS=[['Bodoni Moda',400],['Inter Tight',600],['Instrument Serif',400],['Anton',400],['Bebas Neue',400],['Oswald',600],['Archivo Black',400],['Bungee',400],['Rubik Mono One',400],['Syne',800],['Shrikhand',400],['DM Serif Display',400],['Instrument Serif',400],['Playfair Display',700],['Fraunces',600],['Courier Prime',400],['Space Mono',400],['Caveat',600],['Sedgwick Ave',400],['Archivo',500]];
 var FW={};FONTS.forEach(function(f){FW[f[0]]=f[1];});
 function fontStr(e,px){return (FW[e.font]||400)+' '+px+'px "'+e.font+'"';}
 var COLORS=['#111111','#ffffff','#ff5fa8','#ff3b30','#ff8a00','#ffd60a','#34c759','#0a84ff','#1d2b8f','#7a5cff','#8e8e93','#f4efe6','#c9a37a','#5a3e2b','#0f5132','#ffb3c7'];
@@ -239,7 +239,7 @@ function editorSrc(e,needPx){var b=getPrev(e.img);if(!b)return null;if(fNeutral(
 function newFilter(){return {p:'none',s:100,br:0,ct:0,sa:0,wa:0,fa:0,gr:0,vi:0,gt:'film'};}
 function newFrame(){return {st:'none',m:.06,b:0,c:'#ffffff',sh:0,r:0,tp:0};}
 function mkPhoto(x,y,w,h,img,ar){return {id:uid(),t:'photo',x:x,y:y,w:w,h:h,rot:0,img:img||null,ar:ar||1.333,crop:{z:1,ox:0,oy:0},fl:0,f:newFilter(),fr:newFrame()};}
-function mkText(x,y,txt,o){var e={id:uid(),t:'text',x:x,y:y,rot:0,text:txt,font:'Anton',size:70,color:'#111111',bgm:0,al:'center',lh:1.1,ls:0,ol:0,sd:0};if(o)for(var k in o)e[k]=o[k];return e;}
+function mkText(x,y,txt,o){var e={id:uid(),t:'text',x:x,y:y,rot:0,text:txt,font:'Bodoni Moda',size:76,color:'#111111',bgm:0,al:'center',lh:1.1,ls:0,ol:0,sd:0};if(o)for(var k in o)e[k]=o[k];return e;}
 function frameGeo(e){var m=Math.min(e.w,e.h),fr=e.fr,pad=fr.st==='none'?0:fr.m*m,bot=fr.st==='none'?0:fr.b*m;
   return {m:m,pad:pad,bot:bot,ix:-e.w/2+pad,iy:-e.h/2+pad,iw:Math.max(1,e.w-2*pad),ih:Math.max(1,e.h-2*pad-bot)};}
 function coverGeo(e,iw,ih){var ar=e.ar,dw=Math.max(iw,ih*ar)*e.crop.z,dh=dw/ar;return {dw:dw,dh:dh,mx:(dw-iw)/2,my:(dh-ih)/2};}
@@ -323,18 +323,18 @@ function fit(){var g=geom(S.p),n=S.p.spreads[S.si].bgs.length,W=g.W*n,pad=22;
 function draw(){if(!S.p||$('#editor').hidden)return;var F=fit(),c=cx,k=S.k*dpr;
   c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);
   c.setTransform(k,0,0,k,S.ox*dpr,S.oy*dpr);
-  c.save();c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=18*dpr;c.shadowOffsetY=4*dpr;c.fillStyle='#fff';c.fillRect(0,0,F.W,F.H);c.restore();
+  c.save();c.shadowColor='rgba(60,48,30,.28)';c.shadowBlur=22*dpr;c.shadowOffsetY=6*dpr;c.fillStyle='#fff';c.fillRect(0,0,F.W,F.H);c.restore();
   drawSpread(c,S.p,S.si,{editor:true,unitPx:k,src:editorSrc});
   var lw=1/S.k;
   if(F.n===2){c.strokeStyle='rgba(0,0,0,.18)';c.lineWidth=lw;c.beginPath();c.moveTo(F.g.W,0);c.lineTo(F.g.W,F.H);c.stroke();}
-  if(S.showGuides){var m=4*1000/F.g.mm.h;c.strokeStyle='rgba(91,120,255,.55)';c.setLineDash([4/S.k,4/S.k]);c.lineWidth=lw;for(var i=0;i<F.n;i++)c.strokeRect(i*F.g.W+m,m,F.g.W-2*m,F.H-2*m);c.setLineDash([]);}
-  S.guides.forEach(function(gd){c.strokeStyle='#5b78ff';c.lineWidth=1.25/S.k;c.beginPath();if(gd[0]==='x'){c.moveTo(gd[1],-40/S.k);c.lineTo(gd[1],F.H+40/S.k);}else{c.moveTo(-40/S.k,gd[1]);c.lineTo(F.W+40/S.k,gd[1]);}c.stroke();});
+  if(S.showGuides){var m=4*1000/F.g.mm.h;c.strokeStyle='rgba(31,63,196,.55)';c.setLineDash([4/S.k,4/S.k]);c.lineWidth=lw;for(var i=0;i<F.n;i++)c.strokeRect(i*F.g.W+m,m,F.g.W-2*m,F.H-2*m);c.setLineDash([]);}
+  S.guides.forEach(function(gd){c.strokeStyle='#1f3fc4';c.lineWidth=1.25/S.k;c.beginPath();if(gd[0]==='x'){c.moveTo(gd[1],-40/S.k);c.lineTo(gd[1],F.H+40/S.k);}else{c.moveTo(-40/S.k,gd[1]);c.lineTo(F.W+40/S.k,gd[1]);}c.stroke();});
   var e=selEl();if(e){var b=elBox(e);c.save();c.translate(e.x,e.y);c.rotate(e.rot*Math.PI/180);
     if(S.crop&&e.t==='photo'&&e.img){var G=frameGeo(e),CG=coverGeo(e,G.iw,G.ih),qx=G.ix+G.iw/2+e.crop.ox*CG.mx,qy=G.iy+G.ih/2+e.crop.oy*CG.my;c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=lw;c.setLineDash([5/S.k,4/S.k]);c.strokeRect(qx-CG.dw/2,qy-CG.dh/2,CG.dw,CG.dh);c.setLineDash([]);
       c.strokeStyle='rgba(255,255,255,.35)';for(var j=1;j<3;j++){c.beginPath();c.moveTo(G.ix+G.iw*j/3,G.iy);c.lineTo(G.ix+G.iw*j/3,G.iy+G.ih);c.moveTo(G.ix,G.iy+G.ih*j/3);c.lineTo(G.ix+G.iw,G.iy+G.ih*j/3);c.stroke();}}
-    c.strokeStyle='#5b78ff';c.lineWidth=2/S.k;c.strokeRect(-b.w/2,-b.h/2,b.w,b.h);
-    if(!S.crop){c.fillStyle='#fff';c.strokeStyle='#5b78ff';c.lineWidth=2/S.k;c.beginPath();c.arc(b.w/2,b.h/2,9/S.k,0,Math.PI*2);c.fill();c.stroke();
-      c.strokeStyle='#5b78ff';c.lineWidth=1.6/S.k;c.beginPath();c.arc(b.w/2,b.h/2,4.5/S.k,-.4,2.6);c.stroke();}
+    c.strokeStyle='#1f3fc4';c.lineWidth=2/S.k;c.strokeRect(-b.w/2,-b.h/2,b.w,b.h);
+    if(!S.crop){c.fillStyle='#faf7f0';c.strokeStyle='#1f3fc4';c.lineWidth=2/S.k;c.beginPath();c.arc(b.w/2,b.h/2,9/S.k,0,Math.PI*2);c.fill();c.stroke();
+      c.strokeStyle='#1f3fc4';c.lineWidth=1.6/S.k;c.beginPath();c.arc(b.w/2,b.h/2,4.5/S.k,-.4,2.6);c.stroke();}
     c.restore();}}
 function elBox(e){if(e.t==='photo')return {w:e.w,h:e.h};var b=BB.get(e.id);if(!b){cx.save();var L=textLayout(cx,e);cx.restore();b={w:L.w,h:L.h};BB.set(e.id,b);}return b;}
 
@@ -422,7 +422,7 @@ function seg(opts,cur,on){var w=el('div',{class:'seg',role:'group'});opts.forEac
 function swatches(cur,on,extra){var w=el('div',{class:'hscroll swatches'});
   if(extra)w.appendChild(extra);
   COLORS.forEach(function(c){w.appendChild(el('button',{class:'sw',type:'button','aria-label':c,'aria-pressed':String(cur&&cur.toLowerCase()===c),html:'<i style="background:'+c+'"></i>',onclick:function(){on(c);}}));});
-  var inp=el('input',{type:'color',value:cur&&/^#[0-9a-f]{6}$/i.test(cur)?cur:'#5b78ff','aria-label':'Vlastná farba'});inp.addEventListener('input',function(){on(inp.value,true);});inp.addEventListener('change',function(){on(inp.value);});
+  var inp=el('input',{type:'color',value:cur&&/^#[0-9a-f]{6}$/i.test(cur)?cur:'#1f3fc4','aria-label':'Vlastná farba'});inp.addEventListener('input',function(){on(inp.value,true);});inp.addEventListener('change',function(){on(inp.value);});
   w.appendChild(el('span',{class:'sw'},[el('i',{class:'sw-rb'}),inp]));return w;}
 
 var SHEETS={
@@ -501,7 +501,7 @@ var PAGE_TPL=[
  {n:'lScatter',s:[[.08,.06,.62,.44,-7],[.32,.32,.6,.42,6],[.1,.56,.56,.38,-3]],fr:'polaroid'}];
 var SPREAD_TPL=[{n:'lSpan',s:[[0,0,1,1]]},{n:'lSpanMat',s:[[.05,.12,.9,.76]]},{n:'lTwoH',s:[[.04,.1,.42,.8],[.54,.1,.42,.8]]}];
 function tplSvg(tp,spread){var W=spread?120:60,H=80,ox=spread?3:33,o='<svg viewBox="0 0 126 86"><rect x="'+ox+'" y="3" width="'+W+'" height="'+H+'" fill="#f2f2ee" rx="2"/>';if(spread)o+='<line x1="63" y1="3" x2="63" y2="83" stroke="#bbb" stroke-width=".8"/>';
-  tp.s.forEach(function(r){var x=ox+r[0]*W,y=3+r[1]*H,w=r[2]*W,h=r[3]*H,cx_=x+w/2,cy_=y+h/2;o+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+(tp.fr?'#fff':'#5b78ff')+'" stroke="'+(tp.fr?'#999':'none')+'" stroke-width=".8"'+(r[4]?' transform="rotate('+r[4]+' '+cx_+' '+cy_+')"':'')+'/>';if(tp.fr)o+='<rect x="'+(x+w*.08)+'" y="'+(y+h*.07)+'" width="'+w*.84+'" height="'+h*.68+'" fill="#5b78ff"'+(r[4]?' transform="rotate('+r[4]+' '+cx_+' '+cy_+')"':'')+'/>';});
+  tp.s.forEach(function(r){var x=ox+r[0]*W,y=3+r[1]*H,w=r[2]*W,h=r[3]*H,cx_=x+w/2,cy_=y+h/2;o+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+(tp.fr?'#fff':'#1f3fc4')+'" stroke="'+(tp.fr?'#999':'none')+'" stroke-width=".8"'+(r[4]?' transform="rotate('+r[4]+' '+cx_+' '+cy_+')"':'')+'/>';if(tp.fr)o+='<rect x="'+(x+w*.08)+'" y="'+(y+h*.07)+'" width="'+w*.84+'" height="'+h*.68+'" fill="#5b78ff"'+(r[4]?' transform="rotate('+r[4]+' '+cx_+' '+cy_+')"':'')+'/>';});
   return o+'</svg>';}
 function applyTpl(tp,tab){var g=geom(S.p),sp=S.p.spreads[S.si],n=sp.bgs.length;
   var x0=tab===2?0:tab*g.W,W=tab===2?g.W*n:g.W,inArea=function(e){return e.t==='photo'&&e.x>=x0&&e.x<=x0+W;};
@@ -513,7 +513,7 @@ function applyTpl(tp,tab){var g=geom(S.p),sp=S.p.spreads[S.si],n=sp.bgs.length;
 
 /* ---------- pridávanie ---------- */
 function freePage(){var sp=S.p.spreads[S.si],n=sp.bgs.length,g=geom(S.p);if(n===1)return 0;var c=[0,0];sp.els.forEach(function(e){c[e.x>g.W?1:0]++;});return c[1]<c[0]?1:0;}
-function addText(){var g=geom(S.p),pi=freePage(),bg=S.p.spreads[S.si].bgs[pi].c;var e=mkText(pi*g.W+g.W/2,g.H/2,'',{color:ink(bg),size:Math.round(g.W*.13)});
+function addText(){var g=geom(S.p),pi=freePage(),bg=S.p.spreads[S.si].bgs[pi].c;var e=mkText(pi*g.W+g.W/2,g.H/2,'',{color:ink(bg),size:Math.round(g.W*.16)});
   S.p.spreads[S.si].els.push(e);S.sel=e.id;S.newText=e.id;renderDock();openTed(e);}
 function pickMulti(){S.pickMode='add';$('#fileMulti').value='';$('#fileMulti').click();}
 function pickOne(){S.pickMode='one';$('#fileOne').value='';$('#fileOne').click();}
@@ -562,13 +562,13 @@ function goSpread(i){if(i===S.si)return;S.si=i;S.sel=null;S.crop=false;S.view={z
 
 /* ---------- projekty ---------- */
 async function openProject(p){S.p=p;S.si=0;S.sel=null;S.crop=false;S.view={z:1,px:0,py:0};S.hist=[snapshot()];S.hi=0;
-  $('#home').hidden=true;$('#editor').hidden=false;document.querySelector('meta[name=theme-color]').content='#0d0d0d';document.body.style.overflow='hidden';$('#eNameTxt').textContent=p.name;
+  $('#home').hidden=true;$('#editor').hidden=false;document.querySelector('meta[name=theme-color]').content='#f5f1e8';document.body.style.overflow='hidden';$('#eNameTxt').textContent=p.name;
   history.replaceState(null,'','#p='+p.id);updUndo();renderStrip();renderDock();closeSheet();layout();requestRender();
   if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});}
-async function closeProject(){await saveNow();S.p=null;closeSheet();$('#editor').hidden=true;$('#home').hidden=false;document.querySelector('meta[name=theme-color]').content='#0a0a0a';document.body.style.overflow='';history.replaceState(null,'',location.pathname);renderHome();}
+async function closeProject(){await saveNow();S.p=null;closeSheet();$('#editor').hidden=true;$('#home').hidden=false;document.querySelector('meta[name=theme-color]').content='#f5f1e8';document.body.style.overflow='';history.replaceState(null,'',location.pathname);renderHome();}
 function autoFill(p,recs){var g=geom(p),N=p.pages,inner=N-2,photos=recs.slice();
   var cov=p.spreads[0];if(photos.length){var r=photos.shift(),w=g.W*.82,h=Math.min(g.H*.66,w/r.ar);w=Math.min(w,h*r.ar);var e=mkPhoto(g.W/2,g.H*.42,w,h,r.id,r.ar);cov.els.push(e);}
-  cov.els.push(mkText(g.W/2,g.H*.86,t('untitled'),{size:Math.round(g.W*.15),color:'#111111'}));
+  cov.els.push(mkText(g.W/2,g.H*.86,t('untitled'),{size:Math.round(g.W*.19),color:'#111111'}));
   if(!photos.length)return;var P=photos.length,tpls={1:['lMat','lPol','lFull'],2:['lTwoV'],3:['lThree'],4:['lFour']};
   for(var pg=2;pg<N&&photos.length;pg++){var j=pg-2,cnt=P<=inner?1:Math.min(4,Math.floor(P/inner)+(j<P%inner?1:0));
     var sp_=pageToSpread(p,pg),sp=p.spreads[sp_[0]],pi=sp_[1],take=photos.splice(0,cnt),names=tpls[take.length]||tpls[1],tp=PAGE_TPL.filter(function(x){return x.n===names[(pg)%names.length];})[0];
@@ -654,9 +654,9 @@ function changePages(d,after){var p=S.p,n=p.pages+d;if(n<8||n>40)return;
 /* ---------- náhľad ---------- */
 function preview(){var i=S.si,wrap=el('div',{class:'preview-wrap',role:'dialog','aria-modal':'true','aria-label':t('preview')}),c=el('canvas'),out=el('output');
   var prevB=el('button',{class:'ib btn-sec',type:'button','aria-label':'←',html:ic('back')}),nextB=el('button',{class:'ib btn-sec',type:'button','aria-label':'→',html:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'});
-  wrap.appendChild(el('div',{class:'pv-bar'},[el('span',{class:'logo',style:'font-size:22px',html:'zine<span>.sk</span>'}),el('button',{class:'ib',type:'button','aria-label':t('close'),html:ic('x'),onclick:close})]));wrap.appendChild(c);wrap.appendChild(el('div',{class:'pv-nav'},[prevB,out,nextB]));document.body.appendChild(wrap);
+  wrap.appendChild(el('div',{class:'pv-bar'},[el('span',{class:'logo',style:'font-size:24px',text:'Zine.sk'}),el('button',{class:'ib',type:'button','aria-label':t('close'),html:ic('x'),onclick:close})]));wrap.appendChild(c);wrap.appendChild(el('div',{class:'pv-nav'},[prevB,out,nextB]));document.body.appendChild(wrap);
   function rd(){var r=c.getBoundingClientRect(),d=Math.min(2.5,window.devicePixelRatio||1),g=geom(S.p),n=S.p.spreads[i].bgs.length,W=g.W*n,k=Math.min((r.width-24)/W,(r.height-24)/g.H);c.width=r.width*d;c.height=r.height*d;var x=c.getContext('2d');x.setTransform(k*d,0,0,k*d,(r.width-W*k)/2*d,(r.height-g.H*k)/2*d);
-    x.save();x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=24*d;x.fillStyle='#fff';x.fillRect(0,0,W,g.H);x.restore();drawSpread(x,S.p,i,{editor:false,unitPx:k*d,src:editorSrc});
+    x.save();x.shadowColor='rgba(60,48,30,.3)';x.shadowBlur=24*d;x.fillStyle='#fff';x.fillRect(0,0,W,g.H);x.restore();drawSpread(x,S.p,i,{editor:false,unitPx:k*d,src:editorSrc});
     out.textContent=spreadLabel(S.p,i);prevB.disabled=i===0;nextB.disabled=i===S.p.spreads.length-1;}
   prevB.onclick=function(){if(i>0){i--;rd();}};nextB.onclick=function(){if(i<S.p.spreads.length-1){i++;rd();}};
   var sx=null;c.addEventListener('pointerdown',function(e){sx=e.clientX;});c.addEventListener('pointerup',function(e){if(sx==null)return;var d=e.clientX-sx;sx=null;if(d<-40)nextB.onclick();else if(d>40)prevB.onclick();});
@@ -696,8 +696,8 @@ function pageImages(p,pg){var a=pageToSpread(p,pg),o={};p.spreads[a[0]].els.forE
 function renderPage(p,pg,pw,ph,fulls){var a=pageToSpread(p,pg),g=geom(p),c=mkCanvas(pw,ph),x=c.getContext('2d'),k=ph/g.H;x.fillStyle='#fff';x.fillRect(0,0,pw,ph);
   x.setTransform(k,0,0,k,-a[1]*g.W*k,0);x.beginPath();x.rect(a[1]*g.W,0,g.W,g.H);x.clip();
   var cache={};drawSpread(x,p,a[0],{editor:false,unitPx:k,src:function(e,need){var b=fulls.get(e.img);if(!b)return null;if(fNeutral(e.f))return b;var q=Math.min(2600,Math.ceil(need/64)*64),key=e.img+'|'+fKey(e.f)+'|'+q;return cache[key]||(cache[key]=filterImage(b,e.f,q,hashStr(e.img)));}});return c;}
-function testPage(p,pg,pw,ph){var c=mkCanvas(pw,ph),x=c.getContext('2d');x.fillStyle=pg===1?'#5b78ff':'#f2f2ee';x.fillRect(0,0,pw,ph);x.strokeStyle='#999';x.lineWidth=ph*.004;x.strokeRect(0,0,pw,ph);
-  x.fillStyle='#111';x.textAlign='center';x.textBaseline='middle';x.font='400 '+Math.round(ph*.34)+'px "Anton", Impact, sans-serif';x.fillText(String(pg),pw/2,ph*.5);
+function testPage(p,pg,pw,ph){var c=mkCanvas(pw,ph),x=c.getContext('2d');x.fillStyle=pg===1?'#1f3fc4':'#f2f2ee';x.fillRect(0,0,pw,ph);x.strokeStyle='#999';x.lineWidth=ph*.004;x.strokeRect(0,0,pw,ph);
+  x.fillStyle=pg===1?'#ffffff':'#111';x.textAlign='center';x.textBaseline='middle';x.font='400 '+Math.round(ph*.34)+'px "Anton", Impact, sans-serif';x.fillText(String(pg),pw/2,ph*.5);
   x.font='700 '+Math.round(ph*.055)+'px "Archivo", sans-serif';x.fillText(pg===1?t('cover'):pg===p.pages?t('back'):t('thisPage')+' '+pg,pw/2,ph*.8);
   x.beginPath();x.moveTo(pw/2,ph*.08);x.lineTo(pw/2-ph*.04,ph*.14);x.moveTo(pw/2,ph*.08);x.lineTo(pw/2+ph*.04,ph*.14);x.moveTo(pw/2,ph*.08);x.lineTo(pw/2,ph*.2);x.lineWidth=ph*.012;x.strokeStyle='#111';x.stroke();return c;}
 async function buildPdf(p,test,prog){var sm=sheetMM(p),DPI=300,SW=Math.round(sm.w/25.4*DPI),SH=Math.round(sm.h/25.4*DPI),pages=[];
@@ -781,5 +781,18 @@ async function init(){applyLang();cv=$('#cv');cx=cv.getContext('2d');
   var m=/#p=([\w]+)/.exec(location.hash);if(m){try{var p=await DB.get('projects',m[1]);if(p)openProject(p);}catch(e){}}
   if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){});}
 var saveWheel=deb(commit,400);
+/* tekuté sklo: svetlo na tlačidle ide za prstom */
+function glassLight(e){var b=e.target&&e.target.closest&&e.target.closest('.btn,.chip,.seg button,.lang,.stage-chip,.topbar .ib');if(!b)return;var r=b.getBoundingClientRect();b.style.setProperty('--mx',(e.clientX-r.left)+'px');b.style.setProperty('--my',(e.clientY-r.top)+'px');}
+document.addEventListener('pointerdown',glassLight,{passive:true});document.addEventListener('pointermove',glassLight,{passive:true});
+/* správanie ako natívna appka: stránka sa nedá potiahnuť, odraziť ani priblížiť */
+function canScroll(n,dx,dy){for(;n&&n!==document.documentElement;n=n.parentNode){if(n.nodeType!==1)continue;var tg=n.tagName;
+  if(n.id==='cv'||tg==='INPUT'||tg==='TEXTAREA')return true;var cs=getComputedStyle(n);
+  if(Math.abs(dy)>=Math.abs(dx)&&/(auto|scroll)/.test(cs.overflowY)&&n.scrollHeight>n.clientHeight+1){if((dy>0&&n.scrollTop>0)||(dy<0&&n.scrollTop+n.clientHeight<n.scrollHeight-1))return true;return false;}
+  if(Math.abs(dx)>Math.abs(dy)&&/(auto|scroll)/.test(cs.overflowX)&&n.scrollWidth>n.clientWidth+1){if((dx>0&&n.scrollLeft>0)||(dx<0&&n.scrollLeft+n.clientWidth<n.scrollWidth-1))return true;return false;}}return false;}
+var tY=0,tX=0;
+document.addEventListener('touchstart',function(e){if(e.touches.length===1){tX=e.touches[0].clientX;tY=e.touches[0].clientY;}},{passive:true});
+document.addEventListener('touchmove',function(e){if(e.touches.length>1){if(e.target!==cv)e.preventDefault();return;}var t=e.touches[0],dx=t.clientX-tX,dy=t.clientY-tY;if(!canScroll(e.target,dx,dy)&&e.cancelable)e.preventDefault();},{passive:false});
+['gesturestart','gesturechange','gestureend'].forEach(function(n){document.addEventListener(n,function(e){e.preventDefault();},{passive:false});});
+document.addEventListener('dblclick',function(e){var tg=e.target.tagName;if(tg!=='INPUT'&&tg!=='TEXTAREA')e.preventDefault();},{passive:false});
 init();
 })();

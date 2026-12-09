@@ -50,7 +50,7 @@
   "apps": [
     {
       "id": "zine",
-      "name": "zine.sk",
+      "name": "Zine.sk",
       "short": "zine.sk",
       "group": "nastroje",
       "url": "zine/",
@@ -76,8 +76,8 @@
         "order": 0,
         "banner": "g-zine.webp",
         "h": 176,
-        "dark": true,
-        "shade": "linear-gradient(180deg,rgba(10,10,10,.1) 0%,rgba(10,10,10,0) 40%,rgba(10,10,10,.88) 100%)",
+        "dark": false,
+        "shade": "linear-gradient(180deg,rgba(245,241,232,0) 40%,rgba(245,241,232,.9) 100%)",
         "kicker": "ZINE Z FOTIEK, TLAČ DOMA",
         "title": "zine.sk",
         "line": "filtre, pasparty, texty ako v IG storke",

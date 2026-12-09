@@ -275,8 +275,6 @@ def build_llms(posts):
            f"- [robOS]({BASE}appky/): všetky appky a hry na jednom mieste", f"- [Linky]({BASE}linky/): rozcestník", "",
            "## Projekty (appky, hry, nástroje)"]
     out += [f"- [{a['name']}]({aurl(a)}): {a['desc']['sk']}" for a in pub]
-    out += ["", "## Partneri", "- [Robot Rental](https://robotrental.sk/): prenájom humanoidných robotov a robopsa na eventy, s operátorom.",
-            "- [Podko](https://podko.sk/) (sponzorované): osobný ranný podcast len o témach, ktoré sleduješ."]
     out += ["", "## Články"] + [f"- [{p['title']}]({BASE}blog/{p['slug']}/) ({p['date']}): {p['lead']}" for p in posts]
     out += ["", "## Voliteľné", f"- [RSS]({BASE}blog/feed.xml)", f"- [Sitemap]({BASE}sitemap.xml)", ""]
     open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8").write("\n".join(out))

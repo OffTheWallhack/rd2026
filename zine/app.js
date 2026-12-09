@@ -781,5 +781,15 @@ async function init(){applyLang();cv=$('#cv');cx=cv.getContext('2d');
   var m=/#p=([\w]+)/.exec(location.hash);if(m){try{var p=await DB.get('projects',m[1]);if(p)openProject(p);}catch(e){}}
   if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){});}
 var saveWheel=deb(commit,400);
+/* správanie ako natívna appka: stránka sa nedá potiahnuť, odraziť ani priblížiť */
+function canScroll(n,dx,dy){for(;n&&n!==document.documentElement;n=n.parentNode){if(n.nodeType!==1)continue;var tg=n.tagName;
+  if(n.id==='cv'||tg==='INPUT'||tg==='TEXTAREA')return true;var cs=getComputedStyle(n);
+  if(Math.abs(dy)>=Math.abs(dx)&&/(auto|scroll)/.test(cs.overflowY)&&n.scrollHeight>n.clientHeight+1){if((dy>0&&n.scrollTop>0)||(dy<0&&n.scrollTop+n.clientHeight<n.scrollHeight-1))return true;return false;}
+  if(Math.abs(dx)>Math.abs(dy)&&/(auto|scroll)/.test(cs.overflowX)&&n.scrollWidth>n.clientWidth+1){if((dx>0&&n.scrollLeft>0)||(dx<0&&n.scrollLeft+n.clientWidth<n.scrollWidth-1))return true;return false;}}return false;}
+var tY=0,tX=0;
+document.addEventListener('touchstart',function(e){if(e.touches.length===1){tX=e.touches[0].clientX;tY=e.touches[0].clientY;}},{passive:true});
+document.addEventListener('touchmove',function(e){if(e.touches.length>1){if(e.target!==cv)e.preventDefault();return;}var t=e.touches[0],dx=t.clientX-tX,dy=t.clientY-tY;if(!canScroll(e.target,dx,dy)&&e.cancelable)e.preventDefault();},{passive:false});
+['gesturestart','gesturechange','gestureend'].forEach(function(n){document.addEventListener(n,function(e){e.preventDefault();},{passive:false});});
+document.addEventListener('dblclick',function(e){var tg=e.target.tagName;if(tg!=='INPUT'&&tg!=='TEXTAREA')e.preventDefault();},{passive:false});
 init();
 })();

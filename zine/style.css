@@ -254,3 +254,36 @@ body:has(#rd-stats) .dock{padding-bottom:calc(var(--sb) + 16px)}
 body:has(#rd-stats) .mpanel{padding-bottom:calc(var(--sb) + 30px)}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;animation-delay:0ms!important;transition-duration:1ms!important}}
+
+/* ===== papierový pocit: zrno papiera, riso farba, žiadna čistá biela ===== */
+:root{--grain-paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='a' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .14 0 0 0 0 .12 0 0 0 0 .09 -1.05 0 0 0 .56'/%3E%3C/filter%3E%3Cfilter id='b' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 -.3 0 0 0 .17'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23b%29'/%3E%3Crect width='100%25' height='100%25' filter='url%28%23a%29'/%3E%3C/svg%3E");--grain-light:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='a' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .98 0 0 0 0 .97 0 0 0 0 .94 1.25 0 0 0 -.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23a%29'/%3E%3C/svg%3E");--grain-ink:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='a' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03' numOctaves='3' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .02 0 0 0 0 .03 0 0 0 0 .2 -1.1 0 0 0 .62'/%3E%3C/filter%3E%3Cfilter id='c' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .98 0 0 0 0 .97 0 0 0 0 .94 1.4 0 0 0 -.74'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23a%29'/%3E%3Crect width='100%25' height='100%25' filter='url%28%23c%29'/%3E%3C/svg%3E");--white:#faf7f0}
+/* papier: všetky svetlé plochy */
+html,body,.home,.editor,.topbar,.dock,.strip,.sheet,.mpanel,.choice,.plan,.lb,.field input,.bt-beta,.pcard .pthumb,.empty,.pcard .pmore,.stage-chip,.btn-sec,.btn-ghost{background-image:var(--grain-paper);background-size:260px 260px}
+.home{background-color:var(--ivory)}
+.home::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:30;background:var(--grain-paper);background-size:260px 260px;opacity:.32;mix-blend-mode:multiply}
+.mpanel{position:relative;background-color:var(--ivory)}
+.stage{background-color:var(--stage);background-image:var(--grain-paper),var(--grain-paper);background-size:260px 260px,520px 520px;background-position:0 0,130px 70px}
+/* farba ako z riso tlače: nerovnomerná kobaltová so svetlými bodkami papiera */
+.btn-pri,.bt-blue,.seg button[aria-pressed="true"],.chip[aria-pressed="true"],.toggle input:checked,.progress i{background-image:var(--grain-ink);background-size:240px 240px}
+.bt-ink,.hint,.toast{background-image:var(--grain-light);background-size:200px 200px}
+.ted{background-image:var(--grain-light);background-size:200px 200px}
+/* logo a čísla vytlačené farbou: textúra priamo v písme + jemný posun ako pri nepresnom sútlači */
+.wordmark,.logo{background:var(--grain-ink),var(--cobalt);background-size:240px 240px;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.wordmark{filter:drop-shadow(1.5px 1px 0 rgba(17,17,17,.12))}
+.bnum{color:var(--white);text-shadow:2px 1.5px 0 rgba(17,17,17,.16)}
+.bt-beta .bnum-ink{color:var(--ink);text-shadow:2px 1.5px 0 rgba(31,63,196,.22)}
+.tagline{text-shadow:.6px .4px 0 rgba(17,17,17,.08)}
+/* fotka na obálke ako rastrová tlač */
+.mk-photo::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(circle at 50% 50%,rgba(17,17,17,.28) 0 32%,transparent 36%) 0 0/3px 3px;mix-blend-mode:multiply;opacity:.8}
+.mock{background-image:var(--grain-paper);background-size:180px 180px}
+/* žiadna čistá biela v rozhraní */
+.btn-pri,.topbar .btn-pri{color:var(--white)}
+.seg button[aria-pressed="true"],.chip[aria-pressed="true"]{color:var(--white)}
+.toggle input::after{background:var(--white)}
+.ib[aria-pressed="true"]{background:var(--white)}
+.ted .btn-pri,.ted .chip[aria-pressed="true"]{background:var(--white);color:var(--ink)}
+.ted-area textarea{caret-color:var(--white)}
+.hint,.toast{color:var(--white)}
+.bt-blue,.bt-ink{color:var(--white)}
+.bline{background:var(--white)}
+@media (prefers-reduced-transparency:reduce){.home::after{display:none}}

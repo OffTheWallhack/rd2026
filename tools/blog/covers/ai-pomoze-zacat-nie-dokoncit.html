@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#0B0C0B}canvas{display:block}</style></head><body>
+<canvas id="c" width="1600" height="900"></canvas>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d'),W=1600,H=900;
+let seed=19;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
+let g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#10141B');g.addColorStop(1,'#0B0C0B');x.fillStyle=g;x.fillRect(0,0,W,H);
+// grid
+x.strokeStyle='rgba(255,255,255,.04)';x.lineWidth=1;for(let i=0;i<W;i+=40){x.beginPath();x.moveTo(i,0);x.lineTo(i,H);x.stroke()}for(let j=0;j<H;j+=40){x.beginPath();x.moveTo(0,j);x.lineTo(W,j);x.stroke()}
+// start line
+x.fillStyle='rgba(245,245,242,.5)';x.fillRect(230,110,4,620);
+x.font='500 22px monospace';x.fillText('START',190,95);
+// finish line (checkered)
+const fx=1330;for(let j=110;j<730;j+=20)for(let k=0;k<2;k++){x.fillStyle=(((j-110)/20+k)%2)?'#F5F5F2':'#1A1D22';x.fillRect(fx+k*20,j,20,20)}
+x.fillStyle='rgba(245,245,242,.7)';x.fillText('HOTOVO',fx-20,95);
+// bars: many started, few finished
+const lens=[0.32,0.55,0.18,0.41,1.0,0.27,0.63,0.22,0.48,0.12];
+lens.forEach((l,i)=>{const y=130+i*60,full=fx-236,w=full*l;
+  const done=l>=1;
+  let bg=x.createLinearGradient(236,0,236+w,0);
+  bg.addColorStop(0,done?'#1FBF62':'rgba(31,191,98,.85)');bg.addColorStop(1,done?'#5BE38F':'rgba(31,191,98,.15)');
+  x.fillStyle=bg;x.fillRect(236,y,w,30);
+  if(!done){// dissolving pixels at end
+    for(let p=0;p<26;p++){x.fillStyle=`rgba(31,191,98,${r()*.5})`;const s=3+r()*7;x.fillRect(236+w+r()*90,y+r()*30,s,s)}
+    x.fillStyle='rgba(245,245,242,.35)';x.font='500 18px monospace';x.fillText('...',236+w+100,y+22);
+  }
+});
+// check mark at finished bar
+const cy=130+4*60+15;x.strokeStyle='#F5F5F2';x.lineWidth=12;x.lineCap='round';x.lineJoin='round';
+x.beginPath();x.arc(fx+150,cy,62,0,7);x.fillStyle='#1FBF62';x.fill();
+x.beginPath();x.moveTo(fx+120,cy+2);x.lineTo(fx+142,cy+26);x.lineTo(fx+182,cy-22);x.stroke();
+// glitch bands
+for(let k=0;k<8;k++){const y0=Math.floor(r()*H),hh=3+Math.floor(r()*20),sh=Math.floor((r()-.5)*70);const band=x.getImageData(0,y0,W,hh);x.putImageData(band,sh,y0)}
+// ASCII on left
+x.font='500 15px monospace';const chars='01{}<>/=+*#░▒▓';
+for(let yy=20;yy<H;yy+=19)for(let xx=10;xx<W;xx+=12){const fade=Math.max(0,1-xx/420);if(r()>fade*.7)continue;x.fillStyle=`rgba(31,191,98,${.08+r()*.25*fade})`;x.fillText(chars[Math.floor(r()*chars.length)],xx,yy)}
+// big stat text
+x.fillStyle='#F5F5F2';x.font='700 54px monospace';x.fillText('+14 % začatých',260,790);
+x.fillStyle='rgba(245,245,242,.55)';x.fillText('hotových: bez rozdielu',800,790);
+// vignette
+let vg=x.createRadialGradient(W/2,H/2,300,W/2,H/2,1000);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.5)');x.fillStyle=vg;x.fillRect(0,0,W,H);
+x.fillStyle='rgba(31,191,98,.9)';x.fillRect(0,812,W,3);
+x.fillStyle='#1FBF62';x.fillRect(60,836,14,14);x.fillStyle='#F5F5F2';x.font='500 26px monospace';x.fillText('AI · štart je lacný, cieľ je drahý',90,850);
+</script></body></html>

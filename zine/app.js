@@ -781,6 +781,9 @@ async function init(){applyLang();cv=$('#cv');cx=cv.getContext('2d');
   var m=/#p=([\w]+)/.exec(location.hash);if(m){try{var p=await DB.get('projects',m[1]);if(p)openProject(p);}catch(e){}}
   if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){});}
 var saveWheel=deb(commit,400);
+/* tekuté sklo: svetlo na tlačidle ide za prstom */
+function glassLight(e){var b=e.target&&e.target.closest&&e.target.closest('.btn,.chip,.seg button,.lang,.stage-chip,.topbar .ib');if(!b)return;var r=b.getBoundingClientRect();b.style.setProperty('--mx',(e.clientX-r.left)+'px');b.style.setProperty('--my',(e.clientY-r.top)+'px');}
+document.addEventListener('pointerdown',glassLight,{passive:true});document.addEventListener('pointermove',glassLight,{passive:true});
 /* správanie ako natívna appka: stránka sa nedá potiahnuť, odraziť ani priblížiť */
 function canScroll(n,dx,dy){for(;n&&n!==document.documentElement;n=n.parentNode){if(n.nodeType!==1)continue;var tg=n.tagName;
   if(n.id==='cv'||tg==='INPUT'||tg==='TEXTAREA')return true;var cs=getComputedStyle(n);

@@ -287,3 +287,59 @@ html,body,.home,.editor,.topbar,.dock,.strip,.sheet,.mpanel,.choice,.plan,.lb,.f
 .bt-blue,.bt-ink{color:var(--white)}
 .bline{background:var(--white)}
 @media (prefers-reduced-transparency:reduce){.home::after{display:none}}
+
+/* ===== tekuté sklo (liquid glass) na tlačidlách a ovládacích prvkoch, nad papierom ===== */
+:root{--spring:cubic-bezier(.34,1.56,.64,1);
+  --glass-clear:linear-gradient(180deg,rgba(255,253,248,.7) 0%,rgba(255,253,248,.34) 100%);
+  --glass-edge:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 1px rgba(17,17,17,.07),inset 0 0 0 1px rgba(255,255,255,.5),inset 0 0 14px rgba(255,255,255,.28);
+  --glass-drop:0 1px 1px rgba(40,32,18,.08),0 10px 24px -12px rgba(40,32,18,.42);
+  --glass-tint:linear-gradient(180deg,#5473f2 0%,#2a4bd8 46%,#1c39b9 100%);
+  --glass-tint-edge:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 4px rgba(0,8,60,.28),inset 0 0 0 1px rgba(255,255,255,.2);
+  --glass-tint-drop:0 2px 4px rgba(31,63,196,.25),0 12px 26px -12px rgba(31,63,196,.75)}
+/* spoločný tvar */
+.btn,.lang,.stage-chip,.chip,.seg button,.topbar .ib,.mhead .ib,.sh-head .ib,.pv-nav .ib,.stepper .ib,.pcard .pmore,.ted .ib-round{position:relative;isolation:isolate;overflow:hidden;border-radius:999px;transition:transform 420ms var(--spring),box-shadow 220ms var(--ease-out),background 220ms var(--ease-out),color 160ms}
+.btn:active,.lang:active,.stage-chip:active,.chip:active,.seg button:active,.topbar .ib:active,.mhead .ib:active,.sh-head .ib:active,.pv-nav .ib:active,.stepper .ib:active,.pcard .pmore:active{transform:scale(.94)}
+/* lesk zhora */
+.btn::before,.lang::before,.stage-chip::before,.chip::before,.seg button::before,.topbar .ib::before,.mhead .ib::before,.sh-head .ib::before,.pv-nav .ib::before,.stepper .ib::before,.pcard .pmore::before,.ted .ib-round::before{content:"";position:absolute;inset:1px;z-index:-1;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,.12) 42%,rgba(255,255,255,0) 60%)}
+/* svetlo, ktoré ide za prstom */
+.btn::after,.chip::after,.seg button::after,.lang::after,.stage-chip::after,.topbar .ib::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity 260ms var(--ease-out);
+  background:radial-gradient(90px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.55),rgba(255,255,255,0) 70%)}
+.btn:active::after,.chip:active::after,.seg button:active::after,.lang:active::after,.stage-chip:active::after,.topbar .ib:active::after{opacity:1}
+@media (hover:hover) and (pointer:fine){.btn:hover::after,.chip:hover::after,.seg button:hover::after,.lang:hover::after,.stage-chip:hover::after,.topbar .ib:hover::after{opacity:.7}}
+/* číre sklo */
+.btn-sec,.btn-ghost,.btn-danger,.lang,.stage-chip,.chip,.topbar .ib,.mhead .ib,.sh-head .ib,.pv-nav .ib,.stepper .ib,.pcard .pmore{background:var(--glass-clear)!important;-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);box-shadow:var(--glass-edge),var(--glass-drop)!important;color:var(--ink)}
+.btn-danger{color:var(--danger)}
+.topbar .ib{width:40px;height:40px;margin:0 2px}
+.topbar .ib[disabled]{opacity:.45;box-shadow:var(--glass-edge)!important}
+.stage-chip{min-height:36px;padding:0 14px;color:var(--text-2)}
+.stage-chip[aria-pressed="true"]{color:var(--cobalt)}
+/* tónované kobaltové sklo */
+.btn-pri,.chip[aria-pressed="true"],.seg button[aria-pressed="true"]{background:var(--glass-tint)!important;color:var(--white)!important;box-shadow:var(--glass-tint-edge),var(--glass-tint-drop)!important}
+.btn-pri::before,.chip[aria-pressed="true"]::before,.seg button[aria-pressed="true"]::before{background:linear-gradient(180deg,rgba(255,255,255,.46) 0%,rgba(255,255,255,.08) 46%,rgba(255,255,255,0) 58%)}
+.btn-pri::after{background:radial-gradient(110px circle at var(--mx,50%) var(--my,0%),rgba(190,205,255,.6),rgba(190,205,255,0) 70%)}
+/* prepínače: sklenená koľajnica so sklenenou kvapkou */
+.seg{background:var(--glass-clear)!important;-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);box-shadow:inset 0 1px 2px rgba(17,17,17,.1),inset 0 -1px 0 rgba(255,255,255,.8),inset 0 0 0 1px rgba(255,255,255,.4)!important;border-radius:999px;padding:4px}
+.seg button{background:transparent!important}
+.seg button:not([aria-pressed="true"])::before{opacity:0}
+/* spodný dok ako plávajúca sklenená kapsula */
+.dock{margin:0 calc(var(--sr) + 12px) calc(var(--sb) + 10px) calc(var(--sl) + 12px);padding:4px;border-radius:30px;border-top:0;background:var(--glass-clear)!important;-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);box-shadow:var(--glass-edge),0 14px 30px -14px rgba(40,32,18,.5),0 2px 6px rgba(40,32,18,.1)}
+body:has(#rd-stats) .dock{padding-bottom:4px;margin-bottom:calc(var(--sb) + 22px)}
+.dk{border-radius:24px;min-height:56px;transition:transform 420ms var(--spring),color 160ms,background 220ms}
+.dk:active{transform:scale(.92)}
+.dk[aria-pressed="true"]{background:rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(255,255,255,.5),0 4px 12px -6px rgba(40,32,18,.35)}
+.dk::after{display:none}
+/* oznámenia a nápoveda ako tmavé sklo */
+.toast,.hint{background:linear-gradient(180deg,rgba(28,28,28,.78),rgba(17,17,17,.7))!important;-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.08),0 12px 28px -12px rgba(0,0,0,.5)}
+.ted .ib-round{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.08));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 0 0 1px rgba(255,255,255,.18)}
+.ted .ib-round[aria-pressed="true"]{background:var(--white);color:var(--ink)}
+.ted .btn-pri{background:var(--glass-clear)!important;color:var(--ink)!important;box-shadow:var(--glass-edge),var(--glass-drop)!important}
+.ted .chip{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.08))!important;color:var(--white);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 0 0 1px rgba(255,255,255,.14)!important}
+.ted .chip[aria-pressed="true"]{background:var(--white)!important;color:var(--ink)!important}
+/* posuvník a prepínač so sklenenou guľôčkou */
+input[type=range]::-webkit-slider-thumb{background:radial-gradient(circle at 50% 30%,#fff 0,#f2efe8 45%,#dcd6c9 100%);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 2px rgba(17,17,17,.12),0 0 0 1px rgba(17,17,17,.08),0 4px 10px -2px rgba(40,32,18,.4);width:26px;height:26px;margin-top:-12px}
+input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--cobalt),var(--cobalt)) no-repeat,var(--stone);height:3px}
+.toggle input{box-shadow:inset 0 1px 2px rgba(17,17,17,.18)}
+.toggle input::after{background:radial-gradient(circle at 50% 30%,#fff 0,#f2efe8 55%,#e2ddd2 100%);box-shadow:inset 0 1px 0 #fff,0 2px 6px rgba(40,32,18,.35)}
+.toggle input:checked{background:var(--glass-tint)}
+@media (prefers-reduced-transparency:reduce){.btn-sec,.btn-ghost,.lang,.stage-chip,.chip,.topbar .ib,.dock,.seg,.toast,.hint{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--paper)!important}}
+.stage-chip,.pcard .pmore{position:absolute}

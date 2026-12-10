@@ -375,3 +375,21 @@ input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90de
 .sp-book::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:14%;transform:translateX(-50%);pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,0) 0%,rgba(40,32,18,.16) 46%,rgba(40,32,18,.3) 50%,rgba(255,255,255,.08) 52%,rgba(0,0,0,0) 100%)}
 .spread figcaption{font-size:12px;color:var(--text-3);margin-top:10px}
 @media (min-width:720px){.spread{max-width:720px}}
+
+/* ===== v12: šablóny, prvky ===== */
+.tpls h2{font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);margin:44px 0 16px;padding-bottom:10px;border-bottom:1px solid var(--ink)}
+.tlist{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (min-width:720px){.tlist{grid-template-columns:repeat(4,1fr)}}
+.tcard{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:4px;min-width:0;-webkit-tap-highlight-color:transparent}
+.tcard:focus-visible{outline:2px solid var(--cobalt);outline-offset:4px}
+.tprev{display:flex;align-items:center;justify-content:center;aspect-ratio:3/4;background:#e4ded1;margin-bottom:8px;transition:transform 420ms var(--spring)}
+.tprev img{display:block;width:72%;height:auto;transform:rotate(-3deg);box-shadow:0 1px 1px rgba(0,0,0,.08),2px 14px 22px -8px rgba(40,32,18,.45)}
+.tcard:nth-child(2) .tprev img{transform:rotate(3deg)}
+.tcard:active .tprev{transform:scale(.97)}
+.tcard b{font-weight:500;font-size:15px;color:var(--ink)}
+.tcard small{font-size:13px;color:var(--text-3)}
+.stk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:8px;padding:2px 0 8px}
+.stk-b{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:12px;color:var(--ink);background:var(--glass-clear);box-shadow:var(--glass-edge),var(--glass-drop);transition:transform 420ms var(--spring)}
+.stk-b svg{width:62%;height:62%;overflow:visible}
+.stk-b[aria-pressed="true"]{color:var(--white);background:var(--glass-tint);box-shadow:var(--glass-tint-edge),var(--glass-tint-drop)}
+.stk-b:active{transform:scale(.92)}

@@ -838,6 +838,9 @@ html.js .bs-item.on { z-index: 1; opacity: 1; visibility: visible; transition: o
 .door-cut { height: 150% !important; bottom: -72% !important; }
 .door-tags li { font-size: .66rem; padding: .2rem .45rem; }
 .door-txt p { margin-bottom: 1.2rem; }
+/* door tags: always fully inside the frame (no sideways drift, a little room for the tilt) */
+.door-tags { inset: 0 10px; }
+@media (max-width: 55.99rem) { .door-tags li:nth-child(odd) { left: 2px !important; } .door-tags li:nth-child(even) { right: 2px !important; } }
 .built-row { grid-template-columns: 1fr 1fr; }
 @media (min-width: 48rem) { .built-row { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); } }
 @media (max-width: 30rem) { .bcard { grid-template-columns: 1fr; } .bcard img { width: 100%; height: 6rem; } }
@@ -1011,8 +1014,7 @@ html.tabs-hide .tabbar { transform: translateY(130%); opacity: 0; pointer-events
 <section class="sec blog-sec" id="blog-home" aria-labelledby="bl-title">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="label" data-en="Latest">Najnovšie</p>
-      <h2 id="bl-title" data-en="What I’m building and writing about.">Čo práve staviam a o čom píšem.</h2>
+      <h2 id="bl-title" data-en="Latest articles">Najnovšie články</h2>
       <p data-en="Longer stories that don’t fit on Instagram: how my projects come to be and what I tried with AI.">Dlhšie príbehy, ktoré sa nezmestia na Instagram: ako vznikajú moje projekty a čo som s AI vyskúšal.</p>
     </div>
     <div class="rv lp-wrap"><!--latest-post--><div class="lp-grid"><a class="latest-post first" href="blog/ai-nasla-trpaslicu-planetu/"><span class="lp-txt"><span class="label">Článok dňa</span><b>Študent dal AI úlohu nájsť planétu. Za päť hodín našla nový svet za Neptúnom</b><span class="lp-lead">Doktorand z Toronta poprosil Claude, aby vo verejných dátach z teleskopu hľadal neznámu planétu. Planétu nenašiel, ale za necelých päť hodín vytiahol kandidáta na trpasličiu planétu. Čo sa naozaj stalo, čo z toho je ešte otázne a prečo to nie je len správa pre astronómov.</span></span><img class="lp-img" src="img/blog/ai-nasla-trpaslicu-planetu-sm.webp" width="800" height="450" loading="lazy" alt=""></a><a class="latest-post" href="blog/nano-banana-3-vrstvy/"><span class="lp-txt"><span class="label">9. decembra 2026</span><b>Nano Banana 3: AI obrázok si konečne rozoberieš na vrstvy</b><span class="lp-lead">Google vydal novú verziu svojho AI generátora obrázkov. Hotový obrázok vie rozložiť na vrstvy, upraviť jednu vec bez toho, aby pokazil zvyšok, a dať ti priehľadné pozadie. Je to zadarmo v appke Gemini. Čo to znamená pre plagát na event aj grafiku pre malú firmu.</span></span><img class="lp-img" src="img/blog/nano-banana-3-vrstvy-sm.webp" width="800" height="450" loading="lazy" alt=""></a><a class="latest-post" href="blog/meta-muse-agent-v-eu/"><span class="lp-txt"><span class="label">8. decembra 2026</span><b>Meta Muse prišiel do EÚ: AI agent, ktorý vybaví veci za teba</b><span class="lp-lead">Meta spustila svoj osobný AI agent Muse aj v Európskej únii, teda aj u nás. Má za teba vybavovať cesty, maily, formuláre či reklamácie. Čo vie, kde je háčik a ktorý prepínač si skontrolovať hneď na začiatku.</span></span><img class="lp-img" src="img/blog/meta-muse-agent-v-eu-sm.webp" width="800" height="450" loading="lazy" alt=""></a></div><p class="lp-all"><a class="btn" href="blog/">Všetky články</a></p><!--/latest-post--></div>
@@ -1032,8 +1034,7 @@ html.tabs-hide .tabbar { transform: translateY(130%); opacity: 0; pointer-events
 <section class="sec proj-sec" id="projekty" aria-labelledby="pr-title">
   <div class="wrap">
     <div class="built rv">
-      <p class="label"><span data-en="Projects">Na čom robím</span></p>
-      <h2 id="pr-title" data-en="Not demos. I use these myself.">Nie sú to demá. Používam to sám.</h2>
+      <h2 id="pr-title" data-en="What I’m working on">Na čom robím</h2>
       <p class="built-live" id="builtLive" aria-live="polite" hidden></p>
       <div class="built-row stg rv">
         <a class="bcard" href="blog/event-hub-appka-na-vlastnu-robotu/"><img src="img/eh-calendar.webp" width="700" height="972" loading="lazy" alt="Event Hub v2"><span><b>Event Hub v2</b><small data-en="Rebuilt from scratch on my own database. In progress.">Prestavaný od nuly na vlastnej databáze. V príprave.</small></span></a>
@@ -1062,8 +1063,7 @@ html.tabs-hide .tabbar { transform: translateY(130%); opacity: 0; pointer-events
 <section class="sec" id="spolu" aria-labelledby="s-title">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="label" data-en="Let’s do it together">Poďme spolu</p>
-      <h2 id="s-title" data-en="Want this too? Let’s go.">Chceš toto vedieť aj ty? Let’s go.</h2>
+      <h2 id="s-title" data-en="Let’s do it together">Poďme spolu</h2>
       <p data-en="I’m not a certified trainer. I’m someone who builds with AI every day and is happy to show you how. Especially if you know nothing about it yet.">Nie som školiteľ s certifikátom. Som človek, ktorý s AI každý deň niečo stavia, a rád ti ukážem, ako na to. Hlavne ak sa v tom zatiaľ vôbec nevyznáš.</p>
     </div>
     <div class="card chaos rv" id="chaos">
@@ -1113,10 +1113,9 @@ html.tabs-hide .tabbar { transform: translateY(130%); opacity: 0; pointer-events
   <canvas class="field-door" aria-hidden="true"></canvas>
   <div class="wrap door-in">
     <div class="door-txt rv">
-      <p class="label" data-en="Who I am">Kto som</p>
-      <h2 id="d-title" data-en="Who’s behind this?">Kto je za tým?</h2>
-      <p data-en="I make events and I’m teaching myself AI, every day, on my own projects. My whole story lives on its own page.">Robím eventy a AI sa učím sám, každý deň na vlastných projektoch. Celý môj príbeh je na samostatnej stránke.</p>
-      <a class="btn btn-green" href="kto-som/" data-en="See who I am">Pozri, kto som</a>
+      <h2 id="d-title" data-en="Who I am">Kto som</h2>
+      <p data-en="I make events and I’m teaching myself AI, every day, on my own projects.">Robím eventy a AI sa učím sám, každý deň na vlastných projektoch.</p>
+      <a class="btn btn-green" href="kto-som/" data-en="My whole story">Celý môj príbeh</a>
     </div>
     <a class="door-fig" href="kto-som/" tabindex="-1" aria-hidden="true">
       <canvas class="door-ring"></canvas>
@@ -1131,8 +1130,7 @@ html.tabs-hide .tabbar { transform: translateY(130%); opacity: 0; pointer-events
 <section class="sec" id="otazky" aria-labelledby="q-title">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="label" data-en="Questions">Otázky</p>
-      <h2 id="q-title" data-en="What people ask me.">Na čo sa ľudia pýtajú.</h2>
+      <h2 id="q-title" data-en="Questions">Otázky</h2>
     </div>
     <div class="faq rv">
       <details name="faq"><summary data-en="What happens to my data?">Čo sa deje s mojimi dátami?</summary><p data-en="I only work with what you give me, and only on what we agreed. I don’t pass it on to anyone. If you need it, we’ll sign an NDA.">Pracujem len s tým, čo mi sám dáš, a len na tom, na čom sme sa dohodli. Nikomu to ďalej neposúvam. Ak treba, podpíšeme si mlčanlivosť.</p></details>
@@ -1150,7 +1148,7 @@ html.tabs-hide .tabbar { transform: translateY(130%); opacity: 0; pointer-events
   <div class="wrap rv">
     <p class="status label"><span class="dot" aria-hidden="true"></span><span data-en="Available now">Som k dispozícii</span></p>
     <h2 id="c-title"><span data-en="Message me,">Napíš mi,</span><br><span class="soft" data-en="we’ll figure it out.">spolu na to prídeme.</span></h2>
-    <p class="lead" data-en="Want to learn it, work together or have me on board? Message me. If I don’t know something, I’ll say so upfront.">Chceš sa to naučiť, spolupracovať alebo ma pridať do projektu? Napíš mi. Ak niečo neviem, poviem ti to dopredu.</p>
+    <p class="lead" data-en="Want to learn it, work together or have me on board? If I don’t know something, I’ll say so upfront.">Chceš sa to naučiť, spolupracovať alebo ma pridať do projektu? Ak niečo neviem, poviem ti to dopredu.</p>
     <div class="actions">
       <a class="btn btn-green btn-wa wa" href="#kontakt">WhatsApp</a>
       <a class="btn" href="mailto:rdurica1995@gmail.com">rdurica1995@gmail.com</a>
@@ -1382,7 +1380,7 @@ html.tabs-hide .tabbar { transform: translateY(130%); opacity: 0; pointer-events
       if (!door) return; var r = door.getBoundingClientRect(), vh = window.innerHeight; if (r.bottom < -50 || r.top > vh + 50) return;
       var k = (r.top + r.height / 2 - vh / 2) / vh, m = RD.pointer();
       if (dCut) dCut.style.translate = (m.x * 14).toFixed(1) + "px " + (k * -34 + m.y * 8).toFixed(1) + "px";
-      if (dTags) dTags.style.transform = "translate3d(" + (m.x * -22).toFixed(1) + "px," + (k * 46 + m.y * -10).toFixed(1) + "px,0)";
+      if (dTags) dTags.style.transform = "translate3d(0," + (k * 46 + m.y * -10).toFixed(1) + "px,0)";
       dRings.forEach(function (c) { c.style.transform = "translate3d(" + (m.x * 8).toFixed(1) + "px," + (k * -14).toFixed(1) + "px,0)"; });
     }
     window.addEventListener("scroll", doorPx, { passive: true }); window.addEventListener("pointermove", doorPx, { passive: true }); doorPx();

@@ -1,0 +1,52 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#07080B}canvas{display:block}</style></head><body>
+<canvas id="c" width="1600" height="900"></canvas>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d'),W=1600,H=900;
+let seed=42;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
+// deep space
+let g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#0A0D16');g.addColorStop(.6,'#10121C');g.addColorStop(1,'#07080B');x.fillStyle=g;x.fillRect(0,0,W,H);
+// milky way band
+x.save();x.translate(W/2,H/2);x.rotate(-.32);
+for(let i=0;i<5;i++){let mw=x.createLinearGradient(0,-260,0,260);mw.addColorStop(0,'rgba(120,130,190,0)');mw.addColorStop(.5,'rgba(140,140,200,.07)');mw.addColorStop(1,'rgba(120,130,190,0)');x.fillStyle=mw;x.fillRect(-1200,-260+i*8,2400,520)}
+x.restore();
+// stars
+for(let i=0;i<900;i++){const a=r()*.7;x.fillStyle=`rgba(230,235,255,${a})`;const s=r()<.03?2.4:1.2;x.fillRect(r()*W,r()*H,s,s)}
+// distant sun bottom-left
+let sg=x.createRadialGradient(30,740,5,30,740,420);sg.addColorStop(0,'rgba(255,210,140,.55)');sg.addColorStop(1,'rgba(255,210,140,0)');x.fillStyle=sg;x.fillRect(0,0,W,H);
+x.fillStyle='#FFD98C';x.beginPath();x.arc(30,740,26,0,7);x.fill();
+// orbits (Neptune, Pluto-ish, new object - long ellipse)
+function ell(rx,ry,rot,col,dash,w){x.save();x.translate(30,740);x.rotate(rot);x.strokeStyle=col;x.lineWidth=w;x.setLineDash(dash);x.beginPath();x.ellipse(rx*.35,0,rx,ry,0,0,7);x.stroke();x.restore()}
+ell(520,500,-.4,'rgba(120,160,255,.25)',[],1.5);
+ell(760,620,-.45,'rgba(200,200,220,.18)',[6,10],1.5);
+ell(1500,900,-.5,'rgba(31,191,98,.55)',[14,12],2.5);
+// glitch bands
+for(let k=0;k<8;k++){const y0=Math.floor(r()*H*.85),hh=3+Math.floor(r()*18),sh=Math.floor((r()-.5)*70);const band=x.getImageData(0,y0,W,hh);x.putImageData(band,sh,y0)}
+// telescope frames (shift-and-stack)
+const frames=[[880,150],[960,230],[1040,310]];
+frames.forEach(([fx,fy],i)=>{
+ x.fillStyle='rgba(12,14,20,.86)';x.fillRect(fx,fy,420,300);
+ x.strokeStyle=i==2?'rgba(31,191,98,.9)':'rgba(200,210,230,.35)';x.lineWidth=2;x.setLineDash([]);x.strokeRect(fx,fy,420,300);
+ for(let k=0;k<70;k++){x.fillStyle=`rgba(220,225,240,${.2+r()*.5})`;x.fillRect(fx+6+r()*408,fy+6+r()*288,2,2)}
+ x.fillStyle='rgba(200,210,230,.6)';x.font='500 16px monospace';x.fillText(['TESS 2019','TESS 2022','TESS 2023'][i],fx+12,fy+26);
+});
+// the moving dot across frames
+const pts=[[1150,370],[1205,410],[1260,450]];
+pts.forEach(([px,py],i)=>{x.fillStyle=i==2?'#FFFFFF':'rgba(255,255,255,.35)';x.beginPath();x.arc(px,py,i==2?6:4,0,7);x.fill()});
+x.strokeStyle='rgba(31,191,98,.8)';x.setLineDash([5,6]);x.lineWidth=2;x.beginPath();x.moveTo(1150,370);x.lineTo(1260,450);x.stroke();x.setLineDash([]);
+// target ring
+x.strokeStyle='#1FBF62';x.lineWidth=3;x.beginPath();x.arc(1260,450,30,0,7);x.stroke();
+x.beginPath();[[1260,405,1260,418],[1260,482,1260,495],[1215,450,1228,450],[1292,450,1305,450]].forEach(([a,b,c2,d])=>{x.moveTo(a,b);x.lineTo(c2,d)});x.stroke();
+x.fillStyle='#1FBF62';x.font='600 20px monospace';x.fillText('kandidát',1314,432);x.fillText('700–900 km',1314,458);
+// ASCII / code accent left
+x.font='500 15px monospace';const chars='01{}<>/=+*#.:░▒';
+for(let yy=20;yy<780;yy+=19)for(let xx=10;xx<760;xx+=12){const fade=Math.max(0,1-xx/700);if(r()>fade*.6)continue;x.fillStyle=`rgba(31,191,98,${.05+r()*.2*fade})`;x.fillText(chars[Math.floor(r()*chars.length)],xx,yy)}
+// terminal snippet
+x.fillStyle='rgba(8,10,14,.85)';x.fillRect(90,140,560,210);x.strokeStyle='rgba(31,191,98,.5)';x.lineWidth=1.5;x.strokeRect(90,140,560,210);
+x.font='500 21px monospace';
+[['$ hľadaj --za-neptúnom','#F5F5F2'],['  posun + skladanie snímok…','#9AA3B5'],['  skúšam dráhy: 25 000 / políčko','#9AA3B5'],['  ▸ zhoda v 3 rokoch dát','#1FBF62'],['  hotovo za ~5 h','#F5F5F2']].forEach(([t,col],i)=>{x.fillStyle=col;x.fillText(t,112,184+i*36)});
+// vignette
+let vg=x.createRadialGradient(W/2,H/2,300,W/2,H/2,1000);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.5)');x.fillStyle=vg;x.fillRect(0,0,W,H);
+// green bar + tag
+x.fillStyle='rgba(31,191,98,.9)';x.fillRect(0,812,W,3);
+x.fillStyle='#1FBF62';x.fillRect(60,836,14,14);x.fillStyle='#F5F5F2';x.font='500 26px monospace';x.fillText('AI + TELESKOP · nový svet za Neptúnom?',90,850);
+</script></body></html>

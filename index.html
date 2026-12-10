@@ -839,7 +839,7 @@ html.js .bs-item.on { z-index: 1; opacity: 1; visibility: visible; transition: o
 .door-tags li { font-size: .66rem; padding: .2rem .45rem; }
 .door-txt p { margin-bottom: 1.2rem; }
 /* door tags: always fully inside the frame (no sideways drift, a little room for the tilt) */
-.door-tags { inset: 0 10px; }
+.door-tags { inset: 22px 10px 16px; }
 @media (max-width: 55.99rem) { .door-tags li:nth-child(odd) { left: 2px !important; } .door-tags li:nth-child(even) { right: 2px !important; } }
 .built-row { grid-template-columns: 1fr 1fr; }
 @media (min-width: 48rem) { .built-row { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); } }
@@ -1380,7 +1380,7 @@ html.tabs-hide .tabbar { transform: translateY(130%); opacity: 0; pointer-events
       if (!door) return; var r = door.getBoundingClientRect(), vh = window.innerHeight; if (r.bottom < -50 || r.top > vh + 50) return;
       var k = (r.top + r.height / 2 - vh / 2) / vh, m = RD.pointer();
       if (dCut) dCut.style.translate = (m.x * 14).toFixed(1) + "px " + (k * -34 + m.y * 8).toFixed(1) + "px";
-      if (dTags) dTags.style.transform = "translate3d(0," + (k * 46 + m.y * -10).toFixed(1) + "px,0)";
+      /* tags stay put inside the frame: no scroll/tilt drift, only the gentle bob */
       dRings.forEach(function (c) { c.style.transform = "translate3d(" + (m.x * 8).toFixed(1) + "px," + (k * -14).toFixed(1) + "px,0)"; });
     }
     window.addEventListener("scroll", doorPx, { passive: true }); window.addEventListener("pointermove", doorPx, { passive: true }); doorPx();

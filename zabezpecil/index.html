@@ -220,13 +220,6 @@ body.mama .top .prog,body.mama .bar{visibility:hidden}
 #lb.open img{transform:none}
 .panel{background:var(--bg);border-radius:24px;width:min(520px,100%);max-height:100%;overflow:auto;padding:24px 20px 20px;transform:translateY(16px);transition:transform .25s var(--ease)}
 .ov.open .panel{transform:none}
-.wz-top{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:12px;color:var(--mut);margin-bottom:6px}
-.wz-bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin-bottom:18px}
-.wz-bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s var(--ease)}
-.wz-app{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
-.wz-item{font-size:clamp(22px,6vw,28px);font-weight:700;line-height:1.2;margin:6px 0 12px}
-.wz-acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
-.wz-acts .btn{width:100%}
 .win{text-align:center}
 .win .big{font-size:56px;line-height:1}
 .win h2{margin:10px 0 6px}
@@ -266,7 +259,6 @@ body.mama .top .prog,body.mama .bar{visibility:hidden}
   <h1>Zabezpeč si účty skôr, ako ti ich hacknú</h1>
   <p class="lead">Kamarátovi hackli naraz WhatsApp, Instagram aj Telegram. Hackerovi stačila jedna správa a jeden kód. Tento checklist ti zaberie jeden večer. Odškrtávaj si ho, postup sa ti uloží v telefóne.</p>
   <div class="acts">
-    <button class="btn red" type="button" data-wizard>▶ Spusti sprievodcu</button>
     <button class="btn" type="button" data-mama>Verzia pre rodičov</button>
   </div>
   <p class="meta">Aktualizované 10. 12. 2026 · Nič tu nie je platené ani sponzorované. Názvy v menu sa môžu líšiť podľa verzie a jazyka appky.</p>
@@ -671,14 +663,6 @@ body.mama .top .prog,body.mama .bar{visibility:hidden}
 <!-- prekrytia -->
 <div class="ov" id="lb" role="dialog" aria-modal="true" aria-label="Screenshot"><button class="x" type="button" aria-label="Zavrieť">×</button><img alt=""></div>
 
-<div class="ov" id="wz" role="dialog" aria-modal="true" aria-label="Sprievodca">
-  <div class="panel">
-    <div class="wz-top"><span id="wz-n">1 / 1</span><button class="ghost" type="button" data-close>Zavrieť</button></div>
-    <div class="wz-bar"><i id="wz-bar"></i></div>
-    <div id="wz-body"></div>
-  </div>
-</div>
-
 <div class="ov" id="win" role="dialog" aria-modal="true" aria-label="Hotovo">
   <div class="panel win">
     <div class="big">🛡️</div>
@@ -765,38 +749,6 @@ body.mama .top .prog,body.mama .bar{visibility:hidden}
 
   /* ---------- lightbox ---------- */
   $$('.ph').forEach(function(p){p.addEventListener('click',function(){var lb=$('#lb');$('img',lb).src=p.dataset.full;$('img',lb).alt=$('img',p).alt;open(lb)})});
-
-  /* ---------- sprievodca ---------- */
-  var queue=[],qi=0,total=0;
-  function startWizard(){
-    queue=boxes.filter(function(b){return active(b)&&!b.checked});total=queue.length;qi=0;
-    open($('#wz'));showStep();
-  }
-  function showStep(){
-    var body=$('#wz-body');
-    if(qi>=queue.length){
-      $('#wz-n').textContent='Hotovo';$('#wz-bar').style.width='100%';
-      var left=boxes.filter(function(b){return active(b)&&!b.checked}).length;
-      body.innerHTML=left?'<div class="wz-item">Prešiel si všetko 👏</div><p>Preskočil si '+left+' krokov. Nájdeš ich na stránke, karty bez ✓.</p><div class="wz-acts"><button class="btn dark" type="button" data-close>Zavrieť</button></div>':'<div class="wz-item">Všetko hotové 🛡️</div><div class="wz-acts"><button class="btn dark" type="button" data-close>Zavrieť</button></div>';
-      return;
-    }
-    var b=queue[qi], app=b.closest('details.app');
-    var path=$$('.path',app).filter(function(p){return !p.dataset.os||p.dataset.os===cfg.os})[0];
-    var links=$$('.links a',app).filter(function(a){return !a.dataset.os||a.dataset.os===cfg.os});
-    $('#wz-n').textContent=(qi+1)+' / '+total;$('#wz-bar').style.width=(qi/total*100)+'%';
-    body.innerHTML='';
-    var h=document.createElement('div');h.className='wz-app';h.textContent=$('.t',app).textContent;body.appendChild(h);
-    var it=document.createElement('div');it.className='wz-item';it.textContent=b.nextElementSibling.textContent;body.appendChild(it);
-    if(path){var pa=document.createElement('div');pa.className='path';pa.textContent=path.textContent;body.appendChild(pa)}
-    if(links.length){var l=document.createElement('div');l.className='links';links.slice(0,2).forEach(function(a){var c=a.cloneNode(true);c.target='_blank';l.appendChild(c)});body.appendChild(l)}
-    var acts=document.createElement('div');acts.className='wz-acts';
-    var skip=document.createElement('button');skip.className='btn';skip.type='button';skip.textContent='Preskočiť';
-    var ok=document.createElement('button');ok.className='btn dark';ok.type='button';ok.textContent='Hotovo ✓';
-    skip.onclick=function(){qi++;showStep()};
-    ok.onclick=function(){b.checked=true;state[b.dataset.id]=1;store('zabezpecil-v1',state);render();qi++;showStep()};
-    acts.appendChild(skip);acts.appendChild(ok);body.appendChild(acts);
-  }
-  $$('[data-wizard]').forEach(function(b){b.addEventListener('click',startWizard)});
 
   /* ---------- verzia pre rodičov ---------- */
   function setMama(on){document.body.classList.toggle('mama',on);window.scrollTo(0,0);try{history.replaceState(null,'',on?'#rodicia':location.pathname)}catch(e){}}

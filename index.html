@@ -913,6 +913,14 @@ html.tabs-hide .tabbar { transform: translateY(130%); opacity: 0; pointer-events
 }
 @media (hover: hover) { .latest-post:hover .pp-img { scale: 1.02; } .latest-post .pp-img { transition: scale .5s ease; } }
 .lp-wrap { will-change: auto; }
+/* dôležité upozornenie – pruh nad hero, vedie na si/zabezpecil */
+.alert-bar { display: block; background: #C1121F; color: #fff; text-decoration: none; }
+.alert-bar .wrap { display: flex; align-items: center; gap: .75rem; min-height: 46px; padding-top: .55rem; padding-bottom: .55rem; }
+.alert-bar .ab-tag { flex: none; font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; background: #fff; color: #C1121F; padding: .2rem .55rem; border-radius: 999px; }
+.alert-bar .ab-txt { font-weight: 500; line-height: 1.3; }
+.alert-bar .ab-go { margin-left: auto; flex: none; font-weight: 700; }
+.alert-bar:hover .ab-txt { text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 520px) { .alert-bar .ab-go { display: none; } .alert-bar .ab-txt::after { content: " →"; } }
 </style>
 </head>
 <body>
@@ -930,6 +938,10 @@ html.tabs-hide .tabbar { transform: translateY(130%); opacity: 0; pointer-events
     </div>
   </div>
 </header>
+
+<a class="alert-bar" href="zabezpecil/">
+  <div class="wrap"><span class="ab-tag" data-en="Important">Dôležité upozornenie</span><span class="ab-txt" data-en="Secure your accounts before someone hacks them.">Zabezpeč si účty skôr, ako ti ich hacknú.</span><span class="ab-go" data-en="Checklist →">Checklist →</span></div>
+</a>
 
 <main id="main">
 

@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>si/zabezpecil – zabezpeč si účty skôr, ako ti ich hacknú</title>
+<meta name="description" content="Checklist na zabezpečenie účtov: heslá, dvojfaktorové overenie a odhlásenie cudzích zariadení. Google, Apple, WhatsApp, Instagram, Facebook, Telegram, TikTok, X, LinkedIn, banky.">
+<link rel="canonical" href="https://durica.si/zabezpecil/">
+<meta property="og:title" content="Zabezpeč si účty skôr, ako ti ich hacknú">
+<meta property="og:description" content="Checklist na jeden večer: heslá, 2FA a odhlásenie cudzích zariadení vo všetkých appkách.">
+<meta property="og:image" content="https://durica.si/img/og.jpg">
+<meta property="og:url" content="https://durica.si/zabezpecil/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="sk_SK">
+<meta name="theme-color" content="#F5F5F2">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="si/zabezpecil">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F5F2;--bg2:#ECECE7;--card:#fff;--ink:#161616;--mut:#5C5C55;--line:#DCDCD4;--red:#C1121F;--red-soft:#FBE9EA;--ok:#1FAF6F;--ok-ink:#0F7A4A;--f:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--pad:clamp(18px,5vw,40px)}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;overflow-x:clip;overscroll-behavior:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--f);overflow-x:clip;overscroll-behavior:none;touch-action:pan-y;padding-bottom:env(safe-area-inset-bottom,0px)}
+img{max-width:100%;display:block}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:4px}
+.wrap{max-width:760px;margin:0 auto;padding:0 var(--pad)}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+
+/* top bar + progress */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.top-in{display:flex;align-items:center;gap:14px;min-height:56px}
+.back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:500;min-height:44px}
+.prog{margin-left:auto;display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:13px;color:var(--mut)}
+.prog b{color:var(--ink);font-weight:500}
+.bar{height:4px;background:var(--line)}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .25s ease}
+
+/* hero */
+.hero{padding:clamp(36px,7vw,72px) 0 28px}
+.tag{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;padding:6px 12px;border-radius:999px;margin-bottom:18px}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+h1{font-size:clamp(34px,7vw,56px);line-height:1.04;letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance}
+.lead{font-size:clamp(18px,2.4vw,21px);color:var(--mut);margin:0 0 10px;max-width:620px}
+.meta{color:var(--mut);font-size:14px;margin:0}
+
+/* rules */
+.rules{display:grid;gap:12px;margin:28px 0 8px}
+.rule{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:12px;padding:16px 18px}
+.rule b{display:block;font-size:18px;margin-bottom:2px}
+.rule p{margin:0;color:var(--mut);font-size:16px}
+
+.four{background:var(--ink);color:#EDEDE8;border-radius:16px;padding:22px 22px 18px;margin:28px 0}
+.four h2{color:#fff;font-size:22px;margin:0 0 12px}
+.four ol{margin:0;padding-left:22px}
+.four li{margin:4px 0}
+.four small{display:block;color:#A3A39B;margin-top:10px;font-size:14px}
+
+/* sections */
+section.tier{padding:28px 0 8px;border-top:1px solid var(--line);margin-top:20px}
+.tier-h{display:flex;align-items:baseline;gap:12px;margin-bottom:4px}
+.tier-h .n{font-family:var(--mono);color:var(--red);font-size:14px}
+h2{font-size:clamp(26px,4.6vw,34px);line-height:1.1;margin:0;letter-spacing:-.01em}
+.tier>p{color:var(--mut);margin:6px 0 18px}
+.app{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 14px;margin:0 0 14px;transition:border-color .2s ease}
+.app.done{border-color:var(--ok)}
+.app-h{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.app h3{font-size:20px;margin:0;line-height:1.25}
+.app .st{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--mut);white-space:nowrap}
+.app.done .st{color:var(--ok-ink)}
+.path{font-family:var(--mono);font-size:13px;line-height:1.5;color:var(--mut);background:var(--bg);border-radius:8px;padding:8px 10px;margin:8px 0}
+.app>p{margin:6px 0;font-size:16px}
+ul.ck{list-style:none;margin:10px 0 4px;padding:0}
+ul.ck li{border-top:1px solid var(--line)}
+ul.ck li:first-child{border-top:0}
+ul.ck label{display:flex;gap:12px;align-items:flex-start;padding:10px 2px;min-height:44px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+ul.ck input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;margin:1px 0 0;border:2px solid #B8B8AE;border-radius:7px;background:#fff;display:grid;place-content:center;transition:background .15s ease,border-color .15s ease,transform .1s ease}
+ul.ck input:active{transform:scale(.9)}
+ul.ck input::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px) scale(0);transition:transform .15s ease}
+ul.ck input:checked{background:var(--ok);border-color:var(--ok)}
+ul.ck input:checked::after{transform:rotate(45deg) translate(-1px,-1px) scale(1)}
+ul.ck input:checked+span{color:var(--mut);text-decoration:line-through;text-decoration-color:#B8B8AE}
+.off{display:inline-block;margin-top:6px;font-size:15px;font-weight:500;min-height:32px}
+.off::after{content:" →"}
+.note{font-size:14px;color:var(--mut)}
+
+/* phones */
+.phones{display:flex;justify-content:center;align-items:center;gap:clamp(10px,4vw,36px);margin:22px 0 14px;perspective:1300px}
+.phone{margin:0;width:min(250px,62vw);flex:none}
+.phones.two .phone{width:min(220px,42vw)}
+.ph{position:relative;aspect-ratio:390/845;border-radius:16%/7.4%;padding:3.2%;background:linear-gradient(140deg,#3a3a3c 0%,#121214 40%,#2b2b2e 100%);box-shadow:0 1px 0 1px #545458 inset,0 30px 50px -20px rgba(0,0,0,.45),0 12px 18px -10px rgba(0,0,0,.3);transform:rotateY(var(--ry,-16deg)) rotateX(var(--rx,6deg));transition:transform .12s linear;transform-style:preserve-3d;will-change:transform}
+.ph::before{content:"";position:absolute;z-index:2;top:4.2%;left:50%;width:30%;height:3.6%;transform:translateX(-50%);background:#050505;border-radius:999px}
+.scr{position:relative;width:100%;height:100%;border-radius:13%/6%;overflow:hidden;background:#fff;padding-top:12%}
+.scr::before{content:"9:41";position:absolute;top:4.6%;left:13%;font:600 clamp(9px,2.6vw,12px)/1 -apple-system,system-ui,sans-serif;color:#111}
+.scr img{width:100%;height:100%;object-fit:cover;object-position:top}
+.scr::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,0) 38%);pointer-events:none;mix-blend-mode:soft-light}
+.phones.two .phone:first-child .ph{--ry:18deg}.phones.two .phone+.phone .ph{--ry:-18deg}
+.phone figcaption{text-align:center;font-size:13px;color:var(--mut);margin-top:12px;line-height:1.35}
+@media (prefers-reduced-motion:reduce){.ph{transform:none!important}}
+
+/* hacked */
+.sos{background:var(--red-soft);border:1px solid #F0C4C7;border-radius:16px;padding:20px}
+.sos ol{margin:8px 0 0;padding-left:22px}
+.sos li{margin:8px 0}
+
+footer{border-top:1px solid var(--line);margin-top:40px;padding:28px 0 calc(56px + env(safe-area-inset-bottom,0px));color:var(--mut);font-size:15px}
+footer p{margin:0 0 8px}
+.reset{font:inherit;font-size:14px;background:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:40px;color:var(--mut);cursor:pointer}
+.reset:active{transform:scale(.97)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="back" href="/">← durica.si</a>
+    <div class="prog" aria-live="polite"><span>Hotovo</span> <b id="cnt">0 / 0</b></div>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+</header>
+
+<main class="wrap">
+
+<div class="hero">
+  <span class="tag mono">Dôležité upozornenie</span>
+  <h1>Zabezpeč si účty skôr, ako ti ich hacknú</h1>
+  <p class="lead">Kamarátovi hackli naraz WhatsApp, Instagram aj Telegram. Hackerovi stačila jedna správa a jeden kód. Tento checklist ti zaberie jeden večer. Odškrtávaj si ho, postup sa ti uloží v telefóne.</p>
+  <p class="meta">Aktualizované 10. 12. 2026 · Nič tu nie je platené ani sponzorované. Názvy v menu sa môžu líšiť podľa verzie a jazyka appky.</p>
+</div>
+
+<div class="rules">
+  <div class="rule"><b>1. Kód nikomu nepošli. Nikdy.</b><p>Prišiel ti 6-miestny kód, o ktorý si nežiadal? Niekto sa práve skúša dostať do tvojho účtu. Hacker ti často píše z účtu kamaráta, že ti kód poslal omylom. Nepošli ho, ani keď píše „kamoš“.</p></div>
+  <div class="rule"><b>2. Neklikaj na „hlasuj za mňa“.</b><p>Hlasovania, súťaže a „pozri, si na fotke“ od známych bývajú pasca. Na stránku z takého linku nikdy nezadávaj svoje číslo ani heslo.</p></div>
+  <div class="rule"><b>3. Banka si heslá ani kódy nepýta.</b><p>Ani cez telefón, ani SMS, ani e-mailom. Ak ich od teba niekto chce, ukonči hovor a zavolaj do banky sám.</p></div>
+</div>
+
+<div class="four">
+  <h2>Pri každom účte urob tieto 4 veci</h2>
+  <ol>
+    <li><b>Nové heslo.</b> Vygeneruje ti ho správca hesiel. Každá stránka má iné.</li>
+    <li><b>Zapni dvojfaktorové overenie (2FA).</b> Najlepší je prístupový kľúč (passkey), potom appka na kódy, až nakoniec SMS.</li>
+    <li><b>Odhlás všetky ostatné zariadenia.</b> Kto sa ti tam dostal, vypadne.</li>
+    <li><b>Skontroluj e-mail a číslo na obnovenie účtu.</b> Musia byť tvoje a aktuálne.</li>
+  </ol>
+  <small>Pri zapínaní 2FA ti appka ukáže záložné kódy. Ulož si ich do správcu hesiel.</small>
+</div>
+
+<!-- 1 -->
+<section class="tier" id="dnes">
+  <div class="tier-h"><span class="n">01</span><h2>Najdôležitejšie, sprav dnes</h2></div>
+  <p>Cez e-mail a telefón sa dá dostať do všetkého ostatného. Preto idú prvé.</p>
+
+  <div class="app">
+    <div class="app-h"><h3>Správca hesiel</h3><span class="st"></span></div>
+    <p>Väčšine ľudí stačí ten, ktorý už máš v telefóne zadarmo. Na iPhone appka <b>Heslá</b>, na Androide <b>Google Správca hesiel</b>. Ak máš k tomu počítač s Windows alebo Linuxom, zober si <a href="https://proton.me/pass" rel="noopener">Proton Pass</a> alebo <a href="https://bitwarden.com" rel="noopener">Bitwarden</a>. Fungujú všade.</p>
+    <ul class="ck">
+      <li><label><input type="checkbox" data-id="pm-app"><span>Mám správcu hesiel a ukladám doň všetky heslá</span></label></li>
+      <li><label><input type="checkbox" data-id="pm-master"><span>Hlavné heslo je dlhá veta zo 4–5 slov, ktorú nepoužívam nikde inde</span></label></li>
+      <li><label><input type="checkbox" data-id="pm-2fa"><span>Mám appku na 2FA kódy (napr. Google Authenticator alebo Microsoft Authenticator)</span></label></li>
+    </ul>
+  </div>
+
+  <div class="app">
+    <div class="app-h"><h3>Telefón</h3><span class="st"></span></div>
+    <ul class="ck">
+      <li><label><input type="checkbox" data-id="ph-lock"><span>Zámok obrazovky: Face ID / odtlačok + kód aspoň zo 6 čísel</span></label></li>
+      <li><label><input type="checkbox" data-id="ph-update"><span>Systém aj appky sú aktualizované</span></label></li>
+      <li><label><input type="checkbox" data-id="ph-stolen"><span>iPhone: zapnutá Ochrana ukradnutého zariadenia (Stolen Device Protection)</span></label></li>
+    </ul>
+    <div class="path">iPhone: Nastavenia → Face ID a kód → Ochrana ukradnutého zariadenia</div>
+    <a class="off" href="https://support.apple.com/guide/personal-safety/ips93055ab1a/web" rel="noopener">Oficiálny návod Apple</a>
+  </div>
+
+  <div class="app">
+    <div class="app-h"><h3>Google účet / Gmail</h3><span class="st"></span></div>
+    <div class="path">myaccount.google.com → Zabezpečenie → Dvojstupňové overenie</div>
+    <div class="phones"><figure class="phone"><div class="ph"><div class="scr"><img src="img/google-2fa.webp" width="390" height="845" loading="lazy" alt="Google účet, sekcia Zabezpečenie, Dvojstupňové overenie zapnuté"></div></div><figcaption>Dvojstupňové overenie musí byť „Zapnuté“</figcaption></figure></div>
+    <ul class="ck">
+      <li><label><input type="checkbox" data-id="g-pass"><span>Nové heslo</span></label></li>
+      <li><label><input type="checkbox" data-id="g-2fa"><span>Dvojstupňové overenie zapnuté + pridaný prístupový kľúč (passkey)</span></label></li>
+      <li><label><input type="checkbox" data-id="g-dev"><span>Zabezpečenie → Vaše zariadenia: odhlásil som, čo nepoznám</span></label></li>
+      <li><label><input type="checkbox" data-id="g-check"><span>Prešiel som Kontrolu zabezpečenia</span></label></li>
+    </ul>
+    <a class="off" href="https://myaccount.google.com/security-checkup" rel="noopener">Otvoriť Kontrolu zabezpečenia</a>
+  </div>
+
+  <div class="app">
+    <div class="app-h"><h3>Apple účet (iCloud)</h3><span class="st"></span></div>
+    <div class="path">Nastavenia → tvoje meno → Prihlásenie a zabezpečenie</div>
+    <ul class="ck">
+      <li><label><input type="checkbox" data-id="a-2fa"><span>Dvojfaktorové overenie je zapnuté</span></label></li>
+      <li><label><input type="checkbox" data-id="a-dev"><span>Nastavenia → tvoje meno → dole zoznam zariadení: odstránil som, čo nepoznám</span></label></li>
+    </ul>
+  </div>
+
+  <div class="app">
+    <div class="app-h"><h3>Iný e-mail (Outlook, Seznam, Azet…)</h3><span class="st"></span></div>
+    <ul class="ck">
+      <li><label><input type="checkbox" data-id="m-other"><span>Aj tu nové heslo, 2FA (ak ho e-mail ponúka) a odhlásené cudzie zariadenia</span></label></li>
+    </ul>
+  </div>
+
+  <div class="app">
+    <div class="app-h"><h3>WhatsApp</h3><span class="st"></span></div>
+    <div class="path">Nastavenia → Účet → Overovanie v dvoch krokoch → Zapnúť</div>
+    <p>Nastavíš si 6-miestny PIN, ktorý si appka občas vypýta. Je to niečo iné ako kód z SMS.</p>
+    <ul class="ck">
+      <li><label><input type="checkbox" data-id="wa-2fa"><span>Overovanie v dvoch krokoch zapnuté (PIN + e-mail na obnovu)</span></label></li>
+      <li><label><input type="checkbox" data-id="wa-dev"><span>Nastavenia → Prepojené zariadenia: odhlásil som, čo nepoznám</span></label></li>
+    </ul>
+    <a class="off" href="https://www.whatsapp.com/faq/general/26000021" rel="noopener">Oficiálny návod WhatsApp</a>
+  </div>
+
+  <div class="app">
+    <div class="app-h"><h3>Banky (Tatra banka, SLSP, VÚB, ČSOB, Revolut…)</h3><span class="st"></span></div>
+    <ul class="ck">
+      <li><label><input type="checkbox" data-id="b-lock"><span>Bankovú appku otváram cez Face ID / odtlačok, PIN nikomu nehovorím</span></label></li>
+      <li><label><input type="checkbox" data-id="b-notif"><span>Mám zapnuté upozornenia na každú platbu</span></label></li>
+      <li><label><input type="checkbox" data-id="b-web"><span>Do internet bankingu chodím len cez appku alebo adresu napísanú ručne, nikdy cez link z SMS či e-mailu</span></label></li>
+    </ul>
+    <p class="note">Tatra banka: keď ti volá „banka“, vypýtaj si od volajúceho kód a porovnaj ho s kódom v appke Tatra banka. Banka posiela tieto kódy len do svojej appky a internet bankingu.</p>
+    <a class="off" href="https://www.tatrabanka.sk/predigitalnubezpecnost/" rel="noopener">Tatra banka: #predigitalnubezpecnost</a>
+  </div>
+
+  <div class="app">
+    <div class="app-h"><h3>SIM karta a operátor</h3><span class="st"></span></div>
+    <ul class="ck">
+      <li><label><input type="checkbox" data-id="sim-pin"><span>Zapnutý PIN na SIM kartu</span></label></li>
+      <li><label><input type="checkbox" data-id="sim-op"><span>Spýtal som sa operátora, ako si zabezpečiť, aby nikto nevybavil náhradnú SIM na moje číslo</span></label></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="tier" id="siete">
+  <div class="tier-h"><span class="n">02</span><h2>Sociálne siete a chaty</h2></div>
+  <p>Tu hackeri berú účty najčastejšie a potom z nich píšu tvojim známym.</p>
+
+  <div class="app">
+    <div class="app-h"><h3>Instagram, Facebook a Messenger</h3><span class="st"></span></div>
+    <p>Všetky tri sa nastavujú na jednom mieste, v Centre účtov.</p>
+    <div class="path">Profil → ☰ → Centrum účtov → Heslo a zabezpečenie (Password and security)</div>
+    <div class="phones two">
+      <figure class="phone"><div class="ph"><div class="scr"><img src="img/meta-heslo.webp" width="390" height="845" loading="lazy" alt="Meta Centrum účtov, Heslo a zabezpečenie, Dvojfaktorové overenie"></div></div><figcaption>Dvojfaktorové overenie (Two-factor authentication)</figcaption></figure>
+      <figure class="phone"><div class="ph"><div class="scr"><img src="img/meta-prihlasenia.webp" width="390" height="845" loading="lazy" alt="Meta Centrum účtov, Kde ste prihlásený, Skontrolovať zariadenia"></div></div><figcaption>Kde si prihlásený (Where you're logged in)</figcaption></figure>
+    </div>
+    <ul class="ck">
+      <li><label><input type="checkbox" data-id="meta-pass"><span>Nové heslo (Change password)</span></label></li>
+      <li><label><input type="checkbox" data-id="meta-2fa"><span>Dvojfaktorové overenie cez appku na kódy, nie cez SMS</span></label></li>
+      <li><label><input type="checkbox" data-id="meta-dev"><span>Kde si prihlásený: odhlásil som, čo nepoznám</span></label></li>
+      <li><label><input type="checkbox" data-id="meta-mail"><span>Recent emails / nedávne e-maily: nič podozrivé</span></label></li>
+    </ul>
+  </div>
+
+  <div class="app">
+    <div class="app-h"><h3>Telegram</h3><span class="st"></span></div>
+    <div class="path">Nastavenia → Súkromie a bezpečnosť → Overovanie v dvoch krokoch</div>
+    <ul class="ck">
+      <li><label><input type="checkbox" data-id="tg-2fa"><span>Nastavené heslo + e-mail na obnovu</span></label></li>
+      <li><label><input type="checkbox" data-id="tg-dev"><span>Nastavenia → Zariadenia → Ukončiť všetky ostatné relácie</span></label></li>
+      <li><label><input type="checkbox" data-id="tg-num"><span>Súkromie → Telefónne číslo → Nikto</span></label></li>
+    </ul>
+    <a class="off" href="https://telegram.org/blog/sessions-and-2-step-verification" rel="noopener">Telegram: relácie a overovanie v dvoch krokoch</a>
+  </div>
+
+  <div class="app">
+    <div class="app-h"><h3>TikTok</h3><span class="st"></span></div>
+    <div class="path">Profil → ☰ → Nastavenia a súkromie → Zabezpečenie</div>
+    <ul class="ck">
+      <li><label><input type="checkbox" data-id="tt-2fa"><span>Overenie v 2 krokoch zapnuté</span></label></li>
+      <li><label><input type="checkbox" data-id="tt-dev"><span>Správa zariadení: odhlásil som, čo nepoznám</span></label></li>
+      <li><label><input type="checkbox" data-id="tt-contact"><span>Mám pridané číslo aj e-mail (záloha na prihlásenie)</span></label></li>
+    </ul>
+    <a class="off" href="https://newsroom.tiktok.com/introducing-tiktok-security-checkup" rel="noopener">TikTok: Kontrola zabezpečenia</a>
+  </div>
+
+  <div class="app">
+    <div class="app-h"><h3>X (Twitter)</h3><span class="st"></span></div>
+    <div class="path">Nastavenia a súkromie → Zabezpečenie a prístup k účtu → Zabezpečenie → Dvojfaktorové overenie</div>
+    <ul class="ck">
+      <li><label><input type="checkbox" data-id="x-2fa"><span>2FA cez overovaciu appku + odložený záložný kód</span></label></li>
+      <li><label><input type="checkbox" data-id="x-dev"><span>Relácie a pripojené appky: odhlásil a odstránil som, čo nepoznám</span></label></li>
+    </ul>
+    <a class="off" href="https://help.x.com/managing-your-account/two-factor-authentication" rel="noopener">Oficiálny návod X</a>
+  </div>
+
+  <div class="app">
+    <div class="app-h"><h3>LinkedIn</h3><span class="st"></span></div>
+    <div class="path">Fotka → Nastavenia → Prihlásenie a zabezpečenie</div>
+    <div class="phones two">
+      <figure class="phone"><div class="ph"><div class="scr"><img src="img/linkedin-2fa.webp" width="390" height="845" loading="lazy" alt="LinkedIn, Dvojfaktorové overenie, tlačidlo Nastaviť"></div></div><figcaption>Dvojfaktorové overenie → Nastaviť (Set up)</figcaption></figure>
+      <figure class="phone"><div class="ph"><div class="scr"><img src="img/linkedin-relacie.webp" width="390" height="845" loading="lazy" alt="LinkedIn, Aktívne relácie, Ukončiť tieto relácie"></div></div><figcaption>Aktívne relácie → Ukončiť (End these sessions)</figcaption></figure>
+    </div>
+    <ul class="ck">
+      <li><label><input type="checkbox" data-id="li-2fa"><span>Dvojfaktorové overenie zapnuté</span></label></li>
+      <li><label><input type="checkbox" data-id="li-dev"><span>Ostatné relácie ukončené</span></label></li>
+    </ul>
+    <a class="off" href="https://www.linkedin.com/help/linkedin/answer/531" rel="noopener">Oficiálny návod LinkedIn</a>
+  </div>
+
+  <div class="app">
+    <div class="app-h"><h3>Viber, Signal, Snapchat, Discord</h3><span class="st"></span></div>
+    <ul class="ck">
+      <li><label><input type="checkbox" data-id="o-code"><span>Aktivačný kód z Viberu ani inej appky nikomu nepošlem</span></label></li>
+      <li><label><input type="checkbox" data-id="o-signal"><span>Signal: Nastavenia → Účet → PIN a Zámok registrácie</span></label></li>
+      <li><label><input type="checkbox" data-id="o-snap"><span>Snapchat a Discord: 2FA zapnuté v nastaveniach účtu</span></label></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="tier" id="peniaze">
+  <div class="tier-h"><span class="n">03</span><h2>Peniaze a nákupy</h2></div>
+  <p>Všade, kde máš uloženú kartu alebo peniaze.</p>
+  <div class="app">
+    <div class="app-h"><h3>PayPal, e-shopy, krypto</h3><span class="st"></span></div>
+    <ul class="ck">
+      <li><label><input type="checkbox" data-id="p-paypal"><span>PayPal: nové heslo + 2FA</span></label></li>
+      <li><label><input type="checkbox" data-id="p-shops"><span>Alza, Amazon a ďalšie e-shopy s uloženou kartou: nové heslo, 2FA kde sa dá</span></label></li>
+      <li><label><input type="checkbox" data-id="p-crypto"><span>Kryptoburzy: 2FA cez appku, nie SMS</span></label></li>
+      <li><label><input type="checkbox" data-id="p-cards"><span>Zmazal som uložené karty z e-shopov, ktoré nepoužívam</span></label></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="tier" id="doplnkove">
+  <div class="tier-h"><span class="n">04</span><h2>Doplnkové, aby ti nič neušlo</h2></div>
+  <p>Menej kritické, ale tiež sa dajú zneužiť.</p>
+  <div class="app">
+    <div class="app-h"><h3>Ostatné účty a domácnosť</h3><span class="st"></span></div>
+    <ul class="ck">
+      <li><label><input type="checkbox" data-id="d-ms"><span>Microsoft účet (Outlook, Xbox, Windows): heslo + 2FA</span></label></li>
+      <li><label><input type="checkbox" data-id="d-games"><span>Steam (Steam Guard), PlayStation, Epic Games: 2FA zapnuté</span></label></li>
+      <li><label><input type="checkbox" data-id="d-stream"><span>Netflix, Spotify, Disney+: nové heslo + odhlásiť zo všetkých zariadení</span></label></li>
+      <li><label><input type="checkbox" data-id="d-router"><span>Wi‑Fi router: zmenené heslo do Wi‑Fi aj do nastavení routera</span></label></li>
+      <li><label><input type="checkbox" data-id="d-old"><span>Staré účty, ktoré nepoužívam: zrušené</span></label></li>
+      <li><label><input type="checkbox" data-id="d-pwned"><span>Skontroloval som svoj e-mail na haveibeenpwned.com</span></label></li>
+    </ul>
+    <a class="off" href="https://haveibeenpwned.com" rel="noopener">haveibeenpwned.com</a>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="tier" id="hackli">
+  <div class="tier-h"><span class="n">05</span><h2>Už ťa hackli?</h2></div>
+  <div class="sos">
+    <ol>
+      <li><b>Najprv e-mail.</b> Z iného zariadenia zmeň heslo do e-mailu a odhlás všetky zariadenia.</li>
+      <li><b>Instagram:</b> <a href="https://www.instagram.com/hacked/" rel="noopener">instagram.com/hacked</a> · <b>Facebook:</b> <a href="https://www.facebook.com/hacked" rel="noopener">facebook.com/hacked</a></li>
+      <li><b>WhatsApp:</b> prihlás sa svojím číslom znova a zadaj kód z SMS. Potom hneď zapni overovanie v dvoch krokoch.</li>
+      <li><b>Banka:</b> zablokuj kartu v appke a zavolaj do banky.</li>
+      <li><b>Daj vedieť známym</b> cez iný kanál, aby ti neposielali kódy ani peniaze.</li>
+      <li><b>Neplať „službám na obnovu účtu“.</b> Sú to podvodníci. Obnova ide len cez oficiálne stránky.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="tier" id="potom">
+  <div class="tier-h"><span class="n">06</span><h2>Raz za pol roka</h2></div>
+  <div class="app">
+    <ul class="ck">
+      <li><label><input type="checkbox" data-id="r-devices"><span>Prejdem prihlásené zariadenia v Google, WhatsApp, Instagrame a Telegrame</span></label></li>
+      <li><label><input type="checkbox" data-id="r-pm"><span>Pozriem sa do správcu hesiel na slabé a opakované heslá</span></label></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Pošli to rodičom a kamarátom. Hacknutý účet kamaráta je najčastejšia cesta k tvojmu.</p>
+    <p>Pripravil <a href="/">Robert Ďurica</a> · durica.si</p>
+    <button class="reset" type="button" id="reset">Vymazať moje odškrtnutia</button>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var KEY='zabezpecil-v1', state={};
+  try{state=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){state={}}
+  var boxes=[].slice.call(document.querySelectorAll('ul.ck input'));
+  var cnt=document.getElementById('cnt'), bar=document.getElementById('bar');
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+  function render(){
+    var done=0;
+    boxes.forEach(function(b){if(b.checked)done++});
+    cnt.textContent=done+' / '+boxes.length;
+    bar.style.width=(boxes.length?done/boxes.length*100:0)+'%';
+    document.querySelectorAll('.app').forEach(function(app){
+      var bs=app.querySelectorAll('ul.ck input'), d=0;
+      bs.forEach(function(b){if(b.checked)d++});
+      var st=app.querySelector('.st');
+      if(st)st.textContent=bs.length?(d===bs.length?'✓ hotovo':d+' / '+bs.length):'';
+      app.classList.toggle('done',bs.length>0&&d===bs.length);
+    });
+  }
+  boxes.forEach(function(b){
+    b.checked=!!state[b.dataset.id];
+    b.addEventListener('change',function(){if(b.checked)state[b.dataset.id]=1;else delete state[b.dataset.id];save();render()});
+  });
+  document.getElementById('reset').addEventListener('click',function(){state={};save();boxes.forEach(function(b){b.checked=false});render()});
+  render();
+
+  /* 3D telefóny: pri scrollovaní sa natáčajú, v strede obrazovky sú rovno */
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var phones=[].slice.call(document.querySelectorAll('.ph')), vis=new Set(), ticking=false;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?vis.add(e.target):vis.delete(e.target)});tick()},{rootMargin:'100px'});
+  phones.forEach(function(p){io.observe(p)});
+  function tick(){if(!ticking){ticking=true;requestAnimationFrame(update)}}
+  function update(){
+    ticking=false;
+    var vh=window.innerHeight;
+    vis.forEach(function(p){
+      var r=p.getBoundingClientRect(), c=(r.top+r.height/2)/vh-.5; /* -0.5 hore … 0.5 dole */
+      c=Math.max(-.6,Math.min(.6,c));
+      var two=p.closest('.phones.two'), second=two&&p.closest('.phone').previousElementSibling;
+      var base=two?(second?-18:18):-16;
+      p.style.setProperty('--ry',(base+c*-26).toFixed(2)+'deg');
+      p.style.setProperty('--rx',(6+c*12).toFixed(2)+'deg');
+    });
+  }
+  window.addEventListener('scroll',tick,{passive:true});
+  window.addEventListener('resize',tick);
+})();
+</script>
+<script src="/stats.js" defer></script>
+</body>
+</html>

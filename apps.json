@@ -440,6 +440,30 @@
       }
     },
     {
+      "id": "zabezpecil",
+      "name": "si/zabezpecil",
+      "short": "si/zabezpecil",
+      "group": "nastroje",
+      "url": "zabezpecil/",
+      "icon": "zabezpecil/icon-192.png",
+      "desc": {
+        "sk": "Checklist, ako si zabezpečiť účty: heslá, 2FA a odhlásenie cudzích zariadení.",
+        "en": "Checklist to secure your accounts: passwords, 2FA and signing out unknown devices."
+      },
+      "visibility": "public",
+      "embed": true,
+      "away": true,
+      "win": [
+        900,
+        760
+      ],
+      "sitemap": {
+        "priority": 0.7
+      },
+      "status": "new",
+      "cta": false
+    },
+    {
       "id": "pochopil",
       "name": "si/pochopil",
       "short": "si/pochopil",

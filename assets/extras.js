@@ -1,7 +1,7 @@
 /* extras.js: loaded by common.js on every page of the main site.
    1) Search (Ctrl/Cmd+K, "/" or the magnifier in the header) over pages, projects and articles.
    2) Build log on the home page: the latest public changes, straight from GitHub.
-   3) Articles: reading time, share, copy link, Instagram story picture and "listen" (the browser reads the article aloud).
+   3) Articles: reading time, share, copy link, Instagram story picture.
    Everything is optional: if a fetch fails or an element is missing, that part simply does not show. */
 (function () {
   'use strict';
@@ -183,13 +183,11 @@
     var bar = doc.createElement('div'); bar.className = 'post-tools';
     var url = (doc.querySelector('link[rel=canonical]') || {}).href || location.href, title = (post.querySelector('h1') || {}).textContent || doc.title;
     function btn(cls, icon) { var b = doc.createElement('button'); b.type = 'button'; b.className = 'pt ' + cls; b.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icon + '</svg><span></span>'; bar.appendChild(b); return b; }
-    var bListen = btn('pt-listen', '<path d="M4 10v4h3l4 3.5v-11L7 10z"/><path d="M15 9.5a3.5 3.5 0 0 1 0 5M17.5 7a7 7 0 0 1 0 10"/>');
     var bShare = btn('pt-share', '<path d="M12 15V4m-3.5 3.5L12 4l3.5 3.5"/><path d="M5 12v7h14v-7"/>');
     var bCopy = btn('pt-copy', '<rect x="8" y="8" width="11" height="11" rx="2"/><path d="M5 15V6a1 1 0 0 1 1-1h9"/>');
-    bListen.hidden = true; if (!navigator.share) bShare.hidden = true;
-    var speaking = false, copied = false;
+    if (!navigator.share) bShare.hidden = true;
+    var copied = false;
     function labels() {
-      bListen.lastChild.textContent = speaking ? T('Zastaviť', 'Stop') : T('Vypočuť článok', 'Listen');
       bShare.lastChild.textContent = T('Zdieľať', 'Share');
       bCopy.lastChild.textContent = copied ? T('Skopírované ✓', 'Copied ✓') : T('Kopírovať odkaz', 'Copy link');
     }
@@ -297,34 +295,6 @@
     bStory.addEventListener('click', openStory);
     (tags || label || prose).insertAdjacentElement(tags || label ? 'afterend' : 'beforebegin', bar);
 
-    // listen: the browser's own voice reads paragraph by paragraph (only offered when a Slovak voice exists)
-    var synth = window.speechSynthesis; if (!synth || !window.SpeechSynthesisUtterance) return;
-    var voice = null, parts = [], idx = 0;
-    function pickVoice() {
-      var vs = synth.getVoices() || [];
-      voice = vs.filter(function (v) { return /^sk/i.test(v.lang); })[0] || null;
-      bListen.hidden = !voice;
-    }
-    pickVoice(); if (synth.addEventListener) synth.addEventListener('voiceschanged', pickVoice);
-    function mark(el) { var o = prose.querySelector('.tts-on'); if (o) o.classList.remove('tts-on'); if (el) { el.classList.add('tts-on'); var r = el.getBoundingClientRect(); if (r.top < 80 || r.bottom > innerHeight - 120) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } }
-    function stop() { speaking = false; synth.cancel(); mark(null); labels(); }
-    function next() {
-      if (!speaking) return;
-      if (idx >= parts.length) { stop(); return; }
-      var el = parts[idx++], text = (el.innerText || el.textContent || '').trim(); if (!text) { next(); return; }
-      var u = new SpeechSynthesisUtterance(text); u.voice = voice; u.lang = voice.lang; u.rate = 1;
-      u.onend = function () { if (speaking) next(); }; u.onerror = function () { if (speaking) stop(); };
-      mark(el); synth.speak(u);
-    }
-    bListen.addEventListener('click', function () {
-      if (speaking) { stop(); return; }
-      parts = [].slice.call(prose.querySelectorAll('p, h2, h3, li, blockquote')).filter(function (el) { return !el.closest('.twitter-tweet') && !(el.tagName === 'P' && el.closest('li, blockquote')); });
-      // start from the first paragraph that is still on screen, so "listen" continues where you are reading
-      idx = 0; for (var i = 0; i < parts.length; i++) { if (parts[i].getBoundingClientRect().bottom > 90) { idx = i; break; } }
-      if (window.scrollY < 200) idx = 0;
-      synth.cancel(); speaking = true; labels(); next();
-    });
-    window.addEventListener('pagehide', function () { synth.cancel(); });
   })();
 
   try { console.log('%cAhoj 👋 Hrabeš sa v kóde? Celý web je verejný: github.com/OffTheWallhack/rd2026. Postavené s AI, bez frameworku.', 'font:600 13px system-ui;color:#1FAF6F'); } catch (e) {}

@@ -224,7 +224,7 @@
     function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
     function drawStory() {
       var W = 1080, H = 1920, cv = doc.createElement('canvas'); cv.width = W; cv.height = H; var c = cv.getContext('2d');
-      var G = '#1FBF62', INK = '#F5F5F2', SANS = '"Space Grotesk", system-ui, sans-serif', MONO = '"JetBrains Mono", ui-monospace, monospace';
+      var G = '#1FBF62', SANS = '"Space Grotesk", system-ui, sans-serif', MONO = '"JetBrains Mono", ui-monospace, monospace';
       var coverEl = post.querySelector('.post-cover img');
       var fontsP = doc.fonts && doc.fonts.load ? Promise.all([doc.fonts.load('700 70px "Space Grotesk"'), doc.fonts.load('500 30px "JetBrains Mono"'), doc.fonts.load('500 44px "Space Grotesk"')]).catch(function () {}) : Promise.resolve();
       var imgP = new Promise(function (res) {
@@ -232,31 +232,35 @@
         var im = new Image(); im.onload = function () { res(im); }; im.onerror = function () { res(null); }; im.src = coverEl.currentSrc || coverEl.src;
       });
       return Promise.all([fontsP, imgP]).then(function (r) {
-        var im = r[1];
-        var g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0F1713'); g.addColorStop(1, '#0B0C0B'); c.fillStyle = g; c.fillRect(0, 0, W, H);
-        // faint code rain on the right edge
-        c.font = '500 22px ' + MONO; var ch = '01{}<>/=#';
-        for (var y = 40; y < H; y += 30) for (var x = 900; x < W; x += 18) { var f = (x - 900) / 180; if (Math.random() > f * .55) continue; c.fillStyle = 'rgba(31,191,98,' + (.05 + Math.random() * .18 * f) + ')'; c.fillText(ch[Math.floor(Math.random() * ch.length)], x, y); }
-        c.fillStyle = G; c.fillRect(60, 120, 18, 18);
-        c.fillStyle = INK; c.font = '500 30px ' + MONO; c.fillText('BLOG · ROBERT ĎURICA', 96, 138);
-        var y0 = 190;
-        if (im) { c.save(); rrect(c, 60, y0, 960, 540, 28); c.clip(); c.drawImage(im, 60, y0, 960, 540); c.restore(); c.strokeStyle = 'rgba(245,245,242,.18)'; c.lineWidth = 2; rrect(c, 60, y0, 960, 540, 28); c.stroke(); y0 += 540 + 90; }
-        else y0 += 120;
-        c.fillStyle = INK; c.font = '700 70px ' + SANS;
-        wrap(c, title.trim(), 960, 4).forEach(function (l) { y0 += 82; c.fillText(l, 60, y0); });
+        var im = r[1], INKD = '#111311', MUTE = '#5E625E';
+        // white page: the cover on top, then the title and a quote as plain text under it
+        c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, W, H);
+        var y0 = 200;
+        if (im) {
+          var iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height, cw = 960, chh = Math.min(760, Math.round(cw * ih / iw));
+          var sw = iw, sh = ih, sx = 0, sy = 0;
+          if (ih / iw > chh / cw) { sh = Math.round(iw * chh / cw); sy = Math.round((ih - sh) / 2); }
+          c.save(); rrect(c, 60, y0, cw, chh, 28); c.clip(); c.drawImage(im, sx, sy, sw, sh, 60, y0, cw, chh); c.restore();
+          y0 += chh + 70;
+        }
+        c.fillStyle = G; c.fillRect(60, y0 - 22, 14, 14);
+        c.fillStyle = MUTE; c.font = '500 28px ' + MONO; c.fillText('BLOG · ROBERT ĎURICA', 90, y0 - 9);
+        y0 += 24;
+        c.fillStyle = INKD; c.font = '700 66px ' + SANS;
+        wrap(c, title.trim(), 960, 4).forEach(function (l) { y0 += 78; c.fillText(l, 60, y0); });
         var q = storyQuote();
-        if (q) {
-          y0 += 80; c.font = '500 44px ' + SANS; var ql = wrap(c, '„' + q.replace(/^[„"]|[“"]$/g, '') + '“', 900, 6), qTop = y0;
-          c.fillStyle = 'rgba(245,245,242,.88)'; ql.forEach(function (l) { y0 += 60; c.fillText(l, 108, y0); });
-          c.fillStyle = G; c.fillRect(60, qTop + 14, 8, y0 - qTop + 4);
+        if (q && y0 < 1420) {
+          y0 += 64; c.font = '500 40px ' + SANS;
+          var ql = wrap(c, '„' + q.replace(/^[„"]|[“"]$/g, '') + '“', 900, Math.max(2, Math.min(6, Math.floor((1560 - y0) / 56)))), qTop = y0;
+          c.fillStyle = '#2E312E'; ql.forEach(function (l) { y0 += 56; c.fillText(l, 108, y0); });
+          c.fillStyle = G; c.fillRect(60, qTop + 12, 8, y0 - qTop + 4);
         }
         // link "button" (Instagram's own link sticker goes over or next to it)
         var link = url.replace(/^https?:\/\//, '').replace(/\/$/, '');
-        c.font = '500 30px ' + MONO; var lw = Math.min(960, c.measureText(link).width + 80), ly = 1640;
-        c.fillStyle = 'rgba(245,245,242,.6)'; c.font = '500 30px ' + SANS; c.fillText(T('Celý článok:', 'Full article:'), 60, ly - 26);
+        c.font = '500 30px ' + MONO; var lw = Math.min(960, c.measureText(link).width + 80), ly = 1660;
+        c.fillStyle = MUTE; c.font = '500 30px ' + SANS; c.fillText(T('Celý článok:', 'Full article:'), 60, ly - 26);
         c.font = '500 30px ' + MONO; rrect(c, 60, ly, lw, 76, 38); c.fillStyle = G; c.fill();
         c.fillStyle = '#0B0C0B'; c.fillText(link.length > 52 ? link.slice(0, 51) + '…' : link, 100, ly + 49);
-        c.fillStyle = G; c.fillRect(0, H - 14, W, 14);
         return new Promise(function (res) { cv.toBlob(function (b) { res(b); }, 'image/png'); });
       });
     }

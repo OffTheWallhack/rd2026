@@ -1,0 +1,54 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#07080B}canvas{display:block}</style></head><body>
+<canvas id="c" width="1600" height="900"></canvas>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d'),W=1600,H=900;
+let seed=1108;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
+let g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#0B0E14');g.addColorStop(.6,'#11131B');g.addColorStop(1,'#07080B');x.fillStyle=g;x.fillRect(0,0,W,H);
+// dot grid
+for(let yy=30;yy<800;yy+=30)for(let xx=30;xx<W;xx+=30){x.fillStyle='rgba(200,210,230,.06)';x.fillRect(xx,yy,2,2)}
+// ASCII accent left
+x.font='500 15px monospace';const chars='01{}<>/=+*#.:░▒';
+for(let yy=20;yy<790;yy+=19)for(let xx=10;xx<560;xx+=12){const fade=Math.max(0,1-xx/520);if(r()>fade*.55)continue;x.fillStyle=`rgba(31,191,98,${.04+r()*.18*fade})`;x.fillText(chars[Math.floor(r()*chars.length)],xx,yy)}
+// glitch bands
+for(let k=0;k<7;k++){const y0=Math.floor(r()*H*.85),hh=3+Math.floor(r()*14),sh=Math.floor((r()-.5)*60);const band=x.getImageData(0,y0,W,hh);x.putImageData(band,sh,y0)}
+// chat bubble
+function rr(px,py,w,h,rad){x.beginPath();x.roundRect(px,py,w,h,rad)}
+x.fillStyle='rgba(14,17,24,.95)';rr(90,300,520,200,22);x.fill();x.strokeStyle='rgba(31,191,98,.7)';x.lineWidth=2;x.stroke();
+x.beginPath();x.moveTo(140,500);x.lineTo(130,545);x.lineTo(185,500);x.closePath();x.fillStyle='rgba(14,17,24,.95)';x.fill();
+x.fillStyle='#9AA3B5';x.font='500 18px monospace';x.fillText('ty:',122,345);
+x.fillStyle='#F5F5F2';x.font='600 30px monospace';
+['„Potrebujem plagát,','3 príspevky a web','na sobotný event.“'].forEach((t,i)=>x.fillText(t,122,392+i*40));
+x.fillStyle='#1FBF62';x.fillRect(560,452,14,28);
+// cards
+const cards=[['PREZENTÁCIA',880,80],['WEB',1180,150],['PRÍSPEVOK',880,330],['VIDEO',1180,400],['TABUĽKA',880,580]];
+// connector lines
+x.strokeStyle='rgba(31,191,98,.75)';x.lineWidth=2.5;x.setLineDash([10,9]);
+cards.forEach(([t,cx,cy])=>{x.beginPath();x.moveTo(612,400);x.bezierCurveTo(740,400,760,cy+90,cx,cy+90);x.stroke()});
+x.setLineDash([]);
+x.fillStyle='#1FBF62';x.beginPath();x.arc(612,400,9,0,7);x.fill();
+cards.forEach(([t,cx,cy],i)=>{
+ // layers offset behind (editable layers)
+ for(let l=2;l>=1;l--){x.strokeStyle=`rgba(200,210,230,${.12+.08*(2-l)})`;x.lineWidth=1.5;x.setLineDash([6,6]);rr(cx+l*14,cy-l*14,260,180,14);x.stroke()}
+ x.setLineDash([]);
+ x.fillStyle='rgba(16,19,27,.97)';rr(cx,cy,260,180,14);x.fill();x.strokeStyle=i==0?'rgba(31,191,98,.9)':'rgba(200,210,230,.35)';x.lineWidth=2;x.stroke();
+ x.fillStyle='#9AA3B5';x.font='600 15px monospace';x.fillText(t,cx+16,cy+28);
+ // content shapes
+ x.fillStyle='rgba(31,191,98,.85)';x.fillRect(cx+16,cy+44,90+(i*23)%70,14);
+ x.fillStyle='rgba(230,235,245,.35)';x.fillRect(cx+16,cy+70,200,8);x.fillRect(cx+16,cy+86,160,8);
+ if(i==1){x.fillStyle='rgba(230,235,245,.18)';x.fillRect(cx+16,cy+108,228,52)}
+ else if(i==3){x.fillStyle='rgba(230,235,245,.18)';x.fillRect(cx+16,cy+106,228,56);x.fillStyle='#F5F5F2';x.beginPath();x.moveTo(cx+120,cy+118);x.lineTo(cx+120,cy+150);x.lineTo(cx+146,cy+134);x.closePath();x.fill()}
+ else if(i==4){x.strokeStyle='rgba(230,235,245,.3)';x.lineWidth=1;for(let a=0;a<4;a++){x.beginPath();x.moveTo(cx+16,cy+108+a*16);x.lineTo(cx+244,cy+108+a*16);x.stroke()}for(let a=1;a<4;a++){x.beginPath();x.moveTo(cx+16+a*57,cy+108);x.lineTo(cx+16+a*57,cy+156);x.stroke()}}
+ else if(i==2){x.fillStyle='rgba(31,191,98,.25)';x.beginPath();x.arc(cx+200,cy+130,26,0,7);x.fill();x.fillStyle='rgba(230,235,245,.35)';x.fillRect(cx+16,cy+118,120,8);x.fillRect(cx+16,cy+134,90,8)}
+ else{x.fillStyle='rgba(230,235,245,.18)';[0,1,2].forEach(k=>x.fillRect(cx+16+k*78,cy+110,68,48))}
+});
+// cursor + "upraviteľné" tag on one card
+x.strokeStyle='#1FBF62';x.lineWidth=2;x.setLineDash([4,4]);x.strokeRect(1190,452,160,22);x.setLineDash([]);
+[[1190,452],[1350,452],[1190,474],[1350,474]].forEach(([a,b])=>{x.fillStyle='#1FBF62';x.fillRect(a-5,b-5,10,10)});
+x.fillStyle='#F5F5F2';x.beginPath();x.moveTo(1356,480);x.lineTo(1356,512);x.lineTo(1365,503);x.lineTo(1374,520);x.lineTo(1380,517);x.lineTo(1371,500);x.lineTo(1383,500);x.closePath();x.fill();
+x.fillStyle='#1FBF62';x.font='600 18px monospace';x.fillText('všetko upraviteľné',1190,612);
+// vignette
+let vg=x.createRadialGradient(W/2,H/2,300,W/2,H/2,1000);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.45)');x.fillStyle=vg;x.fillRect(0,0,W,H);
+// green bar + tag
+x.fillStyle='rgba(31,191,98,.9)';x.fillRect(0,812,W,3);
+x.fillStyle='#1FBF62';x.fillRect(60,836,14,14);x.fillStyle='#F5F5F2';x.font='500 26px monospace';x.fillText('AI DIZAJNÉR · jedna veta → celý projekt',90,850);
+</script></body></html>

@@ -199,7 +199,7 @@
       else { var ta = doc.createElement('textarea'); ta.value = url; ta.style.cssText = 'position:fixed;opacity:0'; doc.body.appendChild(ta); ta.select(); try { doc.execCommand('copy'); done(); } catch (e) {} ta.remove(); }
     });
 
-    // Instagram story: draws a 1080x1920 picture (cover, title, a quote from the article, the link),
+    // Instagram story: draws a 1080x1920 picture (white, title, a quote from the article, the link),
     // then shares it as a file (phone → Instagram → Story) or downloads it; the link goes to the clipboard for the link sticker
     var bStory = btn('pt-story', '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/>');
     var labels0 = labels; labels = function () { labels0(); bStory.lastChild.textContent = T('Do IG story', 'IG story'); }; RD.onLang(labels);
@@ -225,42 +225,30 @@
     function drawStory() {
       var W = 1080, H = 1920, cv = doc.createElement('canvas'); cv.width = W; cv.height = H; var c = cv.getContext('2d');
       var G = '#1FBF62', SANS = '"Space Grotesk", system-ui, sans-serif', MONO = '"JetBrains Mono", ui-monospace, monospace';
-      var coverEl = post.querySelector('.post-cover img');
-      var fontsP = doc.fonts && doc.fonts.load ? Promise.all([doc.fonts.load('700 70px "Space Grotesk"'), doc.fonts.load('500 30px "JetBrains Mono"'), doc.fonts.load('500 44px "Space Grotesk"')]).catch(function () {}) : Promise.resolve();
-      var imgP = new Promise(function (res) {
-        if (!coverEl) return res(null);
-        var im = new Image(); im.onload = function () { res(im); }; im.onerror = function () { res(null); }; im.src = coverEl.currentSrc || coverEl.src;
-      });
-      return Promise.all([fontsP, imgP]).then(function (r) {
-        var im = r[1], INKD = '#111311', MUTE = '#5E625E';
-        // white page: the cover on top, then the title and a quote as plain text under it
+      var fontsP = doc.fonts && doc.fonts.load ? Promise.all([doc.fonts.load('700 80px "Space Grotesk"'), doc.fonts.load('500 30px "JetBrains Mono"'), doc.fonts.load('500 46px "Space Grotesk"')]).catch(function () {}) : Promise.resolve();
+      return Promise.all([fontsP]).then(function () {
+        var INKD = '#111311', MUTE = '#5E625E', GAP = 72;
+        // white page with just the text: title, a quote, the link, all with the same spacing, centred vertically
         c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, W, H);
-        var y0 = 200;
-        if (im) {
-          var iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height, cw = 960, chh = Math.min(760, Math.round(cw * ih / iw));
-          var sw = iw, sh = ih, sx = 0, sy = 0;
-          if (ih / iw > chh / cw) { sh = Math.round(iw * chh / cw); sy = Math.round((ih - sh) / 2); }
-          c.save(); rrect(c, 60, y0, cw, chh, 28); c.clip(); c.drawImage(im, sx, sy, sw, sh, 60, y0, cw, chh); c.restore();
-          y0 += chh + 70;
+        c.font = '700 80px ' + SANS; var tl = wrap(c, title.trim(), 960, 5);
+        var q = storyQuote(), ql = [];
+        if (q) { c.font = '500 46px ' + SANS; ql = wrap(c, '„' + q.replace(/^[„"]|[“"]$/g, '') + '“', 900, 7); }
+        var hT = tl.length * 94, hQ = ql.length ? GAP + ql.length * 64 : 0, hL = GAP + 44 + 80;
+        var y0 = Math.max(260, Math.round((H - (hT + hQ + hL)) / 2) - 20);
+        c.fillStyle = INKD; c.font = '700 80px ' + SANS;
+        tl.forEach(function (l) { y0 += 94; c.fillText(l, 60, y0); });
+        if (ql.length) {
+          y0 += GAP - 26; var qTop = y0; c.font = '500 46px ' + SANS; c.fillStyle = '#2E312E';
+          ql.forEach(function (l) { y0 += 64; c.fillText(l, 108, y0); });
+          c.fillStyle = G; c.fillRect(60, qTop + 14, 8, y0 - qTop + 2);
         }
-        c.fillStyle = G; c.fillRect(60, y0 - 22, 14, 14);
-        c.fillStyle = MUTE; c.font = '500 28px ' + MONO; c.fillText('BLOG · ROBERT ĎURICA', 90, y0 - 9);
-        y0 += 24;
-        c.fillStyle = INKD; c.font = '700 66px ' + SANS;
-        wrap(c, title.trim(), 960, 4).forEach(function (l) { y0 += 78; c.fillText(l, 60, y0); });
-        var q = storyQuote();
-        if (q && y0 < 1420) {
-          y0 += 64; c.font = '500 40px ' + SANS;
-          var ql = wrap(c, '„' + q.replace(/^[„"]|[“"]$/g, '') + '“', 900, Math.max(2, Math.min(6, Math.floor((1560 - y0) / 56)))), qTop = y0;
-          c.fillStyle = '#2E312E'; ql.forEach(function (l) { y0 += 56; c.fillText(l, 108, y0); });
-          c.fillStyle = G; c.fillRect(60, qTop + 12, 8, y0 - qTop + 4);
-        }
-        // link "button" (Instagram's own link sticker goes over or next to it)
+        // "full article" + link "button" right under the text (Instagram's own link sticker goes over or next to it)
         var link = url.replace(/^https?:\/\//, '').replace(/\/$/, '');
-        c.font = '500 30px ' + MONO; var lw = Math.min(960, c.measureText(link).width + 80), ly = 1660;
-        c.fillStyle = MUTE; c.font = '500 30px ' + SANS; c.fillText(T('Celý článok:', 'Full article:'), 60, ly - 26);
-        c.font = '500 30px ' + MONO; rrect(c, 60, ly, lw, 76, 38); c.fillStyle = G; c.fill();
-        c.fillStyle = '#0B0C0B'; c.fillText(link.length > 52 ? link.slice(0, 51) + '…' : link, 100, ly + 49);
+        y0 += GAP + 8;
+        c.fillStyle = MUTE; c.font = '500 32px ' + SANS; c.fillText(T('Celý článok:', 'Full article:'), 60, y0);
+        y0 += 24; c.font = '500 30px ' + MONO; var lw = Math.min(960, c.measureText(link).width + 80);
+        rrect(c, 60, y0, lw, 76, 38); c.fillStyle = G; c.fill();
+        c.fillStyle = '#0B0C0B'; c.fillText(link.length > 52 ? link.slice(0, 51) + '…' : link, 100, y0 + 49);
         return new Promise(function (res) { cv.toBlob(function (b) { res(b); }, 'image/png'); });
       });
     }

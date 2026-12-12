@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#07080B}canvas{display:block}</style></head><body>
+<canvas id="c" width="1600" height="900"></canvas>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d'),W=1600,H=900;
+let seed=1212;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
+let g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#0B0E14');g.addColorStop(.6,'#11131B');g.addColorStop(1,'#07080B');x.fillStyle=g;x.fillRect(0,0,W,H);
+for(let yy=30;yy<800;yy+=30)for(let xx=30;xx<W;xx+=30){x.fillStyle='rgba(200,210,230,.06)';x.fillRect(xx,yy,2,2)}
+// ASCII accent left
+x.font='500 15px monospace';const chars='01~-=+*#.:░▒';
+for(let yy=20;yy<790;yy+=19)for(let xx=10;xx<520;xx+=12){const fade=Math.max(0,1-xx/480);if(r()>fade*.5)continue;x.fillStyle=`rgba(31,191,98,${.04+r()*.16*fade})`;x.fillText(chars[Math.floor(r()*chars.length)],xx,yy)}
+// microphone
+function rr(px,py,w,h,rad){x.beginPath();x.roundRect(px,py,w,h,rad)}
+x.fillStyle='rgba(16,19,27,.97)';rr(150,250,120,200,60);x.fill();x.strokeStyle='#1FBF62';x.lineWidth=3;x.stroke();
+x.strokeStyle='rgba(31,191,98,.35)';x.lineWidth=2;for(let k=0;k<5;k++){x.beginPath();x.moveTo(170,300+k*28);x.lineTo(250,300+k*28);x.stroke()}
+x.strokeStyle='#F5F5F2';x.lineWidth=4;x.beginPath();x.arc(210,380,90,0.15*Math.PI,0.85*Math.PI);x.stroke();
+x.beginPath();x.moveTo(210,470);x.lineTo(210,540);x.stroke();x.beginPath();x.moveTo(160,540);x.lineTo(260,540);x.stroke();
+// waveform -> text
+const y0=400,xs=330,xm=880;
+for(let xx=xs;xx<xm;xx+=8){const t=(xx-xs)/(xm-xs);const amp=(30+120*Math.abs(Math.sin(xx*.031)*Math.cos(xx*.007)))*(1-t*.75)*(.6+r()*.5);
+ x.fillStyle=`rgba(31,191,98,${.9-t*.4})`;x.fillRect(xx,y0-amp/2,5,amp)}
+// arrow
+x.strokeStyle='#1FBF62';x.lineWidth=3;x.setLineDash([10,8]);x.beginPath();x.moveTo(890,400);x.lineTo(960,400);x.stroke();x.setLineDash([]);
+x.fillStyle='#1FBF62';x.beginPath();x.moveTo(960,388);x.lineTo(980,400);x.lineTo(960,412);x.closePath();x.fill();
+// transcript card
+x.fillStyle='rgba(16,19,27,.97)';rr(1000,150,520,500,18);x.fill();x.strokeStyle='rgba(200,210,230,.35)';x.lineWidth=2;x.stroke();
+x.fillStyle='#9AA3B5';x.font='600 16px monospace';x.fillText('PREPIS.TXT',1030,190);
+const lines=[['00:00:04','R1',300],['00:00:11','R2',380],['00:00:19','R1',250],['00:01:02','R3',340],['00:01:37','R2',290],['03:12:45','R1',360],['07:58:10','R2',220]];
+lines.forEach(([ts,sp,w],i)=>{const ly=240+i*56;
+ x.fillStyle='#1FBF62';x.font='500 17px monospace';x.fillText(ts,1030,ly);
+ x.fillStyle=sp=='R1'?'#1FBF62':'#F5F5F2';x.font='700 15px monospace';x.fillText(sp,1130,ly);
+ x.fillStyle='rgba(230,235,245,.38)';x.fillRect(1170,ly-12,Math.min(w,320),9);
+ if(i==2){x.fillStyle='#1FBF62';x.fillRect(1170+Math.min(w,320)+8,ly-16,10,20)}
+ if(i==4){x.fillStyle='#5b6170';x.font='500 16px monospace';x.fillText('· · ·',1170,ly+30)}
+});
+// big "8 h" tag
+x.fillStyle='#F5F5F2';x.font='700 64px monospace';x.fillText('8 h',360,640);
+x.fillStyle='#9AA3B5';x.font='500 20px monospace';x.fillText('zvuku → text v jednom kuse',360,676);
+// glitch bands
+for(let k=0;k<7;k++){const yy=Math.floor(r()*H*.85),hh=3+Math.floor(r()*12),sh=Math.floor((r()-.5)*50);const band=x.getImageData(0,yy,W,hh);x.putImageData(band,sh,yy)}
+let vg=x.createRadialGradient(W/2,H/2,300,W/2,H/2,1000);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.45)');x.fillStyle=vg;x.fillRect(0,0,W,H);
+x.fillStyle='rgba(31,191,98,.9)';x.fillRect(0,812,W,3);
+x.fillStyle='#1FBF62';x.fillRect(60,836,14,14);x.fillStyle='#F5F5F2';x.font='500 26px monospace';x.fillText('AI PREPIS · reč → text, aj celý deň naraz',90,850);
+</script></body></html>

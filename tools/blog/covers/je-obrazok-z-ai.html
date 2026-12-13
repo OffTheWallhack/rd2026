@@ -1,0 +1,54 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#07080B}canvas{display:block}</style></head><body>
+<canvas id="c" width="1600" height="900"></canvas>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d'),W=1600,H=900;
+let seed=1313;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
+let g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#0B0E14');g.addColorStop(.6,'#11131B');g.addColorStop(1,'#07080B');x.fillStyle=g;x.fillRect(0,0,W,H);
+for(let yy=30;yy<800;yy+=30)for(let xx=30;xx<W;xx+=30){x.fillStyle='rgba(200,210,230,.06)';x.fillRect(xx,yy,2,2)}
+// ASCII accent right edge
+x.font='500 15px monospace';const chars='01~-=+*#.:░▒';
+for(let yy=20;yy<790;yy+=19)for(let xx=W-10;xx>W-420;xx-=12){const fade=Math.max(0,1-(W-xx)/400);if(r()>fade*.5)continue;x.fillStyle=`rgba(31,191,98,${.04+r()*.16*fade})`;x.fillText(chars[Math.floor(r()*chars.length)],xx,yy)}
+function rr(px,py,w,h,rad){x.beginPath();x.roundRect(px,py,w,h,rad)}
+// photo frame
+const fx=120,fy=130,fw=640,fh=480;
+x.fillStyle='#F5F5F2';rr(fx-14,fy-14,fw+28,fh+28,10);x.fill();
+x.save();rr(fx,fy,fw,fh,4);x.clip();
+let sky=x.createLinearGradient(0,fy,0,fy+fh);sky.addColorStop(0,'#1a2235');sky.addColorStop(1,'#33405e');x.fillStyle=sky;x.fillRect(fx,fy,fw,fh);
+x.fillStyle='#F5F5F2';x.beginPath();x.arc(fx+500,fy+110,42,0,7);x.fill();
+x.fillStyle='#202a3e';x.beginPath();x.moveTo(fx,fy+380);x.lineTo(fx+170,fy+190);x.lineTo(fx+300,fy+330);x.lineTo(fx+430,fy+210);x.lineTo(fx+fw,fy+390);x.lineTo(fx+fw,fy+fh);x.lineTo(fx,fy+fh);x.fill();
+x.fillStyle='#e7ebf3';x.beginPath();x.moveTo(fx+170,fy+190);x.lineTo(fx+130,fy+235);x.lineTo(fx+210,fy+235);x.fill();
+x.beginPath();x.moveTo(fx+430,fy+210);x.lineTo(fx+395,fy+250);x.lineTo(fx+465,fy+250);x.fill();
+x.fillStyle='#151c2b';x.fillRect(fx,fy+410,fw,70);
+// pixel grid (pixelated part = watermark zone)
+for(let px=fx+330;px<fx+fw;px+=16)for(let py=fy+260;py<fy+fh;py+=16){if(r()>.55){x.fillStyle=`rgba(31,191,98,${.08+r()*.22})`;x.fillRect(px,py,15,15)}}
+x.restore();
+// magnifier
+const mx=640,my=520,mr=120;
+x.save();x.beginPath();x.arc(mx,my,mr,0,7);x.clip();x.fillStyle='rgba(7,8,11,.55)';x.fillRect(mx-mr,my-mr,mr*2,mr*2);
+x.font='700 22px monospace';for(let k=0;k<9;k++){x.fillStyle=`rgba(31,191,98,${.5+r()*.5})`;x.fillText(Array.from({length:12},()=>r()>.5?'1':'0').join(''),mx-100,my-90+k*24)}
+x.restore();
+x.strokeStyle='#1FBF62';x.lineWidth=10;x.beginPath();x.arc(mx,my,mr,0,7);x.stroke();
+x.lineCap='round';x.lineWidth=24;x.beginPath();x.moveTo(mx+88,my+88);x.lineTo(mx+170,my+170);x.stroke();
+// arrow
+x.strokeStyle='#1FBF62';x.lineWidth=3;x.lineCap='butt';x.setLineDash([10,8]);x.beginPath();x.moveTo(820,340);x.lineTo(920,340);x.stroke();x.setLineDash([]);
+x.fillStyle='#1FBF62';x.beginPath();x.moveTo(920,328);x.lineTo(940,340);x.lineTo(920,352);x.closePath();x.fill();
+// credentials card
+x.fillStyle='rgba(16,19,27,.97)';rr(960,120,520,470,18);x.fill();x.strokeStyle='rgba(200,210,230,.35)';x.lineWidth=2;x.stroke();
+x.fillStyle='#9AA3B5';x.font='600 17px monospace';x.fillText('RODNÝ LIST SÚBORU',990,162);
+const rows=[['VODOZNAK','nájdený','ok'],['VZNIK','AI nástroj','ok'],['ÚPRAVA 1','orezanie','ok'],['ÚPRAVA 2','filter','ok'],['PODPIS','platný','ok'],['SCREENSHOT?','? stratené','q']];
+rows.forEach(([k,v,s],i)=>{const ly=220+i*58;
+ x.fillStyle='#F5F5F2';x.font='700 18px monospace';x.fillText(k,990,ly);
+ x.fillStyle=s=='q'?'#9AA3B5':'#1FBF62';x.font='500 18px monospace';x.fillText(v,1190,ly);
+ if(s=='ok'){x.strokeStyle='#1FBF62';x.lineWidth=3;x.beginPath();x.moveTo(1420,ly-8);x.lineTo(1430,ly+2);x.lineTo(1448,ly-16);x.stroke()}
+ else{x.fillStyle='#9AA3B5';x.font='700 22px monospace';x.fillText('?',1426,ly+2)}
+ x.fillStyle='rgba(200,210,230,.12)';x.fillRect(990,ly+20,460,1);
+});
+// big question
+x.fillStyle='#F5F5F2';x.font='700 58px monospace';x.fillText('pravé?',990,680);
+x.fillStyle='#9AA3B5';x.font='500 20px monospace';x.fillText('nič nenašlo ≠ je to pravé',990,716);
+// glitch bands
+for(let k=0;k<7;k++){const yy=Math.floor(r()*H*.85),hh=3+Math.floor(r()*12),sh=Math.floor((r()-.5)*50);const band=x.getImageData(0,yy,W,hh);x.putImageData(band,sh,yy)}
+let vg=x.createRadialGradient(W/2,H/2,300,W/2,H/2,1000);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.45)');x.fillStyle=vg;x.fillRect(0,0,W,H);
+x.fillStyle='rgba(31,191,98,.9)';x.fillRect(0,812,W,3);
+x.fillStyle='#1FBF62';x.fillRect(60,836,14,14);x.fillStyle='#F5F5F2';x.font='500 26px monospace';x.fillText('JE TO Z AI? · vodoznak + rodný list súboru',90,850);
+</script></body></html>

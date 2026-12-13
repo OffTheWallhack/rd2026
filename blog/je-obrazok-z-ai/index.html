@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add("js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Je ten obrázok z AI? Google detektor teraz číta aj „rodný list“ súboru | Robert Ďurica</title>
+<meta name="description" content="Google vylepšil svoj nástroj SynthID Detector. Okrem neviditeľného vodoznaku teraz pri obrázku, videu či zvuku hľadá aj záznam o tom, kde súbor vznikol a ako ho upravovali. Ako to funguje, kde to nestačí a čo z toho máš ty.">
+<link rel="canonical" href="https://durica.si/blog/je-obrazok-z-ai/">
+<meta property="og:title" content="Je ten obrázok z AI? Google detektor teraz číta aj „rodný list“ súboru">
+<meta property="og:description" content="Google vylepšil svoj nástroj SynthID Detector. Okrem neviditeľného vodoznaku teraz pri obrázku, videu či zvuku hľadá aj záznam o tom, kde súbor vznikol a ako ho upravovali. Ako to funguje, kde to nestačí a čo z toho máš ty.">
+<meta property="og:image" content="https://durica.si/img/blog/je-obrazok-z-ai-og.jpg">
+<meta property="og:url" content="https://durica.si/blog/je-obrazok-z-ai/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="sk_SK">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F5F5F2">
+<meta name="author" content="Robert Ďurica">
+<meta name="goatcounter" content="https://durica.goatcounter.com/count">
+<link rel="icon" type="image/png" sizes="192x192" href="../../img/icons/mark-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../../img/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../../img/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Robert Ďurica – blog" href="https://durica.si/blog/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/common.css">
+<link rel="stylesheet" href="../../assets/blog.css">
+<link rel="stylesheet" href="../../appky/robos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Je ten obrázok z AI? Google detektor teraz číta aj „rodný list“ súboru", "description": "Google vylepšil svoj nástroj SynthID Detector. Okrem neviditeľného vodoznaku teraz pri obrázku, videu či zvuku hľadá aj záznam o tom, kde súbor vznikol a ako ho upravovali. Ako to funguje, kde to nestačí a čo z toho máš ty.", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "inLanguage": "sk", "url": "https://durica.si/blog/je-obrazok-z-ai/", "author": {"@type": "Person", "name": "Robert Ďurica", "url": "https://durica.si/kto-som/"}, "publisher": {"@type": "Person", "name": "Robert Ďurica"}, "image": "https://durica.si/img/blog/je-obrazok-z-ai-og.jpg"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Preskočiť na obsah</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href="../../"><span class="dot" aria-hidden="true"></span><span class="bn-l">Robert Ďurica</span></a>
+    <div class="bar-r">
+      <a class="nav-link" href="../../blog/">Blog</a>
+      <a class="nav-link" href="../../kto-som/">Kto som</a>
+      <a class="btn btn-dark btn-sm wa" href="#">Napíš mi</a>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap blog">
+  <article class="post">
+    <p class="label"><a href="../">Blog</a> · <time datetime="2026-12-13">13. decembra 2026</time></p>
+    <h1>Je ten obrázok z AI? Google detektor teraz číta aj „rodný list“ súboru</h1>
+    <p class="lead">Google vylepšil svoj nástroj SynthID Detector. Okrem neviditeľného vodoznaku teraz pri obrázku, videu či zvuku hľadá aj záznam o tom, kde súbor vznikol a ako ho upravovali. Ako to funguje, kde to nestačí a čo z toho máš ty.</p>
+    <p class="tags"><span class="chip">AI</span><span class="chip">Google</span><span class="chip">deepfake</span><span class="chip">bezpečnosť</span><span class="chip">nástroje</span></p>
+    <figure class="post-cover"><img src="../../img/blog/je-obrazok-z-ai.webp" width="1600" height="900" alt="Ilustrácia: tmavý rám fotografie s jednoduchou krajinkou, cez ktorý prechádza zelená skenovacia lupa, vedľa karta s riadkami záznamu o pôvode súboru, glitch pruhy, ASCII šum a zelený pruh so štítkom dole" fetchpriority="high"></figure>
+    <div class="prose">
+<p>Je december, feed je plný „neuveriteľných“ fotiek a videí. Zasnežené mesto, ktoré neexistuje. Politik, ktorý niečo „povedal“. Babka, ktorej v správe „volá vnuk“. Otázka „je to skutočné?“ je dnes bežnejšia než kedykoľvek predtým.</p>
+<p>Google tento týždeň (podľa správ 10. decembra) vylepšil svoj nástroj <b>SynthID Detector</b>. Doteraz hľadal v súbore neviditeľný vodoznak od AI. Teraz k tomu číta aj takzvané <b>Content Credentials</b> (štandard C2PA) – niečo ako rodný list súboru. Funguje to pre obrázky, video aj zvuk.</p>
+
+<h2>Ako to funguje, po ľudsky</h2>
+<p>Detektor teraz pri jednom súbore hľadá dve rôzne stopy naraz:</p>
+<ul>
+  <li><b>Vodoznak SynthID.</b> Je schovaný priamo v pixeloch alebo vo zvuku. Okom ho neuvidíš, ušami nepočuješ. Vkladajú ho AI nástroje Googlu a podľa správ aj partneri ako OpenAI, NVIDIA, Kakao a Apple. Novým partnerom je HeyGen, ktorý si ním začal označovať svoje AI videá.</li>
+  <li><b>Content Credentials (C2PA).</b> To je podpísaný záznam v „papieroch“ súboru (v metadátach, teda v skrytých údajoch, ktoré cestujú spolu so súborom). Hovorí, kde súbor vznikol a ako ho upravovali. Napríklad „odfotené foťákom, potom upravené v editore, potom pridaný AI efekt“.</li>
+</ul>
+<p>Rozdiel je dôležitý. Vodoznak je ako tetovanie – je priamo na tele obrázka. Content Credentials sú skôr ako papier pripnutý k obrázku. Detektor sa teraz pozrie na oboje a povie ti, čo našiel.</p>
+<p>Pre firmy a vývojárov pribudlo aj rozhranie Verify AI na Google Cloude, ktoré robí podobnú kontrolu pri obrázkoch automaticky. Zdroje sa ale nezhodujú, či je otvorené pre všetkých, alebo zatiaľ len na pozvánku.</p>
+<p>A ak používaš appku Gemini, už od minulého roka do nej vieš nahrať obrázok a opýtať sa, či ho vytvorila AI od Googlu.</p>
+
+<h2>Háčik: „nenašlo nič“ neznamená „je to pravé“</h2>
+<p>Toto je najdôležitejšia veta celého článku. Detektor vie potvrdiť, že stopa <i>je</i> prítomná. Nevie potvrdiť, že súbor je skutočný.</p>
+<ul>
+  <li><b>Papiere sa ľahko stratia.</b> Stačí screenshot, nové uloženie súboru alebo nahratie na sociálnu sieť, ktorá metadáta zmaže. Content Credentials potom jednoducho zmiznú.</li>
+  <li><b>Vodoznak majú len niektorí.</b> SynthID vkladajú iba firmy, ktoré sa k nemu pridali. Obrázok z iného AI nástroja žiadny vodoznak mať nemusí.</li>
+  <li><b>Nie je to univerzálny detektor AI.</b> Podľa správ to priznáva aj samotný Google: nízke skóre a chýbajúce záznamy nedokazujú, že to robil človek.</li>
+</ul>
+<blockquote><p>Detektor je ako alkohol tester, ktorý vie povedať „pil“, ale nikdy nie „určite nepil“.</p></blockquote>
+
+<h2>Prečo ťa to má zaujímať</h2>
+<p>Lebo falošné fotky a hlasy už nie sú problém celebrít. Týkajú sa bežných ľudí:</p>
+<ul>
+  <li><b>Malá firma:</b> zákazník ti pošle „fotku poškodeného tovaru“ a chce peniaze späť. Kontrola ti môže dať stopu navyše.</li>
+  <li><b>Študent:</b> píšeš prácu a použiješ obrázok z internetu. Oplatí sa vedieť, odkiaľ je.</li>
+  <li><b>Rodina:</b> video alebo hlasovka od „známeho“, ktorý chce rýchlo peniaze. Tu ti žiadny detektor nenahradí obyčajné „zavolám mu späť“.</li>
+</ul>
+<p>Moja rada: ber detektor ako jeden z nástrojov, nie ako sudcu. Pýtaj sa aj sedliacky: kto to zverejnil prvý? Píšu o tom aj iné, nezávislé zdroje? Nie je to príliš dokonalé, aby to bola pravda?</p>
+
+<h2>Môj pohľad</h2>
+<p>Pri eventoch robím fotky, videá aj vizuály a čoraz častejšie do nich pridávam AI. Úprimne – mne by sa páčilo, keby mal každý súbor taký rodný list automaticky. Ja nemám čo skrývať a klient by presne videl, čo je fotka a čo AI efekt.</p>
+<p>Ako ex-gamer si ale pamätám, že každú ochranu niekto skôr či neskôr obíde. Takže technológia pomôže, no hlavný filter zostáva medzi ušami. Pomalšie zdieľanie a jedna otázka navyše „odkiaľ to je?“ sú stále najlepší detektor, aký máme.</p>
+    </div>
+    <aside class="sources"><p class="label">Zdroje</p><ul><li><a href="https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/" target="_blank" rel="noopener">Google Blog: New updates to SynthID Detector</a></li><li><a href="https://www.androidheadlines.com/2026/12/google-synthid-detector-c2pa-content-credentials.html" target="_blank" rel="noopener">Android Headlines: Google’s SynthID AI Detector Can Now Show Full Editing History Through C2PA Content Credentials</a></li><li><a href="https://shiftdelete.net/en/google-synthid-detector-c2pa-content-credentials" target="_blank" rel="noopener">ShiftDelete.Net: Google’s SynthID Detector Now Checks C2PA Content Credentials</a></li><li><a href="https://www.nacionale.com/en/articles/can-google-tell-if-image-is-ai-synthid-detector-c2pa-content-credentials-how-to-check" target="_blank" rel="noopener">Nacionale: Can Google tell if an image is AI? SynthID Detector now reads C2PA labels, with limits</a></li><li><a href="https://blog.google/innovation-and-ai/products/ai-image-verification-gemini-app/" target="_blank" rel="noopener">Google Blog: How we’re bringing AI image verification to the Gemini app</a></li></ul></aside>
+    <div class="post-cta">
+      <p><b data-en="Want to try something like this yourself?">Chceš si niečo také vyskúšať sám?</b> <span data-en="I’ll show you on your own stuff. The first chat is free.">Ukážem ti to na tvojich vlastných veciach. Prvý rozhovor je zadarmo.</span></p>
+      <a class="btn btn-green" href="../../#spolu" data-en="Let’s do it together →">Poďme spolu →</a>
+    </div>
+    <section class="more-posts" aria-labelledby="mp-h"><h2 id="mp-h"><span class="dot" aria-hidden="true"></span>Ďalšie články</h2><div class="mp-grid"><a class="mp" href="../gemini-prepis-nahravok/"><span><small>12. decembra 2026</small><b>Gemini Transcribe: Google zmení aj osemhodinovú nahrávku na text</b></span><img src="../../img/blog/gemini-prepis-nahravok-sm.webp" width="800" height="450" loading="lazy" alt=""></a><a class="mp" href="../canva-cora-ai-dizajner/"><span><small>11. decembra 2026</small><b>Canva Cora: povieš, čo potrebuješ, a AI ti postaví celý projekt</b></span><img src="../../img/blog/canva-cora-ai-dizajner-sm.webp" width="800" height="450" loading="lazy" alt=""></a><a class="mp" href="../ai-nasla-trpaslicu-planetu/"><span><small>10. decembra 2026</small><b>Študent dal AI úlohu nájsť planétu. Za päť hodín našla nový svet za Neptúnom</b></span><img src="../../img/blog/ai-nasla-trpaslicu-planetu-sm.webp" width="800" height="450" loading="lazy" alt=""></a></div><p class="mp-all"><a class="btn" href="../">Všetky články →</a></p></section>
+  </article>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p>Služby fakturuje 142 design, s. r. o., Holíčska 3049/5, 851 05 Bratislava · IČO 53389662</p>
+    <p><a href="../../" data-en="Home">Domov</a> · <a href="../../blog/">Blog</a> · <a href="../../na-stiahnutie/" data-en="Downloads">Na stiahnutie</a> · <a href="../../ochrana-udajov/" data-en="Privacy">Ochrana údajov</a> · © 2026 Robert Ďurica</p>
+  </div>
+</footer>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Obrázok"><span class="lb-count"></span><button class="lb-x" type="button" aria-label="Zavrieť">✕</button><button class="lb-p" type="button" aria-label="Predchádzajúci">‹</button><div class="lb-stage"></div><button class="lb-n" type="button" aria-label="Ďalší">›</button><p class="lb-cap"></p></div>
+<script src="../../assets/common.js"></script>
+<script src="../../appky/robos.js" defer></script>
+<script src="/stats.js" defer></script>
+</body>
+</html>

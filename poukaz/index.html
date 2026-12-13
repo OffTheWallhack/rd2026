@@ -72,10 +72,9 @@ button { font: inherit; cursor: pointer; border-radius: 8px; border: 1px solid v
   <div class="grid">
     <label class="full">Balík
       <select id="balik">
-        <option value="mobil">Bezpečný mobil pre rodičov · 69 €</option>
-        <option value="start">AI štart · 150 €</option>
-        <option value="hodina">Hodina s AI · 50 €</option>
-        <option value="ucty">Zabezpečím ti účty · 49 €</option>
+        <option value="mobil">Zabezpečenie účtov a inštruktáž o podvodoch · 69 €</option>
+        <option value="start">3 hodinovka s AI · 149 €</option>
+        <option value="hodina">1 hodinka s AI · 49 €</option>
       </select>
     </label>
     <label>Pre koho<input id="pre" maxlength="40" placeholder="napr. Mama a tato" autocomplete="off"></label>
@@ -115,10 +114,9 @@ button { font: inherit; cursor: pointer; border-radius: 8px; border: 1px solid v
 <script>
 (function () {
   var B = {
-    mobil: { t: "Bezpečný mobil pre rodičov", w: "90 minút u teba doma v Bratislave a okolí. Zabezpečíme ti účty, nastavíme ochranu pred podvodmi a mobil tak, aby sa ti s ním dobre robilo." },
-    start: { t: "AI štart", w: "3 hodiny spolu (dajú sa rozdeliť na 2 stretnutia), osobne v Bratislave alebo online, a potom 30 dní otázok cez WhatsApp. Nastavíme AI na tvoje veci." },
-    hodina: { t: "Hodina s AI", w: "60 minút 1 na 1, osobne v Bratislave alebo online. Prinesieš, čo ťa trápi, a odídeš s tým, že to vieš spraviť sám." },
-    ucty: { t: "Zabezpečím ti účty", w: "Správca hesiel, dvojité overenie, obnova účtov a kontrola zariadení, ktoré sú prihlásené do tvojich účtov." }
+    mobil: { t: "Zabezpečenie účtov a inštruktáž o podvodoch", w: "90 minút osobne v Bratislave a okolí. Zabezpečenie účtov, školenie o podvodoch a nastavenie telefónu." },
+    start: { t: "3 hodinovka s AI", w: "180 minút 1 na 1, osobne v Bratislave alebo online, dá sa rozdeliť na 2 stretnutia. Nastavím ti celý systém (telefón, počítač, maily, sociálne siete) tak, aby ti všetko fungovalo podľa tvojich predstáv." },
+    hodina: { t: "1 hodinka s AI", w: "60 minút 1 na 1, osobne v Bratislave alebo online. Povieš mi, čo ťa trápi, ja to zanalyzujem, vysvetlím ti to a postavím riešenie." }
   };
   var $ = function (id) { return document.getElementById(id); };
   function code() {

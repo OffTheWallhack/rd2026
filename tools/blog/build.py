@@ -188,14 +188,14 @@ def build_index(posts):
     <p class="label"><span class="dot" aria-hidden="true"></span> Blog</p>
     <h1>Z môjho sveta <span class="hl">a zo sveta AI.</span></h1>
     <p class="lead">Novinky z AI, ktoré ma zaujali, aj kúsky z môjho života. Témy vyberám ja sám, po ľudsky.</p>
-    <form class="nl-mini" data-nosi onsubmit="event.preventDefault();var e=this.querySelector('input').value.trim();if(e)location.href='mailto:rdurica1995@gmail.com?subject='+encodeURIComponent('Newsletter: prihlásenie')+'&body='+encodeURIComponent('Ahoj Robo, prihlás ma prosím na AI digest.\\nMôj e-mail: '+e);">
+    <form class="nl-mini" data-nosi onsubmit="event.preventDefault();var e=this.querySelector('input').value.trim();if(e)location.href='mailto:r@durica.si?subject='+encodeURIComponent('Newsletter: prihlásenie')+'&body='+encodeURIComponent('Ahoj Robo, prihlás ma prosím na AI digest.\\nMôj e-mail: '+e);">
       <input type="email" required placeholder="tvoj@email.sk" aria-label="E-mail" autocomplete="email"><button class="btn btn-green" type="submit">Odoberať digest</button>
     </form>
   </header>
   <ul class="post-list">
 {items}  </ul>
-  <form class="nl" data-nosi onsubmit="event.preventDefault();var e=this.querySelector('input').value.trim();if(e)location.href='mailto:rdurica1995@gmail.com?subject='+encodeURIComponent('Newsletter: prihlásenie')+'&body='+encodeURIComponent('Ahoj Robo, prihlás ma prosím na AI digest.\\nMôj e-mail: '+e);">
-    <div class="nl-txt"><p class="label"><span class="dot" aria-hidden="true"></span> Newsletter</p><b>Novinky o AI každý deň. Z môjho pohľadu.</b><span>Overené, žiadne nezmysly, len krátky digest do mailu.</span></div>
+  <form class="nl" data-nosi onsubmit="event.preventDefault();var e=this.querySelector('input').value.trim();if(e)location.href='mailto:r@durica.si?subject='+encodeURIComponent('Newsletter: prihlásenie')+'&body='+encodeURIComponent('Ahoj Robo, prihlás ma prosím na AI digest.\\nMôj e-mail: '+e);">
+    <div class="nl-txt"><p class="label"><span class="dot" aria-hidden="true"></span> Newsletter</p><b>Občas ti pošlem mail.</b><span>Keď spravím nový ťahák alebo nájdem AI vec, ktorá sa oplatí vyskúšať. Žiadny spam.</span></div>
     <div class="nl-f"><input type="email" required placeholder="tvoj@email.sk" aria-label="E-mail" autocomplete="email"><button class="btn btn-green" type="submit">Odoberať</button></div>
     <small class="nl-note">Otvorí sa ti mail s hotovou správou, stačí ho odoslať. Odhlásiš sa kedykoľvek. Alebo <a href="feed.xml">RSS</a>.</small>
   </form>
@@ -207,7 +207,7 @@ def build_feed(posts):
 """ for p in posts[:30])
     open(os.path.join(ROOT, "blog", "feed.xml"), "w", encoding="utf-8").write(f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel>
-  <title>Robert Ďurica – blog</title><link>{BASE}blog/</link><description>AI každý deň, po ľudsky.</description><language>sk</language>
+  <title>Robert Ďurica – blog</title><link>{BASE}blog/</link><description>Čo staviam s AI a čo sa oplatí vyskúšať.</description><language>sk</language>
 {items}</channel></rss>
 """)
 

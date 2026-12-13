@@ -4,12 +4,11 @@
    V Stripe nastav po zaplatení presmerovanie na: https://durica.si/dakujem/?p=KLUC
    (napr. https://durica.si/dakujem/?p=start). */
 window.PLATBY = {
-  "hodina": "",        // Hodina s AI, 50 €
-  "start": "",         // AI štart, 150 €
-  "mobil": "",         // Bezpečný mobil pre rodičov, 69 €
-  "ucty": "",          // Zabezpečím ti účty, 49 €
-  "poukaz-mobil": "",  // darčekový poukaz: Bezpečný mobil pre rodičov, 69 €
-  "poukaz-start": ""   // darčekový poukaz: AI štart, 150 €
+  "hodina": "",        // 1 hodinka s AI, 49 €
+  "start": "",         // 3 hodinovka s AI, 149 €
+  "mobil": "",         // Zabezpečenie účtov a inštruktáž o podvodoch, 69 €
+  "poukaz-mobil": "",  // darčekový poukaz: Zabezpečenie účtov, 69 €
+  "poukaz-start": ""   // darčekový poukaz: 3 hodinovka s AI, 149 €
 };
 
 (function () {

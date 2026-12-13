@@ -56,12 +56,11 @@
 (function () {
   var RD = window.RD; if (!RD) return;
   var P = {
-    "hodina": { sk: "Hodina s AI.", en: "An hour with AI.", ask: "hodinu s AI", aen: "an hour with AI", gift: false },
-    "start": { sk: "AI štart.", en: "AI start.", ask: "AI štart", aen: "AI start", gift: false },
-    "mobil": { sk: "Bezpečný mobil pre rodičov.", en: "A safe phone for your parents.", ask: "Bezpečný mobil pre rodičov", aen: "a safe phone for my parents", gift: false },
-    "ucty": { sk: "Zabezpečím ti účty.", en: "I’ll secure your accounts.", ask: "zabezpečenie účtov", aen: "securing my accounts", gift: false },
-    "poukaz-mobil": { sk: "Poukaz na Bezpečný mobil pre rodičov.", en: "Voucher for A safe phone for your parents.", ask: "poukaz na Bezpečný mobil pre rodičov", aen: "a voucher for a safe phone for parents", gift: true },
-    "poukaz-start": { sk: "Poukaz na AI štart.", en: "Voucher for AI start.", ask: "poukaz na AI štart", aen: "a voucher for AI start", gift: true }
+    "hodina": { sk: "1 hodinka s AI.", en: "1 hour with AI.", ask: "1 hodinku s AI", aen: "1 hour with AI", gift: false },
+    "start": { sk: "3 hodinovka s AI.", en: "3 hours with AI.", ask: "3 hodinovku s AI", aen: "3 hours with AI", gift: false },
+    "mobil": { sk: "Zabezpečenie účtov a inštruktáž o podvodoch.", en: "Account security and a scam briefing.", ask: "zabezpečenie účtov a inštruktáž o podvodoch", aen: "account security and a scam briefing", gift: false },
+    "poukaz-mobil": { sk: "Poukaz na zabezpečenie účtov.", en: "Voucher for account security.", ask: "poukaz na zabezpečenie účtov", aen: "a voucher for account security", gift: true },
+    "poukaz-start": { sk: "Poukaz na 3 hodinovku s AI.", en: "Voucher for 3 hours with AI.", ask: "poukaz na 3 hodinovku s AI", aen: "a voucher for 3 hours with AI", gift: true }
   };
   var key = new URLSearchParams(location.search).get("p") || "", it = P[key];
   var NEXT = {

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="sk" data-title-en="Thank you – Robert Ďurica">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add("js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ďakujem – Robert Ďurica</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F5F5F2">
+<meta name="goatcounter" content="https://durica.goatcounter.com/count">
+<link rel="icon" type="image/png" sizes="192x192" href="../img/icons/mark-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../img/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/common.css">
+<style>
+.ty { max-width: 36rem; padding-top: clamp(3rem, 10vw, 6rem); padding-bottom: clamp(3rem, 10vw, 6rem); }
+.ty img { width: 4.5rem; height: 4.5rem; border-radius: 50%; object-fit: cover; margin-bottom: 1.25rem; }
+.ty h1 { font-size: clamp(2rem, 6vw, 2.8rem); line-height: 1.08; letter-spacing: -.02em; margin: 0 0 .75rem; }
+.ty p { font-size: 1.1rem; color: var(--muted); margin: 0 0 1.5rem; }
+.ty .what { color: var(--ink); font-weight: 600; }
+.ty small { display: block; margin-top: 1.5rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href="../"><span class="dot" aria-hidden="true"></span><span class="bn-l">Robert Ďurica</span></a>
+    <div class="bar-r">
+      <button class="lang" type="button" aria-label="Prepnúť jazyk / Switch language"><span data-l="sk">SK</span> / <span data-l="en">EN</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap ty">
+  <img src="../img/avatar.webp" width="320" height="320" alt="Robert Ďurica">
+  <h1 data-en="Payment received. Thank you!">Platba prešla. Ďakujem!</h1>
+  <p><span class="what" id="what"></span> <span id="next"></span></p>
+  <div class="actions">
+    <a class="btn btn-green" id="tyWa" href="#" target="_blank" rel="noopener" data-en="Message me on WhatsApp">Napíš mi na WhatsApp</a>
+    <a class="btn" href="mailto:r@durica.si">r@durica.si</a>
+  </div>
+  <small data-en="The receipt from Stripe is in your e-mail. If you need an invoice for a company, just write me the company details.">Potvrdenie od Stripe máš v maili. Ak potrebuješ faktúru na firmu, napíš mi jej údaje.</small>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p data-en="Services invoiced by 142 design, s. r. o., Holíčska 3049/5, 851 05 Bratislava · Company ID 53389662">Služby fakturuje 142 design, s. r. o., Holíčska 3049/5, 851 05 Bratislava · IČO 53389662</p>
+  </div>
+</footer>
+
+<script src="../assets/common.js"></script>
+<script>
+(function () {
+  var RD = window.RD; if (!RD) return;
+  var P = {
+    "hodina": { sk: "Hodina s AI.", en: "An hour with AI.", ask: "hodinu s AI", aen: "an hour with AI", gift: false },
+    "start": { sk: "AI štart.", en: "AI start.", ask: "AI štart", aen: "AI start", gift: false },
+    "mobil": { sk: "Bezpečný mobil pre rodičov.", en: "A safe phone for your parents.", ask: "Bezpečný mobil pre rodičov", aen: "a safe phone for my parents", gift: false },
+    "ucty": { sk: "Zabezpečím ti účty.", en: "I’ll secure your accounts.", ask: "zabezpečenie účtov", aen: "securing my accounts", gift: false },
+    "poukaz-mobil": { sk: "Poukaz na Bezpečný mobil pre rodičov.", en: "Voucher for A safe phone for your parents.", ask: "poukaz na Bezpečný mobil pre rodičov", aen: "a voucher for a safe phone for parents", gift: true },
+    "poukaz-start": { sk: "Poukaz na AI štart.", en: "Voucher for AI start.", ask: "poukaz na AI štart", aen: "a voucher for AI start", gift: true }
+  };
+  var key = new URLSearchParams(location.search).get("p") || "", it = P[key];
+  var NEXT = {
+    gift: { sk: "Napíš mi, na aké meno má byť poukaz. Do 24 hodín ti ho pošlem v PDF.", en: "Tell me whose name goes on the voucher. I’ll send the PDF within 24 hours." },
+    svc: { sk: "Napíš mi a dohodneme termín, ktorý ti sedí.", en: "Message me and we’ll pick a date that works for you." }
+  };
+  var MSG = {
+    gift: { sk: "práve som zaplatil {w}. Má byť pre: ", en: "I just paid for {w}. It’s for: " },
+    svc: { sk: "práve som zaplatil {w}. Kedy by si mal čas?", en: "I just paid for {w}. When are you free?" },
+    none: { sk: "práve som zaplatil na tvojom webe. ", en: "I just paid on your website. " }
+  };
+  RD.onLang(function (l) {
+    var kind = it && it.gift ? "gift" : "svc";
+    document.getElementById("what").textContent = it ? it[l] : "";
+    document.getElementById("next").textContent = NEXT[kind][l];
+    var m = it ? MSG[kind][l].replace("{w}", l === "en" ? it.aen : it.ask) : MSG.none[l];
+    document.getElementById("tyWa").href = RD.waHref(m, { sk: "Ahoj Robo, ", en: "Hi Robo, " });
+  });
+  var tries = 0;
+  (function gc() {
+    if (window.goatcounter && window.goatcounter.count) return window.goatcounter.count({ path: "zaplatene/" + (key || "nezname"), title: "zaplatene", event: true });
+    if (++tries < 10) setTimeout(gc, 500);
+  })();
+})();
+</script>
+<script src="/stats.js" defer></script>
+</body>
+</html>

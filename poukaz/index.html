@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Darčekový poukaz – Robert Ďurica</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F5F5F2">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/icons/favicon-32.png">
+<style>
+/* Poukaz na tlač. Formulár hore je len pre Roba, na tlači sa neukáže.
+   Odkaz sa dá poslať aj hotový: /poukaz/?balik=mobil&pre=Mama&od=Robo&kod=RD-7K2M&do=2027-06-13 */
+:root { --ink: #1B1A17; --muted: #6B675F; --paper: #FBF8F1; --line: #D9D2C3; --accent: #B3261E; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #E9E5DC; color: var(--ink); font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+.serif { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; }
+
+.panel { max-width: 46rem; margin: 0 auto; padding: 1.25rem 1.25rem .5rem; }
+.panel h1 { font-size: 1.2rem; margin: 0 0 .25rem; }
+.panel p { margin: 0 0 1rem; color: var(--muted); font-size: .95rem; }
+.grid { display: grid; gap: .75rem; grid-template-columns: 1fr 1fr; }
+.grid label { display: grid; gap: .25rem; font-size: .85rem; color: var(--muted); }
+.grid .full { grid-column: 1 / -1; }
+.grid input, .grid select { width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: .6rem .7rem; }
+.row { display: flex; gap: .5rem; }
+.row input { flex: 1; }
+button { font: inherit; cursor: pointer; border-radius: 8px; border: 1px solid var(--ink); background: #fff; color: var(--ink); padding: .6rem .9rem; }
+.go { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 .5rem; }
+.go .main { background: var(--ink); color: #fff; }
+.hint { font-size: .85rem; color: var(--muted); }
+
+.sheet-wrap { padding: 1rem 1.25rem 3rem; overflow-x: auto; }
+.sheet { width: 210mm; height: 148mm; margin: 0 auto; background: var(--paper); box-shadow: 0 10px 30px rgba(0,0,0,.12); position: relative; padding: 13mm 15mm; display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; }
+.sheet::before { content: ""; position: absolute; inset: 6mm; border: 1px solid var(--line); pointer-events: none; }
+.top { display: flex; align-items: center; justify-content: space-between; position: relative; }
+.me { display: flex; align-items: center; gap: 3mm; font-size: 10pt; }
+.me img { width: 11mm; height: 11mm; border-radius: 50%; object-fit: cover; }
+.me b { display: block; font-size: 10.5pt; }
+.me span { color: var(--muted); }
+.code { font-size: 9pt; color: var(--muted); text-align: right; }
+.code b { display: block; color: var(--ink); font-size: 11pt; letter-spacing: .06em; }
+.mid { align-self: center; position: relative; }
+.kind { font-size: 10pt; color: var(--accent); margin: 0 0 2mm; letter-spacing: .02em; }
+.title { font-size: 30pt; line-height: 1.05; margin: 0 0 4mm; font-weight: 600; }
+.what { font-size: 11.5pt; max-width: 135mm; margin: 0; color: #3A3832; }
+.names { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; margin-top: 8mm; max-width: 150mm; }
+.names div { border-bottom: 1px solid var(--ink); padding-bottom: 1.5mm; min-height: 11mm; display: flex; align-items: flex-end; gap: 3mm; }
+.names small { color: var(--muted); font-size: 9pt; }
+.names span { font-size: 15pt; }
+.bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 8mm; font-size: 9pt; color: var(--muted); position: relative; }
+.bottom b { color: var(--ink); }
+.bottom .legal { text-align: right; max-width: 70mm; }
+
+@page { size: 210mm 148mm; margin: 0; }
+@media print {
+  body { background: none; }
+  .panel { display: none; }
+  .sheet-wrap { padding: 0; overflow: visible; }
+  .sheet { box-shadow: none; margin: 0; }
+  .sheet, .sheet * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+@media (max-width: 52rem) { .sheet-wrap .sheet { zoom: .45; } }
+@media (max-width: 52rem) and (min-width: 30rem) { .sheet-wrap .sheet { zoom: .6; } }
+@media print { .sheet-wrap .sheet { zoom: 1 !important; } }
+</style>
+</head>
+<body>
+<section class="panel">
+  <h1>Darčekový poukaz</h1>
+  <p>Vyplň, skontroluj náhľad a ulož ako PDF. Kód si zapíš, nikde sa neukladá.</p>
+  <div class="grid">
+    <label class="full">Balík
+      <select id="balik">
+        <option value="mobil">Bezpečný mobil pre rodičov · 69 €</option>
+        <option value="start">AI štart · 150 €</option>
+        <option value="hodina">Hodina s AI · 50 €</option>
+        <option value="ucty">Zabezpečím ti účty · 49 €</option>
+      </select>
+    </label>
+    <label>Pre koho<input id="pre" maxlength="40" placeholder="napr. Mama a tato" autocomplete="off"></label>
+    <label>Od koho<input id="od" maxlength="40" placeholder="napr. Zuzka" autocomplete="off"></label>
+    <label>Platí do<input id="do" type="date"></label>
+    <label>Kód<span class="row"><input id="kod" maxlength="12" autocomplete="off"><button type="button" id="novy" aria-label="Nový kód">↻</button></span></label>
+  </div>
+  <div class="go">
+    <button type="button" class="main" id="tlac">Uložiť ako PDF</button>
+    <button type="button" id="link">Skopírovať odkaz na tento poukaz</button>
+  </div>
+  <p class="hint">Na iPhone: Uložiť ako PDF → Zdieľať → Uložiť do Súborov, potom pošli kupujúcemu.</p>
+</section>
+
+<div class="sheet-wrap">
+  <article class="sheet" aria-label="Poukaz">
+    <div class="top">
+      <div class="me"><img src="../img/avatar.webp" alt=""><div><b>Robert Ďurica</b><span>durica.si</span></div></div>
+      <div class="code">Kód poukazu<b id="vKod"></b></div>
+    </div>
+    <div class="mid">
+      <p class="kind">Darčekový poukaz</p>
+      <h2 class="title serif" id="vTitle"></h2>
+      <p class="what" id="vWhat"></p>
+      <div class="names">
+        <div><small>Pre</small><span class="serif" id="vPre"></span></div>
+        <div><small>Od</small><span class="serif" id="vOd"></span></div>
+      </div>
+    </div>
+    <div class="bottom">
+      <div>Termín si dohodneš na WhatsAppe <b>+421 908 109 541</b><br>alebo mailom <b>r@durica.si</b>. Stačí povedať kód.<br>Platí do <b id="vDo"></b>.</div>
+      <div class="legal">Poukaz je zaplatený. Vydáva 142 design, s. r. o., Holíčska 3049/5, 851 05 Bratislava, IČO 53389662.</div>
+    </div>
+  </article>
+</div>
+
+<script>
+(function () {
+  var B = {
+    mobil: { t: "Bezpečný mobil pre rodičov", w: "90 minút u teba doma v Bratislave a okolí. Zabezpečíme ti účty, nastavíme ochranu pred podvodmi a mobil tak, aby sa ti s ním dobre robilo." },
+    start: { t: "AI štart", w: "3 hodiny spolu (dajú sa rozdeliť na 2 stretnutia), osobne v Bratislave alebo online, a potom 30 dní otázok cez WhatsApp. Nastavíme AI na tvoje veci." },
+    hodina: { t: "Hodina s AI", w: "60 minút 1 na 1, osobne v Bratislave alebo online. Prinesieš, čo ťa trápi, a odídeš s tým, že to vieš spraviť sám." },
+    ucty: { t: "Zabezpečím ti účty", w: "Správca hesiel, dvojité overenie, obnova účtov a kontrola zariadení, ktoré sú prihlásené do tvojich účtov." }
+  };
+  var $ = function (id) { return document.getElementById(id); };
+  function code() {
+    var c = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", a = new Uint32Array(4), s = "RD-";
+    crypto.getRandomValues(a); for (var i = 0; i < 4; i++) s += c[a[i] % c.length]; return s;
+  }
+  function plus6m() { var d = new Date(); d.setMonth(d.getMonth() + 6); return d.toISOString().slice(0, 10); }
+  function sk(iso) { var p = (iso || "").split("-"); return p.length === 3 ? (+p[2]) + ". " + (+p[1]) + ". " + p[0] : ""; }
+  var q = new URLSearchParams(location.search);
+  $("balik").value = B[q.get("balik")] ? q.get("balik") : "mobil";
+  $("pre").value = q.get("pre") || "";
+  $("od").value = q.get("od") || "";
+  $("do").value = q.get("do") || plus6m();
+  $("kod").value = q.get("kod") || code();
+  function draw() {
+    var b = B[$("balik").value];
+    $("vTitle").textContent = b.t; $("vWhat").textContent = b.w;
+    $("vPre").textContent = $("pre").value.trim(); $("vOd").textContent = $("od").value.trim();
+    $("vKod").textContent = $("kod").value.trim().toUpperCase(); $("vDo").textContent = sk($("do").value);
+    document.title = "Poukaz " + b.t + ($("pre").value.trim() ? " – " + $("pre").value.trim() : "");
+  }
+  ["balik", "pre", "od", "do", "kod"].forEach(function (id) { $(id).addEventListener("input", draw); });
+  $("novy").addEventListener("click", function () { $("kod").value = code(); draw(); });
+  $("tlac").addEventListener("click", function () { draw(); window.print(); });
+  $("link").addEventListener("click", function () {
+    var u = new URL(location.href.split("?")[0]);
+    u.searchParams.set("balik", $("balik").value); u.searchParams.set("pre", $("pre").value.trim());
+    u.searchParams.set("od", $("od").value.trim()); u.searchParams.set("kod", $("kod").value.trim().toUpperCase()); u.searchParams.set("do", $("do").value);
+    var btn = this; (navigator.clipboard ? navigator.clipboard.writeText(u.toString()) : Promise.reject()).then(function () { btn.textContent = "Skopírované"; }, function () { prompt("Odkaz:", u.toString()); });
+  });
+  draw();
+})();
+</script>
+</body>
+</html>

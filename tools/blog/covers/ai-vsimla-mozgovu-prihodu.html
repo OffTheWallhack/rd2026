@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#07080B}canvas{display:block}</style></head><body>
+<canvas id="c" width="1600" height="900"></canvas>
+<script src="_base.js"></script>
+<script>
+seed=1412;
+bg('#0B0E14','#07080B');
+for(let yy=30;yy<800;yy+=30)for(let xx=30;xx<W;xx+=30){x.fillStyle='rgba(200,210,230,.05)';x.fillRect(xx,yy,2,2)}
+ascii(.18,420);
+// chat window
+const cx=470,cy=90,cw=700,ch=680;
+x.fillStyle='rgba(16,19,27,.97)';rr(cx,cy,cw,ch,20);x.fill();x.strokeStyle='rgba(200,210,230,.3)';x.lineWidth=2;x.stroke();
+x.fillStyle='#9AA3B5';x.font='600 18px monospace';x.fillText('CHAT · technická podpora',cx+30,cy+42);
+x.fillStyle='rgba(200,210,230,.15)';x.fillRect(cx,cy+64,cw,1);
+['#F5F5F2','#9AA3B5','#9AA3B5'].forEach((c,i)=>{x.fillStyle=c;x.globalAlpha=.5;x.beginPath();x.arc(cx+cw-40-i*24,cy+36,6,0,7);x.fill();x.globalAlpha=1});
+// user bubbles (right aligned), progressively scrambled
+const msgs=['počítač mi nejde zapnúť wifi','skúsil som reštart, stále nič','a potom ten okno sa mi','wfi sa nme ptoom zaapnut kd','ok čo tlačiť mzení lsovo pr'];
+msgs.forEach((m,i)=>{const by=cy+100+i*78,bw=430;const bx=cx+cw-30-bw;
+ x.fillStyle='#232838';rr(bx,by,bw,54,14);x.fill();
+ x.font='500 21px monospace';let s=m;
+ if(i>=3){s=s.split('').map(ch=>r()<.25+i*.06?'░▒▓#*'[Math.floor(r()*5)]:ch).join('')}
+ x.fillStyle=i>=3?'#C9CEDA':'#F5F5F2';x.fillText(s,bx+20,by+35);
+ if(i>=3){for(let k=0;k<3;k++){const gy=by+8+Math.floor(r()*40);x.putImageData(x.getImageData(bx,gy,bw,4),bx+Math.floor((r()-.5)*40),gy)}}
+});
+// AI bubble (left), green
+const ay=cy+500,aw=520;
+x.fillStyle='rgba(31,191,98,.14)';rr(cx+30,ay,aw,130,16);x.fill();x.strokeStyle='#1FBF62';x.lineWidth=3;x.stroke();
+x.fillStyle='#1FBF62';x.font='700 18px monospace';x.fillText('AI',cx+54,ay+34);
+x.fillStyle='#F5F5F2';x.font='600 23px monospace';x.fillText('Toto nedáva zmysel.',cx+54,ay+70);
+x.fillText('Volaj hneď záchranku.',cx+54,ay+104);
+// left: pulse line
+x.strokeStyle='#1FBF62';x.lineWidth=5;x.lineJoin='round';x.beginPath();
+let px=40,py=470;x.moveTo(px,py);
+const pts=[[120,470],[150,470],[170,400],[195,560],[220,470],[300,470],[320,430],[345,510],[370,470],[440,470]];
+pts.forEach(([a,b])=>x.lineTo(a,b));x.stroke();
+x.fillStyle='#9AA3B5';x.font='600 18px monospace';x.fillText('ZMENA',60,380);x.fillText('V REČI',60,404);
+// right: big phone / call
+x.fillStyle='#F5F5F2';x.font='700 150px monospace';x.fillText('155',1230,420);
+x.fillStyle='#1FBF62';x.font='700 64px monospace';x.fillText('112',1290,510);
+x.fillStyle='#9AA3B5';x.font='500 20px monospace';x.fillText('radšej o jeden',1240,580);x.fillText('telefonát viac',1240,608);
+vignette();
+tag('AI SI VŠIMLA ZMÄTENÚ REČ · rozhodujú minúty');
+</script></body></html>

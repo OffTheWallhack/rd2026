@@ -18,7 +18,7 @@
   let S = null, VER = 0, SEEN = {}, skew = 0, code = null;
   let busy = false, driveTimer = null, tickTimer = null, netBad = 0, joining = false;
   let TV = false; // režim veľkej obrazovky (len pozerá)
-  const ui = { dist: false, sheet: null, role: false, sound: ls('strelil_sound') !== '0', lastFx: 0, lastChat: 0, multi: [], firstState: true, play: null, resp: null, pickSel: null, charSel: null };
+  const ui = { narr: ls('strelil_narr') !== '0', lastNarr: 0, dist: false, sheet: null, role: false, sound: ls('strelil_sound') !== '0', lastFx: 0, lastChat: 0, multi: [], firstState: true, play: null, resp: null, pickSel: null, charSel: null };
 
   // ---------- jazyky (texty sú v lang/*.js) ----------
   const LANG_LIST = [['sk', '🇸🇰', 'Slovenčina'], ['cs', '🇨🇿', 'Čeština'], ['en', '🇬🇧', 'English'], ['hu', '🇭🇺', 'Magyar'], ['pl', '🇵🇱', 'Polski'], ['zh', '🇨🇳', '中文'], ['ja', '🇯🇵', '日本語'], ['tlh', '⚔️', 'tlhIngan Hol']];
@@ -45,7 +45,7 @@
   }
   function loadLang(code, done) {
     if (LS[code] || code === 'sk') { done(); return; }
-    const sc = document.createElement('script'); sc.src = 'lang/' + code + '.js?v=3';
+    const sc = document.createElement('script'); sc.src = 'lang/' + code + '.js?v=4';
     sc.onload = done; sc.onerror = () => { LANG = 'sk'; done(); };
     document.head.appendChild(sc);
   }
@@ -65,6 +65,9 @@
   function logText(l) {
     if (!l) return '';
     if (l.m != null && !l.key) return l.m;
+    return t(l.key, logParams(l));
+  }
+  function logParams(l) {
     const P = Object.assign({}, l.p || {});
     if (P.c && D.CARDS[P.c]) { P.ic = P.ic || D.CARDS[P.c].ic; P.c = P.c0 && D.CARDS[P.c0] ? t('l.as', { a: D.CARDS[P.c0].n, b: D.CARDS[P.c].n }) : D.CARDS[P.c].n; }
     if (P.r && D.ROLES[P.r]) P.r = D.ROLES[P.r].n;
@@ -73,7 +76,7 @@
     if (P.cl) P.cl = clTxt(P.cl);
     if (P.why && D.CARDS[P.why]) P.why = D.CARDS[P.why].n;
     if (P.ok != null) P.ok = P.ok ? '✔' : '✘';
-    return t(l.key, P);
+    return P;
   }
   const errText = e => e.game ? t(e.key || e.message, e.prm) : t('toast.err', { m: e.message });
 
@@ -161,11 +164,13 @@
       if (!auto) continue;
       const h = S.q[0];
       // boty hrajú pomalšie a počkajú, kým dobehnú efekty, nech to všetci stihnú vidieť
-      const delay = (p.bot ? (h && h.pid === pid ? 1900 : (S.stage === 'play' && S.turnPid === pid && !h ? 2800 : 2000)) : 1200) + fxBusy();
+      // so zapnutým rozprávačom čakajú, kým sa dočíta, čo sa práve stalo
+      const base = p.bot ? (h && h.pid === pid ? 1900 : (S.stage === 'play' && S.turnPid === pid && !h ? 2800 : 2000)) : 1200;
+      const delay = ui.narr && p.bot ? 1100 + Math.max(fxBusy(), narrBusy()) : base + fxBusy();
       driveTimer = setTimeout(async () => {
         driveTimer = null;
         if (!S || busy || E.waitingFor(S).indexOf(pid) < 0) return;
-        if (drag || fxBusy() > 400) { drive(); return; } // počas ťahania karty a efektov nič nemeníme
+        if (drag || fxBusy() > 400 || narrBusy() > 300) { drive(); return; } // počas ťahania karty a efektov nič nemeníme
         const a = E.botAct(S, pid);
         if (a) await act(a, pid, { bot: true });
         drive();
@@ -413,13 +418,94 @@
     });
   }
 
+  // ---------- rozprávač: čo sa deje, jeden krok po druhom, s vysvetlením ----------
+  const NARR = { q: [], cur: null, until: 0, timer: null };
+  function narrBusy() {
+    if (!ui.narr || TV) return 0;
+    const now = Date.now();
+    return Math.max(0, NARR.until - now) + NARR.q.reduce((a, x) => a + x.ms, 0);
+  }
+  // krátke vysvetlenie pre nováčika (po slovensky jednoducho, čo to znamená)
+  function narrHint(l) {
+    const P = logParams(l); const raw = l.p || {};
+    const pl = raw.n ? S.players.find(q => q.name === raw.n) : null;
+    const isMe = pl && pl.id === me.id;
+    const card = raw.c && E.CARDS[raw.c] ? raw.c : null;
+    switch (l.key) {
+      case 'l.turn': case 'l.turnGhost':
+        if (isMe) return t('nh.myTurn');
+        return pl && pl.bot ? t('nh.botTurn') : t('nh.turn');
+      case 'l.playT': case 'l.play': {
+        if (!card) return '';
+        const k = { vystrel: 'nh.shot', past: 'nh.shot', odstrelovac: 'nh.shot', gulomet: 'nh.gulomet', prepad: 'nh.prepad', suboj: 'nh.suboj', vreckar: 'nh.steal', sabotaz: 'nh.sabotaz', jarmok: 'nh.jarmok', krcma: 'nh.krcma' }[card];
+        const tgtMe = raw.n2 && E.P(S, me.id) && raw.n2 === E.P(S, me.id).name;
+        if (k === 'nh.shot' && tgtMe) return t('nh.shotMe');
+        if ((k === 'nh.gulomet' || k === 'nh.prepad') && !isMe) return t(k) + ' ' + t('nh.alsoYou');
+        return k ? t(k, P) : (D.CARDS[card] ? D.CARDS[card].s : '');
+      }
+      case 'l.placed': return card && D.CARDS[card] ? t('nh.placed', { s: D.CARDS[card].s }) : '';
+      case 'l.jail': return t('nh.jail', P);
+      case 'l.hit': case 'l.hitBy': return t('nh.hit');
+      case 'l.dodge': case 'l.dodgeMore': case 'l.escaped': case 'l.barrel': return t('nh.dodge');
+      case 'l.death': return t('nh.death');
+      case 'l.check': return t('nh.check');
+      case 'l.heal': return t('nh.heal');
+      case 'l.saveBeer': case 'l.saveWhisky': return t('nh.save');
+      case 'l.dynMove': return t('nh.dynMove');
+      case 'l.jailStay': return t('nh.jailStay');
+      case 'l.duelBack': return t('nh.duelBack');
+      case 'l.discard': return t('nh.discard');
+      case 'l.event': return t('nh.event');
+      default: return '';
+    }
+  }
+  function narrFeed() {
+    if (!S || !S.log) return;
+    const fresh = S.log.filter(l => l.i > ui.lastNarr);
+    if (!fresh.length) return;
+    ui.lastNarr = fresh[fresh.length - 1].i;
+    if (ui.firstState || TV || !ui.narr || S.phase === 'lobby') { if (!NARR.cur && fresh.length) narrShow({ txt: logText(fresh[fresh.length - 1]), hint: '', k: fresh[fresh.length - 1].k, ms: 0 }, true); return; }
+    // po výpadku nepovykladáme 30 vecí – len posledné
+    const list = fresh.length > 6 ? fresh.slice(-5) : fresh;
+    list.forEach(l => {
+      const txt = logText(l); if (!txt) return;
+      const hint = narrHint(l);
+      const myOwn = l.k === 'play' && (l.p || {}).n === (E.P(S, me.id) || {}).name;
+      // dlhší text = dlhšie na obrazovke; vlastné ťahy rýchlejšie
+      const ms = myOwn ? 1400 : Math.min(5200, 1900 + (txt.length + hint.length) * 28);
+      NARR.q.push({ txt, hint, k: l.k, ms });
+    });
+    narrNext();
+  }
+  function narrNext() {
+    if (NARR.timer) return;
+    const it = NARR.q.shift();
+    if (!it) { NARR.cur && narrPaint(true); return; }
+    narrShow(it);
+    NARR.until = Date.now() + it.ms;
+    NARR.timer = setTimeout(() => { NARR.timer = null; narrNext(); if (!NARR.q.length) drive(); }, it.ms);
+  }
+  function narrShow(it, quiet) { NARR.cur = it; narrPaint(false, quiet); }
+  function narrSkip() { NARR.q = []; clearTimeout(NARR.timer); NARR.timer = null; NARR.until = 0; narrPaint(true); drive(); }
+  function narrPaint(idle, quiet) {
+    const el = $('#narr'); if (!el) return;
+    if (!ui.narr || !NARR.cur) { el.hidden = true; return; }
+    el.hidden = false;
+    const it = NARR.cur, left = NARR.q.length;
+    el.className = 'narr' + (idle ? ' idle' : '') + (it.k ? ' nk-' + it.k : '');
+    el.innerHTML = '<div class="nr-txt">' + (quiet ? '' : '<span class="nr-new"></span>') + esc(it.txt) + '</div>' +
+      (it.hint ? '<div class="nr-hint">💡 ' + esc(it.hint) + '</div>' : '') +
+      (!idle && left ? '<button class="nr-skip" id="nrskip" aria-label="' + esc(t('nh.skip')) + '">⏩ ' + left + '</button>' : '');
+    const b = el.querySelector('#nrskip'); if (b) b.onclick = narrSkip;
+  }
+
   // ---------- zmena stavu ----------
   let wasMyTurn = false, pendingRender = false;
   function onState() {
     if (!S) return;
     const meP = E.P(S, me.id);
     const myTurnNow = S.phase === 'play' && S.turnPid === me.id && S.stage === 'play';
-    if (myTurnNow && !wasMyTurn && !ui.firstState) setTimeout(() => { snd('turn'); buzz(80); banner(t('yourTurn'), '', 'gold'); }, fxBusy() + 250);
+    if (myTurnNow && !wasMyTurn && !ui.firstState) setTimeout(() => { snd('turn'); buzz(80); banner(t('yourTurn'), ui.narr ? t('nh.myTurnSub') : '', 'gold'); }, Math.max(fxBusy(), Math.min(narrBusy(), 6000)) + 250);
     wasMyTurn = myTurnNow;
     if (ui.play) {
       if (!meP || meP.hand.indexOf(ui.play.card) < 0 || S.turnPid !== me.id || S.q.length || S.phase !== 'play') ui.play = null;
@@ -436,6 +522,7 @@
     playFx(S.fx || []);
     if (drag) pendingRender = true; else render();
     chatFx();
+    narrFeed();
     ui.firstState = false;
     drive();
   }
@@ -590,12 +677,14 @@
       app.innerHTML = '<div class="table" id="table">' +
         '<div class="tbar" id="tbar"></div>' +
         '<div class="opps" id="opps"></div>' +
+        '<div class="narr" id="narr" hidden></div>' +
         '<div class="mid" id="mid"></div>' +
         '<div class="herozone" id="herozone"></div>' +
         '<div class="hand" id="hand"></div>' +
         '</div><svg class="aim" id="aim"><defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffd75a"/></marker></defs><path id="aimpath" d=""/><circle id="aimdot" r="0"/></svg>' +
         '<svg class="fxsvg" id="fxsvg"></svg><div id="overwrap"></div>';
       handEls.clear();
+      narrPaint(!NARR.timer, true);
     }
     renderBar(); renderOpps(); renderMid(); renderHero(); renderHand(); renderOver();
     refreshOnline();
@@ -696,7 +785,7 @@
         '<div class="deck" style="--w:' + w + 'px"><i></i><i></i><i></i><b>' + S.deck.length + '</b></div>' +
         '<div class="discard" id="discard">' + (top != null ? cardEl(top, { w, cls: 'tilt', band: false }) : '<div class="emptyslot" style="--w:' + w + 'px"></div>') + '</div>' +
         '</div><div class="status' + (S.turnPid === me.id && !h ? ' mine' : '') + '">' + esc(statusText()) + '</div>' +
-        (ui.dist ? '<div class="distleg">' + esc(t('dist.legend', { r: meP ? E.range(S, meP) : 1 })) + '</div>' : '<div class="ticker">' + esc(lastLogLine()) + '</div>');
+        (ui.dist ? '<div class="distleg">' + esc(t('dist.legend', { r: meP ? E.range(S, meP) : 1 })) + '</div>' : ui.narr ? '' : '<div class="ticker">' + esc(lastLogLine()) + '</div>');
     }
     el.innerHTML = html;
     bindMid();
@@ -1195,7 +1284,7 @@
         '<div class="col"><button class="btn red" id="tvopen">' + esc(t('tv.open')) + '</button><button class="btn" id="tvcopy">' + esc(t('tv.copy')) + '</button><button class="btn ghost" id="sclose">' + esc(t('close')) + '</button></div>';
     }
     else if (sh.kind === 'menu') {
-      h = '<h3>' + esc(t('menu.t')) + '</h3><div class="col"><button class="btn" id="m-share">' + esc(t('menu.share')) + '</button><button class="btn" id="m-gal">' + esc(t('home.gallery')) + '</button><button class="btn" id="m-rules">' + esc(t('menu.rules')) + '</button><button class="btn" id="m-tv">' + esc(t('tv.btn')) + '</button><button class="btn" id="m-sound">' + esc(ui.sound ? t('menu.soundOn') : t('menu.soundOff')) + '</button><div class="langbox"><div class="muted">🌐 ' + esc(t('home.lang')) + '</div>' + langPicker() + '</div><button class="btn ghost" id="m-leave">' + esc(t('menu.leave')) + '</button><button class="btn ghost" id="sclose">' + esc(t('close')) + '</button></div>';
+      h = '<h3>' + esc(t('menu.t')) + '</h3><div class="col"><button class="btn" id="m-share">' + esc(t('menu.share')) + '</button><button class="btn" id="m-gal">' + esc(t('home.gallery')) + '</button><button class="btn" id="m-rules">' + esc(t('menu.rules')) + '</button><button class="btn" id="m-tv">' + esc(t('tv.btn')) + '</button><button class="btn" id="m-sound">' + esc(ui.sound ? t('menu.soundOn') : t('menu.soundOff')) + '</button><button class="btn" id="m-narr">' + esc(ui.narr ? t('menu.narrOn') : t('menu.narrOff')) + '</button><div class="langbox"><div class="muted">🌐 ' + esc(t('home.lang')) + '</div>' + langPicker() + '</div><button class="btn ghost" id="m-leave">' + esc(t('menu.leave')) + '</button><button class="btn ghost" id="sclose">' + esc(t('close')) + '</button></div>';
     }
     el.innerHTML = '<div class="sh-in"><div class="grab"></div>' + h + '</div>';
     el.hidden = false;
@@ -1220,6 +1309,7 @@
     on('#m-gal', () => { closeSheet(); openGallery('karty'); });
     on('#m-rules', () => openSheet({ kind: 'rules' }));
     on('#m-sound', () => { ui.sound = !ui.sound; ls('strelil_sound', ui.sound ? '1' : '0'); renderSheet(); });
+    on('#m-narr', () => { ui.narr = !ui.narr; ls('strelil_narr', ui.narr ? '1' : '0'); if (!ui.narr) narrSkip(); else narrPaint(true, true); renderSheet(); if (S) renderMid(); });
     on('#m-leave', () => { if (confirm(t('menu.leaveConfirm'))) leaveRoom(); });
   }
   $('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet') closeSheet(); });

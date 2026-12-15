@@ -372,6 +372,8 @@ footer{color:var(--mut);font-size:14px}
 #itWho span{font-size:15px;padding:4px 12px;color:var(--blue)}
 @media(max-width:600px){:is(#it-roly,#it-vyvojari,#it-prevadzka,#it-kvalita-dizajn,#it-riadenie,#it-data-sap) .flow .st{flex:none}}
 :is(#it-roly,#it-vyvojari,#it-prevadzka,#it-kvalita-dizajn,#it-riadenie,#it-data-sap) :is(button,.ai-series a,.it-link):active{transform:scale(.97)}
+/* TÉMA 24: Claude Certified Developer – len nové triedy cc-*, ostatné témy sa nemenia */
+.cc-h4{margin:26px 0 6px;font-size:18px;line-height:1.3}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -389,6 +391,183 @@ footer{color:var(--mut);font-size:14px}
   <div class="cards" id="cards"></div>
   <div class="empty" id="empty" hidden><p>Nič som nenašiel. Skús iné slovo alebo inú tému.</p><button type="button" id="reset">Zobraziť všetky otázky</button></div>
 </div></header>
+
+<!-- ===== TÉMA 24 ===== -->
+<article class="band" id="claude-certified-developer" data-title="Claude Certified Developer: zadarmo sa dá pripraviť, skúška už nie" data-date="15. 12. 2026" data-tags="tech praca">
+<div class="wrap">
+  <p class="q">Dá sa stať „Claude Certified Developer“ zadarmo – a oplatí sa to, ak robím AI automatizácie?</p>
+  <p class="mut meta"></p>
+  <h2>Claude Certified Developer: príprava zadarmo, skúška za 125 $</h2>
+
+  <div class="sum">
+    <p><b>V skratke:</b> Anthropic má oficiálnu certifikáciu <strong>Claude Certified Developer – Foundations</strong> (kód CCDV-F). Kurzy, dokumentácia aj sprievodca skúškou sú <strong>zadarmo</strong>. Samotná skúška je <strong>platená (125 USD)</strong> a bežať ju môže len človek z firmy v programe <strong>Claude Partner Network</strong>.</p>
+    <p style="margin:0">Cesta k nej je ale dobrá osnova učenia, aj keď certifikát nikdy nezložíš. Tvrdenie „všetko zadarmo“ z X postu teda nesedí celé.</p>
+  </div>
+
+  <h3>Čo to je</h3>
+  <p>Je to skúška, ktorá overuje, či vieš postaviť a nasadiť riešenie na Claude: pripojiť API, postaviť agenta, použiť Claude Code, napísať nástroje a MCP servery, otestovať to a zabezpečiť. Skúšku robí firma Pearson VUE, odznak príde cez platformu Credly a dá sa dať na LinkedIn.</p>
+  <p>Post na X to podal ako novinku („Claude just dropped“). Program ale beží minimálne od leta 2026. Nové je skôr to, že sa dá poskladať celá cesta z oficiálnych zdrojov.</p>
+
+  <h3>Skúška v skratke</h3>
+  <table class="stack">
+    <thead><tr><th>Čo</th><th>Hodnota</th></tr></thead>
+    <tbody>
+      <tr><td>Cena</td><td><strong>125 USD</strong> pred zľavou pre partnera. Opakovanie stojí znova plnú cenu.</td></tr>
+      <tr><td>Otázky</td><td>70 (z toho 60 sa počíta, 10 je skúšobných). Scenáre s výberom odpovedí, nie programovanie.</td></tr>
+      <tr><td>Čas</td><td>120 minút, spolu približne 135 s prihlásením a dotazníkom.</td></tr>
+      <tr><td>Na prejdenie</td><td>720 bodov zo stupnice 100–1 000.</td></tr>
+      <tr><td>Kde</td><td>Pearson VUE: online s dohľadom alebo v testovacom centre.</td></tr>
+      <tr><td>Jazyk</td><td>Len angličtina a japončina.</td></tr>
+      <tr><td>Predpoklady</td><td>Formálne žiadne. Odporúča sa 6+ mesiacov práce s Claude a Python alebo TypeScript. Treba mať 18 rokov.</td></tr>
+      <tr><td>Platnosť</td><td>12 mesiacov. Včasné obnovenie je zadarmo (krátke hodnotenie bez dohľadu). Po vypršaní treba celú skúšku znova.</td></tr>
+      <tr><td>Opakovanie</td><td>Po 1. neúspechu 14 dní čakania, po 2. 30 dní, po 3. 90 dní. Najviac 4 pokusy za 12 mesiacov.</td></tr>
+      <tr><td>Kto sa môže prihlásiť</td><td><strong>Len ľudia z firiem v Claude Partner Network</strong>, s firemným e-mailom. Osobný e-mail nefunguje.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Z čoho sa skúša</h3>
+  <table class="stack">
+    <thead><tr><th>Oblasť</th><th>Váha</th></tr></thead>
+    <tbody>
+      <tr><td>Aplikácie a integrácia (API, SDK, streaming, caching)</td><td>20 %</td></tr>
+      <tr><td>Agenti a workflowy</td><td>17 %</td></tr>
+      <tr><td>Prompty a kontext</td><td>15 %</td></tr>
+      <tr><td>Výber modelu a optimalizácia ceny</td><td>12 %</td></tr>
+      <tr><td>Evaluácia, testovanie a ladenie</td><td>10 %</td></tr>
+      <tr><td>Nástroje a MCP</td><td>10 %</td></tr>
+      <tr><td>Claude Code</td><td>8 %</td></tr>
+      <tr><td>Bezpečnosť</td><td>8 %</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Pre koho to dáva zmysel</h3>
+  <ul>
+    <li><strong>Vývojári</strong>, ktorí už robia s Claude API a chcú to mať „oficiálne“.</li>
+    <li><strong>Vibe coderi</strong>, ktorí chcú pochopiť, čo sa deje pod kapotou: tokeny, kontext, nástroje, bezpečnosť.</li>
+    <li><strong>Ľudia, čo robia AI automatizácie pre firmy</strong>: agenti, MCP a vyhodnocovanie sú presne to, za čo klienti platia.</li>
+    <li><strong>Agentúry a konzultačné firmy</strong>, ktoré chcú vstúpiť do partnerského programu. Tri certifikované osoby vo firme sú podmienka na stupeň „Certified“.</li>
+  </ul>
+  <p>Nehodí sa to pre niekoho, kto len píše prompty v chate. Skúška je pre ľudí, ktorí stavajú.</p>
+
+  <h3>Prečo je to zaujímavé pre AI automatizácie pre firmy</h3>
+  <p>Firma nechce „chatbota“. Chce, aby faktúry, e-maily alebo objednávky bežali samy a nič sa nerozbilo. Skúška testuje práve toto: kedy je lepší pevný workflow a kedy agent, ako obmedziť cenu, ako zabrániť prompt injection a ako zistiť, že automatizácia prestala fungovať. Aj bez certifikátu je to dobrý zoznam toho, čo má klient právo od teba čakať.</p>
+
+  <h3>Prečo áno</h3>
+  <ul>
+    <li><strong>Oficiálna a nezávislá.</strong> Nie je to certifikát od kurzového predajcu. Skúšku robí Pearson VUE.</li>
+    <li><strong>Príprava je zadarmo a poctivá.</strong> Kurzy, dokumentácia, GitHub aj 8-hodinový kurz na YouTube nestoja nič.</li>
+    <li><strong>Zaplní diery.</strong> Evaluácie, caching, bezpečnosť a náklady sú veci, ktoré vibe coder rád preskočí a klient ich zistí neskôr.</li>
+    <li><strong>Lacné.</strong> 125 USD je málo oproti väčšine IT certifikátov.</li>
+    <li><strong>Odznak sa dá ukázať.</strong> LinkedIn, ponuka pre klienta, web.</li>
+  </ul>
+
+  <h3>Prečo nie</h3>
+  <ul>
+    <li><strong>Nie je pre každého.</strong> Skúška je otvorená len pre firmy v Claude Partner Network. Podľa oficiálnych materiálov treba registrovanú firmu s 10 a viac zamestnancami, ktorá poskytuje konzultácie, implementáciu alebo správu služieb. Freelancer alebo jednoosobová s.r.o. sa tam asi nedostane.</li>
+    <li><strong>Platnosť len rok.</strong> Potom treba obnovu a Claude sa medzitým zmení. Aj sprievodca skúškou má verziu 1.1 z 7. 12. 2026 a môže sa zmeniť bez upozornenia.</li>
+    <li><strong>Len v angličtine</strong> a na čas.</li>
+    <li><strong>Overuje vedomosti, nie prácu.</strong> Sú to otázky s výberom, nie projekt. Dokazuje, že rozumieš, nie že vieš doručiť.</li>
+    <li><strong>Viazanosť na jednu značku.</strong> Klient, ktorý používa iný model, nemusí mať z odznaku nič.</li>
+    <li><strong>Klienti kupujú výsledok.</strong> Slovenská firma sa na certifikát väčšinou nepýta. Rozhodne ju ukážka, ktorá jej ušetrí hodiny práce.</li>
+    <li><strong>Čas.</strong> Kurzy zo zoznamu dajú dokopy približne 15 hodín, plus 8 hodín prípravného kurzu na YouTube a čas na vlastný projekt. Popri práci počítaj s 3 až 6 týždňami. (Môj odhad.)</li>
+  </ul>
+
+  <h3>Cesta krok za krokom</h3>
+  <p>Toto sú všetky odkazy z pôvodného postu, doplnené na celé adresy a overené, že sa otvárajú. V poradí, v akom sa oplatí ísť.</p>
+  <div class="board">
+    <div class="flow">
+      <div class="st"><small>1</small>Akadémia: základy</div>
+      <div class="ar">→</div>
+      <div class="st"><small>2</small>API a dokumentácia</div>
+      <div class="ar">→</div>
+      <div class="st"><small>3</small>Agenti a MCP</div>
+      <div class="ar">→</div>
+      <div class="st"><small>4</small>Claude Code</div>
+      <div class="ar">→</div>
+      <div class="st"><small>5–7</small>Sprievodca, kurz, skúška</div>
+    </div>
+  </div>
+
+  <h4 class="cc-h4">1. Začni v Claude Academy</h4>
+  <ul>
+    <li><a href="https://academy.claude.com/courses">Claude Academy – všetky kurzy</a></li>
+    <li><a href="https://academy.claude.com/courses/claude-101">Claude 101</a> (13 lekcií, približne 2,5 h)</li>
+    <li><a href="https://academy.claude.com/courses/claude-code-101">Claude Code 101</a> (12 lekcií)</li>
+    <li><a href="https://academy.claude.com/courses/claude-platform-101">Claude Platform 101</a> (13 lekcií, približne 1,5 h)</li>
+  </ul>
+
+  <h4 class="cc-h4">2. Zvládni Claude API</h4>
+  <ul>
+    <li><a href="https://platform.claude.com/docs/en/home">Dokumentácia Claude API</a></li>
+    <li><a href="https://platform.claude.com/docs/en/get-started">Úvod do API (Getting started)</a></li>
+    <li><a href="https://academy.claude.com/courses/building-with-the-claude-api">Building with the Claude API</a> (67 lekcií, približne 9 h; najdlhší, ale najužitočnejší kurz)</li>
+  </ul>
+
+  <h4 class="cc-h4">3. Nauč sa stavať AI agentov</h4>
+  <ul>
+    <li><a href="https://code.claude.com/docs/en/agent-sdk/overview">Claude Agent SDK</a> (starý odkaz na platform.claude.com sem presmeruje)</li>
+    <li><a href="https://modelcontextprotocol.io/introduction">Model Context Protocol (MCP)</a></li>
+    <li><a href="https://modelcontextprotocol.io/docs/getting-started/intro">Dokumentácia MCP – úvod</a></li>
+  </ul>
+
+  <h4 class="cc-h4">4. Zvládni Claude Code</h4>
+  <ul>
+    <li><a href="https://code.claude.com/docs/en/overview">Dokumentácia Claude Code</a></li>
+    <li><a href="https://github.com/anthropics/claude-code">Claude Code na GitHube</a></li>
+    <li><a href="https://academy.claude.com/courses/claude-code-in-action">Claude Code in Action</a> (9 lekcií, približne 1 h)</li>
+  </ul>
+
+  <h4 class="cc-h4">5. Prečítaj oficiálneho sprievodcu skúškou</h4>
+  <ul>
+    <li><a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf">Claude Certified Developer – Foundations: Exam Guide (PDF, verzia 1.1)</a>. Obsahuje všetky oblasti, ukážkové otázky aj pravidlá.</li>
+  </ul>
+
+  <h4 class="cc-h4">6. Prejdi si prípravný kurz zadarmo</h4>
+  <ul>
+    <li><a href="https://www.youtube.com/watch?v=C_1QKZAcJjk">freeCodeCamp: Claude Certified Developer Foundations (CCDV-F) Certification Course</a> (približne 8 h, autor Andrew Brown). Nie je oficiálny od Anthropicu, ale je zadarmo a hlavné oblasti pokrýva.</li>
+    <li><a href="https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations">Oficiálny prípravný kurz na Partner Academy</a> (5 kurzov). Môže vyžadovať partnerský účet.</li>
+  </ul>
+
+  <h4 class="cc-h4">7. Pozri si oficiálny certifikačný program</h4>
+  <ul>
+    <li><a href="https://www.pearsonvue.com/us/en/anthropic.html">Pearson VUE: Claude Certification Program</a></li>
+    <li><a href="https://anthropic-partners.skilljar.com/claude-certified-developer-foundations-certification">Stránka certifikácie na Partner Academy</a> a <a href="https://anthropic-partners.skilljar.com/page/faq-certifications">často kladené otázky</a></li>
+    <li><a href="https://claude.com/partners">Claude Partner Network</a>: tu sa firma prihlasuje do programu (registrácia je bezplatná).</li>
+  </ul>
+
+  <h3>Ďalšie tipy</h3>
+  <ul>
+    <li><strong>Postav jeden skutočný projekt.</strong> Napríklad agenta, ktorý spracuje faktúry z e-mailu a zapíše ich do tabuľky. Použi v ňom nástroje, MCP, jednoduché testy a obmedzenie nákladov. Je to najlepšia príprava aj ukážka pre klienta.</li>
+    <li><strong>Rob si poznámky ku každej oblasti.</strong> Podľa váh skúšky začni API (20 %), agentmi (17 %) a promptmi (15 %).</li>
+    <li><strong>Ukáž výsledok, nie len odznak.</strong> Klientovi ukáž prípadovú štúdiu: čo sa automatizovalo, koľko hodín to ušetrilo. Odznak je len bonus.</li>
+    <li><strong>Alternatíva: len staviaj.</strong> Ak sa na skúšku nedostaneš, prejdi kurzy, postav 2 až 3 ukážkové projekty a daj ich na web alebo GitHub. Pre malého dodávateľa to často váži viac než papier.</li>
+    <li><strong>Neplať za cudzie „certifikáty“.</strong> Oficiálna skúška je len cez Pearson VUE a Partner Academy.</li>
+  </ul>
+
+  <h3>Čo si z toho zobrať</h3>
+  <ul>
+    <li>Príprava je zadarmo a dobrá. Skúška stojí 125 USD a je len pre firmy v partnerskom programe.</li>
+    <li>Aj bez skúšky je to jasná osnova pre každého, kto robí AI automatizácie.</li>
+    <li>Najviac ti pomôže jeden dokončený projekt, nie jeden odznak.</li>
+  </ul>
+  <p class="mut">Informácie sú z oficiálnych stránok k 15. 12. 2026. Ceny a pravidlá sa môžu zmeniť, pred registráciou si ich over.</p>
+
+  <h3>Slovníček</h3>
+  <dl>
+    <dt>CCDV-F</dt><dd>Kód skúšky Claude Certified Developer – Foundations.</dd>
+    <dt>Partner Academy</dt><dd>Vzdelávacia platforma Anthropicu pre partnerské firmy, kde sa skúška otvára a registruje.</dd>
+    <dt>Pearson VUE</dt><dd>Firma, ktorá skúšku doručuje a kontroluje, online aj v testovacích centrách.</dd>
+    <dt>Credly</dt><dd>Služba s digitálnymi odznakmi. Po úspešnej skúške cez ňu dostaneš odznak a PDF certifikát.</dd>
+    <dt>Claude Partner Network</dt><dd>Program Anthropicu pre firmy, ktoré dodávajú Claude klientom: konzultanti, integrátori, správcovia služieb.</dd>
+    <dt>MCP (Model Context Protocol)</dt><dd>Otvorený štandard, ktorým sa AI pripája k nástrojom a dátam.</dd>
+    <dt>Agent SDK</dt><dd>Sada nástrojov na stavbu agentov, ktorí vedia viackrokovo pracovať a používať nástroje.</dd>
+    <dt>Evaluácia (eval)</dt><dd>Sada testov, ktorá meria, či AI odpovedá správne a či sa po zmene nezhoršila.</dd>
+    <dt>Prompt injection</dt><dd>Podvrhnutý text, ktorý AI pošle iným smerom, než chcel majiteľ systému.</dd>
+  </dl>
+
+  <p class="src" style="margin-top:28px">Zdroje: <a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf">Anthropic: Exam Guide CCDV-F v1.1</a> · <a href="https://anthropic-partners.skilljar.com/page/faq-certifications">Anthropic Partner Academy: FAQ – Certifications</a> · <a href="https://anthropic-partners.skilljar.com/page/partner-certifications">Partner Certifications (ceny)</a> · <a href="https://resources.anthropic.com/hubfs/Claude-Partner-Network-reInvent-booth-FAQ.pdf">Claude Partner Network FAQ</a> · <a href="https://www.pearsonvue.com/us/en/anthropic.html">Pearson VUE</a> · <a href="https://www.freecodecamp.org/news/unlock-the-power-of-ai-agents-with-the-new-claude-certified-developer-foundations-course/">freeCodeCamp</a></p>
+</div>
+</article>
 
 <!-- ===== TÉMA 23 ===== -->
 <article class="band" id="ai-pri-adhd" data-title="Ako využívať umelú inteligenciu pri ADHD" data-date="12. 12. 2026" data-tags="zdravie tech">

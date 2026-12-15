@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#07080B}canvas{display:block}</style></head><body>
+<canvas id="c" width="1600" height="900"></canvas>
+<script src="_base.js"></script>
+<script>
+seed=1512;
+bg('#0B0E14','#07080B');
+for(let yy=30;yy<800;yy+=30)for(let xx=30;xx<W;xx+=30){x.fillStyle='rgba(200,210,230,.05)';x.fillRect(xx,yy,2,2)}
+ascii(.18,460);
+// left: blackboard with prime staircase + smooth curve
+const bx=70,by=110,bw=640,bh=560;
+x.fillStyle='rgba(16,19,27,.96)';rr(bx,by,bw,bh,18);x.fill();x.strokeStyle='rgba(200,210,230,.28)';x.lineWidth=2;x.stroke();
+x.fillStyle='#9AA3B5';x.font='600 18px monospace';x.fillText('π(x) · prvočísla do x',bx+28,by+40);
+x.strokeStyle='rgba(200,210,230,.35)';x.lineWidth=2;x.beginPath();x.moveTo(bx+50,by+bh-50);x.lineTo(bx+bw-30,by+bh-50);x.moveTo(bx+50,by+bh-50);x.lineTo(bx+50,by+70);x.stroke();
+const primes=[2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97];
+const sx=v=>bx+50+v*(bw-90)/100, sy=v=>by+bh-50-v*(bh-140)/26;
+x.strokeStyle='#E5484D';x.lineWidth=4;x.beginPath();x.moveTo(sx(0),sy(0));let n=0;
+primes.forEach(p=>{x.lineTo(sx(p),sy(n));n++;x.lineTo(sx(p),sy(n));});x.lineTo(sx(100),sy(n));x.stroke();
+x.strokeStyle='#6FB2FF';x.lineWidth=4;x.beginPath();
+for(let v=2;v<=100;v+=1){const y=v/Math.log(v)*1.1;v===2?x.moveTo(sx(v),sy(y)):x.lineTo(sx(v),sy(y));}x.stroke();
+x.fillStyle='#F5F5F2';x.font='700 44px monospace';x.fillText('ζ(s) = 0 ?',bx+90,by+130);
+x.fillStyle='#9AA3B5';x.font='500 20px monospace';x.fillText('Re(s) = ½',bx+92,by+166);
+// middle: stack of papers
+for(let i=6;i>=0;i--){const px=790+i*10,py=170+i*12;x.fillStyle=i?'#C9CEDA':'#F5F5F2';x.globalAlpha=i?.25+.05*(6-i):1;rr(px,py,300,400,8);x.fill();x.globalAlpha=1}
+x.fillStyle='#10131A';x.font='700 30px monospace';x.fillText('DÔKAZ',830,230);
+x.fillStyle='#5B6170';x.font='500 16px monospace';
+const sym='∀∃→≤∑ζπ=+()xyns';for(let k=0;k<11;k++){let s='';for(let j=0;j<20;j++)s+=r()<.15?' ':sym[Math.floor(r()*sym.length)];x.fillText(s,830,272+k*21)}
+x.fillStyle='#10131A';x.font='700 26px monospace';x.fillText('145 strán',830,548);
+// right: checks
+const cx2=1200;
+x.fillStyle='rgba(31,191,98,.14)';rr(cx2,190,330,150,16);x.fill();x.strokeStyle='#1FBF62';x.lineWidth=3;x.stroke();
+x.strokeStyle='#1FBF62';x.lineWidth=10;x.lineCap='round';x.beginPath();x.moveTo(cx2+40,265);x.lineTo(cx2+70,295);x.lineTo(cx2+120,225);x.stroke();
+x.fillStyle='#F5F5F2';x.font='700 30px monospace';x.fillText('STROJ',cx2+150,255);
+x.fillStyle='#9AA3B5';x.font='500 20px monospace';x.fillText('Lean: prešlo',cx2+150,292);
+x.fillStyle='rgba(200,210,230,.05)';rr(cx2,390,330,150,16);x.fill();x.setLineDash([10,8]);x.strokeStyle='rgba(200,210,230,.5)';x.lineWidth=3;x.stroke();x.setLineDash([]);
+x.fillStyle='#F5F5F2';x.font='700 90px monospace';x.fillText('?',cx2+52,500);
+x.fillStyle='#F5F5F2';x.font='700 30px monospace';x.fillText('ČLOVEK',cx2+150,455);
+x.fillStyle='#9AA3B5';x.font='500 20px monospace';x.fillText('recenzia čaká',cx2+150,492);
+x.fillStyle='#9AA3B5';x.font='500 20px monospace';x.fillText('a naozaj?',cx2+110,620);
+
+vignette();
+tag('AI DÔKAZY · stroj povedal áno, ľudia ešte nie');
+</script></body></html>

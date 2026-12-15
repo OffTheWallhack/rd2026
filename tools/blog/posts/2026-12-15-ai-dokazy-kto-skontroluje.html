@@ -1,0 +1,47 @@
+<!--meta {
+  "title": "AI tvrdí, že rozlúskla najťažšie úlohy matematiky. Kto to skontroluje?",
+  "date": "2026-12-15",
+  "slug": "ai-dokazy-kto-skontroluje",
+  "lead": "OpenAI zverejnilo 12 matematických prác, ktoré podľa nich napísala ich zatiaľ neuverejnená AI – vrátane tvrdeného dôkazu rozšírenej Riemannovej hypotézy. Počítačová kontrola prešla, ľudská zatiaľ nie. Čo to znamená po ľudsky a prečo sa to týka aj teba.",
+  "tags": ["AI", "OpenAI", "Claude", "matematika", "veda"],
+  "cover_alt": "Ilustrácia: tmavá tabuľa s krivkou prvočísel ako schody, nad ňou kopa papierov s nápisom 145 strán, vedľa zelená pečiatka s fajkou od strojovej kontroly a prázdne políčko s otáznikom pre ľudskú kontrolu, ASCII šum a zelený pruh so štítkom dole",
+  "sources": [
+    ["Scientific American: Anthropic mathematician claims to prove Riemann hypothesis", "https://www.scientificamerican.com/article/anthropic-mathematician-claims-to-prove-riemann-hypothesis-most-famous-problem-in-all-of-math/"],
+    ["IEEE Spectrum: Inside the Riemann AI Proof Shaking Prime Number Theory", "https://spectrum.ieee.org/riemann-ai-proof"],
+    ["University of Waterloo: Alpöge/Claude proof of the Generalized Riemann Hypothesis", "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/"],
+    ["DEV Community: OpenAI Claims the Extended Riemann Hypothesis – Two Outside Lean Checks Pass", "https://dev.to/paullovelace/openai-claims-the-extended-riemann-hypothesis-two-outside-lean-checks-pass-and-what-that-does-not-2o08"],
+    ["wpnews: OpenAI Drops 12 Math Preprints Claiming Riemann, abc and Schanuel Proofs", "https://wpnews.pro/news/openai-drops-12-math-preprints-claiming-riemann-abc-and-schanuel-proofs-lean-but"],
+    ["Digialps: OpenAI Math Manuscripts – What Is Actually Checked", "https://digialps.com/openai-math-manuscripts-riemann-hypothesis-claim-what-is-checked/"],
+    ["Redreamality: The abc conjecture and OpenAI's preprint – Lean passed, peer review is still ahead", "https://redreamality.com/blog/abc-conjecture-openai-preprint-lean-check/"]
+  ]
+} -->
+<p>Pamätáš si, ako sme si na <a href="../../pochopil/">si/pochopil</a> vysvetľovali Riemannovu hypotézu? Tip z roku 1859 o prvočíslach, ktorý nikto nevedel dokázať. Tak tento rok sa okolo nej strhla poriadna jazda. A hlavnú rolu v nej hrá AI.</p>
+<p>Najnovšie: 12. decembra pridalo OpenAI do svojho verejného úložiska na GitHube (to je také verejné „šuplíky“ na kód a súbory) <b>12 matematických prác</b>. Podľa firmy ich napísal ich interný model, ktorý ešte nie je verejne dostupný. Tvrdia v nich dôkazy niekoľkých slávnych otvorených problémov – <b>abc hypotézy</b>, <b>Schanuelovej hypotézy</b> a <b>rozšírenej Riemannovej hypotézy</b>. Len tá posledná práca má podľa správ 145 strán.</p>
+<p>A nie je to prvá vlna. Už 20. novembra oznámil Levent Alpöge, matematik z firmy Anthropic, dôkaz Riemannovej hypotézy aj jej zovšeobecnenia, ktorý našiel spolu s Claudom. Podľa Scientific American ho nezávislí výskumníci preverili. OpenAI teda prichádza s ďalšími tvrdeniami len pár týždňov po ňom.</p>
+
+<h2>Ako sa to kontroluje, po ľudsky</h2>
+<p>Dôkaz nie je „skúsil som to miliónkrát a sedí to“. Je to reťaz logických krokov, kde nesmie byť ani jedna diera. Ľudský recenzent nad takou prácou niekedy sedí mesiace.</p>
+<p>Preto sa dnes používa <b>Lean</b>. To je program, ktorý funguje ako extrémne prísny učiteľ: dôkaz mu musíš prepísať do jeho jazyka a on skontroluje každý krok. Ak niekde švindlíš, nepustí ťa ďalej.</p>
+<p>Pri Alpögeho dôkaze má takýto prepis podľa stránky o tomto dôkaze na webe Univerzity vo Waterloo okolo <b>17 miliónov riadkov</b>. Neskôr vznikla aj oveľa kratšia verzia. Pri prácach od OpenAI si Lean kontroly nezávisle zopakoval Andrew Sutherland z MIT – a podľa správ pri Riemannovi prešli.</p>
+
+<h2>Háčik: stroj povedal áno, ľudia zatiaľ nie</h2>
+<ul>
+  <li><b>Lean kontroluje to, čo mu dáš.</b> Overí, že program „sedí“. Neoverí, či to, čo sa v ňom dokazuje, je naozaj tá slávna hypotéza, alebo jej jemne pozmenená verzia. Sutherland to podľa správ nazval samostatnou otázkou, ktorú jeho kontroly nevyriešili.</li>
+  <li><b>Žiadna recenzia.</b> Ani jedna z 12 prác od OpenAI zatiaľ neprešla odbornou recenziou (peer review – keď prácu pred zverejnením v časopise rozoberú iní odborníci). Samo OpenAI ich podľa správ označuje za „surové výskumné dáta“, nie hotové články, a pripúšťa, že niektoré časti môžu mať chyby.</li>
+  <li><b>Nie všetko prešlo.</b> Podľa jedného zdroja jedna zo štyroch kontrol pri abc hypotéze zlyhala na pomocnom tvrdení.</li>
+  <li><b>Nikto to ešte poriadne „nepochopil“.</b> Pri Alpögeho dôkaze sa podľa správ píše, že matematici ho zatiaľ úplne nerozumejú. Stroj vie, že to platí. Človek ešte nevie prečo.</li>
+</ul>
+<blockquote><p>Predstav si, že ti niekto prinesie 17 miliónov riadkov a povie: „Funguje to, počítač to potvrdil.“ Pravdepodobne áno. Ale pochopiť to je úplne iná robota.</p></blockquote>
+
+<h2>Prečo ťa to má zaujímať</h2>
+<p>Nemusíš milovať matiku. Toto je totiž ukážka toho, ako bude o chvíľu vyzerať práca s AI všade:</p>
+<ul>
+  <li><b>AI vyrobí viac, než stihneme prečítať.</b> Či sú to dôkazy, zmluvy, kód alebo faktúry. Úzke hrdlo už nie je „vytvoriť“, ale „skontrolovať“.</li>
+  <li><b>Automatická kontrola je super, ale nestačí.</b> Aj v bežnej firme ti test povie, že tabuľka „sedí“. Nepovie ti, či si počítal správnu vec.</li>
+  <li><b>Pozor na titulky.</b> „AI vyriešila najväčšiu záhadu matematiky“ sa číta lepšie ako „počítačová kontrola prešla, recenzia čaká“. Pravda je zatiaľ tá druhá veta.</li>
+</ul>
+<p>Ak chceš vedieť, o čo v Riemannovej hypotéze vlastne ide, na <a href="../../pochopil/">si/pochopil</a> je to vysvetlené aj so sliderom, kde si posúvaš prvočísla. Len ber do úvahy, že svet sa od vtedy posunul rýchlejšie, než sa dá písať.</p>
+
+<h2>Môj pohľad</h2>
+<p>Ja nie som matematik. Ale cez Claude Code si každý týždeň staviam nástroje – na eventy, na hudbu, na vlastnú robotu. A presne toto poznám. AI mi napíše kód za päť minút. Potom ho hodinu skúšam a čítam, či robí to, čo chcem. Testy mi niekedy svietia na zeleno a vec aj tak nerobí, čo má.</p>
+<p>Ako ex-gamer to beriem tak, že AI práve odomkla nový level. Hrať sa na ňom budú ľudia, ktorí vedia výsledky kontrolovať a pýtať sa „a naozaj?“. Tak si tú otázku zvykni klásť aj ty. Pri matike, pri faktúre, aj pri titulku.</p>

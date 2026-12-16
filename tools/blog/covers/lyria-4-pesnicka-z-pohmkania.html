@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#0B0C0B}canvas{display:block}</style></head><body>
+<canvas id="c" width="1600" height="900"></canvas>
+<script src="_base.js"></script>
+<script>
+seed=1215;
+bg('#101522','#0B0C0B');
+ascii(.2,300);
+// hum: simple mouth bubble + amber wave
+x.fillStyle='rgba(255,176,74,.12)';rr(70,300,210,150,40);x.fill();
+x.strokeStyle='#FFB04A';x.lineWidth=4;rr(70,300,210,150,40);x.stroke();
+x.beginPath();x.moveTo(120,448);x.lineTo(100,500);x.lineTo(160,448);x.fillStyle='#FFB04A';x.fill();
+x.font='700 54px monospace';x.fillStyle='#FFB04A';x.fillText('hmm…',92,393);
+x.strokeStyle='#FFB04A';x.lineWidth=6;x.lineCap='round';x.beginPath();
+for(let px=290;px<=520;px+=3){const yy=375+Math.sin(px*.06)*Math.sin(px*.017)*60;px==290?x.moveTo(px,yy):x.lineTo(px,yy)}x.stroke();
+// arrow
+x.fillStyle='#FFB04A';x.beginPath();x.moveTo(520,350);x.lineTo(560,375);x.lineTo(520,400);x.fill();
+// song plan timeline
+const X0=590,X1=1530,secs=[['INTRO',.12],['SLOHA',.22],['REFRÉN',.2],['BRIDGE',.16],['REFRÉN',.18],['OUTRO',.12]];
+const lanes=[['vokál','#F5F5F2'],['bicie','#7FA7FF'],['basa','#C08BFF'],['synth','#1FBF62']];
+let px=X0;const xs=[];secs.forEach(s=>{xs.push(px);px+=(X1-X0)*s[1];});xs.push(X1);
+x.font='600 22px monospace';
+secs.forEach((s,i)=>{x.fillStyle='rgba(245,245,242,.25)';x.fillRect(xs[i],185,2,520);});
+lanes.forEach((l,j)=>{const y0=210+j*120;
+ x.fillStyle='rgba(245,245,242,.55)';x.font='500 20px monospace';
+ for(let i=0;i<secs.length;i++){const a=xs[i]+6,b=xs[i+1]-6;
+   x.fillStyle=l[1];x.globalAlpha=i==2?.95:.45;
+   for(let q=a;q<b;q+=10){const h=10+Math.floor(r()*(j==0?70:55));x.fillRect(q,y0+45-h/2,6,h)}
+   x.globalAlpha=1;}
+});
+// selection box on chorus
+x.strokeStyle='#1FBF62';x.lineWidth=5;x.setLineDash([16,10]);rr(xs[2]-8,135,xs[3]-xs[2]+16,580,14);x.stroke();x.setLineDash([]);
+x.fillStyle='#1FBF62';rr(xs[2]-8,722,xs[3]-xs[2]+16,52,12);x.fill();
+x.fillStyle='#0B0C0B';x.font='700 21px monospace';x.textAlign='center';x.fillText('UPRAV LEN TOTO',(xs[2]+xs[3])/2,756);x.textAlign='left';
+glitch(7,36);
+x.font='800 64px monospace';x.fillStyle='#F5F5F2';x.fillText('PLÁN PESNIČKY',590,100);
+x.font='600 22px monospace';secs.forEach((s,i)=>{x.fillStyle=i==2?'#1FBF62':'rgba(245,245,242,.7)';x.fillText(s[0],xs[i]+10,170);});
+x.font='500 20px monospace';lanes.forEach((l,j)=>{x.fillStyle=l[1];x.fillText(l[0],X0+4,205+j*120);});
+vignette();
+tag('AI HUDBA · pohmkáš melódiu, AI dokreslí pesničku po častiach');
+</script></body></html>

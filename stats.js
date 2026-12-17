@@ -3,7 +3,7 @@
    Každý návštevník vidí dole tenkú lištu (12 px) "● N online · M celkovo".
    Číslo "celkovo" sa pri načítaní pripočítava
    po jednom ako kilometrovník a keď príde nový návštevník, cvakne o jedno vyššie.
-   Počíta sa zvlášť pre každú stránku. Klik na odznak ukáže aj dnes a týždeň.
+   Počíta sa zvlášť pre každú stránku.
    Lišta ukazuje len dve čísla: koľko ľudí je práve online a koľko ich stránku otvorilo celkovo
    (unikátni návštevníci za celý čas, počíta sa od 4. 11. 2026). */
 (function () {

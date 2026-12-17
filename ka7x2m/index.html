@@ -189,6 +189,7 @@ button:disabled{opacity:.4;cursor:default}
     <div class="small" id="waveText">Keď to príde, spusti. Vlna trvá 20 až 30 minút a potom klesne.</div>
     <div class="btns"><button id="waveBtn" type="button">Spustiť 20 minút</button></div>
     <div class="small" id="waveCount"></div>
+    <div class="btns"><button class="ghost" id="wipeWaves" type="button" hidden>Vymazať vlny</button></div>
     <div id="hoursBox" hidden><div class="eyebrow">Kedy ťa chytá chuť</div><div class="hours" id="hours"></div><div class="small" id="hoursText"></div></div>
   </div>
 
@@ -265,8 +266,14 @@ button:disabled{opacity:.4;cursor:default}
     </label>
     <div class="btns"><button id="save" type="button">Uložiť</button></div>
     <div class="small" id="saveMsg"></div>
+    <div class="eyebrow" style="margin-top:14px">Upraviť dni</div>
+    <div class="btns"><button class="ghost" id="dayMinus" type="button">− 1 deň</button><button class="ghost" id="dayPlus" type="button">+ 1 deň</button></div>
+    <div class="small" id="dayMsg">Posunie štart o 24 hodín. − ubere deň, + pridá deň. Ukladá sa hneď.</div>
+    <label for="slipAt">Kedy si sa pošmykol (nechaj prázdne = teraz)
+      <input id="slipAt" type="datetime-local" step="1">
+    </label>
     <div class="btns"><button class="ghost" id="slip" type="button">Pošmykol som sa</button></div>
-    <div class="small" id="slipMsg">Séria začne znova, ale level, odznaky a všetky čisté dni ostanú.</div>
+    <div class="small" id="slipMsg">Séria začne znova od zvoleného času, ale level, odznaky a všetky čisté dni ostanú.</div>
     <div class="btns"><button class="ghost" id="resetGame" type="button">Reštartovať hru</button></div>
     <div class="small" id="resetMsg">Vymaže vlny, odznaky a celkové čisté dni tohto počítadla. Čas štartu, suma, cieľ a questy ostanú.</div>
     <div class="btns"><button class="ghost" id="delCounter" type="button">Odstrániť toto počítadlo</button></div>
@@ -810,7 +817,7 @@ function tick(){
  $("next").textContent=m[0]<1?"12 hodín":m[0]+" "+dayWord(m[0]);
  $("mbar").style.width=Math.min(100,(s.curDays-base)/(m[0]-base)*100)+"%";
  $("nextnote").textContent=prev?(prev[0]<1?"Prvá noc zvládnutá.":prev[1]):"Prvá noc je najbližší cieľ.";
- $("waveCount").textContent=S.waves?"Porazených vĺn: "+S.waves:"";
+ $("waveCount").textContent=S.waves?"Porazených vĺn: "+S.waves:"";$("wipeWaves").hidden=!(S.waves||(S.waveLog&&S.waveLog.length));
  const wv=dayFull(todayKey())?1:0;if(prevWatered===0&&wv===1)rain(mainScene,4);prevWatered=wv;setScene(mainScene,s.curDays,wv);
  renderBadges(s);renderStart(s);
 }
@@ -841,10 +848,23 @@ $("save").addEventListener("click",()=>{const v=$("start").value;if(!v){$("saveM
  S.start=v;S.per=Number($("perDay").value)||0;S.goalName=$("goalNameIn").value.trim()||"Cieľ";S.goal=Math.max(1,Number($("goalIn").value)||1);S.plantMode=$("plantMode").value;ROOT.reasons=$("reasonsIn").value;S.name=$("nameIn").value.trim()||S.name;
  $("saveMsg").textContent=save()?"Uložené v tomto telefóne.":"Uložené len do zatvorenia stránky.";renderTabs();$("code").value=widgetSrc();tick()});
 let slipArmed=false;
-$("slip").addEventListener("click",()=>{if(!slipArmed){slipArmed=true;$("slip").textContent="Áno, začať novú sériu";$("slipMsg").textContent="Ťukni ešte raz na potvrdenie.";return}
- const s=stats();S.prevMs+=s.curMs;S.resets++;(S.series=S.series||[]).push({a:S.start,b:nowLocal()});(S.slips=S.slips||[]).push(todayKey());const d=new Date();d.setMilliseconds(0);
- S.start=d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+"T"+pad(d.getHours())+":"+pad(d.getMinutes())+":"+pad(d.getSeconds());
- save();fill();slipArmed=false;$("slip").textContent="Pošmykol som sa";$("slipMsg").textContent="Nová séria beží. Nič z toho, čo si zvládol, sa nezmazalo.";renderCal();tick()});
+$("slipAt").addEventListener("input",()=>{slipArmed=false;$("slip").textContent="Pošmykol som sa"});
+$("slip").addEventListener("click",()=>{const v=$("slipAt").value,t=v?new Date(v).getTime():Date.now(),st=new Date(S.start).getTime();
+ if(isNaN(t)){$("slipMsg").textContent="Zlý dátum.";return}
+ if(t>Date.now()){$("slipMsg").textContent="Čas nemôže byť v budúcnosti.";return}
+ if(t<st){$("slipMsg").textContent="Čas musí byť po štarte série ("+new Date(st).toLocaleString("sk-SK")+").";return}
+ if(!slipArmed){slipArmed=true;$("slip").textContent="Áno, nová séria od "+(v?new Date(t).toLocaleString("sk-SK"):"teraz");$("slipMsg").textContent="Ťukni ešte raz na potvrdenie.";return}
+ const at=fmtLocal(new Date(t));S.prevMs+=Math.max(0,t-st);S.resets++;(S.series=S.series||[]).push({a:S.start,b:at});(S.slips=S.slips||[]).push(at.slice(0,10));
+ S.start=at;$("slipAt").value="";
+ save();fill();slipArmed=false;$("slip").textContent="Pošmykol som sa";$("slipMsg").textContent="Nová séria beží od "+new Date(t).toLocaleString("sk-SK")+". Nič z toho, čo si zvládol, sa nezmazalo.";renderCal();tick()});
+function fmtLocal(d){d.setMilliseconds(0);return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+"T"+pad(d.getHours())+":"+pad(d.getMinutes())+":"+pad(d.getSeconds())}
+function shiftDays(n){const d=new Date(new Date(S.start).getTime()-n*DAY);if(d.getTime()>Date.now())d.setTime(Date.now());S.start=fmtLocal(d);save();fill();renderCal();tick();
+ const k=Math.floor(stats().curDays);$("dayMsg").textContent="Hotovo. Teraz máš "+k+" "+dayWord(k)+" (od "+d.toLocaleString("sk-SK")+")."}
+$("dayMinus").addEventListener("click",()=>shiftDays(-1));
+$("dayPlus").addEventListener("click",()=>shiftDays(1));
+let wipeArmed=false;
+$("wipeWaves").addEventListener("click",()=>{if(!wipeArmed){wipeArmed=true;$("wipeWaves").textContent="Áno, vymazať vlny";return}
+ wipeArmed=false;S.waves=0;S.waveEnd=0;S.waveLog=[];save();$("wipeWaves").textContent="Vymazať vlny";$("waveTime").textContent="20:00";waveUI();renderHours();tick();toast("Vlny vymazané")});
 let resetArmed=false;
 $("resetGame").addEventListener("click",()=>{if(!resetArmed){resetArmed=true;$("resetGame").textContent="Áno, vymazať";$("resetMsg").textContent="Ťukni ešte raz na potvrdenie.";return}
  S.seen=null;S.earned=null;S.eggAt={};S.startHide=false;S.eggSeen=[];eggQ=[];S.waves=0;S.waveEnd=0;S.waveLog=[];S.prevMs=0;S.resets=0;S.born=todayKey();S.series=[];S.slips=[];S.s72=[];$("startList").dataset.k="";$("badges").dataset.k="";save();$("eggs").innerHTML="";resetArmed=false;$("resetGame").textContent="Reštartovať hru";$("resetMsg").textContent="Hra je od nuly.";

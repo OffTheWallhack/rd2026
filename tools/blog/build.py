@@ -188,17 +188,9 @@ def build_index(posts):
     <p class="label"><span class="dot" aria-hidden="true"></span> Blog</p>
     <h1>Z môjho sveta <span class="hl">a zo sveta AI.</span></h1>
     <p class="lead">Novinky z AI, ktoré ma zaujali, aj kúsky z môjho života. Témy vyberám ja sám, po ľudsky.</p>
-    <form class="nl-mini" data-nosi onsubmit="event.preventDefault();var e=this.querySelector('input').value.trim();if(e)location.href='mailto:r@durica.si?subject='+encodeURIComponent('Newsletter: prihlásenie')+'&body='+encodeURIComponent('Ahoj Robo, prihlás ma prosím na AI digest.\\nMôj e-mail: '+e);">
-      <input type="email" required placeholder="tvoj@email.sk" aria-label="E-mail" autocomplete="email"><button class="btn btn-green" type="submit">Odoberať digest</button>
-    </form>
   </header>
   <ul class="post-list">
 {items}  </ul>
-  <form class="nl" data-nosi onsubmit="event.preventDefault();var e=this.querySelector('input').value.trim();if(e)location.href='mailto:r@durica.si?subject='+encodeURIComponent('Newsletter: prihlásenie')+'&body='+encodeURIComponent('Ahoj Robo, prihlás ma prosím na AI digest.\\nMôj e-mail: '+e);">
-    <div class="nl-txt"><p class="label"><span class="dot" aria-hidden="true"></span> Newsletter</p><b>Občas ti pošlem mail.</b><span>Keď spravím nový ťahák alebo nájdem AI vec, ktorá sa oplatí vyskúšať. Žiadny spam.</span></div>
-    <div class="nl-f"><input type="email" required placeholder="tvoj@email.sk" aria-label="E-mail" autocomplete="email"><button class="btn btn-green" type="submit">Odoberať</button></div>
-    <small class="nl-note">Otvorí sa ti mail s hotovou správou, stačí ho odoslať. Odhlásiš sa kedykoľvek. Alebo <a href="feed.xml">RSS</a>.</small>
-  </form>
 """
     open(os.path.join(ROOT, "blog", "index.html"), "w", encoding="utf-8").write(head + body + FOOT.format(rel="../"))
 
@@ -224,11 +216,12 @@ def latest_teaser(posts):
     p = os.path.join(ROOT, "index.html"); s = open(p, encoding="utf-8").read()
     if not posts or "<!--latest-post-->" not in s: return
     cards = ""
-    for n, q in enumerate(posts[:3]):
+    # na titulke len praktické návody označené "titulka": true v meta (nie denné AI novinky)
+    pick = (sorted([q for q in posts if q.get("titulka")], key=lambda q: q["titulka"]) or posts)[:3]
+    for n, q in enumerate(pick):
         cv = cover(q)
         img = f'<img class="lp-img" src="img/blog/{cv["sm"]}" width="800" height="450" loading="lazy" alt="">' if cv else ""
-        tag = "Článok dňa" if n == 0 else sk_date(q["date"])
-        cards += f"""<a class="latest-post{' first' if n == 0 else ''}"{' data-nosi' if q.get('nosi') else ''} href="blog/{q['slug']}/"><span class="lp-txt"><span class="label">{tag}</span><b{den(q, 'title_en', q.get('title_en', ''))}>{esc(q['title'])}</b><span class="lp-lead"{den(q, 'lead_en', q.get('lead_en', ''))}>{esc(q['lead'])}</span></span>{img}</a>"""
+        cards += f"""<a class="latest-post{' first' if n == 0 else ''}"{' data-nosi' if q.get('nosi') else ''} href="blog/{q['slug']}/"><span class="lp-txt"><b{den(q, 'title_en', q.get('title_en', ''))}>{esc(q['title'])}</b><span class="lp-lead"{den(q, 'lead_en', q.get('lead_en', ''))}>{esc(q['lead'])}</span></span>{img}</a>"""
     block = f"""<!--latest-post--><div class="lp-grid">{cards}</div><p class="lp-all"><a class="btn" href="blog/">Všetky články</a></p><!--/latest-post-->"""
     s = re.sub(r"<!--latest-post-->.*?<!--/latest-post-->", block, s, flags=re.S)
     open(p, "w", encoding="utf-8").write(s)

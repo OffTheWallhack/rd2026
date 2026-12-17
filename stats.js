@@ -3,7 +3,9 @@
    Každý návštevník vidí dole tenkú lištu (12 px) "● N online · M tento mesiac".
    Číslo "tento mesiac" (unikátni ľudia od 1. v mesiaci) sa pri načítaní pripočítava
    po jednom ako kilometrovník a keď príde nový návštevník, cvakne o jedno vyššie.
-   Počíta sa zvlášť pre každú stránku. Klik na odznak ukáže aj dnes a týždeň. */
+   Počíta sa zvlášť pre každú stránku. Klik na odznak ukáže aj dnes a týždeň.
+   Lištu vidí len Robo: raz otvor ľubovoľnú stránku s ?ja (napr. durica.si/?ja) a v tom prehliadači
+   sa bude ukazovať. Vypneš ju cez ?nieja. Návštevníci ju nevidia, počíta sa ďalej pre všetkých. */
 (function () {
   var URL_ = "https://znsrokpaoczljisaoulu.supabase.co";
   var KEY = "sb_publishable_9bRi6q6rnTTr5_Rszk5IiQ_MBBoti45";
@@ -27,6 +29,11 @@
     vid = Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
     ls("rd_vid", vid);
   }
+
+  // lištu vidí len majiteľ webu (?ja zapne, ?nieja vypne); počítanie beží pre všetkých
+  if (/[?&]ja(=|&|$)/.test(location.search)) ls("rd_ja", "1");
+  if (/[?&]nieja(=|&|$)/.test(location.search)) ls("rd_ja", "0");
+  var OWNER = ls("rd_ja") === "1";
 
   var reduce = false;
   try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
@@ -94,7 +101,7 @@
     pill.addEventListener("keydown", function (e) {
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
     });
-    document.body.appendChild(pill);
+    if (OWNER) document.body.appendChild(pill);
   }
 
   // nastaví číslice kilometrovníka; stĺpce pribúdajú zľava, nikdy neubúdajú

@@ -269,8 +269,11 @@ button:disabled{opacity:.4;cursor:default}
     <div class="eyebrow" style="margin-top:14px">Upraviť dni</div>
     <div class="btns"><button class="ghost" id="dayMinus" type="button">− 1 deň</button><button class="ghost" id="dayPlus" type="button">+ 1 deň</button></div>
     <div class="small" id="dayMsg">Posunie štart o 24 hodín. − ubere deň, + pridá deň. Ukladá sa hneď.</div>
+    <label for="slipAt">Kedy si sa pošmykol (nechaj prázdne = teraz)
+      <input id="slipAt" type="datetime-local" step="1">
+    </label>
     <div class="btns"><button class="ghost" id="slip" type="button">Pošmykol som sa</button></div>
-    <div class="small" id="slipMsg">Séria začne znova, ale level, odznaky a všetky čisté dni ostanú.</div>
+    <div class="small" id="slipMsg">Séria začne znova od zvoleného času, ale level, odznaky a všetky čisté dni ostanú.</div>
     <div class="btns"><button class="ghost" id="resetGame" type="button">Reštartovať hru</button></div>
     <div class="small" id="resetMsg">Vymaže vlny, odznaky a celkové čisté dni tohto počítadla. Čas štartu, suma, cieľ a questy ostanú.</div>
     <div class="btns"><button class="ghost" id="delCounter" type="button">Odstrániť toto počítadlo</button></div>
@@ -845,10 +848,15 @@ $("save").addEventListener("click",()=>{const v=$("start").value;if(!v){$("saveM
  S.start=v;S.per=Number($("perDay").value)||0;S.goalName=$("goalNameIn").value.trim()||"Cieľ";S.goal=Math.max(1,Number($("goalIn").value)||1);S.plantMode=$("plantMode").value;ROOT.reasons=$("reasonsIn").value;S.name=$("nameIn").value.trim()||S.name;
  $("saveMsg").textContent=save()?"Uložené v tomto telefóne.":"Uložené len do zatvorenia stránky.";renderTabs();$("code").value=widgetSrc();tick()});
 let slipArmed=false;
-$("slip").addEventListener("click",()=>{if(!slipArmed){slipArmed=true;$("slip").textContent="Áno, začať novú sériu";$("slipMsg").textContent="Ťukni ešte raz na potvrdenie.";return}
- const s=stats();S.prevMs+=s.curMs;S.resets++;(S.series=S.series||[]).push({a:S.start,b:nowLocal()});(S.slips=S.slips||[]).push(todayKey());const d=new Date();d.setMilliseconds(0);
- S.start=d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+"T"+pad(d.getHours())+":"+pad(d.getMinutes())+":"+pad(d.getSeconds());
- save();fill();slipArmed=false;$("slip").textContent="Pošmykol som sa";$("slipMsg").textContent="Nová séria beží. Nič z toho, čo si zvládol, sa nezmazalo.";renderCal();tick()});
+$("slipAt").addEventListener("input",()=>{slipArmed=false;$("slip").textContent="Pošmykol som sa"});
+$("slip").addEventListener("click",()=>{const v=$("slipAt").value,t=v?new Date(v).getTime():Date.now(),st=new Date(S.start).getTime();
+ if(isNaN(t)){$("slipMsg").textContent="Zlý dátum.";return}
+ if(t>Date.now()){$("slipMsg").textContent="Čas nemôže byť v budúcnosti.";return}
+ if(t<st){$("slipMsg").textContent="Čas musí byť po štarte série ("+new Date(st).toLocaleString("sk-SK")+").";return}
+ if(!slipArmed){slipArmed=true;$("slip").textContent="Áno, nová séria od "+(v?new Date(t).toLocaleString("sk-SK"):"teraz");$("slipMsg").textContent="Ťukni ešte raz na potvrdenie.";return}
+ const at=fmtLocal(new Date(t));S.prevMs+=Math.max(0,t-st);S.resets++;(S.series=S.series||[]).push({a:S.start,b:at});(S.slips=S.slips||[]).push(at.slice(0,10));
+ S.start=at;$("slipAt").value="";
+ save();fill();slipArmed=false;$("slip").textContent="Pošmykol som sa";$("slipMsg").textContent="Nová séria beží od "+new Date(t).toLocaleString("sk-SK")+". Nič z toho, čo si zvládol, sa nezmazalo.";renderCal();tick()});
 function fmtLocal(d){d.setMilliseconds(0);return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+"T"+pad(d.getHours())+":"+pad(d.getMinutes())+":"+pad(d.getSeconds())}
 function shiftDays(n){const d=new Date(new Date(S.start).getTime()-n*DAY);if(d.getTime()>Date.now())d.setTime(Date.now());S.start=fmtLocal(d);save();fill();renderCal();tick();
  const k=Math.floor(stats().curDays);$("dayMsg").textContent="Hotovo. Teraz máš "+k+" "+dayWord(k)+" (od "+d.toLocaleString("sk-SK")+")."}

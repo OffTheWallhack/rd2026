@@ -259,3 +259,7 @@
 .prose .post-video figcaption small { display: block; color: var(--muted); font-weight: 400; margin-top: .1rem; }
 /* vertical (phone) video */
 .prose .post-video.tall { max-width: 22rem; margin-inline: auto; }
+/* two phone videos side by side */
+.prose .post-videos { display: grid; grid-template-columns: 1fr; gap: 1rem; max-width: 22rem; margin: 1.5rem auto; }
+@media (min-width: 40rem) { .prose .post-videos { grid-template-columns: 1fr 1fr; max-width: none; } }
+.prose .post-videos .post-video { margin: 0; }

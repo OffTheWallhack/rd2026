@@ -1,0 +1,58 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#0B0C0B}canvas{display:block}</style></head><body>
+<canvas id="c" width="1600" height="900"></canvas>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d'),W=1600,H=900;
+let seed=18;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
+let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#12141B');g.addColorStop(.6,'#1C1926');g.addColorStop(1,'#0B0C0B');x.fillStyle=g;x.fillRect(0,0,W,H);
+// ASCII background
+x.font='500 15px monospace';const chars='01{}<>/=+*#░▒▓';
+for(let yy=20;yy<H;yy+=19)for(let xx=10;xx<W;xx+=12){if(r()>.16)continue;x.fillStyle=`rgba(31,191,98,${.05+r()*.14})`;x.fillText(chars[Math.floor(r()*chars.length)],xx,yy)}
+// prompt line top-left
+x.fillStyle='#F5F5F2';x.font='500 30px monospace';x.fillText('> večerná terasa, svieti pódium_',110,130);
+x.fillStyle='rgba(245,245,242,.35)';x.font='500 20px monospace';x.fillText('prompt → 3 zábery → 0:30 + zvuk',110,170);
+// film strip
+const sx=110,sy=230,sw=1380,sh=360;
+x.fillStyle='#050506';x.fillRect(sx,sy,sw,sh);
+for(let i=0;i<34;i++){x.fillStyle='#2A2A30';x.fillRect(sx+18+i*40,sy+14,22,16);x.fillRect(sx+18+i*40,sy+sh-30,22,16)}
+const fw=420,fh=270,fy=sy+45;
+function frame(fx,stage){
+ x.save();x.beginPath();x.rect(fx,fy,fw,fh);x.clip();
+ let sg=x.createLinearGradient(0,fy,0,fy+fh);sg.addColorStop(0,'#1B2340');sg.addColorStop(1,'#3A2A44');x.fillStyle=sg;x.fillRect(fx,fy,fw,fh);
+ // moon
+ x.fillStyle='#F3D9A4';x.globalAlpha=stage>=0?1:0;x.beginPath();x.arc(fx+330,fy+70,30,0,7);x.fill();x.globalAlpha=1;
+ // ground
+ x.fillStyle='#121016';x.fillRect(fx,fy+200,fw,70);
+ if(stage>=1){ // stage
+  x.fillStyle='#24202C';x.fillRect(fx+110,fy+150,200,55);
+  [['#1FBF62',150],['#E9A84A',210],['#8A6CFF',270]].forEach(([col,lx])=>{let lg=x.createLinearGradient(fx+lx,fy+20,fx+lx,fy+200);lg.addColorStop(0,col);lg.addColorStop(1,'rgba(0,0,0,0)');x.globalAlpha=.45;x.fillStyle=lg;x.beginPath();x.moveTo(fx+lx-6,fy+20);x.lineTo(fx+lx+6,fy+20);x.lineTo(fx+lx+55,fy+200);x.lineTo(fx+lx-55,fy+200);x.fill();x.globalAlpha=1});
+ }
+ if(stage>=2){ // crowd silhouettes
+  x.fillStyle='#08080B';for(let i=0;i<14;i++){const px=fx+15+i*30+(r()-.5)*8,ph=40+r()*25;x.beginPath();x.arc(px,fy+270-ph,11,0,7);x.fill();x.fillRect(px-13,fy+270-ph+8,26,ph)}
+  for(let i=0;i<5;i++){x.fillRect(fx+40+i*80,fy+190-r()*20,6,30)} // raised hands
+ }
+ if(stage===0){ // wireframe
+  x.strokeStyle='rgba(31,191,98,.6)';x.lineWidth=1.5;for(let i=0;i<=10;i++){x.beginPath();x.moveTo(fx+i*42,fy+200);x.lineTo(fx+fw/2+(i-5)*90,fy+fh);x.stroke()}
+  x.strokeRect(fx+110,fy+150,200,55);
+ }
+ x.restore();
+ x.strokeStyle='#3A3A42';x.lineWidth=2;x.strokeRect(fx,fy,fw,fh);
+}
+frame(sx+30,0);frame(sx+30+fw+60,1);frame(sx+30+2*(fw+60),2);
+// shot labels
+x.font='500 18px monospace';x.fillStyle='rgba(245,245,242,.7)';['ZÁBER 1','ZÁBER 2','ZÁBER 3'].forEach((t,i)=>x.fillText(t,sx+40+i*(fw+60),fy+fh+0-10));
+// audio waveform
+const wy=700;x.strokeStyle='#1FBF62';x.lineWidth=3;x.beginPath();
+for(let i=0;i<=1380;i+=6){const a=Math.sin(i/23)*Math.sin(i/140)*55*(0.4+r()*.6);x.moveTo(110+i,wy-a);x.lineTo(110+i,wy+a)}x.stroke();
+x.fillStyle='#F5F5F2';x.font='500 22px monospace';x.fillText('0:00',110,780);x.fillText('0:30',1430,780);
+// playhead
+x.fillStyle='#F5F5F2';x.fillRect(1040,625,3,150);
+// glitch bands
+for(let k=0;k<8;k++){const y0=Math.floor(220+r()*400),hh=4+Math.floor(r()*18),sh=Math.floor((r()-.5)*70);const band=x.getImageData(0,y0,W,hh);x.putImageData(band,sh,y0)}
+// RGB tint shift on a band
+x.globalCompositeOperation='screen';x.fillStyle='rgba(255,0,80,.10)';x.fillRect(0,410,W,10);x.fillStyle='rgba(0,180,255,.10)';x.fillRect(0,470,W,6);x.globalCompositeOperation='source-over';
+// vignette
+let vg=x.createRadialGradient(W/2,H/2,300,W/2,H/2,1000);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.5)');x.fillStyle=vg;x.fillRect(0,0,W,H);
+// green bar + tag
+x.fillStyle='rgba(31,191,98,.9)';x.fillRect(0,812,W,3);
+x.fillStyle='#1FBF62';x.fillRect(60,836,14,14);x.fillStyle='#F5F5F2';x.font='500 26px monospace';x.fillText('AI VIDEO · text → 30 s + zvuk',90,850);
+</script></body></html>

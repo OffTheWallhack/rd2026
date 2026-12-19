@@ -975,6 +975,54 @@ html.tabs-hide .tabbar { transform: translateY(130%); opacity: 0; pointer-events
 .more-offers .o-go { grid-column: 1 / -1; }
 @media (min-width: 48rem) { .more-offers li { grid-template-columns: 1fr auto auto; } .more-offers .o-go { grid-column: auto; } }
 #ucty:target { background: var(--bg); box-shadow: 0 0 0 .75rem var(--bg); }
+/* === kompaktná titulka (19. 12. 2026): fotky pri službách, na mobile swipe služieb a kompaktné články === */
+.offer { --op: clamp(1.25rem, 3.5vw, 1.75rem); position: relative; overflow: hidden; padding: var(--op); }
+.o-img { display: block; width: calc(100% + 2 * var(--op)); max-width: none; height: auto; aspect-ratio: 16 / 10; object-fit: cover; margin: calc(-1 * var(--op)) calc(-1 * var(--op)) 1rem; background: var(--bg-2, #EAEAE5); }
+.o-dots { display: none; }
+@media (max-width: 47.99rem) {
+  .sec { padding: 2.4rem 0; }
+  .sec-head { text-align: left; margin: 0 0 1rem; }
+  .sec-head .label { justify-content: flex-start; }
+  .sec-head h2 { font-size: 1.7rem; margin: 0 0 .35rem; }
+  .sec-head p { font-size: .95rem; margin: 0; max-width: none; }
+  /* služby: vodorovný swipe, ďalšia karta trčí spoza okraja */
+  .offers { display: flex; gap: .75rem; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin: 0 calc(-1 * var(--pad)); padding: .1rem var(--pad) .2rem; scroll-padding: 0 var(--pad); touch-action: pan-x pan-y; }
+  .offers::-webkit-scrollbar { display: none; }
+  .offer { --op: 1rem; flex: 0 0 84%; scroll-snap-align: start; border-radius: 16px; background: #fff; }
+  .o-img { aspect-ratio: 16 / 9; margin-bottom: .8rem; }
+  .offer .o-price { position: absolute; top: .7rem; right: .7rem; margin: 0; font-size: 1.05rem; padding: .3rem .65rem; border-radius: 999px; background: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+  .offer h3 { font-size: 1.08rem; }
+  .offer h3 small { display: block; font-size: .78rem; margin-top: .1rem; }
+  .offer .o-meta { font-size: .8rem; color: var(--muted) !important; font-weight: 400; margin: .3rem 0 .45rem !important; }
+  .offer > p:not(.o-price):not(.o-meta) { font-size: .9rem; line-height: 1.45; margin-bottom: .9rem; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  .offer .o-go .btn { min-height: 44px; }
+  .o-dots { display: flex; justify-content: center; gap: .4rem; margin: .8rem 0 0; }
+  .o-dots i { width: 6px; height: 6px; border-radius: 99px; background: #CFCFC8; transition: width .25s, background .25s; }
+  .o-dots i.on { width: 18px; background: var(--ink); }
+  .gift { margin-top: .9rem; padding: .9rem 1rem; gap: .7rem; border-radius: 16px; }
+  .gift h3 { font-size: 1.02rem; margin: 0 0 .1rem; }
+  .gift p { font-size: .86rem; }
+  .gift-go .btn { font-size: .85rem; min-height: 42px; }
+  .more-offers { margin-top: .9rem; }
+  .more-offers li { padding: .8rem 0; grid-template-columns: 1fr; gap: .4rem; }
+  .more-offers .mo-p { text-align: left; font-size: .9rem; }
+  .gift-go .btn { min-height: 40px; padding-top: .35rem; padding-bottom: .35rem; }
+  .more-offers .mo-t small { font-size: .84rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .pay-terms { font-size: .8rem; }
+  /* články: 3 riadky s náhľadom vľavo, ako v appke */
+  #blog-home .lp-grid { gap: 0; border: 1px solid var(--line); border-radius: 16px; background: #fff; overflow: hidden; }
+  #blog-home .latest-post, #blog-home .latest-post.first, #blog-home .latest-post:nth-child(n) { grid-template-columns: 5.25rem minmax(0, 1fr) !important; align-items: center; gap: .85rem; padding: .7rem; border: 0; border-radius: 0; box-shadow: none !important; background: #fff !important; transform: none !important; }
+  #blog-home .latest-post + .latest-post { border-top: 1px solid var(--line); }
+  #blog-home .latest-post .lp-img { order: -1; aspect-ratio: 1; border-radius: 10px; }
+  #blog-home .latest-post .lp-txt { padding: 0; }
+  #blog-home .latest-post b, #blog-home .latest-post.first b { font-size: .98rem !important; line-height: 1.28; color: var(--ink) !important; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  #blog-home .latest-post .lp-lead { display: none !important; }
+  #blog-home .lp-all { text-align: left; margin: .7rem 0 0; }
+  #blog-home .lp-all .btn { border: 0; padding: 0; min-height: 0; height: auto; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  #blog-home .lp-all .btn::after { content: " →"; }
+}
+/* náhľad fontu: ?font=1 / 2 / 3, ?font=0 vráti pôvodný */
+.font-pill { position: fixed; z-index: 60; left: 50%; translate: -50% 0; top: calc(4.6rem + env(safe-area-inset-top, 0px)); font: 600 .8rem var(--mono); background: var(--ink); color: #fff; border: 0; border-radius: 999px; padding: .5rem .9rem; box-shadow: 0 8px 24px rgba(0,0,0,.25); cursor: pointer; white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -1023,6 +1071,7 @@ html.tabs-hide .tabbar { transform: translateY(130%); opacity: 0; pointer-events
     </div>
     <div class="offers stg rv">
       <article class="offer" data-pay="hodina" data-name="1 hodinku s AI" data-name-en="1 hour with AI" data-price="49 €">
+        <img class="o-img" src="img/svc-hodina.webp" width="640" height="400" loading="lazy" alt="">
         <h3 data-en="1 hour with AI">1 hodinka s AI</h3>
         <p class="o-price">49 €</p>
         <p class="o-meta" data-en="60 minutes – 1 on 1 – in person in Bratislava or online">60 minút – 1 na 1 – osobne v Bratislave alebo online</p>
@@ -1030,6 +1079,7 @@ html.tabs-hide .tabbar { transform: translateY(130%); opacity: 0; pointer-events
         <div class="o-go"><a class="btn btn-dark" href="#kontakt" data-en="Order">Objednať</a></div>
       </article>
       <article class="offer" data-pay="start" data-name="3 hodinovku s AI" data-name-en="3 hours with AI" data-price="149 €">
+        <img class="o-img" src="img/svc-start.webp" width="640" height="400" loading="lazy" alt="">
         <h3 data-en="3 hours with AI">3 hodinovka s AI</h3>
         <p class="o-price">149 €</p>
         <p class="o-meta" data-en="180 minutes – 1 on 1 – in person in Bratislava or online – can be split into 2 meetings">180 minút – 1 na 1 – osobne v Bratislave alebo online – dá sa rozdeliť na 2 stretnutia</p>
@@ -1037,6 +1087,7 @@ html.tabs-hide .tabbar { transform: translateY(130%); opacity: 0; pointer-events
         <div class="o-go"><a class="btn btn-dark" href="#kontakt" data-en="Order">Objednať</a></div>
       </article>
       <article class="offer" id="ucty" data-pay="mobil" data-name="zabezpečenie účtov a inštruktáž o podvodoch" data-name-en="account security and a scam briefing" data-price="69 €">
+        <img class="o-img" src="img/svc-ucty.webp" width="640" height="400" loading="lazy" alt="">
         <h3 data-en="Account security and a scam briefing (great for older people)">Zabezpečenie účtov a inštruktáž o podvodoch <small>(vhodné pre starších)</small></h3>
         <p class="o-price">69 €</p>
         <p class="o-meta" data-en="90 minutes – in person in Bratislava and around">90 minút – osobne v Bratislave a okolí</p>
@@ -1058,6 +1109,17 @@ html.tabs-hide .tabbar { transform: translateY(130%); opacity: 0; pointer-events
       <li data-pay="zakazka" data-quote data-name="webovú aplikáciu na mieru" data-name-en="a custom web app" data-price=""><span class="mo-t"><b data-en="A complete web app + updates">Kompletná webová aplikácia + aktualizácie</b><small data-en="A website, app, chatbot or game exactly the way you want it. You just tell me what you want, I’ll prepare it, launch it and look after it. We agree on the price after the first chat.">Web, appka, chatbot alebo hra presne podľa tvojich predstáv. Ty mi len povieš, čo chceš, ja ti to pripravím, spustím a budem sa ti o to starať. Na cene sa dohodneme po prvom rozhovore.</small></span><span class="mo-p" data-en="price by agreement">cena dohodou</span><span class="o-go"><a class="btn btn-sm" href="#kontakt" data-en="Let’s talk">Poďme sa baviť</a></span></li>
     </ul>
     <p class="pay-terms rv" data-en="Paying means you agree to the &lt;a href=&quot;obchodne-podmienky/&quot;&gt;terms and conditions&lt;/a&gt;.">Platbou súhlasíš s <a href="obchodne-podmienky/">obchodnými podmienkami</a>.</p>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section class="sec blog-sec" id="blog-home" aria-labelledby="bl-title">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2 id="bl-title" data-en="Start on your own, for free">Začni aj sám, zadarmo</h2>
+      <p data-en="Guides that help you take the first step even without me.">Návody, s ktorými spravíš prvý krok aj bezo mňa.</p>
+    </div>
+    <div class="rv lp-wrap"><!--latest-post--><div class="lp-grid"><a class="latest-post first" href="blog/prvych-30-minut-s-ai/"><span class="lp-txt"><b>Prvých 30 minút s AI: 5 vecí, ktoré vyskúšaj ešte dnes</b><span class="lp-lead">Nemusíš nič inštalovať ani vedieť programovať. Stačí pol hodiny, prehliadač a týchto päť krokov. Na konci budeš vedieť, kde ti AI ušetrí čas, a dostaneš aj checklist na stiahnutie.</span></span><img class="lp-img" src="img/blog/prvych-30-minut-s-ai-sm.webp" width="800" height="450" loading="lazy" alt=""></a><a class="latest-post" href="blog/co-ai-nikdy-nedavat/"><span class="lp-txt"><b>Čo AI nikdy nedávaj. Vážne.</b><span class="lp-lead">AI ti ušetrí hodiny. Jedna zlá správa do chatu ťa ale môže stáť zákazníka, peniaze alebo pokutu. Tu je, čo do nej nikdy nevkladaj, čo vždy over, a prečo to od roku 2025 nie je len dobrá rada.</span></span><img class="lp-img" src="img/blog/co-ai-nikdy-nedavat-sm.webp" width="800" height="450" loading="lazy" alt=""></a><a class="latest-post" href="blog/vlastna-ai-v-mobile/"><span class="lp-txt"><b>Vlastná AI v mobile: bez internetu, zadarmo a bez cenzúry</b><span class="lp-lead">Nainštaloval som si do iPhonu AI, ktorá beží celá v telefóne. Funguje aj v režime lietadlo, nič neposiela na internet a neodmieta odpovedať. Tu je celý návod krok za krokom, čo to dokáže, na akom mobile to pôjde a prečo sa nemusíš báť, že si zničíš telefón.</span></span><img class="lp-img" src="img/blog/vlastna-ai-v-mobile-sm.webp" width="800" height="450" loading="lazy" alt=""></a></div><p class="lp-all"><a class="btn" href="blog/">Všetky články</a></p><!--/latest-post--></div>
   </div>
 </section>
 
@@ -1136,16 +1198,6 @@ html.tabs-hide .tabbar { transform: translateY(130%); opacity: 0; pointer-events
 
 
 
-<!-- BLOG -->
-<section class="sec blog-sec" id="blog-home" aria-labelledby="bl-title">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <h2 id="bl-title" data-en="Start on your own, for free">Začni aj sám, zadarmo</h2>
-      <p data-en="Guides that help you take the first step even without me.">Návody, s ktorými spravíš prvý krok aj bezo mňa.</p>
-    </div>
-    <div class="rv lp-wrap"><!--latest-post--><div class="lp-grid"><a class="latest-post first" href="blog/prvych-30-minut-s-ai/"><span class="lp-txt"><b>Prvých 30 minút s AI: 5 vecí, ktoré vyskúšaj ešte dnes</b><span class="lp-lead">Nemusíš nič inštalovať ani vedieť programovať. Stačí pol hodiny, prehliadač a týchto päť krokov. Na konci budeš vedieť, kde ti AI ušetrí čas, a dostaneš aj checklist na stiahnutie.</span></span><img class="lp-img" src="img/blog/prvych-30-minut-s-ai-sm.webp" width="800" height="450" loading="lazy" alt=""></a><a class="latest-post" href="blog/co-ai-nikdy-nedavat/"><span class="lp-txt"><b>Čo AI nikdy nedávaj. Vážne.</b><span class="lp-lead">AI ti ušetrí hodiny. Jedna zlá správa do chatu ťa ale môže stáť zákazníka, peniaze alebo pokutu. Tu je, čo do nej nikdy nevkladaj, čo vždy over, a prečo to od roku 2025 nie je len dobrá rada.</span></span><img class="lp-img" src="img/blog/co-ai-nikdy-nedavat-sm.webp" width="800" height="450" loading="lazy" alt=""></a><a class="latest-post" href="blog/vlastna-ai-v-mobile/"><span class="lp-txt"><b>Vlastná AI v mobile: bez internetu, zadarmo a bez cenzúry</b><span class="lp-lead">Nainštaloval som si do iPhonu AI, ktorá beží celá v telefóne. Funguje aj v režime lietadlo, nič neposiela na internet a neodmieta odpovedať. Tu je celý návod krok za krokom, čo to dokáže, na akom mobile to pôjde a prečo sa nemusíš báť, že si zničíš telefón.</span></span><img class="lp-img" src="img/blog/vlastna-ai-v-mobile-sm.webp" width="800" height="450" loading="lazy" alt=""></a></div><p class="lp-all"><a class="btn" href="blog/">Všetky články</a></p><!--/latest-post--></div>
-  </div>
-</section>
 
 <!-- PROJECTS -->
 <section class="sec proj-sec" id="projekty" aria-labelledby="pr-title">
@@ -1642,5 +1694,38 @@ html.tabs-hide .tabbar { transform: translateY(130%); opacity: 0; pointer-events
 <script src="appky/robos.js" defer></script>
 <script src="assets/motion.js" defer></script>
 <script src="/stats.js" defer></script>
+<script>
+/* služby na mobile: bodky pod swipe kartami */
+(function () {
+  var box = document.querySelector(".offers"); if (!box) return;
+  var cards = [].slice.call(box.querySelectorAll(".offer")); if (cards.length < 2) return;
+  var dots = document.createElement("div"); dots.className = "o-dots"; dots.setAttribute("aria-hidden", "true");
+  cards.forEach(function () { dots.appendChild(document.createElement("i")); });
+  box.after(dots);
+  var ds = [].slice.call(dots.children);
+  function upd() {
+    var w = cards[0].offsetWidth + 12, i = Math.round(box.scrollLeft / w);
+    if (box.scrollLeft + box.clientWidth >= box.scrollWidth - 4) i = cards.length - 1;
+    ds.forEach(function (d, k) { d.classList.toggle("on", k === i); });
+  }
+  box.addEventListener("scroll", upd, { passive: true }); upd();
+})();
+/* náhľad fontov: durica.si/?font=1, 2, 3 (0 = pôvodný Space Grotesk); ťuknutím na pilulku prepneš ďalší */
+(function () {
+  var F = { 1: ["Geist", "Geist:wght@400;500;600;700"], 2: ["Manrope", "Manrope:wght@400;500;700;800"], 3: ["Bricolage Grotesque", "Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700"] };
+  var q = new URLSearchParams(location.search).get("font"), cur = null;
+  try { if (q === "0") localStorage.removeItem("rd-font"); else if (F[q]) localStorage.setItem("rd-font", q); cur = localStorage.getItem("rd-font"); } catch (e) { cur = F[q] ? q : null; }
+  if (!F[cur]) return;
+  var root = document.documentElement, loaded = {};
+  function use(n) {
+    if (n && !loaded[n]) { var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=" + F[n][1] + "&display=swap"; document.head.appendChild(l); loaded[n] = 1; }
+    if (n) root.style.setProperty("--f", '"' + F[n][0] + '", system-ui, -apple-system, sans-serif'); else root.style.removeProperty("--f");
+    pill.textContent = n ? "Font " + n + "/3 · " + F[n][0] + " ⇄" : "Pôvodný · Space Grotesk ⇄";
+  }
+  var pill = document.createElement("button"); pill.type = "button"; pill.className = "font-pill";
+  pill.addEventListener("click", function () { cur = F[+cur + 1] ? String(+cur + 1) : (cur ? "" : "1"); try { cur ? localStorage.setItem("rd-font", cur) : localStorage.removeItem("rd-font"); } catch (e) {} use(cur); });
+  document.body.appendChild(pill); use(cur);
+})();
+</script>
 </body>
 </html>

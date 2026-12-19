@@ -1011,9 +1011,9 @@ html.tabs-hide .tabbar { transform: translateY(130%); opacity: 0; pointer-events
   .pay-terms { font-size: .8rem; }
   /* články: 3 riadky s náhľadom vľavo, ako v appke */
   #blog-home .lp-grid { gap: 0; border: 1px solid var(--line); border-radius: 16px; background: #fff; overflow: hidden; }
-  #blog-home .latest-post, #blog-home .latest-post.first, #blog-home .latest-post:nth-child(n) { grid-template-columns: 5.25rem minmax(0, 1fr) !important; align-items: center; gap: .85rem; padding: .7rem; border: 0; border-radius: 0; box-shadow: none !important; background: #fff !important; transform: none !important; }
+  #blog-home .latest-post, #blog-home .latest-post.first, #blog-home .latest-post:nth-child(n) { grid-template-columns: 5.25rem minmax(0, 1fr) !important; align-items: center; gap: .85rem; padding: .6rem .7rem; border: 0; border-radius: 0; box-shadow: none !important; background: #fff !important; transform: none !important; }
   #blog-home .latest-post + .latest-post { border-top: 1px solid var(--line); }
-  #blog-home .latest-post .lp-img { order: -1; aspect-ratio: 1; border-radius: 10px; }
+  #blog-home .latest-post .lp-img { order: -1; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; }
   #blog-home .latest-post .lp-txt { padding: 0; }
   #blog-home .latest-post b, #blog-home .latest-post.first b { font-size: .98rem !important; line-height: 1.28; color: var(--ink) !important; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   #blog-home .latest-post .lp-lead { display: none !important; }

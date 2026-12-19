@@ -1,0 +1,58 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#0B0C0B}canvas{display:block}</style></head><body>
+<canvas id="c" width="1600" height="900"></canvas>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d'),W=1600,H=900;
+let seed=19;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
+// night sky
+let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0E1220');g.addColorStop(.6,'#1C1830');g.addColorStop(1,'#0B0C0B');x.fillStyle=g;x.fillRect(0,0,W,H);
+for(let i=0;i<140;i++){x.fillStyle=`rgba(255,255,255,${r()*.5})`;x.fillRect(r()*W,r()*H*.5,1.6,1.6)}
+// horizon glow
+let hg=x.createRadialGradient(800,700,20,800,700,700);hg.addColorStop(0,'rgba(90,120,255,.25)');hg.addColorStop(1,'rgba(90,120,255,0)');x.fillStyle=hg;x.fillRect(0,0,W,H);
+const base=720,split=800;
+// buildings
+const bs=[];let px=20;while(px<W-20){const w=50+r()*90,h=120+r()*420;bs.push([px,w,h]);px+=w+6+r()*10}
+bs.forEach(([bx,w,h])=>{
+ const solid=bx+w/2<split;
+ if(solid){
+  x.fillStyle='#141522';x.fillRect(bx,base-h,w,h);
+  for(let yy=base-h+14;yy<base-10;yy+=18)for(let xx=bx+8;xx<bx+w-10;xx+=14){if(r()<.45){x.fillStyle=r()<.8?'rgba(255,200,110,.85)':'rgba(120,200,255,.8)';x.fillRect(xx,yy,7,9)}}
+ }else{
+  x.strokeStyle='rgba(31,191,98,.75)';x.lineWidth=1.5;x.strokeRect(bx+.5,base-h+.5,w,h);
+  x.strokeStyle='rgba(31,191,98,.25)';x.beginPath();
+  for(let yy=base-h+30;yy<base;yy+=30){x.moveTo(bx,yy);x.lineTo(bx+w,yy)}
+  for(let xx=bx+w/3;xx<bx+w;xx+=w/3){x.moveTo(xx,base-h);x.lineTo(xx,base)}
+  x.moveTo(bx,base-h);x.lineTo(bx+w,base);x.stroke();
+  // vertices
+  x.fillStyle='#1FBF62';[[bx,base-h],[bx+w,base-h]].forEach(([a,b])=>x.fillRect(a-3,b-3,6,6));
+ }
+});
+// construction crane on the boundary
+x.strokeStyle='#E9A84A';x.lineWidth=5;x.beginPath();x.moveTo(860,base);x.lineTo(860,170);x.lineTo(1180,170);x.moveTo(860,170);x.lineTo(760,170);x.stroke();
+x.lineWidth=2;x.beginPath();for(let yy=180;yy<base;yy+=26){x.moveTo(852,yy);x.lineTo(868,yy+26)}x.moveTo(860,120);x.lineTo(1180,170);x.moveTo(860,120);x.lineTo(760,170);x.moveTo(860,120);x.lineTo(860,170);x.stroke();
+x.beginPath();x.moveTo(1100,170);x.lineTo(1100,300);x.stroke();
+// hanging block
+x.fillStyle='#141522';x.fillRect(1070,300,60,46);x.strokeStyle='rgba(31,191,98,.9)';x.strokeRect(1070,300,60,46);
+// road with perspective lines
+x.fillStyle='#0B0C0B';x.fillRect(0,base,W,H-base);
+x.strokeStyle='rgba(255,255,255,.12)';x.lineWidth=2;
+for(let i=-10;i<=10;i++){x.beginPath();x.moveTo(800+i*30,base);x.lineTo(800+i*260,H);x.stroke()}
+for(let k=0;k<6;k++){const yy=base+Math.pow(k/6,1.8)*(H-base);x.beginPath();x.moveTo(0,yy);x.lineTo(W,yy);x.stroke()}
+// car light streaks
+for(let i=0;i<14;i++){const yy=base+8+r()*50,len=60+r()*160,xx=r()*W;const lg=x.createLinearGradient(xx,0,xx+len,0);const col=r()<.5?'255,70,90':'255,230,170';lg.addColorStop(0,`rgba(${col},0)`);lg.addColorStop(1,`rgba(${col},.85)`);x.fillStyle=lg;x.fillRect(xx,yy,len,3)}
+// glitch bands
+for(let k=0;k<8;k++){const y0=Math.floor(r()*H*.8),hh=4+Math.floor(r()*22),sh=Math.floor((r()-.5)*70);const band=x.getImageData(0,y0,W,hh);x.putImageData(band,sh,y0)}
+// loading bar
+x.fillStyle='rgba(11,12,11,.75)';x.fillRect(420,70,760,64);x.strokeStyle='#1FBF62';x.lineWidth=2;x.strokeRect(420,70,760,64);
+x.fillStyle='#1FBF62';x.fillRect(432,82,400,40);
+for(let i=0;i<12;i++){x.fillStyle=`rgba(31,191,98,${.5-i*.04})`;x.fillRect(840+i*14,82,8,40)}
+x.fillStyle='#F5F5F2';x.font='600 30px monospace';x.fillText('52%  ??',1060,113);
+// ASCII overlay right
+x.font='500 15px monospace';const chars='01{}<>/=+*#░▒▓';
+for(let yy=20;yy<H;yy+=19)for(let xx=W-700;xx<W;xx+=12){const fade=Math.max(0,(xx-(W-700))/700);if(r()>fade*.7)continue;x.fillStyle=`rgba(31,191,98,${.06+r()*.22*fade})`;x.fillText(chars[Math.floor(r()*chars.length)],xx,yy)}
+// green line
+x.fillStyle='rgba(31,191,98,.9)';x.fillRect(0,812,W,3);
+// vignette
+let vg=x.createRadialGradient(W/2,H/2,300,W/2,H/2,1000);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.55)');x.fillStyle=vg;x.fillRect(0,0,W,H);
+// tag
+x.fillStyle='#1FBF62';x.fillRect(60,836,14,14);x.fillStyle='#F5F5F2';x.font='500 26px monospace';x.fillText('AI BUILD · open world za 3–4 mesiace?',90,850);
+</script></body></html>

@@ -1021,8 +1021,17 @@ html.tabs-hide .tabbar { transform: translateY(130%); opacity: 0; pointer-events
   #blog-home .lp-all .btn { border: 0; padding: 0; min-height: 0; height: auto; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
   #blog-home .lp-all .btn::after { content: " →"; }
 }
-/* náhľad fontu: ?font=1 / 2 / 3, ?font=0 vráti pôvodný */
-.font-pill { position: fixed; z-index: 60; left: 50%; translate: -50% 0; top: calc(4.6rem + env(safe-area-inset-top, 0px)); font: 600 .8rem var(--mono); background: var(--ink); color: #fff; border: 0; border-radius: 999px; padding: .5rem .9rem; box-shadow: 0 8px 24px rgba(0,0,0,.25); cursor: pointer; white-space: nowrap; }
+/* farebné oddelenie sekcií (19. 12. 2026): svetlá → biela → šedá → krémová → tmavá → grafitová → biela → šedá */
+.hero { background: #F5F5F2; }
+.price-sec { background: #FFFFFF; }
+#blog-home { background: #E9E9E3; }
+#spolu { background: #F3EDE3; }
+#spolu .chaos { background: #FFFFFF; }
+.proj-sec { background: #111211; }
+.door { background: #24262B; }
+#otazky { background: #FFFFFF; }
+.contact { background: #E9E9E3; }
+.sec, .hero { border-bottom: 0; }
 </style>
 </head>
 <body>
@@ -1709,22 +1718,6 @@ html.tabs-hide .tabbar { transform: translateY(130%); opacity: 0; pointer-events
     ds.forEach(function (d, k) { d.classList.toggle("on", k === i); });
   }
   box.addEventListener("scroll", upd, { passive: true }); upd();
-})();
-/* náhľad fontov: durica.si/?font=1, 2, 3 (0 = pôvodný Space Grotesk); ťuknutím na pilulku prepneš ďalší */
-(function () {
-  var F = { 1: ["Geist", "Geist:wght@400;500;600;700"], 2: ["Manrope", "Manrope:wght@400;500;700;800"], 3: ["Bricolage Grotesque", "Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700"] };
-  var q = new URLSearchParams(location.search).get("font"), cur = null;
-  try { if (q === "0") localStorage.removeItem("rd-font"); else if (F[q]) localStorage.setItem("rd-font", q); cur = localStorage.getItem("rd-font"); } catch (e) { cur = F[q] ? q : null; }
-  if (!F[cur]) return;
-  var root = document.documentElement, loaded = {};
-  function use(n) {
-    if (n && !loaded[n]) { var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=" + F[n][1] + "&display=swap"; document.head.appendChild(l); loaded[n] = 1; }
-    if (n) root.style.setProperty("--f", '"' + F[n][0] + '", system-ui, -apple-system, sans-serif'); else root.style.removeProperty("--f");
-    pill.textContent = n ? "Font " + n + "/3 · " + F[n][0] + " ⇄" : "Pôvodný · Space Grotesk ⇄";
-  }
-  var pill = document.createElement("button"); pill.type = "button"; pill.className = "font-pill";
-  pill.addEventListener("click", function () { cur = F[+cur + 1] ? String(+cur + 1) : (cur ? "" : "1"); try { cur ? localStorage.setItem("rd-font", cur) : localStorage.removeItem("rd-font"); } catch (e) {} use(cur); });
-  document.body.appendChild(pill); use(cur);
 })();
 </script>
 </body>

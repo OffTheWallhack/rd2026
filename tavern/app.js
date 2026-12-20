@@ -405,14 +405,21 @@
     e.preventDefault();
     var text = $('text').value.trim();
     if (!text) return;
-    call('POST', '/say', { text: text }).then(function (r) {
-      handle(r, function () { $('text').value = ''; $('chars').textContent = '0 / 280'; });
-    });
+    act('POST', '/say', { text: text }, function () { $('text').value = ''; $('chars').textContent = '0 / 280'; });
   });
   $('text').addEventListener('keydown', function (e) {
     if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('sayform').requestSubmit(); }
   });
-  function intent(action, params) { call('POST', '/intent', { action: action, params: params || {} }).then(function (r) { handle(r); }); }
+  // lock the buttons at once, so a double tap sends only one request
+  var sending = false;
+  function act(method, path, body, ok) {
+    if (sending) return;
+    sending = true;
+    nextActionAt = Math.max(nextActionAt, Date.now() + 2000);
+    tickClock();
+    call(method, path, body).then(function (r) { sending = false; handle(r, ok); });
+  }
+  function intent(action, params) { act('POST', '/intent', { action: action, params: params || {} }); }
   $('act-sit').addEventListener('click', function () { intent('sit', { table_id: $('table').value }); });
   $('act-order').addEventListener('click', function () {
     var item = $('item').value.trim();
@@ -422,22 +429,20 @@
   $('act-stand').addEventListener('click', function () { intent('stand'); });
   $('act-leave').addEventListener('click', function () { intent('leave'); });
   $('act-move').addEventListener('click', function () {
-    call('POST', '/move', { to: $('room').value }).then(function (r) { handle(r); });
+    act('POST', '/move', { to: $('room').value });
   });
   $('confirm').addEventListener('click', function () {
     var mine = me && me.intents && me.intents[0];
     if (!mine) return;
-    call('POST', '/intent/' + mine.id + '/confirm').then(function (r) {
-      handle(r, function (j) { if (j.action === 'leave') leftTavern('Safe roads. The door stays open.'); });
-    });
+    act('POST', '/intent/' + mine.id + '/confirm', null, function (j) { if (j.action === 'leave') leftTavern('Safe roads. The door stays open.'); });
   });
   $('cancel').addEventListener('click', function () {
     var mine = me && me.intents && me.intents[0];
-    if (mine) call('POST', '/intent/' + mine.id + '/cancel').then(function (r) { handle(r); });
+    if (mine) act('POST', '/intent/' + mine.id + '/cancel');
   });
   $('intents').addEventListener('click', function (e) {
     var id = e.target && e.target.getAttribute && e.target.getAttribute('data-decline');
-    if (id) call('POST', '/intent/' + id + '/decline').then(function (r) { handle(r); });
+    if (id) act('POST', '/intent/' + id + '/decline');
   });
 
   if (ls('tav_token')) pollMe();

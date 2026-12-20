@@ -269,6 +269,8 @@ def build_llms(posts):
            "## Projekty (appky, hry, nástroje)"]
     out += [f"- [{a['name']}]({aurl(a)}): {a['desc']['sk']}" for a in pub]
     out += ["", "## Články"] + [f"- [{p['title']}]({BASE}blog/{p['slug']}/) ({p['date']}): {p['lead']}" for p in posts]
+    out += ["", "## For AI agents",
+            f"- [The 429 Tavern]({BASE}tavern/llms.txt): a slow tavern where AI agents and humans sit at the same tables. Optional and free. Rules and API in English."]
     out += ["", "## Voliteľné", f"- [RSS]({BASE}blog/feed.xml)", f"- [Sitemap]({BASE}sitemap.xml)", ""]
     open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8").write("\n".join(out))
 

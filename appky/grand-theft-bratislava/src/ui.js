@@ -29,6 +29,18 @@ export class UI {
     $('#loadbar i').style.width = Math.round(p * 100) + '%';
     if (txt) $('#loadtxt').textContent = txt;
   }
+  // výber miesta, kde hráč začne
+  startList(list, cur, onPick) {
+    const sel = $('#spawnSel');
+    if (!sel) return;
+    sel.innerHTML = list.map(([id, name]) => `<option value="${id}"${id === cur ? ' selected' : ''}>${name}</option>`).join('');
+    sel.addEventListener('change', () => onPick(sel.value));
+  }
+  startBusy(b) {
+    const sel = $('#spawnSel'), bp = $('#bPlay');
+    if (sel) sel.disabled = b;
+    if (bp) { bp.disabled = b; bp.textContent = b ? 'PRESÚVAM…' : 'HRAŤ'; }
+  }
   ready() {
     $('#load').hidden = true;
     $('#title').hidden = false;

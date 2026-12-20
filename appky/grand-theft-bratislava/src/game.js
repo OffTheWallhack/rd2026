@@ -406,6 +406,95 @@ const MORE_LM = [
 ];
 // miesta zadané priamo v metroch mapy: [názov, x, z, polomer]
 const XY_LM = [['Kamenné námestie: Prior a Hotel Kyjev', 2562, 1150, 40], ['Kácečko – terasa s výhľadom na Kyjev', 2563, 1116, 9]];
+// miesta, kde sa dá začať hru (výber na úvodnej obrazovke): [id, názov, {ll: [lon, lat]} alebo {xy: [x, z]}]
+const STARTS = [
+  ['nabrezie', 'Staré Mesto – nábrežie', { xy: [2187, 1704] }],
+  ['galvaniho', 'Ružinov – smer Galvaniho (kraj mapy)', { ll: [17.1737, 48.1545] }],
+  ['dudvazska', 'Dudvážska (Podunajské Biskupice)', { ll: [17.2130, 48.1376] }],
+  ['nivy', 'OC Nivy', { xy: [3618, 1066], look: [3600, 985] }],
+  ['obchodna', 'Obchodná', { ll: [17.1100, 48.1473] }],
+  ['hrad', 'Bratislavský hrad', { xy: [1485, 1556], look: [1490, 1512] }],
+  ['petrzalka', 'Petržalka – Draždiak', { ll: [17.1195, 48.1095] }],
+  ['kamenne', 'Kamenné námestie (Kácečko)', { xy: [2562, 1150] }],
+  ['ufo', 'Most SNP a UFO (Rázusovo nábrežie)', { xy: [1874, 1772], look: 'ufo' }],
+  ['eurovea', 'Eurovea', { ll: [17.1225, 48.1400], look: [3495, 1762] }],
+];
+const startLook = (id) => (STARTS.find((q) => q[0] === id) || STARTS[0])[2].look || null;
+const startXY = (id) => { const s = STARTS.find((q) => q[0] === id) || STARTS[0]; return s[2].xy ? s[2].xy.slice() : ll(...s[2].ll); };
+let startId = 'nabrezie';
+try { const v = localStorage.getItem('gtb-start'); if (STARTS.some((q) => q[0] === v)) startId = v; } catch (e) {}
+const startCars = [];
+// najbližšia normálna cesta na suchu (nie most), dosť dlhá na dve zaparkované autá
+function startEdge(x, z) {
+  let best = null, bd = 1e9;
+  for (const sg of world.edgeGrid.query(x, z, 320, [])) {
+    const e = sg.e;
+    if (e.r.b || e.L < 26 || e.r.c > 4) continue;
+    for (let s = 10; s <= e.L - 10; s += 5) {
+      World.at(e, s, tmpP);
+      const d = Math.hypot(tmpP.x - x, tmpP.z - z);
+      if (d >= bd) continue;
+      const off = e.r.w / 2 + 1.6;
+      if (world.hAt(tmpP.x - tmpP.dz * off, tmpP.z + tmpP.dx * off) < world.water + 1.5) continue;
+      bd = d; best = { e, s, d };
+    }
+  }
+  // miesto bez cesty pre autá (pešia zóna, hrad): hráč a autá na najbližšom chodníku
+  if (!best || best.d > 45) {
+    let pb = null, pd = 120;
+    for (const e of world.pedGrid.query(x, z, 120, [])) {
+      if (e.sw || e.L < 22) continue;
+      for (let s = 9; s <= e.L - 9; s += 3) {
+        World.at(e, s, tmpP);
+        const d = Math.hypot(tmpP.x - x, tmpP.z - z);
+        if (d < pd && world.hAt(tmpP.x, tmpP.z) > world.water + 1.5) { pd = d; pb = { e, s, d, ped: true }; }
+      }
+    }
+    if (pb) return pb;
+  }
+  return best || world.nearestEdge(x, z + 30, 60);
+}
+// zaparkuj Zubra a Suggu pri ceste a postav hráča na chodník vedľa nich
+function placeStart(x, z, look) {
+  const ne = startEdge(x, z);
+  if (!ne) { setPlayerPos(x, z); return; }
+  const s0 = clamp(ne.s, 9, ne.e.L - 9), ped = !!ne.ped;
+  [['zubor', '#14254d', ped ? -7 : -4.2], ['sugga', '#1c2f5e', ped ? 7 : 4.4]].forEach(([kind, paint, ds], i) => {
+    World.at(ne.e, clamp(s0 + ds, 3, ne.e.L - 3), tmpP);
+    const off = ped ? 0 : ne.e.r.w / 2 - 1.2, cx = tmpP.x - tmpP.dz * off, cz = tmpP.z + tmpP.dx * off, h = Math.atan2(tmpP.dx, tmpP.dz);
+    let c = startCars[i];
+    if (c && cars.includes(c) && c.driver !== 'player') { c.place(cx, cz, h, world); c.speed = 0; }
+    else {
+      c = spawnCar(kind, cx, cz, h, paint);
+      c.parked = true; c.safe = true; c.keep = true;
+      if (!ASSETS.cars[kind].real) eventLivery(c, kind);
+      startCars[i] = c;
+    }
+  });
+  World.at(ne.e, s0, tmpP);
+  const po = ped ? 1.2 : ne.e.r.w / 2 + 1.6;
+  setPlayerPos(tmpP.x - tmpP.dz * po, tmpP.z + tmpP.dx * po);
+  player.h = Math.atan2(tmpP.dz, -tmpP.dx);
+  G.camYaw = Math.atan2(tmpP.dx, tmpP.dz) + Math.PI * 0.75;
+  // pri známom mieste sa hráč pozerá priamo naň (hrad, UFO, Nivy…)
+  const lk = look === 'ufo' ? (world.ufoPos ? [world.ufoPos.x, world.ufoPos.z] : null) : look;
+  if (lk) { player.h = Math.atan2(lk[0] - player.x, lk[1] - player.z); player.sync(); G.camYaw = player.h + Math.PI; }
+  TCX = player.x; TCZ = player.z;
+}
+let moving = false;
+async function chooseStart(id) {
+  if (G.mode !== 'title' || moving) return;
+  moving = true;
+  startId = id;
+  try { localStorage.setItem('gtb-start', id); } catch (e) {}
+  ui.startBusy(true);
+  const [x, z] = startXY(id);
+  await world.prime(x, z);
+  placeStart(x, z, startLook(id));
+  for (let i = 0; i < 6; i++) spawnPed(player.x, player.z, true);
+  ui.startBusy(false);
+  moving = false;
+}
 const nearestSpot = (list, x, z) => { let b = null, bd = 1e9; for (const s of list) { const d = Math.hypot(s[0] - x, s[1] - z); if (d < bd) { bd = d; b = s; } } return b; };
 const markers = {};
 window.__gtbLOC = LOC;
@@ -596,7 +685,8 @@ async function boot() {
   scene.add(world.group);
   G.world = world;
   setupSpots();
-  ui.loading(0.42, 'Staviam Staré Mesto…');
+  LOC.start = startXY(startId);
+  ui.loading(0.42, 'Staviam ' + (STARTS.find((q) => q[0] === startId) || STARTS[0])[1].split(' (')[0] + '…');
   await new Promise((r) => setTimeout(r, 30));
   await world.prime(...LOC.start);
   ui.loading(0.55, 'Načítavam autá a ľudí…');
@@ -627,32 +717,18 @@ async function boot() {
   idleMarkers();
   // dve event autá zaparkované hneď pri hráčovi: Zubor a Sugga
   if (SANDBOX) { document.body.classList.add('sandbox'); LOC.contacts.length = 0; LOC.races.length = 0; }
-  const ne = world.nearestEdge(LOC.start[0], LOC.start[1] + 30, 60);
-  if (ne) {
-    const s0 = clamp(ne.s, 9, ne.e.L - 9);
-    [['zubor', '#14254d', -4.2], ['sugga', '#1c2f5e', 4.4]].forEach(([kind, paint, ds]) => {
-      World.at(ne.e, clamp(s0 + ds, 3, ne.e.L - 3), tmpP);
-      const off = ne.e.r.w / 2 - 1.2;
-      const c = spawnCar(kind, tmpP.x - tmpP.dz * off, tmpP.z + tmpP.dx * off, Math.atan2(tmpP.dx, tmpP.dz), paint);
-      c.parked = true; c.safe = true; c.keep = true;
-      if (!ASSETS.cars[kind].real) eventLivery(c, kind);
-    });
-    World.at(ne.e, s0, tmpP);
-    const po = ne.e.r.w / 2 + 1.6;
-    setPlayerPos(tmpP.x - tmpP.dz * po, tmpP.z + tmpP.dx * po);
-    player.h = Math.atan2(tmpP.dz, -tmpP.dx);
-    G.camYaw = Math.atan2(tmpP.dx, tmpP.dz) + Math.PI * 0.75;
-  }
+  placeStart(LOC.start[0], LOC.start[1], startLook(startId));
   for (let i = 0; i < 10; i++) spawnPed(player.x, player.z, true);
   resize();
   ui.loading(1, '');
+  ui.startList(STARTS.map((q) => [q[0], q[1]]), startId, chooseStart);
   ui.ready();
   G.mode = 'title';
   G.titleCam = 0;
   requestAnimationFrame(loop);
 }
 function startGame() {
-  if (G.mode !== 'title') return;
+  if (G.mode !== 'title' || moving) return;
   snd.unlock();
   snd.start();
   G.mode = 'play';
@@ -713,6 +789,7 @@ G.spawn = (k, x, z, h, p) => { const c = spawnCar(k, x, z, h, p); c.parked = tru
 G.tp = async (x, z) => { if (playerCar) exitCar(); await world.prime(x, z); setPlayerPos(x, z); };
 G.ll = (lon, lat) => ll(lon, lat);
 G.LOC = LOC;
+G.start = chooseStart;
 G.hY = (x, z) => world.hAt(x, z);
 G.render = () => ascii.render(scene, camera);
 
@@ -801,7 +878,7 @@ function updateSky() {
 }
 
 // title camera: slow orbit around the castle / old town
-const TCX = 1804, TCZ = 1476;
+let TCX = 1804, TCZ = 1476;
 function titleCam(dt) {
   G.titleCam += dt * 0.035;
   const cx = TCX, cz = TCZ;

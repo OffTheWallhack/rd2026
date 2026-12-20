@@ -64,22 +64,47 @@ const Hi = THREE.HalfFloatType, Un = THREE.UnsignedByteType, vn = THREE.WebGLRen
           blending: fr,
           transparent: !0,
         });
+        // volumetrické lúče slnka: radiálne rozmazanie oblohy (alfa 0) smerom od slnka, v štvrtinovom rozlíšení
+        this.rayRT = new vn(4, 4, { type: this.type, depthBuffer: !1, minFilter: It, magFilter: It });
+        this.rays = { uv: new se(0.5, 0.5), k: 0 };
+        this.rayMat = new Fs({
+          glslVersion: Rs,
+          uniforms: { tScene: { value: this.sceneRT.texture }, uSunUv: { value: this.rays.uv }, uK: { value: 0 } },
+          vertexShader: HD_VS,
+          fragmentShader: `precision highp float; uniform sampler2D tScene; uniform vec2 uSunUv; uniform float uK; in vec2 vUv; out vec4 o;
+        void main(){
+          vec2 d = uSunUv - vUv; float L = length(d);
+          vec2 st = d / 40.0; vec2 uv = vUv; float acc = 0.0, w = 1.0;
+          for (int i = 0; i < 40; i++) {
+            uv += st;
+            vec4 s = texture(tScene, clamp(uv, 0.001, 0.999));
+            acc += (1.0 - s.a) * exp(-length((uv - uSunUv) * vec2(1.6, 1.0)) * 5.0) * w;
+            w *= 0.962;
+          }
+          acc /= 40.0;
+          o = vec4(vec3(1.0, 0.82, 0.55) * acc * 1.8 * exp(-L * 1.2) * uK, 1.0); }`,
+          depthTest: !1,
+          depthWrite: !1,
+        });
         this.gradeMat = new Fs({
           glslVersion: Rs,
           uniforms: {
             tScene: { value: this.sceneRT.texture },
             tBloom: { value: this.bloom[0].texture },
+            tRays: { value: this.rayRT.texture },
+            uRays: { value: 0 },
             uExposure: this.exposure,
             uBloom: { value: 0.55 },
             uSat: { value: 1.1 },
             uNight: an.uNight,
           },
           vertexShader: HD_VS,
-          fragmentShader: `precision highp float; uniform sampler2D tScene, tBloom; uniform float uExposure, uBloom, uSat, uNight; in vec2 vUv; out vec4 o;
+          fragmentShader: `precision highp float; uniform sampler2D tScene, tBloom, tRays; uniform float uExposure, uBloom, uSat, uNight, uRays; in vec2 vUv; out vec4 o;
         vec3 aces(vec3 c){ return clamp((c*(2.51*c+0.03))/(c*(2.43*c+0.59)+0.14), 0., 1.); }
         void main(){
           vec3 c = texture(tScene, vUv).rgb * uExposure;
           c += texture(tBloom, vUv).rgb * uBloom;
+          if (uRays > 0.0) c += texture(tRays, vUv).rgb * uRays;
           c = aces(c);
           float l = dot(c, vec3(0.299,0.587,0.114));
           c = mix(vec3(l), c, uSat);
@@ -143,6 +168,7 @@ const Hi = THREE.HalfFloatType, Un = THREE.UnsignedByteType, vn = THREE.WebGLRen
         this.ldrRT.setSize(w, h);
         let bw = w >> 1,
           bh = h >> 1;
+        this.rayRT.setSize(Math.max(2, w >> 2), Math.max(2, h >> 2));
         for (let l of this.bloom) (l.setSize(Math.max(2, bw), Math.max(2, bh)), (bw >>= 1), (bh >>= 1));
         this.finalMat.uniforms.uTexel.value.set(1 / w, 1 / h);
         this.finalMat.uniforms.uFxaa.value = i > 0 ? 0 : 1;
@@ -176,6 +202,9 @@ const Hi = THREE.HalfFloatType, Un = THREE.UnsignedByteType, vn = THREE.WebGLRen
           this._pass(this.upMat, B[l - 1]);
         }
         n.autoClear = !0;
+        const rk = this.rays.k;
+        if (rk > 0.01) { this.rayMat.uniforms.uK.value = rk; this._pass(this.rayMat, this.rayRT); }
+        this.gradeMat.uniforms.uRays.value = rk > 0.01 ? 1 : 0;
         this._pass(this.gradeMat, this.ldrRT);
         n.setRenderTarget(null);
         n.setViewport(0, 0, this.cw, this.ch);

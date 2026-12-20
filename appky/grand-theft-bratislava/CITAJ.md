@@ -43,3 +43,11 @@ Na úvodnej obrazovke sa dá vybrať, kde hráč začne (zoznam `STARTS` v `src/
 ## Dáta
 
 Mapa © prispievatelia OpenStreetMap (ODbL) · Terén DMR 5.0 © ÚGKK SR · 3D modely CC0: Quaternius, Kay Lousberg
+
+## Grafika podľa videa (fraktály, lúče, častice)
+- Stromy: fraktálne vetvenie (`makeTree` vo world.js) + listy cez alfa masku (`leafTexture`), hýbu sa vo vetre.
+- Mäkké tiene (PCFSoft) na počítači, na telefóne ostré kvôli výkonu.
+- Dlažba a kocky majú reliéf (bump mapping v GROUND_BODY), fasády tieň pri zemi a svetlo odrazené od ulice (FACADE_BODY).
+- Lúče slnka (hd.js, `rayMat`): obloha zapisuje alfa 0, z toho maska a radiálne rozmazanie smerom od slnka.
+- Častice (src/fx.js): prach v slnku, svetlušky v noci, dym spod kolies pri šmyku, sprej z fontán.
+- Detail: Vysoký = všetko, Stredný = častice (lúče len na počítači), Nízky = lúče aj častice vypnuté.

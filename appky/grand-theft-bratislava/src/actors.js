@@ -271,6 +271,7 @@ export class Car {
     const k = latA > slideLimit ? (grip * slideLimit) / latA : grip;
     this.w += (wTarget * (this.hb ? 1.35 : 1) - this.w) * clamp(k * dt, 0, 1);
     vs *= Math.exp(-(this.hb ? 1.4 : latA > slideLimit ? 7 : 18) * dt);
+    this.slip = Math.abs(vs) + (latA > slideLimit ? (latA - slideLimit) * 0.25 : 0);
     this.h = wrapA(this.h + this.w * dt);
     const nh = Math.sin(this.h), nc = Math.cos(this.h);
     this.vx = vf * nh + vs * nc;

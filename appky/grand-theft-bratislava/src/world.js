@@ -117,12 +117,14 @@ const STYLE = [
   // Eurovea Tower (168 m): presklená veža s bielymi pásmi balkónov
   { box: [3480, 1748, 3510, 1776], only: 'modern', k: 'glass', c: '#f5f5f1', rc: '#d6d6d2' },
 ];
+// súradnice v STYLE a CLEAR sú v pôvodnom rámci mapy (pred rozšírením na sever o DZ metrov)
+let DZ0 = 0;
 function restyle(b, outer) {
   if (b._st) return;
   b._st = 1;
   let cx = 0, cz = 0;
   for (const p of outer) { cx += p[0]; cz += p[1]; }
-  cx /= outer.length; cz /= outer.length;
+  cx /= outer.length; cz /= outer.length; cz -= DZ0;
   for (const r of STYLE) {
     if (r.n ? b.n !== r.n : !(cx >= r.box[0] && cz >= r.box[1] && cx <= r.box[2] && cz <= r.box[3] && (!r.only || b.k === r.only))) continue;
     b.k = r.k; b.c = r.c; b.rc = r.rc; b.r = 0; b.s = 'f';
@@ -159,6 +161,7 @@ export class World {
     this.mobile = !!opts.mobile;
     const m = data.meta;
     this.W = m.w; this.H = m.h; this.water = m.water;
+    this.dz = m.dz || 0; DZ0 = this.dz;
     this.T = m.tile; this.ntx = m.ntx; this.ntz = m.ntz;
     const sc = 100;
     const f = b64i16(data.hf), c = b64i16(data.hc);
@@ -873,7 +876,7 @@ export class World {
     const d = t.data, T = this.T, x0 = t.x0, z0 = t.z0;
     const M = new THREE.Matrix4(), q = new THREE.Quaternion(), S = new THREE.Vector3(), P = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
     // voľné miesta bez stromov (trh pred Starou tržnicou)
-    const trees = d.trees.filter((q) => !CLEAR.some(([cx, cz, r]) => Math.hypot(q[0] / 10 + x0 - cx, q[1] / 10 + z0 - cz) < r));
+    const trees = d.trees.filter((q) => !CLEAR.some(([cx, cz, r]) => Math.hypot(q[0] / 10 + x0 - cx, q[1] / 10 + z0 - DZ0 - cz) < r));
     const nT = trees.length;
     if (nT) {
       const tm = new THREE.InstancedMesh(this.trunkGeo, this.trunkMat, nT), cm = new THREE.InstancedMesh(this.crownGeo, this.crownMat, nT);

@@ -1,6 +1,6 @@
 # Grand Theft Bratislava
 
-3D hra v prehliadači podľa skutočnej mapy Bratislavy: Staré Mesto, Petržalka, Ružinov, Nivy, Vrakuňa, Podunajské Biskupice.
+3D hra v prehliadači podľa skutočnej mapy Bratislavy: Staré Mesto, Nové Mesto, Petržalka, Ružinov (až po Galvaniho), Nivy, Vrakuňa, Podunajské Biskupice.
 Jedna hra – pôvodná verzia zo znakov ASCII a samostatná „3D“ verzia sú zlúčené sem.
 
 ## Súbory
@@ -25,6 +25,12 @@ Jedna hra – pôvodná verzia zo znakov ASCII a samostatná „3D“ verzia sú
 - Vzhľad budov priamo v hre: tabuľka `STYLE` vo `world.js` (River Park, Nivy, Nivy Tower, Eurovea Tower) – typy fasád `glass` (sklenená obvodová stena) a `mall` (Nivy: lamely a zelené steny).
 - `actors.js`, `carmodels.js` – autá, ľudia, umelá inteligencia vodičov.
 - `ui.js`, `sound.js`, `util.js` – HUD a mapa, zvuk, pomocné funkcie.
+
+## Rozšírenie na sever
+
+`tools/prep_north.py` pridal nad pôvodnú mapu 4 riadky dlaždíc (2304 m): Nové Mesto a Ružinov až po Galvaniho. Budovy sú z `buildings.pmtiles`, cesty, zeleň a voda z verejných dát [leumasdam/bratislava-3d](https://github.com/leumasdam/bratislava-3d) (`tools/pm_north.py` vytiahne budovy). Terén nového pásu je predĺžený z okraja (rovina) a ulice tam zatiaľ nemajú mená.
+
+Celý svet sa tým posunul o 2304 m na juh (`meta.dz` vo `world.json`). Súradnice napísané priamo v kóde (`venues.js`, `STYLE` a `CLEAR` vo `world.js`, `LOC`, `STARTS`, `XY_LM` v `game.js`) ostali v pôvodnom rámci a posúvajú sa pri štarte o `world.dz`.
 
 ## Miesto štartu
 

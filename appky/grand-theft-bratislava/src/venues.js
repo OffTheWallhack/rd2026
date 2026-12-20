@@ -41,8 +41,17 @@ function sign(world, group, text, o) {
   return { x, z, nx, nz };
 }
 
-export function buildVenues(world, scene) {
+export function buildVenues(world0, scene) {
+  // všetky súradnice nižšie sú v pôvodnom rámci mapy; po rozšírení na sever je svet posunutý o DZ metrov na juh
+  const DZ = world0.dz || 0;
+  const shiftAdd = (grid) => ({ add: (o, x0, z0, x1, z1) => grid.add({ ...o, az: o.az + DZ, bz: o.bz + DZ }, x0, z0 + DZ, x1, z1 + DZ) });
+  const world = !DZ ? world0 : Object.assign(Object.create(world0), {
+    hAt: (x, z) => world0.hAt(x, z + DZ),
+    colliders: shiftAdd(world0.colliders),
+    decks: shiftAdd(world0.decks),
+  });
   const G = new THREE.Group();
+  G.position.z = DZ;
   const doors = [], guests = [];
   let _wood = null;
   const wood0 = () => _wood || (_wood = new THREE.MeshLambertMaterial({ color: 0x8a6a48 }));
@@ -314,7 +323,7 @@ export function buildVenues(world, scene) {
     doors.push({ a: [3618.5, 1059.6], b: [3622, 1043], yb: yR, name: 'Nivy – zelená strecha', back: 'Mlynské nivy' });
     boxTo = null;
   }
-  const nivyTile = world.tiles[Math.floor(980 / world.T) * world.ntx + Math.floor(3602 / world.T)];
+  const nivyTile = world0.tiles[Math.floor((980 + DZ) / world0.T) * world0.ntx + Math.floor(3602 / world0.T)];
 
   // ------------------------------------------------------------ River Park: promenáda pri Dunaji (stromy, lavičky, lampy), nápis hotela
   {
@@ -364,7 +373,7 @@ export function buildVenues(world, scene) {
 
   let cool = 0;
   return {
-    doors, guests,
+    doors, guests: guests.map(([x, z, y, h]) => [x, z + DZ, y, h]),
     // night: signs and bulbs glow
     update(dt, night) {
       cool = Math.max(0, cool - dt);
@@ -376,12 +385,13 @@ export function buildVenues(world, scene) {
       ringM.opacity = 0.5 + 0.3 * Math.sin(performance.now() / 250);
     },
     // walking into a door ring takes the player to the other end; returns [x, z, y, text] or null
-    tryDoor(x, z, y) {
+    tryDoor(x, z0, y) {
+      const z = z0 - DZ;
       if (cool > 0) return null;
       for (const d of doors) {
         const ya = world.hAt(d.a[0], d.a[1]);
-        if (Math.hypot(x - d.a[0], z - d.a[1]) < 1.1 && Math.abs(y - ya) < 2) { cool = 2.5; return [d.b[0], d.b[1], d.yb, d.name]; }
-        if (Math.hypot(x - d.b[0], z - d.b[1]) < 1.1 && Math.abs(y - d.yb) < 2) { cool = 2.5; return [d.a[0], d.a[1], ya, d.back]; }
+        if (Math.hypot(x - d.a[0], z - d.a[1]) < 1.1 && Math.abs(y - ya) < 2) { cool = 2.5; return [d.b[0], d.b[1] + DZ, d.yb, d.name]; }
+        if (Math.hypot(x - d.b[0], z - d.b[1]) < 1.1 && Math.abs(y - d.yb) < 2) { cool = 2.5; return [d.a[0], d.a[1] + DZ, ya, d.back]; }
       }
       return null;
     },

@@ -365,7 +365,7 @@ const SPOTS = {
   contacts: [[17.1107, 48.1128, 'Petržalka'], [17.1049, 48.1010, 'Petržalka – Lúky'], [17.1492, 48.1528, 'Ružinov'], [17.1385, 48.1430, 'Nivy'], [17.1985, 48.1440, 'Vrakuňa'], [17.2060, 48.1265, 'Podunajské Biskupice']],
   races: [[17.1235, 48.1170, 'Petržalka'], [17.1620, 48.1470, 'Ružinov'], [17.1900, 48.1395, 'Vrakuňa']],
 };
-const DISTRICTS = [[17.106, 48.146, 'Staré Mesto'], [17.118, 48.151, 'Staré Mesto'], [17.092, 48.146, 'Staré Mesto'], [17.132, 48.146, 'Nivy'], [17.128, 48.139, 'Nivy'], [17.152, 48.152, 'Ružinov'], [17.150, 48.142, 'Ružinov'], [17.172, 48.150, 'Ružinov – Trnávka'], [17.165, 48.138, 'Ružinov – Prievoz'], [17.197, 48.144, 'Vrakuňa'], [17.207, 48.137, 'Vrakuňa'], [17.203, 48.125, 'Podunajské Biskupice'], [17.180, 48.126, 'Vlčie hrdlo'], [17.165, 48.112, 'Vlčie hrdlo'], [17.150, 48.130, 'Prístav'], [17.110, 48.130, 'Petržalka'], [17.108, 48.118, 'Petržalka'], [17.125, 48.122, 'Petržalka'], [17.105, 48.103, 'Petržalka'], [17.130, 48.108, 'Petržalka'], [17.088, 48.125, 'Petržalka'], [17.145, 48.100, 'Petržalka']];
+const DISTRICTS = [[17.106, 48.146, 'Staré Mesto'], [17.118, 48.151, 'Staré Mesto'], [17.092, 48.146, 'Staré Mesto'], [17.132, 48.146, 'Nivy'], [17.128, 48.139, 'Nivy'], [17.152, 48.152, 'Ružinov'], [17.150, 48.142, 'Ružinov'], [17.172, 48.150, 'Ružinov – Trnávka'], [17.165, 48.138, 'Ružinov – Prievoz'], [17.197, 48.144, 'Vrakuňa'], [17.207, 48.137, 'Vrakuňa'], [17.203, 48.125, 'Podunajské Biskupice'], [17.180, 48.126, 'Vlčie hrdlo'], [17.165, 48.112, 'Vlčie hrdlo'], [17.150, 48.130, 'Prístav'], [17.110, 48.130, 'Petržalka'], [17.108, 48.118, 'Petržalka'], [17.125, 48.122, 'Petržalka'], [17.105, 48.103, 'Petržalka'], [17.130, 48.108, 'Petržalka'], [17.088, 48.125, 'Petržalka'], [17.145, 48.100, 'Petržalka'], [17.100, 48.166, 'Kramáre'], [17.118, 48.163, 'Nové Mesto'], [17.140, 48.163, 'Nové Mesto'], [17.152, 48.170, 'Nové Mesto'], [17.172, 48.170, 'Ružinov'], [17.200, 48.166, 'Ružinov – Avion'], [17.128, 48.172, 'Nové Mesto']];
 const ll = (lon, lat) => { const m = world.d.meta; return [(lon - m.lon0) * m.mx, (m.lat1 - lat) * m.my]; };
 function districtAt(x, z) {
   let best = '', bd = 1e9;
@@ -409,16 +409,27 @@ const XY_LM = [['Kamenné námestie: Prior a Hotel Kyjev', 2562, 1150, 40], ['K�
 // miesta, kde sa dá začať hru (výber na úvodnej obrazovke): [id, názov, {ll: [lon, lat]} alebo {xy: [x, z]}]
 const STARTS = [
   ['nabrezie', 'Staré Mesto – nábrežie', { xy: [2187, 1704] }],
-  ['galvaniho', 'Ružinov – smer Galvaniho (kraj mapy)', { ll: [17.1737, 48.1545] }],
+  ['galvaniho', 'Galvaniho 33B (Ružinov)', { ll: [17.17370, 48.17124], look: 'here' }],
   ['dudvazska', 'Dudvážska (Podunajské Biskupice)', { ll: [17.2130, 48.1376] }],
   ['nivy', 'OC Nivy', { xy: [3618, 1066], look: [3600, 985] }],
   ['obchodna', 'Obchodná', { ll: [17.1100, 48.1473] }],
   ['hrad', 'Bratislavský hrad', { xy: [1485, 1556], look: [1490, 1512] }],
   ['petrzalka', 'Petržalka – Draždiak', { ll: [17.1195, 48.1095] }],
-  ['kamenne', 'Kamenné námestie (Kácečko)', { xy: [2562, 1150] }],
+  ['kamenne', 'Kamenné námestie (Kácečko)', { xy: [2548, 1118], look: [2595, 1068] }],
   ['ufo', 'Most SNP a UFO (Rázusovo nábrežie)', { xy: [1874, 1772], look: 'ufo' }],
   ['eurovea', 'Eurovea', { ll: [17.1225, 48.1400], look: [3495, 1762] }],
 ];
+// súradnice v metroch zapísané v kóde sú v pôvodnom rámci mapy; po rozšírení na sever sa posunú o DZ
+function shiftLegacy(DZ) {
+  if (!DZ) return;
+  for (const k of ['start', 'contact', 'race', 'garage', 'hospital']) LOC[k][1] += DZ;
+  for (const l of XY_LM) l[2] += DZ;
+  for (const [, , o] of STARTS) {
+    if (o.xy) o.xy[1] += DZ;
+    if (Array.isArray(o.look)) o.look[1] += DZ;
+  }
+  TCZ += DZ;
+}
 const startLook = (id) => (STARTS.find((q) => q[0] === id) || STARTS[0])[2].look || null;
 const startXY = (id) => { const s = STARTS.find((q) => q[0] === id) || STARTS[0]; return s[2].xy ? s[2].xy.slice() : ll(...s[2].ll); };
 let startId = 'nabrezie';
@@ -477,7 +488,7 @@ function placeStart(x, z, look) {
   player.h = Math.atan2(tmpP.dz, -tmpP.dx);
   G.camYaw = Math.atan2(tmpP.dx, tmpP.dz) + Math.PI * 0.75;
   // pri známom mieste sa hráč pozerá priamo naň (hrad, UFO, Nivy…)
-  const lk = look === 'ufo' ? (world.ufoPos ? [world.ufoPos.x, world.ufoPos.z] : null) : look;
+  const lk = look === 'ufo' ? (world.ufoPos ? [world.ufoPos.x, world.ufoPos.z] : null) : look === 'here' ? [x, z] : look;
   if (lk) { player.h = Math.atan2(lk[0] - player.x, lk[1] - player.z); player.sync(); G.camYaw = player.h + Math.PI; }
   TCX = player.x; TCZ = player.z;
 }
@@ -684,6 +695,7 @@ async function boot() {
   await world.init((p) => ui.loading(0.25 + p * 0.15, 'Staviam mesto…'));
   scene.add(world.group);
   G.world = world;
+  shiftLegacy(world.dz || 0);
   setupSpots();
   LOC.start = startXY(startId);
   ui.loading(0.42, 'Staviam ' + (STARTS.find((q) => q[0] === startId) || STARTS[0])[1].split(' (')[0] + '…');

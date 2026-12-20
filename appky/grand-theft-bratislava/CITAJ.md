@@ -26,6 +26,10 @@ Jedna hra – pôvodná verzia zo znakov ASCII a samostatná „3D“ verzia sú
 - `actors.js`, `carmodels.js` – autá, ľudia, umelá inteligencia vodičov.
 - `ui.js`, `sound.js`, `util.js` – HUD a mapa, zvuk, pomocné funkcie.
 
+## Miesto štartu
+
+Na úvodnej obrazovke sa dá vybrať, kde hráč začne (zoznam `STARTS` v `src/game.js`). Voľba sa pamätá v prehliadači (`localStorage` kľúč `gtb-start`). Zubor a Sugga sa zaparkujú na najbližšej ceste; v pešej zóne a pri hrade na najbližšom chodníku. Pri hrade, UFO, Nivách a Eurovei sa hráč na začiatku pozerá priamo na ne.
+
 ## Skúšanie
 
 `window.__gtb` má pomocné funkcie: `tp(x, z)`, `ll(lon, lat)`, `tod = 22`, `spawn(...)`, `x3()`.

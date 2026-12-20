@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#0B0C0B}canvas{display:block}</style></head><body>
+<canvas id="c" width="1600" height="900"></canvas>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d'),W=1600,H=900;
+let seed=20;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
+let g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#0F1318');g.addColorStop(1,'#0B0C0B');x.fillStyle=g;x.fillRect(0,0,W,H);
+// grid
+x.strokeStyle='rgba(255,255,255,.04)';x.lineWidth=1;for(let i=0;i<W;i+=40){x.beginPath();x.moveTo(i,0);x.lineTo(i,H);x.stroke()}for(let j=0;j<H;j+=40){x.beginPath();x.moveTo(0,j);x.lineTo(W,j);x.stroke()}
+// phone
+const px=230,py=140,pw=330,ph=620;
+function rr(a,b,w,h,rad){x.beginPath();x.moveTo(a+rad,b);x.arcTo(a+w,b,a+w,b+h,rad);x.arcTo(a+w,b+h,a,b+h,rad);x.arcTo(a,b+h,a,b,rad);x.arcTo(a,b,a+w,b,rad);x.closePath()}
+x.fillStyle='#15181F';rr(px,py,pw,ph,46);x.fill();x.strokeStyle='#3A4050';x.lineWidth=4;x.stroke();
+x.fillStyle='#0D1014';rr(px+18,py+60,pw-36,ph-120,24);x.fill();
+// voice wave on phone screen
+x.strokeStyle='#1FBF62';x.lineWidth=5;x.lineCap='round';
+for(let i=0;i<15;i++){const cx=px+50+i*16.5,h=18+Math.abs(Math.sin(i*.9))*110*(1-Math.abs(i-7)/9);x.beginPath();x.moveTo(cx,py+ph/2-h/2);x.lineTo(cx,py+ph/2+h/2);x.stroke()}
+// buttons on phone
+[[px+85,'#E05A5A'],[px+165,'#1FBF62'],[px+245,'#3A4050']].forEach(([bx,col])=>{x.fillStyle=col;x.beginPath();x.arc(bx,py+ph-110,26,0,7);x.fill()});
+// camera icon in green button
+x.fillStyle='#0B0C0B';x.fillRect(px+151,py+ph-119,20,16);x.beginPath();x.moveTo(px+171,py+ph-111);x.lineTo(px+182,py+ph-119);x.lineTo(px+182,py+ph-103);x.fill();
+// camera lens
+x.fillStyle='#0B0C0B';x.beginPath();x.arc(px+pw/2,py+32,10,0,7);x.fill();x.strokeStyle='#1FBF62';x.lineWidth=2;x.stroke();
+// vision cone
+const ox=px+pw,oy=py+260;
+let cg=x.createLinearGradient(ox,0,1450,0);cg.addColorStop(0,'rgba(31,191,98,.35)');cg.addColorStop(1,'rgba(31,191,98,.03)');
+x.fillStyle=cg;x.beginPath();x.moveTo(ox,oy);x.lineTo(1480,110);x.lineTo(1480,740);x.closePath();x.fill();
+x.strokeStyle='rgba(31,191,98,.6)';x.lineWidth=2;x.setLineDash([10,10]);x.beginPath();x.moveTo(ox,oy);x.lineTo(1480,110);x.moveTo(ox,oy);x.lineTo(1480,740);x.stroke();x.setLineDash([]);
+// objects: mug
+x.fillStyle='#E9E6DE';x.fillRect(930,430,150,170);x.beginPath();x.ellipse(1005,600,75,18,0,0,7);x.fill();
+x.strokeStyle='#E9E6DE';x.lineWidth=16;x.beginPath();x.arc(1085,510,40,-1.3,1.3);x.stroke();
+x.fillStyle='#5A3A22';x.beginPath();x.ellipse(1005,430,75,18,0,0,7);x.fill();
+x.strokeStyle='rgba(233,230,222,.5)';x.lineWidth=4;for(let k=0;k<3;k++){x.beginPath();x.moveTo(970+k*35,400);x.bezierCurveTo(950+k*35,370,990+k*35,350,970+k*35,320);x.stroke()}
+// screwdriver
+x.save();x.translate(1250,560);x.rotate(-.5);x.fillStyle='#E9A84A';rr(-90,-22,110,44,14);x.fill();x.fillStyle='#B8BCC6';x.fillRect(20,-7,150,14);x.fillRect(170,-4,20,8);x.restore();
+// detection boxes
+function box(a,b,w,h,label){x.strokeStyle='#1FBF62';x.lineWidth=3;const l=26;[[a,b,1,1],[a+w,b,-1,1],[a,b+h,1,-1],[a+w,b+h,-1,-1]].forEach(([q,s,dx,dy])=>{x.beginPath();x.moveTo(q+dx*l,s);x.lineTo(q,s);x.lineTo(q,s+dy*l);x.stroke()});
+x.fillStyle='rgba(11,12,11,.85)';x.fillRect(a,b-40,label.length*15+20,32);x.fillStyle='#1FBF62';x.font='600 22px monospace';x.fillText(label,a+10,b-17)}
+box(900,300,240,330,'šálka · 0.94');box(1140,450,260,230,'skrutkovač · ?');
+// glitch bands
+for(let k=0;k<7;k++){const y0=Math.floor(r()*H*.85),hh=4+Math.floor(r()*18),sh=Math.floor((r()-.5)*60);const band=x.getImageData(0,y0,W,hh);x.putImageData(band,sh,y0)}
+// ASCII bottom-right
+x.font='500 15px monospace';const chars='01<>/=+*#░▒▓◉';
+for(let yy=20;yy<800;yy+=19)for(let xx=W-520;xx<W;xx+=12){const fade=(xx-(W-520))/520;if(r()>fade*.55)continue;x.fillStyle=`rgba(31,191,98,${.05+r()*.18*fade})`;x.fillText(chars[Math.floor(r()*chars.length)],xx,yy)}
+// REC indicator
+x.fillStyle='#E05A5A';x.beginPath();x.arc(640,110,10,0,7);x.fill();x.fillStyle='#F5F5F2';x.font='600 26px monospace';x.fillText('LIVE · počúvam aj vidím',662,119);
+x.fillStyle='rgba(31,191,98,.9)';x.fillRect(0,812,W,3);
+let vg=x.createRadialGradient(W/2,H/2,300,W/2,H/2,1000);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.5)');x.fillStyle=vg;x.fillRect(0,0,W,H);
+x.fillStyle='#1FBF62';x.fillRect(60,836,14,14);x.fillStyle='#F5F5F2';x.font='500 26px monospace';x.fillText('AI VOICE · kamera + obrazovka v hlase',90,850);
+</script></body></html>

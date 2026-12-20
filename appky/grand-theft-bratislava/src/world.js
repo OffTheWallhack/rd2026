@@ -131,6 +131,84 @@ function restyle(b, outer) {
     return;
   }
 }
+// ------------------------------------------------------------------ stromy
+// textúra trsu listov: veľa malých lístkov s priehľadným pozadím (alpha mask), farbu dodá inštancia
+function leafTexture() {
+  const N = 256, cv = document.createElement('canvas');
+  cv.width = cv.height = N;
+  const g = cv.getContext('2d');
+  let sd = 9;
+  const r = () => ((sd = (sd * 16807) % 2147483647) / 2147483647);
+  for (let i = 0; i < 300; i++) {
+    const a = r() * 6.283, d = Math.pow(r(), 0.6) * N * 0.43;
+    const x = N / 2 + Math.cos(a) * d, y = N / 2 + Math.sin(a) * d * 0.92;
+    const L = 13 + r() * 14, ang = a + (r() - 0.5) * 1.6, sh = 0.7 + r() * 0.4 - (d / N) * 0.25;
+    g.save(); g.translate(x, y); g.rotate(ang);
+    g.fillStyle = `rgb(${Math.round(190 * sh)},${Math.round(235 * sh)},${Math.round(150 * sh)})`;
+    g.beginPath(); g.ellipse(0, 0, L, L * 0.42, 0, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = `rgba(60,80,40,0.5)`; g.lineWidth = 1; g.beginPath(); g.moveTo(-L, 0); g.lineTo(L, 0); g.stroke();
+    g.restore();
+  }
+  const t = new THREE.CanvasTexture(cv);
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.generateMipmaps = true;
+  return t;
+}
+// fraktálny strom: kmeň sa delí na 2–3 konáre, tie znova (L-systém bez gramatiky); na koncoch trsy listov
+function makeTree(lite) {
+  let sd = 1234;
+  const r = () => ((sd = (sd * 16807) % 2147483647) / 2147483647);
+  const W = { p: [], n: [] }, Lf = { p: [], n: [], uv: [] };
+  const V = THREE.Vector3, up = new V(0, 1, 0);
+  const cyl = (a, b, ra, rb, sides) => {
+    const d = b.clone().sub(a).normalize();
+    const u = Math.abs(d.y) > 0.9 ? new V(1, 0, 0) : up.clone();
+    const e1 = new V().crossVectors(d, u).normalize(), e2 = new V().crossVectors(d, e1);
+    const ring = (c, rad, k) => { const ang = (k / sides) * 6.283; const nn = e1.clone().multiplyScalar(Math.cos(ang)).addScaledVector(e2, Math.sin(ang)); return [c.clone().addScaledVector(nn, rad), nn]; };
+    for (let k = 0; k < sides; k++) {
+      const [p0, n0] = ring(a, ra, k), [p1, n1] = ring(a, ra, k + 1), [q0] = ring(b, rb, k), [q1] = ring(b, rb, k + 1);
+      for (const [p, n] of [[p0, n0], [q0, n0], [q1, n1], [p0, n0], [q1, n1], [p1, n1]]) { W.p.push(p.x, p.y, p.z); W.n.push(n.x, n.y, n.z); }
+    }
+  };
+  const C = new V(0, 5.0, 0); // stred koruny pre mäkké normály listov
+  const cluster = (c, size, cards) => {
+    for (let k = 0; k < cards; k++) {
+      const a = r() * 3.14, tilt = (r() - 0.5) * 1.1;
+      const ax = new V(Math.cos(a), tilt * 0.3, Math.sin(a)).normalize(), ay = new V(-Math.sin(a) * tilt, 1, Math.cos(a) * tilt).normalize();
+      const s = size * (0.8 + r() * 0.4);
+      const P = [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]];
+      for (const [u, v] of P) {
+        const p = c.clone().addScaledVector(ax, u * s).addScaledVector(ay, v * s);
+        const n = p.clone().sub(C).normalize().lerp(up, 0.25).normalize();
+        Lf.p.push(p.x, p.y, p.z); Lf.n.push(n.x, n.y, n.z); Lf.uv.push((u + 1) / 2, (v + 1) / 2);
+      }
+    }
+  };
+  const maxD = lite ? 2 : 3;
+  const grow = (a, dir, len, rad, depth) => {
+    const b = a.clone().addScaledVector(dir, len);
+    cyl(a, b, rad, rad * 0.68, depth === maxD ? (lite ? 5 : 6) : lite ? 3 : 4);
+    if (depth === 0) { cluster(b, lite ? 1.8 : 1.4, lite ? 2 : 3); return; }
+    const n = depth === maxD ? 3 : 2 + (r() < 0.45 ? 1 : 0);
+    const turn = r() * 6.283;
+    for (let k = 0; k < n; k++) {
+      const az = turn + (k / n) * 6.283 + (r() - 0.5) * 0.6, el = 0.45 + r() * 0.35;
+      const nd = dir.clone().multiplyScalar(Math.cos(el)).add(new V(Math.cos(az), 0, Math.sin(az)).multiplyScalar(Math.sin(el))).add(new V(0, 0.25, 0)).normalize();
+      grow(b, nd, len * (0.62 + r() * 0.12), rad * 0.62, depth - 1);
+    }
+    if (depth === 1 && !lite) cluster(b.clone().addScaledVector(dir, 0.4), 1.55, 2);
+  };
+  grow(new V(0, 0, 0), up, 2.9, 0.27, maxD);
+  const mk = (o, uv) => {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(o.p, 3));
+    g.setAttribute('normal', new THREE.Float32BufferAttribute(o.n, 3));
+    if (uv) g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+    g.computeBoundingSphere();
+    return g;
+  };
+  return { wood: mk(W), leaves: mk(Lf, Lf.uv) };
+}
+
 const LANDMARK = new Set(['Starý most', 'Most Apollo', 'Prístavný most']);
 const CLEAR = [[2334.6, 1209.5, 19]]; // [x, z, polomer]
 const EMPTY = { bld: [], green: [], water: [], parea: [], walls: [], trees: [], lamps: [] };
@@ -356,15 +434,30 @@ export class World {
     this.stoneMat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide, flatShading: true });
     this.stoneMat.onBeforeCompile = (sh) =>
       patchCommon(sh, '', '', `{ diffuseColor.rgb *= 0.85 + 0.3*vnoise(vWP.xz*2.0+vWP.y); totalEmissiveRadiance += diffuseColor.rgb * lampAt(vWP) * uNight; }`);
-    this.trunkGeo = new THREE.CylinderGeometry(0.18, 0.28, 3.2, 5); this.trunkGeo.translate(0, 1.6, 0);
-    this.crownGeo = new THREE.IcosahedronGeometry(2.6, 1); this.crownGeo.translate(0, 4.9, 0);
+    // stromy: fraktálne vetvenie + trsy listov s priehľadnou maskou (na mobile jednoduchšie)
+    const tg = makeTree(this.mobile);
+    this.trunkGeo = tg.wood; this.crownGeo = tg.leaves;
     this.postGeo = new THREE.CylinderGeometry(0.07, 0.1, 4.6, 5); this.postGeo.translate(0, 2.3, 0);
     this.headGeo = new THREE.SphereGeometry(0.28, 6, 4); this.headGeo.translate(0, 4.7, 0);
     for (const g of [this.trunkGeo, this.crownGeo, this.postGeo, this.headGeo]) g.userData.shared = true;
-    this.trunkMat = new THREE.MeshLambertMaterial({ color: 0x4a3828 });
-    this.crownMat = new THREE.MeshLambertMaterial({ color: 0xffffff, flatShading: true });
-    this.crownMat.onBeforeCompile = (sh) =>
-      patchCommon(sh, '', '', `{ diffuseColor.rgb *= 0.7 + 0.55*vnoise(vWP.xz*1.3 + vWP.y*2.0); totalEmissiveRadiance += diffuseColor.rgb * lampAt(vWP) * uNight * 0.8; }`);
+    // kôra: procedurálne pozdĺžne ryhy a škvrny
+    this.trunkMat = new THREE.MeshLambertMaterial({ color: 0x5a4532 });
+    this.trunkMat.onBeforeCompile = (sh) =>
+      patchCommon(sh, '', '', `{ float rr = vnoise(vec2(atan(vWN.z, vWN.x) * 3.0, vWP.y * 0.9)); diffuseColor.rgb *= 0.62 + 0.5 * rr * (0.7 + 0.3 * vnoise(vWP.xz * 4.0 + vWP.y)); totalEmissiveRadiance += diffuseColor.rgb * lampAt(vWP) * uNight * 0.6; }`);
+    this.crownMat = new THREE.MeshLambertMaterial({ color: 0xffffff, map: leafTexture(), alphaTest: 0.42, side: THREE.DoubleSide });
+    this.crownMat.onBeforeCompile = (sh) => {
+      patchCommon(sh, 'uniform float uTime;', '', `{ diffuseColor.rgb *= 0.78 + 0.42*vnoise(vWP.xz*1.3 + vWP.y*2.0); totalEmissiveRadiance += diffuseColor.rgb * lampAt(vWP) * uNight * 0.8; }`);
+      // vietor: koruna sa jemne kolíše, každý strom inak
+      sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+        #ifdef USE_INSTANCING
+        float ph = instanceMatrix[3].x * 0.21 + instanceMatrix[3].z * 0.17;
+        #else
+        float ph = 0.0;
+        #endif
+        float sw = max(position.y - 2.2, 0.0) * 0.035;
+        transformed.x += sin(uTime * 1.3 + ph) * sw + sin(uTime * 3.7 + ph * 2.0 + position.y) * sw * 0.25;
+        transformed.z += cos(uTime * 1.1 + ph * 1.3) * sw * 0.7;`);
+    };
     this.postMat = new THREE.MeshLambertMaterial({ color: 0x2c2e30 });
     this.lampHeadMat = new THREE.MeshBasicMaterial({ color: 0xffd9a0 });
     this.gateMat = new THREE.MeshLambertMaterial({ color: 0xd8d0bc });

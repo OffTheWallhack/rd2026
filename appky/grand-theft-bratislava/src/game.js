@@ -10,6 +10,7 @@ import { loadAssets, ASSETS, HOOK, Car, Person, Ped, DriverAI, carCar } from './
 import { clamp, lerp, wrapA, rnd, rpick, smooth, hash } from './util.js';
 import { Sound } from './sound.js';
 import { UI } from './ui.js';
+import { FX } from './fx.js';
 
 const isTouch = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
 const MOBILE = isTouch && Math.min(screen.width, screen.height) < 900;
@@ -25,7 +26,8 @@ const canvas = document.getElementById('c');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
 renderer.setPixelRatio(1);
 renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFShadowMap;
+// mäkké tiene na počítači, na telefóne lacnejšie ostré
+renderer.shadowMap.type = MOBILE ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
 let ascii;
 const guestPeople = [];
 // SANDBOX: voľná jazda po meste - bez polície, hľadanosti, peňazí, misií a pokút
@@ -686,7 +688,7 @@ function respawn(title, sub, color, loseFrac) {
 async function boot() {
   ui.loading(0.02, 'Načítavam mapu Bratislavy…');
   try { await Promise.all([document.fonts.load('700 40px "JetBrains Mono"'), document.fonts.load('400 40px Anton')]); } catch (e) {}
-  ascii = new HD(renderer);
+  ascii = new HD(renderer); G.hd = ascii;
   const res = await fetch(BASE + 'world.json');
   const data = await res.json();
   ui.loading(0.25, 'Staviam mesto…');
@@ -791,8 +793,46 @@ function loop(now) {
   if (G.noLoop) return;
   if (G.paused) { ascii.render(scene, camera); return; }
   step(dt);
+  postFx(dt);
   ascii.render(scene, camera);
 }
+// efekty podľa videa: lúče slnka, častice (prach, dym spod kolies, fontány). Na Nízkom detaile vypnuté.
+let pfx = null; G.fx = () => pfx;
+const _sp = new THREE.Vector3();
+function postFx(dt) {
+  if (!world) return;
+  const lvl = G.detail ?? 1;
+  const partOn = lvl <= 1;
+  const raysOn = lvl === 0 || (!MOBILE && lvl === 1);
+  if (!pfx && partOn) pfx = new FX(scene);
+  if (pfx) {
+    pfx.on = partOn;
+    pfx.smoke.pts.visible = pfx.glow.pts.visible = partOn;
+    if (partOn) {
+      pfx.setScale(ascii.h * 0.5 / Math.tan((camera.fov * Math.PI) / 360));
+      for (const c of cars) if (Math.abs(c.x - camera.position.x) < 120 && Math.abs(c.z - camera.position.z) < 120) pfx.tyres(c, dt);
+      if (world.fountains) pfx.fountains(world.fountains, camera.position.x, camera.position.z, dt);
+      const sd = G.sunDir || _sp.set(0, 1, 0);
+      pfx.air(camera.position, clamp(sd.y * 3, 0, 1) * (1 - shared.uNight.value), shared.uNight.value, dt);
+      pfx.update(dt);
+    }
+  }
+  // lúče: kde je slnko na obrazovke
+  let k = 0;
+  const sd = G.sunDir;
+  if (raysOn && sd && shared.uNight.value < 0.5) {
+    camera.updateMatrixWorld();
+    _sp.copy(sd).multiplyScalar(2000).add(camera.position).project(camera);
+    const front = camera.getWorldDirection(new THREE.Vector3()).dot(sd);
+    if (front > 0) {
+      ascii.rays.uv.set(_sp.x * 0.5 + 0.5, _sp.y * 0.5 + 0.5);
+      const off = Math.max(Math.abs(_sp.x), Math.abs(_sp.y));
+      k = clamp(front * 1.6, 0, 1) * (1 - smooth(clamp((off - 1) / 0.8, 0, 1))) * clamp(sd.y * 5, 0, 1) * (1 - shared.uNight.value) * 0.9;
+    }
+  }
+  ascii.rays.k = k;
+}
+G.postFx = postFx;
 G.step = step;
 G.cars = cars; G.peds = peds; G.police = police;
 G.pl = () => player; G.pc = () => playerCar;
@@ -803,7 +843,7 @@ G.ll = (lon, lat) => ll(lon, lat);
 G.LOC = LOC;
 G.start = chooseStart;
 G.hY = (x, z) => world.hAt(x, z);
-G.render = () => ascii.render(scene, camera);
+G.render = () => { postFx(G.fixedDt || 0.03); ascii.render(scene, camera); };
 
 function step(dt) {
   G.t += dt;

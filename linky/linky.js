@@ -1,8 +1,8 @@
-/* durica.si/linky — ASCII vlny (3 vrstvy + zelený kruh pod prstom), ochrana pred kopírovaním a zoomom, hodiny, štatistiky kliknutí */
+/* durica.si/linky — ASCII vlny (3 vrstvy + červený kruh pod prstom), písmeno D na náklon, ochrana pred kopírovaním a zoomom, hodiny, štatistiky kliknutí */
 (function () {
   'use strict';
 
-  var CW = 3.6, RH = 6.6, H = 53;           // šírka znaku, výška riadku (px), počet riadkov
+  var CW = 3.6, RH = 6.6, H = 53;           // šírka znaku, výška riadku (px), počet riadkov; na širokej obrazovke sú znaky väčšie (alloc)
   var hero = document.getElementById('hero');
   var asc = document.getElementById('asc');
   var pre = [null, document.getElementById('l1'), document.getElementById('l2'), document.getElementById('l3'), document.getElementById('l4')];
@@ -14,15 +14,18 @@
   /* ---------- vlnová simulácia ---------- */
   var W = 110;
   var layers = [
-    { top: 13, bot: 31, D: 8,  k: 1, flat: '.', low: '.', amp0: 1.0, amp1: 2.8, f: 0.8,  sp: 0.7,  ph: 0.0, gain: 0.6 },
-    { top: 23, bot: 42, D: 9,  k: 2, flat: '-', low: '_', amp0: 1.2, amp1: 3.6, f: 1.0,  sp: 1.0,  ph: 2.1, gain: 0.85 },
-    { top: 34, bot: 52, D: 10, k: 3, flat: '=', low: '_', amp0: 1.4, amp1: 4.2, f: 1.25, sp: 1.35, ph: 4.2, gain: 1.0 }
+    { top: 25, bot: 37, D: 8,  k: 1, flat: '.', low: '.', amp0: 1.0, amp1: 2.8, f: 0.8,  sp: 0.7,  ph: 0.0, gain: 0.6 },
+    { top: 31, bot: 45, D: 9,  k: 2, flat: '-', low: '_', amp0: 1.2, amp1: 3.6, f: 1.0,  sp: 1.0,  ph: 2.1, gain: 0.85 },
+    { top: 38, bot: 52, D: 10, k: 3, flat: '=', low: '_', amp0: 1.4, amp1: 4.2, f: 1.25, sp: 1.35, ph: 4.2, gain: 1.0 }
   ];
   var ptr = { on: false, down: false, x: 0, y: 0, vx: 0, vy: 0, t: 0, t0: 0 };
   var tilt = { gx: 0, gy: 0, tx: 0, ty: 0, gyro: 0 };
   var energy = 0, sy = 0, lastSy = 0, lastSyT = 0;
 
+  var d3 = document.getElementById('d3');
   function alloc() {
+    var k = hero.clientHeight / (H * 6.6);
+    CW = 3.6 * k; RH = 6.6 * k; asc.style.fontSize = 6 * k + 'px'; asc.style.lineHeight = RH + 'px';
     var w = Math.max(60, Math.ceil(hero.clientWidth / CW) + 2);
     if (w === W && layers[0].u) return;
     W = w;
@@ -132,7 +135,7 @@
       }
     });
 
-    if (p.on) {                                             // zelený kruh pod prstom
+    if (p.on) {                                             // červený kruh pod prstom
       var R2 = 36 * 36;
       for (var yy2 = 0; yy2 < H; yy2++) {
         var ddy = (yy2 - p.y) * RH;
@@ -215,49 +218,12 @@
     last = ts;
     asc.style.transform = 'translateY(' + Math.round(Math.min(sy, 620) * 0.3) + 'px)';
     step(ts / 1000);
+    if (d3 && !reduced) d3.style.transform = 'perspective(700px) rotateY(' + (tilt.gx * 22).toFixed(1) + 'deg) rotateX(' + (-tilt.gy * 14).toFixed(1) + 'deg) translateY(' + (Math.sin(ts / 1400) * 3).toFixed(1) + 'px)';
   }
   alloc();
   step(0);
   requestAnimationFrame(loop);
   window.addEventListener('resize', alloc);
-
-  /* ---------- statické ASCII v kartách ---------- */
-  function scene(w, rows, items, smoke) {
-    var g = [], r, x;
-    for (r = 0; r < rows; r++) { g.push([]); for (x = 0; x < w; x++) g[r].push(' '); }
-    var ground = rows - 1;
-    for (x = 0; x < w; x++) g[ground][x] = '=';
-    items.forEach(function (it) {
-      var spr = it[1], y0 = ground - spr.length;
-      spr.forEach(function (ln, i) {
-        for (var j = 0; j < ln.length; j++) {
-          var gx = it[0] + j, gy = y0 + i;
-          if (ln[j] !== ' ' && gx >= 0 && gx < w && gy >= 0) g[gy][gx] = ln[j];
-        }
-      });
-    });
-    (smoke || []).forEach(function (s) { if (g[s[1]]) g[s[1]][s[0]] = '~'; });
-    return g.map(function (a) { return a.join(''); }).join('\n');
-  }
-  var T = ['  ^  ', ' /|\\ ', '/_|_\\', '  |  '];
-  var Hs = ['  /\\  ', ' /  \\ ', '/____\\', '|[]  |', '|__[]|'];
-  var HB = ['   _____   ', '  /     \\  ', ' /_______\\ ', ' |  [ ]  | ', ' |_______| '];
-  var TW = ['  |> ', '|^|^|', '| _ |', '|[ ]|', '|___|'];
-  var village = document.getElementById('village');
-  if (village) village.textContent = scene(46, 12, [[0, T], [4, Hs], [11, T], [15, HB], [26, T], [31, TW], [38, T]], [[18, 5], [19, 3], [20, 1]]);
-  var acid = document.getElementById('acid');
-  if (acid) {
-    var wv = [], wr, wx, WW = 62;
-    for (wr = 0; wr < 6; wr++) { wv.push([]); for (wx = 0; wx < WW; wx++) wv[wr].push(' '); }
-    for (wx = 0; wx < WW; wx++) {
-      if ((wx % 16) < 8) wv[1][wx] = '-'; else wv[3][wx] = '-';
-      if ((wx % 8) === 0 && wx > 0) wv[2][wx] = '|';
-      wv[0][wx] = Math.sin(wx * 0.4) > 0.55 ? '.' : ' ';
-      wv[4][wx] = Math.sin(wx * 0.4 + 2) > 0.55 ? '.' : ' ';
-    }
-    '(o)   (o)   (o)   (o)'.split('').forEach(function (c, i) { if (30 + i < WW) wv[5][30 + i] = c; });
-    acid.textContent = wv.map(function (a) { return a.join(''); }).join('\n');
-  }
 
   /* ---------- hodiny ---------- */
   function tick() {

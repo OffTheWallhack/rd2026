@@ -10,19 +10,22 @@
   "linkySections": [
     {
       "id": "nove",
-      "title": "NOVÉ",
-      "note": "prompty na dizajn, témy, telka, USB pre CDJ, fotoeditor, terárko"
+      "title": "Nové",
+      "note": "Posledné veci, ktoré som postavil",
+      "icon": "megafon"
     },
     {
       "id": "hry",
-      "title": "HRY",
-      "note": "hrateľné v prehliadači"
+      "title": "Hry",
+      "note": "Hráš hneď v prehliadači",
+      "icon": "gamepad"
     },
     {
       "id": "nastroje",
-      "title": "NÁSTROJE",
-      "note": "malé appky",
-      "robosLink": true
+      "title": "Nástroje",
+      "note": "Malé appky na jednu vec",
+      "robosLink": true,
+      "icon": "zubac"
     }
   ],
   "groups": [
@@ -74,11 +77,7 @@
       "linky": {
         "section": "nove",
         "order": 0,
-        "banner": "g-zine.webp",
-        "h": 176,
-        "dark": true,
-        "shade": "linear-gradient(180deg,rgba(15,90,73,0) 30%,rgba(10,67,55,.94) 100%)",
-        "kicker": "ZINE Z FOTIEK, TLAČ DOMA",
+        "banner": "t-zine.webp",
         "title": "zine.sk",
         "line": "filtre, pasparty, texty ako v IG storke",
         "gc": "zine"
@@ -119,11 +118,7 @@
       "linky": {
         "section": "hry",
         "order": 5,
-        "banner": "g-strelil.webp",
-        "h": 176,
-        "dark": true,
-        "shade": "linear-gradient(180deg,rgba(26,16,10,.35) 0%,rgba(26,16,10,0) 40%,rgba(26,16,10,.9) 100%)",
-        "kicker": "KARTOVÁ HRA ONLINE",
+        "banner": "t-strelil.webp",
         "title": "si/strelil",
         "line": "šerif, banditi a odpadlík pre partiu",
         "gc": "strelil"
@@ -163,11 +158,7 @@
       "linky": {
         "section": "hry",
         "order": 20,
-        "banner": "g-car.webp",
-        "h": 176,
-        "dark": false,
-        "shade": "linear-gradient(180deg,rgba(18,19,18,.25) 0%,rgba(18,19,18,0) 40%,rgba(18,19,18,.88) 100%)",
-        "kicker": "3D HRA V PREHLIADAČI",
+        "banner": "t-car.webp",
         "title": "Event Car Game",
         "line": "jazdi event autami Red Bull",
         "gc": "drift",
@@ -208,11 +199,7 @@
       "linky": {
         "section": "hry",
         "order": 40,
-        "banner": "g-gtb.webp",
-        "h": 150,
-        "dark": false,
-        "shade": "side",
-        "kicker": "BRATISLAVA V 3D",
+        "banner": "t-gtb.webp",
         "title": "Grand Theft Bratislava",
         "line": "autá, električky, polícia, pešia zóna",
         "gc": "gtb",
@@ -246,11 +233,7 @@
       "linky": {
         "section": "hry",
         "order": 10,
-        "banner": "g-uoe1.webp",
-        "h": 150,
-        "dark": false,
-        "shade": "side",
-        "kicker": "RTS PARÓDIA",
+        "banner": "t-uoe1.webp",
         "title": "Usage of Empires",
         "line": "RTS paródia na limity AI",
         "gc": "uoe1",
@@ -285,11 +268,7 @@
       "linky": {
         "section": "hry",
         "order": 30,
-        "banner": "g-uoe2.webp",
-        "h": 150,
-        "dark": true,
-        "shade": "side",
-        "kicker": "IDLE DEDINA",
+        "banner": "t-uoe2.webp",
         "title": "Usage of Empires II",
         "line": "pokojná dedina, ktorá žije sama",
         "gc": "uoe2",
@@ -321,14 +300,11 @@
       "linky": {
         "section": "nastroje",
         "order": 30,
-        "banner": "g-acid.webp",
-        "h": 104,
-        "dark": true,
-        "shade": "side",
-        "kicker": "",
+        "banner": "t-acid.webp",
         "title": "Acid Box",
         "line": "acid bass a bicie v prehliadači",
-        "gc": "acidbox"
+        "gc": "acidbox",
+        "pos": "50% 0"
       }
     },
     {
@@ -357,11 +333,7 @@
       "linky": {
         "section": "nove",
         "order": 4,
-        "banner": "g-exportoval.webp",
-        "h": 176,
-        "dark": true,
-        "shade": "linear-gradient(180deg,rgba(9,11,12,.2) 0%,rgba(9,11,12,0) 40%,rgba(9,11,12,.88) 100%)",
-        "kicker": "USB PRE CDJ BEZ REKORDBOXU",
+        "banner": "t-exportoval.webp",
         "title": "si/exportoval",
         "line": "BPM, grid, tónina a waveformy na USB",
         "gc": "exportoval"
@@ -393,11 +365,7 @@
       "linky": {
         "section": "nove",
         "order": 3,
-        "banner": "g-pozeral.webp",
-        "h": 176,
-        "dark": true,
-        "shade": "linear-gradient(180deg,rgba(18,19,18,.2) 0%,rgba(18,19,18,0) 40%,rgba(18,19,18,.85) 100%)",
-        "kicker": "4 KANÁLY S CZ/SK DABINGOM",
+        "banner": "t-pozeral.webp",
         "title": "si/pozeral",
         "line": "rozprávky, čo si pozeral po škole, nonstop",
         "gc": "pozeral"
@@ -429,11 +397,7 @@
       "linky": {
         "section": "nove",
         "order": 5,
-        "banner": "g-editoval.webp",
-        "h": 176,
-        "dark": true,
-        "shade": "linear-gradient(180deg,rgba(6,18,7,.1) 0%,rgba(6,18,7,0) 40%,rgba(6,18,7,.88) 100%)",
-        "kicker": "FOTOEDITOR S EFEKTMI",
+        "banner": "t-editoval.webp",
         "title": "si/editoval",
         "line": "post aj story z tvojej fotky, s efektami a fontami",
         "gc": "editoval"
@@ -488,11 +452,7 @@
       "linky": {
         "section": "nove",
         "order": 2,
-        "banner": "g-pochopil.webp",
-        "h": 176,
-        "dark": true,
-        "shade": "linear-gradient(180deg,rgba(10,19,30,.15) 0%,rgba(10,19,30,0) 40%,rgba(10,19,30,.85) 100%)",
-        "kicker": "FINANCIE, VEDA A ZDRAVIE",
+        "banner": "t-pochopil.webp",
         "title": "si/pochopil",
         "line": "zložité veci vysvetlené jednoducho",
         "gc": "pochopil"
@@ -532,11 +492,7 @@
       "linky": {
         "section": "nove",
         "order": 1,
-        "banner": "g-dizajnoval.webp",
-        "h": 176,
-        "dark": true,
-        "shade": "linear-gradient(180deg,rgba(7,10,28,.15) 0%,rgba(7,10,28,0) 40%,rgba(7,10,28,.88) 100%)",
-        "kicker": "UI/UX PROMPTY NA SKOPÍROVANIE",
+        "banner": "t-dizajnoval.webp",
         "title": "si/dizajnoval",
         "line": "krajší web cez AI, prompt po prompte",
         "gc": "dizajnoval"
@@ -576,11 +532,7 @@
       "linky": {
         "section": "nastroje",
         "order": 10,
-        "banner": "g-ledroll.webp",
-        "h": 104,
-        "dark": true,
-        "shade": "side",
-        "kicker": "",
+        "banner": "t-ledroll.webp",
         "title": "LED It Roll",
         "line": "bežiaci LED nápis do rytmu hudby",
         "gc": "ledroll"
@@ -611,11 +563,7 @@
       "linky": {
         "section": "nastroje",
         "order": 20,
-        "banner": "g-wallflash.webp",
-        "h": 104,
-        "dark": true,
-        "shade": "side",
-        "kicker": "",
+        "banner": "t-wallflash.webp",
         "title": "Wallflash",
         "line": "tekuté pozadie na celú obrazovku",
         "gc": "wallflash"
@@ -663,11 +611,7 @@
       "linky": {
         "section": "nove",
         "order": 6,
-        "banner": "g-stvoril.webp",
-        "h": 176,
-        "dark": true,
-        "shade": "linear-gradient(180deg,rgba(6,8,14,.75) 0%,rgba(6,8,14,.05) 30%,rgba(6,8,14,0) 45%,rgba(6,8,14,.88) 100%)",
-        "kicker": "PIXELOVÉ TERÁRKO",
+        "banner": "t-stvoril.webp",
         "title": "si/stvoril",
         "line": "syp, polievaj, podpaľuj a pozeraj",
         "gc": "stvoril"

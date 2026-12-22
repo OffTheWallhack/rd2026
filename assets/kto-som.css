@@ -31,4 +31,4 @@ html .tiles b, html .app b, html .season b { font: 600 var(--t4)/1.2 var(--f); l
 html .tiles a { position: relative; justify-content: end; min-height: 5.9rem; padding-right: 4rem; } .tiles .i3 { position: absolute; right: .35rem; top: 50%; translate: 0 -50%; width: 3.9rem; height: 3.9rem; transition: scale .3s; } .tiles a:hover .i3 { scale: 1.08; }
 @media (min-width: 48rem) { html .tiles a { min-height: 8.4rem; padding-right: 6.4rem; } .tiles .i3 { width: 6rem; height: 6rem; right: .7rem; } .now-list .i3 { width: 3.6rem; height: 3.6rem; } }
 @media (min-width: 48rem) and (max-width: 63.99rem) { html .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 23rem) { .tiles li a b, .tiles li b { font-size: .88rem; } }
+@media (max-width: 23rem) { html .tiles a { min-height: 7.9rem; padding: .7rem; } .tiles .i3 { top: .4rem; translate: none; width: 3.2rem; height: 3.2rem; } html .tiles b { font-size: .95rem; } }

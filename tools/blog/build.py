@@ -485,6 +485,15 @@ def latest_teaser(posts):
     s = re.sub(r"<!--latest-post-->.*?<!--/latest-post-->", lambda m: block, s, flags=re.S)
     open(p, "w", encoding="utf-8").write(s)
 
+def linky_clanky(posts):
+    """Tri najnovšie články na durica.si/linky, medzi <!--clanky--> a <!--/clanky-->."""
+    p = os.path.join(ROOT, "linky", "index.html"); s = open(p, encoding="utf-8").read()
+    if "<!--clanky-->" not in s: return
+    rows = "".join(f'<a class="art" href="../blog/{q["slug"]}/" data-gc="clanok-{n + 1}"><img src="../img/blog/{cover(q)["sm"]}" alt="" width="800" height="450" loading="lazy" draggable="false">'
+                   f'<span><b>{esc(q["title"])}</b><em>{sk_date(q["date"])} · {citanie(q)} min</em></span></a>\n' for n, q in enumerate([q for q in posts if cover(q)][:3]))
+    s = re.sub(r"<!--clanky-->.*?<!--/clanky-->", lambda m: "<!--clanky-->\n" + rows + "<!--/clanky-->", s, flags=re.S)
+    open(p, "w", encoding="utf-8").write(s)
+
 def blog_strip(posts):
     """Small rotating strip under the hero on the services page: the newest 8 posts, one at a time.
     Rewrites everything between <!--blog-strip--> and <!--/blog-strip--> in index.html (the script that rotates it lives outside the markers)."""
@@ -539,5 +548,5 @@ if __name__ == "__main__":
     if len(set(slugs)) != len(slugs): raise SystemExit("duplicate slug")
     for i, p in enumerate(posts):
         build_post(p, posts[i-1] if i > 0 else None, posts[i+1] if i + 1 < len(posts) else None, posts)
-    build_index(posts); build_feed(posts); build_sitemap(posts); latest_teaser(posts); blog_strip(posts); build_llms(posts)
+    build_index(posts); build_feed(posts); build_sitemap(posts); latest_teaser(posts); linky_clanky(posts); blog_strip(posts); build_llms(posts)
     print(f"built {len(posts)} posts")

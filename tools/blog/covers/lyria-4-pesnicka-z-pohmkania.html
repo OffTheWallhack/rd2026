@@ -16,7 +16,7 @@ for(let px=290;px<=520;px+=3){const yy=375+Math.sin(px*.06)*Math.sin(px*.017)*60
 x.fillStyle='#FFB04A';x.beginPath();x.moveTo(520,350);x.lineTo(560,375);x.lineTo(520,400);x.fill();
 // song plan timeline
 const X0=590,X1=1530,secs=[['INTRO',.12],['SLOHA',.22],['REFRÉN',.2],['BRIDGE',.16],['REFRÉN',.18],['OUTRO',.12]];
-const lanes=[['vokál','#F5F5F2'],['bicie','#7FA7FF'],['basa','#C08BFF'],['synth','#1FBF62']];
+const lanes=[['vokál','#F5F5F2'],['bicie','#7FA7FF'],['basa','#C08BFF'],['synth','#E60608']];
 let px=X0;const xs=[];secs.forEach(s=>{xs.push(px);px+=(X1-X0)*s[1];});xs.push(X1);
 x.font='600 22px monospace';
 secs.forEach((s,i)=>{x.fillStyle='rgba(245,245,242,.25)';x.fillRect(xs[i],185,2,520);});
@@ -28,12 +28,12 @@ lanes.forEach((l,j)=>{const y0=210+j*120;
    x.globalAlpha=1;}
 });
 // selection box on chorus
-x.strokeStyle='#1FBF62';x.lineWidth=5;x.setLineDash([16,10]);rr(xs[2]-8,135,xs[3]-xs[2]+16,580,14);x.stroke();x.setLineDash([]);
-x.fillStyle='#1FBF62';rr(xs[2]-8,722,xs[3]-xs[2]+16,52,12);x.fill();
+x.strokeStyle='#E60608';x.lineWidth=5;x.setLineDash([16,10]);rr(xs[2]-8,135,xs[3]-xs[2]+16,580,14);x.stroke();x.setLineDash([]);
+x.fillStyle='#E60608';rr(xs[2]-8,722,xs[3]-xs[2]+16,52,12);x.fill();
 x.fillStyle='#0B0C0B';x.font='700 21px monospace';x.textAlign='center';x.fillText('UPRAV LEN TOTO',(xs[2]+xs[3])/2,756);x.textAlign='left';
 glitch(7,36);
 x.font='800 64px monospace';x.fillStyle='#F5F5F2';x.fillText('PLÁN PESNIČKY',590,100);
-x.font='600 22px monospace';secs.forEach((s,i)=>{x.fillStyle=i==2?'#1FBF62':'rgba(245,245,242,.7)';x.fillText(s[0],xs[i]+10,170);});
+x.font='600 22px monospace';secs.forEach((s,i)=>{x.fillStyle=i==2?'#E60608':'rgba(245,245,242,.7)';x.fillText(s[0],xs[i]+10,170);});
 x.font='500 20px monospace';lanes.forEach((l,j)=>{x.fillStyle=l[1];x.fillText(l[0],X0+4,205+j*120);});
 vignette();
 tag('AI HUDBA · pohmkáš melódiu, AI dokreslí pesničku po častiach');

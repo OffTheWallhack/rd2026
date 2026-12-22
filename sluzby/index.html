@@ -14,18 +14,17 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="sk_SK">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F5F5F2">
+<meta name="theme-color" content="#09090E">
 <meta name="author" content="Robert Ďurica">
 <meta name="goatcounter" content="https://durica.goatcounter.com/count">
-<link rel="icon" type="image/png" sizes="192x192" href="../img/icons/mark-192.png">
-<link rel="icon" type="image/png" sizes="32x32" href="../img/icons/favicon-32.png">
-<link rel="apple-touch-icon" href="../img/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../img/icons/mark-192.png?v=3d">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/icons/favicon-32.png?v=3d">
+<link rel="apple-touch-icon" href="../img/icons/apple-touch-icon.png?v=3d">
 <link rel="manifest" href="../manifest.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/big-shoulders.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/barlow-400.woff2" crossorigin>
 <link rel="stylesheet" href="../assets/common.css">
-<link rel="stylesheet" href="../assets/blog.css">
+<link rel="stylesheet" href="../assets/blog.css?v=3d">
 <link rel="stylesheet" href="../appky/robos.css">
 <style>
 .sluzby-grid { display: grid; gap: 1.25rem; margin: 2rem 0; }
@@ -41,6 +40,7 @@
 .sluzby-contact .go { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"OfferCatalog","name":"Služby pre firmy – Robert Ďurica","url":"https://durica.si/sluzby/","inLanguage":"sk","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"AI portál na doklady pre účtovníkov"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Event Hub pre eventové tímy"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Praktický AI workshop pre firmy"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Hudba na mieru pre eventy, streamy a značky"}}]}</script>
+<link rel="stylesheet" href="../assets/brand.css">
 </head>
 <body>
 <a class="skip" href="#main">Preskočiť na obsah</a>
@@ -58,13 +58,13 @@
 <main id="main" class="wrap blog">
   <header class="blog-head">
     <p class="label"><span class="dot" aria-hidden="true"></span> Služby pre firmy</p>
-    <h1>Štyri veci, <span class="hl">ktoré viem spraviť pre vás.</span></h1>
+    <h1>Štyri veci, ktoré viem spraviť pre vás.</h1>
     <p class="lead">Staviam si vlastné appky a nástroje s AI. Niektoré z nich sa hodia aj iným. Tu je, čo to je, pre koho a od koľko.</p>
   </header>
 
   <div class="sluzby-grid">
     <article class="sluzba" id="doklady">
-      <p class="label">01 · Účtovníctvo</p>
+      <p class="label">Účtovníctvo</p>
       <h2>AI portál na doklady pre účtovníkov</h2>
       <p>Klient odfotí bloček alebo faktúru a nahrá ju do portálu. AI z nej prečíta údaje a pripraví ich na export do Pohody. Účtovníčka už neprepisuje ručne.</p>
       <p class="s-for"><b>Pre koho:</b> účtovné kancelárie a samostatné účtovníčky, ktoré používajú Pohodu.</p>
@@ -72,7 +72,7 @@
     </article>
 
     <article class="sluzba" id="eventhub">
-      <p class="label">02 · Eventy</p>
+      <p class="label">Eventy</p>
       <h2>Event Hub pre eventové tímy</h2>
       <p>Eventy, autá, šoféri, bločky a výplaty na jednom mieste, v mobile aj v počítači. Postavil som si ho pre vlastnú prácu na eventoch a viem ho prispôsobiť vášmu tímu.</p>
       <p class="s-for"><b>Pre koho:</b> eventové a produkčné agentúry, tímy so šoférmi a technikou.</p>
@@ -80,7 +80,7 @@
     </article>
 
     <article class="sluzba" id="ai-workshop">
-      <p class="label">03 · Školenia</p>
+      <p class="label">Školenia</p>
       <h2>Praktický AI workshop pre firmy</h2>
       <p>Pol dňa s vaším tímom. Ukážem na vašich reálnych úlohách, ako používať AI na texty, maily, tabuľky a obsah. Každý si niečo vyskúša sám.</p>
       <p class="s-for"><b>Pre koho:</b> firmy, coworkingy a tímy, ktoré chcú s AI začať v praxi, bez teórie.</p>
@@ -88,7 +88,7 @@
     </article>
 
     <article class="sluzba" id="hudba">
-      <p class="label">04 · Hudba</p>
+      <p class="label">Hudba</p>
       <h2>Hudba na mieru pre eventy, streamy a značky</h2>
       <p>Jingly, intrá a hudba do pozadia podľa vášho zadania. Pošlete mi, aký má byť vibe, a dostanete hotové skladby na použitie.</p>
       <p class="s-for"><b>Pre koho:</b> organizátori eventov, streameri, esport tímy a značky.</p>

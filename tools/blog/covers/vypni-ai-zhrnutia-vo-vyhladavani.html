@@ -8,7 +8,7 @@ ascii(.2,320);
 // browser window
 x.fillStyle='rgba(245,245,242,.06)';rr(360,70,1000,720,22);x.fill();
 x.strokeStyle='rgba(245,245,242,.35)';x.lineWidth=3;rr(360,70,1000,720,22);x.stroke();
-['#FF6B5E','#FFB04A','#1FBF62'].forEach((col,i)=>{x.fillStyle=col;x.beginPath();x.arc(400+i*30,105,9,0,7);x.fill();});
+['#FF6B5E','#FFB04A','#E60608'].forEach((col,i)=>{x.fillStyle=col;x.beginPath();x.arc(400+i*30,105,9,0,7);x.fill();});
 // search bar
 x.fillStyle='rgba(245,245,242,.12)';rr(410,140,900,64,32);x.fill();
 x.strokeStyle='rgba(245,245,242,.5)';x.lineWidth=3;x.beginPath();x.arc(452,172,14,0,7);x.stroke();
@@ -26,18 +26,18 @@ x.beginPath();x.moveTo(-540,150);x.lineTo(280,20);x.stroke();
 x.restore();
 // links
 for(let i=0;i<4;i++){const y0=470+i*78;
- x.fillStyle='rgba(31,191,98,.8)';x.fillRect(420,y0-26,8,52);
+ x.fillStyle='rgba(230,6,8,.8)';x.fillRect(420,y0-26,8,52);
  x.fillStyle='#7FA7FF';x.font='600 26px monospace';x.fillText(['zdroj-1.sk','zdroj-2.sk','zdroj-3.sk','zdroj-4.sk'][i]+'  ›',446,y0-4);
  x.fillStyle='rgba(245,245,242,.35)';x.fillRect(446,y0+12,520-i*60,10);
 }
 glitch(7,34);
 // toggle
 x.fillStyle='rgba(11,12,11,.8)';rr(1120,470,210,250,20);x.fill();
-x.strokeStyle='#1FBF62';x.lineWidth=3;rr(1120,470,210,250,20);x.stroke();
+x.strokeStyle='#E60608';x.lineWidth=3;rr(1120,470,210,250,20);x.stroke();
 x.font='700 22px monospace';x.fillStyle='#F5F5F2';x.textAlign='center';x.fillText('AI ZHRNUTIE',1225,515);
 x.fillStyle='rgba(245,245,242,.18)';rr(1160,550,130,64,32);x.fill();
 x.fillStyle='#F5F5F2';x.beginPath();x.arc(1192,582,24,0,7);x.fill();
-x.font='800 34px monospace';x.fillStyle='#1FBF62';x.fillText('VYP',1225,675);x.textAlign='left';
+x.font='800 34px monospace';x.fillStyle='#E60608';x.fillText('VYP',1225,675);x.textAlign='left';
 x.font='800 60px monospace';x.fillStyle='#F5F5F2';x.fillText('LEN',70,330);x.fillText('ODKAZY',70,400);
 vignette();
 tag('VYHĽADÁVANIE · AI zhrnutie preč, ostanú len odkazy');

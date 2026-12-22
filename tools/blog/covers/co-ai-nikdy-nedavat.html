@@ -5,7 +5,7 @@ bg('#1A0E10','#08090A'); ascii(.18,700);
 // chat window
 x.fillStyle='#1E201D'; rr(520,150,760,560,28); x.fill(); x.strokeStyle='#3A3D38'; x.lineWidth=2; x.stroke();
 x.fillStyle='#2A2C29'; rr(520,150,760,64,28); x.fill(); x.fillRect(520,190,760,24);
-[['#E5534B',560],['#E2B33D',590],['#1FBF62',620]].forEach(([col,cx])=>{x.fillStyle=col;x.beginPath();x.arc(cx,182,8,0,7);x.fill();});
+[['#E5534B',560],['#E2B33D',590],['#E60608',620]].forEach(([col,cx])=>{x.fillStyle=col;x.beginPath();x.arc(cx,182,8,0,7);x.fill();});
 // bubbles
 function bubble(bx,by,w,h,col,txt,tc,font){x.fillStyle=col;rr(bx,by,w,h,22);x.fill();x.fillStyle=tc;x.font=font;x.fillText(txt,bx+28,by+h/2+12);}
 bubble(580,250,460,80,'#2F3330','zhrň mi túto zmluvu…','#D7D7D0','500 30px "Space Grotesk", sans-serif');

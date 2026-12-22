@@ -8,12 +8,13 @@ followed by the article body as plain HTML (<p>, <h2>, <ul>, <blockquote>).
 
 Optional cover: img/blog/<slug>.webp (1600x900), <slug>-sm.webp (800x450) and
 <slug>-og.jpg (1200x630), described by "cover_alt" in the meta.
+When <slug>-b.webp and <slug>-f.webp exist too, the article shows a 3D scene in two layers instead (tools/3d/README.md).
 
 Writes blog/<slug>/index.html for every post, blog/index.html with the list,
 and refreshes the blog entries in sitemap.xml. Run from the repo root:
   python3 tools/blog/build.py
 """
-import glob, html, json, os, re, datetime
+import glob, html, json, os, re, datetime, unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BASE = "https://durica.si/"
@@ -66,23 +67,24 @@ HEAD = """<!doctype html>
 <meta property="og:type" content="{ogtype}">
 <meta property="og:locale" content="sk_SK">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F5F5F2">
+<meta name="theme-color" content="#09090E">
 <meta name="author" content="Robert Ďurica">
 <meta name="goatcounter" content="https://durica.goatcounter.com/count">
-<link rel="icon" type="image/png" sizes="192x192" href="{rel}img/icons/mark-192.png">
-<link rel="icon" type="image/png" sizes="32x32" href="{rel}img/icons/favicon-32.png">
-<link rel="apple-touch-icon" href="{rel}img/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="{rel}img/icons/mark-192.png?v=3d">
+<link rel="icon" type="image/png" sizes="32x32" href="{rel}img/icons/favicon-32.png?v=3d">
+<link rel="apple-touch-icon" href="{rel}img/icons/apple-touch-icon.png?v=3d">
 <link rel="manifest" href="{rel}manifest.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="Robert Ďurica – blog" href="{base}blog/feed.xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="{rel}assets/fonts/big-shoulders.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="{rel}assets/fonts/barlow-400.woff2" crossorigin>
 <link rel="stylesheet" href="{rel}assets/common.css">
-<link rel="stylesheet" href="{rel}assets/blog.css">
+<link rel="stylesheet" href="{rel}assets/blog.css?v=3d">
 <link rel="stylesheet" href="{rel}appky/robos.css">
+<link rel="stylesheet" href="{rel}assets/brand.css">
+<link rel="stylesheet" href="{rel}assets/blog3d.css">
 {ld}
 </head>
-<body>
+<body class="dk">
 <a class="skip" href="#main">Preskočiť na obsah</a>
 <div class="progress" aria-hidden="true"></div>
 <header class="bar">
@@ -91,11 +93,11 @@ HEAD = """<!doctype html>
     <div class="bar-r">
       <a class="nav-link" href="{rel}blog/">Blog</a>
       <a class="nav-link" href="{rel}kto-som/">Kto som</a>
-      <a class="btn btn-dark btn-sm wa" href="#">Napíš mi</a>
+      <a class="btn btn-dark btn-sm" href="{rel}#cennik" data-en="Prices">Cenník</a>
     </div>
   </div>
 </header>
-<main id="main" class="wrap blog">
+<main id="main" class="blog">
 """
 LB = """<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Obrázok"><span class="lb-count"></span><button class="lb-x" type="button" aria-label="Zavrieť">✕</button><button class="lb-p" type="button" aria-label="Predchádzajúci">‹</button><div class="lb-stage"></div><button class="lb-n" type="button" aria-label="Ďalší">›</button><p class="lb-cap"></p></div>
 """
@@ -119,7 +121,8 @@ def cover(p):
     """Returns the cover file names relative to img/blog/, or None."""
     base = p.get("cover", p["slug"])   # optional "cover" in the meta: image base name when it differs from the slug
     if os.path.exists(os.path.join(ROOT, "img", "blog", base + ".webp")):
-        return {"big": base + ".webp", "sm": base + "-sm.webp", "og": base + "-og.jpg"}
+        d3 = os.path.exists(os.path.join(ROOT, "img", "blog", base + "-b.webp"))   # 3D scéna z dvoch vrstiev (tools/3d/obalky.py)
+        return {"big": base + ".webp", "sm": base + "-sm.webp", "og": base + "-og.jpg", "d3": base if d3 else None}
 
 def tags_html(p):
     return "".join(f'<span class="chip">{esc(t)}</span>' for t in p.get("tags", []))
@@ -141,29 +144,29 @@ def build_post(p, newer, older, posts=()):
     if p.get("sources"):
         src = '<aside class="sources"><p class="label">Zdroje</p><ul>' + "".join(
             f'<li><a href="{esc(u)}" target="_blank" rel="noopener">{esc(n)}</a></li>' for n, u in p["sources"]) + "</ul></aside>"
-    others = [q for q in posts if q["slug"] != p["slug"]][:3]
-    def card(q):
-        cv2 = cover(q)
-        img = f'<img src="../../img/blog/{cv2["sm"]}" width="800" height="450" loading="lazy" alt="">' if cv2 else ""
-        return f'<a class="mp" href="../{q["slug"]}/"><span><small>{sk_date(q["date"])}</small><b>{esc(q["title"])}</b></span>{img}</a>'
-    nav = ('<section class="more-posts" aria-labelledby="mp-h"><h2 id="mp-h"><span class="dot" aria-hidden="true"></span>Ďalšie články</h2><div class="mp-grid">'
-           + "".join(card(q) for q in others) + '</div><p class="mp-all"><a class="btn" href="../">Všetky články →</a></p></section>') if others else ""
+    others = [q for q in posts if q["slug"] != p["slug"]][:4]
+    nav = ('<section class="more-posts wrap" aria-labelledby="mp-h"><h2 id="mp-h" data-en="More articles">Ďalšie články</h2><div class="bl3">'
+           + "".join(post_card(q, "../../", f"../{q['slug']}/") for q in others) + '</div><p class="mp-all"><a class="btn" href="../" data-en="All articles">Všetky články</a></p></section>') if others else ""
     alt_en = f' data-en-alt="{esc(p["cover_alt_en"])}"' if p.get("cover_alt_en") else ""
-    cover_fig = (f'<figure class="post-cover"><img src="../../img/blog/{cv["big"]}" width="1600" height="900" alt="{esc(p.get("cover_alt", ""))}"{alt_en} fetchpriority="high"></figure>\n    ' if cv else "")
+    cover_fig = f'<figure class="post-cover">{pic(p, "../../", "(min-width: 48rem) 50rem, 100vw", True, False, esc(p.get("cover_alt", "")), alt_en)}</figure>\n    ' if cv else ""
     nosi = " data-nosi" if p.get("nosi") else ""   # posts about the AI/SI rename keep their wording
     body = f"""  <article class="post"{nosi}>
+    <header class="p-head"><span class="p-w" aria-hidden="true"></span><div class="wrap">
     <p class="label"><a href="../">Blog</a> · <time datetime="{p['date']}"{den(p, 'title_en', en_date(p['date']))}>{sk_date(p['date'])}</time></p>
     <h1{den(p, 'title_en', p.get('title_en', ''))}>{esc(p['title'])}</h1>
     <p class="lead"{den(p, 'lead_en', p.get('lead_en', ''))}>{esc(p['lead'])}</p>
     <p class="tags">{tags_html(p)}</p>
+    </div></header>
+    <div class="p-sheet"><div class="p-col">
     {cover_fig}<div class="prose">
 {p['body']}
     </div>
     {src}
     <div class="post-cta">
       <p><b data-en="Want to try something like this yourself?">Chceš si niečo také vyskúšať sám?</b> <span data-en="I’ll show you on your own stuff. The first chat is free.">Ukážem ti to na tvojich vlastných veciach. Prvý rozhovor je zadarmo.</span></p>
-      <a class="btn btn-green" href="../../#spolu" data-en="Let’s do it together →">Poďme spolu →</a>
+      <a class="btn btn-red" href="../../#cennik" data-en="See prices">Pozri cenník</a>
     </div>
+    </div></div>
     {nav}
   </article>
 """
@@ -179,18 +182,24 @@ def build_index(posts):
     head = HEAD.format(title="Blog – z môjho sveta a zo sveta AI | Robert Ďurica", desc="Novinky z AI, ktoré ma zaujali, aj kúsky z môjho života. Témy vyberám ja sám, po ľudsky.",
                        url=url, ogtitle="Blog – z môjho sveta a zo sveta AI", base=BASE, ogtype="blog", rel="../", ogimg=BASE + "img/og.jpg",
                        ld='<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>")
-    def thumb(p):
-        cv = cover(p)
-        return f'<img class="pl-img" src="../img/blog/{cv["sm"]}" width="800" height="450" loading="lazy" alt="">' if cv else ""
-    items = "".join(f"""      <li{' data-nosi' if p.get('nosi') else ''}><a href="{p['slug']}/"><span class="pl-txt"><time datetime="{p['date']}"{den(p, 'title_en', en_date(p['date']))}>{sk_date(p['date'])}</time><h2{den(p, 'title_en', p.get('title_en', ''))}>{esc(p['title'])}</h2><p{den(p, 'lead_en', p.get('lead_en', ''))}>{esc(p['lead'])}</p><span class="tags">{tags_html(p)}</span></span>{thumb(p)}</a></li>
-""" for p in posts)
-    body = f"""  <header class="blog-head">
-    <p class="label"><span class="dot" aria-hidden="true"></span> Blog</p>
-    <h1>Z môjho sveta <span class="hl">a zo sveta AI.</span></h1>
-    <p class="lead">Novinky z AI, ktoré ma zaujali, aj kúsky z môjho života. Témy vyberám ja sám, po ľudsky.</p>
-  </header>
-  <ul class="post-list">
-{items}  </ul>
+    used = {topic(p)[0] for p in posts}
+    chips = '<button type="button" data-f="" aria-pressed="true" data-en="All">Všetko</button>' + "".join(
+        f'<button type="button" data-f="{k[0]}" aria-pressed="false" data-en="{k[2]}">{k[1]}</button>' for k in TOPICS if k[0] in used)
+    cards = "".join(post_card(p, "../", f"{p['slug']}/", n == 0) for n, p in enumerate(posts))
+    body = f"""  <div class="wrap b-idx">
+  <h1>Blog</h1>
+  <p class="lead" data-en="AI news that caught my eye and pieces of my life. I pick the topics myself.">Novinky z AI, ktoré ma zaujali, aj kúsky z môjho života. Témy vyberám ja sám.</p>
+  <div class="b-f" role="group" aria-label="Témy">{chips}</div>
+  <div class="bl3" id="posts">{cards}</div>
+  </div>
+  <script>
+  document.querySelector(".b-f").addEventListener("click", function (e) {{
+    var b = e.target.closest("button"); if (!b) return; var f = b.dataset.f;
+    this.querySelectorAll("button").forEach(function (x) {{ x.setAttribute("aria-pressed", x === b); }});
+    var first = true;
+    document.querySelectorAll("#posts .pc").forEach(function (c) {{ var on = !f || c.dataset.t === f; c.hidden = !on; }});
+  }});
+  </script>
 """
     open(os.path.join(ROOT, "blog", "index.html"), "w", encoding="utf-8").write(head + body + FOOT.format(rel="../"))
 
@@ -211,19 +220,80 @@ def build_sitemap(posts):
     s = s.replace("\n</urlset>", add + "\n</urlset>")
     open(p, "w", encoding="utf-8").write(s)
 
+TOPICS = [  # (kľúč, názov, EN, štítky): prvá zhoda vyhráva
+    ("svet", "Môj svet", "My world", {"príbeh", "nápad", "ADHD", "usage"}),
+    ("hry", "Hry", "Games", {"hry", "gaming", "vibecoding"}),
+    ("tvorba", "Tvorba", "Creating", {"hudba", "video", "kreativita", "obrázky", "dizajn"}),
+    ("bezpecnost", "Bezpečnosť", "Safety", {"bezpečnosť", "súkromie", "deti", "deepfake"}),
+    ("nastroje", "Návody a nástroje", "Guides and tools", {"návod", "návody", "nástroje", "mobil", "vzdelávanie"}),
+    ("novinky", "Novinky", "News", set()),
+]
+
+def topic(p):
+    tags = set(p.get("tags", []))
+    return next(t for t in TOPICS if not t[3] or t[3] & tags)[:3]
+
+# 3D predmet pri článku. Prvá zhoda v adrese článku alebo v štítkoch (bez diakritiky) vyhráva; v meta článku sa dá určiť aj ručne: "predmet": "robot".
+# Každý predmet sú dva obrázky v img/brand/3d/: <meno>_a.webp (vec) a <meno>_b.webp (doplnok pred ňou), kreslí ich tools/3d/nove.py.
+PREDMETY = [
+    ("stit", r"empires|strateg"), ("bateria", r"usage|chaos|setreni"), ("megafon", r"reklam|rozhovory"), ("planeta", r"planet|vesmir"), ("banan", r"banan"), ("kazeta", r"youtube|autorsk"), ("mikrofon", r"lyria|pohmkan|podcast|spev"),
+    ("sluchadla", r"sluchad|preklad|tlmoc"), ("klapka", r"muse-video|ai-video|film|klip"), ("sprej", r"canva|dizajn|logo|plagat"), ("lupa", r"obrazok-z-ai|deepfake|detektor|overi"),
+    ("majak", r"prihod|zdravi|zachran|lekar"), ("medaila", r"certif|skusk|kurz"), ("kufrik", r"jobs|kariera|praca|wef|plat"), ("semafor", r"limit|zakon|regul|brzd"),
+    ("okno", r"vyhladavan|prehliadac|rozsireni"), ("domcek", r"rodin|family|domov|byvani"), ("darcek", r"hrack|vianoc|darce"), ("cip", r"cip|agenti-svadba|procesor|server"),
+    ("zamok", r"sifrov|nikdy-nedavat|heslo|historia-bez|ucty|podvod"), ("oko", r"zivy-obraz|kamer|vidi"), ("koleso", r"drift|auto|event-car|jazd"),
+    ("vysielacka", r"event-hub|eventy|festival|rave"), ("stopky", r"30-minut|rychlo|minut"), ("bublina", r"prepis|pariz|spravy"),
+    ("telefon", r"dots|v-mobile|iphone-app|whatsapp"), ("kocka", r"unity|remix|dokaz|matematik|hadank"), ("skate", r"skate|gosko"), ("gamepad", r"hra|hry|gamer|gaming|counter"),
+    ("robot", r"bot|agent|si$|asistent"),
+]
+PREDMET_TEMY = {"svet": "skate", "hry": "gamepad", "tvorba": "sprej", "bezpecnost": "zamok", "nastroje": "telefon", "novinky": "bublina"}
+
+def predmet(p):
+    if p.get("predmet"): return p["predmet"]
+    plain = lambda t: unicodedata.normalize("NFD", t.lower()).encode("ascii", "ignore").decode()
+    for text in (p["slug"], " ".join(plain(t) for t in p.get("tags", []))):
+        for k, rx in PREDMETY:
+            if re.search(rx, text): return k
+    return PREDMET_TEMY[topic(p)[0]]
+
+def ob(p, rel, lazy=True):
+    """3D predmet článku v dvoch vrstvách (štýly .ob v assets/brand.css)."""
+    k = predmet(p); l = ' loading="lazy"' if lazy else ""
+    return ('<span class="ob" aria-hidden="true">' + "".join(f'<img src="{rel}img/brand/3d/{k}_{v}.webp" width="440" height="440"{l} alt="">' for v in "ab") + "</span>")
+
+EMPTY_ALT = 'alt=""'
+FLOOR = json.load(open(os.path.join(ROOT, "tools", "3d", "obalky.json")))   # farba podlahy v každej 3D scéne
+
+def pic(q, rel, sizes, big=False, lazy=True, alt="", alt_en=""):
+    """Obrázok článku (štýly .pc-i v assets/brand.css). 3D scéna sú dve vrstvy, veci smú vyčnievať z rámu. Fotka dostane dopredu 3D predmet."""
+    cv = cover(q); l = ' loading="lazy"' if lazy else ' fetchpriority="high"'
+    if not cv: return ""
+    has_alt = f'alt="{alt}"{alt_en}'
+    if cv["d3"]:
+        one = lambda v, cls, a: (f'<img class="{cls}" src="{rel}img/blog/{cv["d3"]}-{v}.webp" srcset="{rel}img/blog/{cv["d3"]}-{v}s.webp 520w, {rel}img/blog/{cv["d3"]}-{v}.webp 1296w" sizes="{sizes}" width="1296" height="729"{l} {a}>')
+        return (f'<span class="pc-i" style="--fl:{FLOOR.get(cv["d3"], "#101014")}"><span class="pc-w"><span class="pc-s">{one("b", "pb", EMPTY_ALT)}</span></span>'
+                f'<span class="pc-s pc-v">{one("f", "pf", has_alt)}</span></span>')
+    return f'<span class="pc-i"><span class="pc-w"><img class="ph" src="{rel}img/blog/{cv["big" if big else "sm"]}" width="800" height="450"{l} alt="{alt}"{alt_en}></span>{ob(q, rel, lazy)}</span>'
+
+def post_card(q, rel, href, big=False, h="b"):
+    """Karta článku: obrázok a pod ním názov; veľká karta má názov v sklenom paneli cez obrázok (štýly .pc v assets/brand.css)."""
+    tp = topic(q)
+    return (f'<a class="pc{" big" if big else ""}" data-t="{tp[0]}"{" data-nosi" if q.get("nosi") else ""} href="{href}">'
+            + pic(q, rel, "(min-width: 44rem) 74rem, 130vw" if big else "(min-width: 60rem) 25rem, (min-width: 44rem) 33vw, 36vw", big)
+            + f'<span class="pc-t"><b{den(q, "title_en", q.get("title_en", ""))}>{esc(q["title"])}</b>'
+            + (f'<p{den(q, "lead_en", q.get("lead_en", ""))}>{esc(q["lead"])}</p>' if big else "")
+            + f'<small{den(q, "title_en", en_date(q["date"]))}>{sk_date(q["date"])}</small></span></a>')
+
 def latest_teaser(posts):
-    """Keeps the 'from the blog' block on the services page in sync: the newest 8 posts."""
+    """Blog na titulke: najnovší článok veľký, ďalších šesť pod ním a tri návody s "titulka" v meta."""
     p = os.path.join(ROOT, "index.html"); s = open(p, encoding="utf-8").read()
     if not posts or "<!--latest-post-->" not in s: return
-    cards = ""
-    # na titulke len praktické návody označené "titulka": true v meta (nie denné AI novinky)
-    pick = (sorted([q for q in posts if q.get("titulka")], key=lambda q: q["titulka"]) or posts)[:3]
-    for n, q in enumerate(pick):
-        cv = cover(q)
-        img = f'<img class="lp-img" src="img/blog/{cv["sm"]}" width="800" height="450" loading="lazy" alt="">' if cv else ""
-        cards += f"""<a class="latest-post{' first' if n == 0 else ''}"{' data-nosi' if q.get('nosi') else ''} href="blog/{q['slug']}/"><span class="lp-txt"><b{den(q, 'title_en', q.get('title_en', ''))}>{esc(q['title'])}</b><span class="lp-lead"{den(q, 'lead_en', q.get('lead_en', ''))}>{esc(q['lead'])}</span></span>{img}</a>"""
-    block = f"""<!--latest-post--><div class="lp-grid">{cards}</div><p class="lp-all"><a class="btn" href="blog/">Všetky články</a></p><!--/latest-post-->"""
-    s = re.sub(r"<!--latest-post-->.*?<!--/latest-post-->", block, s, flags=re.S)
+    cards = "".join(post_card(q, "", f"blog/{q['slug']}/", n == 0) for n, q in enumerate(posts[:7]))
+    guides = ""
+    for q in sorted([q for q in posts if q.get("titulka")], key=lambda q: q["titulka"])[:3]:
+        guides += f'<li><a href="blog/{q["slug"]}/">{ob(q, "")}<b{den(q, "title_en", q.get("title_en", ""))}>{esc(q["title"])}</b></a></li>'
+    block = ('<!--latest-post--><div class="bl">' + cards + '</div>'
+             + (f'<div class="gd"><h3 data-en="New to AI? Start here">S AI začínaš? Začni tu</h3><ul>{guides}</ul></div>' if guides else "") + '<!--/latest-post-->')
+    s = re.sub(r"<!--latest-post-->.*?<!--/latest-post-->", lambda m: block, s, flags=re.S)
     open(p, "w", encoding="utf-8").write(s)
 
 def blog_strip(posts):

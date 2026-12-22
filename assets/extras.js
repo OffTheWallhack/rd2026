@@ -199,7 +199,7 @@
       else { var ta = doc.createElement('textarea'); ta.value = url; ta.style.cssText = 'position:fixed;opacity:0'; doc.body.appendChild(ta); ta.select(); try { doc.execCommand('copy'); done(); } catch (e) {} ta.remove(); }
     });
 
-    // Instagram story: draws a 1080x1920 picture (white, title, a quote from the article, the link),
+    // Instagram story: draws a 1080x1920 picture (the article's picture, title, a quote from the article, the link),
     // then shares it as a file (phone → Instagram → Story) or downloads it; the link goes to the clipboard for the link sticker
     var bStory = btn('pt-story', '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/>');
     var labels0 = labels; labels = function () { labels0(); bStory.lastChild.textContent = T('Do IG story', 'IG story'); }; RD.onLang(labels);
@@ -222,33 +222,32 @@
       return lines;
     }
     function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+    // the same look as the site: the article's picture on top, then the title, a quote and the link.
+    // Nothing important in the top 250 px and the bottom 340 px, Instagram covers those.
     function drawStory() {
       var W = 1080, H = 1920, cv = doc.createElement('canvas'); cv.width = W; cv.height = H; var c = cv.getContext('2d');
-      var G = '#1FBF62', SANS = '"Space Grotesk", system-ui, sans-serif', MONO = '"JetBrains Mono", ui-monospace, monospace';
-      var fontsP = doc.fonts && doc.fonts.load ? Promise.all([doc.fonts.load('700 80px "Space Grotesk"'), doc.fonts.load('500 30px "JetBrains Mono"'), doc.fonts.load('500 46px "Space Grotesk"')]).catch(function () {}) : Promise.resolve();
-      return Promise.all([fontsP]).then(function () {
-        var INKD = '#111311', MUTE = '#5E625E', GAP = 72;
-        // white page with just the text: title, a quote, the link, all with the same spacing, centred vertically
-        c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, W, H);
-        c.font = '700 80px ' + SANS; var tl = wrap(c, title.trim(), 960, 5);
-        var q = storyQuote(), ql = [];
-        if (q) { c.font = '500 46px ' + SANS; ql = wrap(c, '„' + q.replace(/^[„"]|[“"]$/g, '') + '“', 900, 7); }
-        var hT = tl.length * 94, hQ = ql.length ? GAP + ql.length * 64 : 0, hL = GAP + 44 + 80;
-        var y0 = Math.max(260, Math.round((H - (hT + hQ + hL)) / 2) - 20);
-        c.fillStyle = INKD; c.font = '700 80px ' + SANS;
-        tl.forEach(function (l) { y0 += 94; c.fillText(l, 60, y0); });
-        if (ql.length) {
-          y0 += GAP - 26; var qTop = y0; c.font = '500 46px ' + SANS; c.fillStyle = '#2E312E';
-          ql.forEach(function (l) { y0 += 64; c.fillText(l, 108, y0); });
-          c.fillStyle = G; c.fillRect(60, qTop + 14, 8, y0 - qTop + 2);
+      var HEAD = '"Big Shoulders", "Arial Narrow", sans-serif', TEXT = 'Barlow, system-ui, sans-serif', pics = [].slice.call(post.querySelectorAll('.post-cover .pb, .post-cover .pf, .post-cover .ph'));
+      var ready = pics.map(function (i) { return i.decode ? i.decode().catch(function () {}) : null; });
+      if (doc.fonts && doc.fonts.load) ready.push(doc.fonts.load('750 84px "Big Shoulders"', 'Aď'), doc.fonts.load('400 40px Barlow', 'Aď'), doc.fonts.load('600 40px Barlow', 'Aď'));
+      return Promise.all(ready.map(function (p) { return Promise.resolve(p).catch(function () {}); })).then(function () {
+        c.fillStyle = '#09090E'; c.fillRect(0, 0, W, H);
+        var P = pics.filter(function (i) { return i.naturalWidth; }), size = function (i) { var w = i.classList.contains('ph') ? 1080 : 1380; return [w, Math.round(w * i.naturalHeight / i.naturalWidth)]; }, ph = P.length ? size(P[0])[1] : 0;
+        c.font = '750 88px ' + HEAD; var tl = wrap(c, title.trim(), 940, 4), q = storyQuote();
+        c.font = '400 41px ' + TEXT; var ql = q ? wrap(c, q.replace(/^[„"]|[“"]$/g, ''), 930, tl.length > 2 ? 4 : 5) : [];
+        var top = Math.max(150, Math.round((1830 - (ph + tl.length * 94 + 28 + ql.length * 55 + 134)) / 2)), y = top + ph + (ph ? 0 : 40);   // centred between Instagram's own bars
+        P.forEach(function (i) { var z = size(i); c.drawImage(i, (W - z[0]) / 2, top, z[0], z[1]); });
+        if (ph) {
+          var fade = function (y0, y1) { var g = c.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, '#09090E'); g.addColorStop(1, 'rgba(9,9,14,0)'); c.fillStyle = g; c.fillRect(0, Math.min(y0, y1), W, Math.abs(y1 - y0)); };
+          fade(top - 1, top + 200); fade(top + ph + 1, top + ph - 250);
         }
-        // "full article" + link "button" right under the text (Instagram's own link sticker goes over or next to it)
-        var link = url.replace(/^https?:\/\//, '').replace(/\/$/, '');
-        y0 += GAP + 8;
-        c.fillStyle = MUTE; c.font = '500 32px ' + SANS; c.fillText(T('Celý článok:', 'Full article:'), 60, y0);
-        y0 += 24; c.font = '500 30px ' + MONO; var lw = Math.min(960, c.measureText(link).width + 80);
-        rrect(c, 60, y0, lw, 76, 38); c.fillStyle = G; c.fill();
-        c.fillStyle = '#0B0C0B'; c.fillText(link.length > 52 ? link.slice(0, 51) + '…' : link, 100, y0 + 49);
+        c.fillStyle = '#FFFFFF'; c.font = '750 88px ' + HEAD; tl.forEach(function (l) { y += 94; c.fillText(l, 70, y); });
+        c.font = '400 41px ' + TEXT; c.fillStyle = '#C9C8CF'; y += 28; ql.forEach(function (l) { y += 55; c.fillText(l, 70, y); });
+        // the link looks like the site's red button (Instagram's own link sticker goes over it or next to it)
+        var link = url.replace(/^https?:\/\//, '').replace(/\/$/, ''); c.font = '600 36px ' + TEXT; if (link.length > 50) link = link.slice(0, 49) + '…';
+        var lw = Math.min(940, c.measureText(link).width + 84), g; y += 46;
+        rrect(c, 70, y, lw, 84, 42); g = c.createLinearGradient(0, y, 0, y + 84); g.addColorStop(0, '#FF5A55'); g.addColorStop(.5, '#EE0B0D'); g.addColorStop(1, '#C90305'); c.fillStyle = g; c.fill();
+        g = c.createLinearGradient(0, y, 0, y + 84); g.addColorStop(0, 'rgba(255,255,255,.85)'); g.addColorStop(.5, 'rgba(255,255,255,.2)'); g.addColorStop(1, 'rgba(255,255,255,.5)'); c.strokeStyle = g; c.lineWidth = 2; c.stroke();
+        c.fillStyle = '#FFFFFF'; c.fillText(link, 112, y + 54);
         return new Promise(function (res) { cv.toBlob(function (b) { res(b); }, 'image/png'); });
       });
     }
@@ -289,5 +288,5 @@
 
   })();
 
-  try { console.log('%cAhoj 👋 Hrabeš sa v kóde? Celý web je verejný: github.com/OffTheWallhack/rd2026. Postavené s AI, bez frameworku.', 'font:600 13px system-ui;color:#1FAF6F'); } catch (e) {}
+  try { console.log('%cAhoj 👋 Hrabeš sa v kóde? Celý web je verejný: github.com/OffTheWallhack/rd2026. Postavené s AI, bez frameworku.', 'font:600 13px system-ui;color:#EC0406'); } catch (e) {}
 })();

@@ -4,11 +4,11 @@
 const c=document.getElementById('c'),x=c.getContext('2d'),W=1200,H=900;
 let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#10141C');g.addColorStop(1,'#1C1A24');x.fillStyle=g;x.fillRect(0,0,W,H);
 x.textAlign='center';x.fillStyle='#F5F5F2';x.font='700 52px monospace';x.fillText('Čo vidí hosť: farby',W/2,92);
-function agent(px,py,s,col,face){x.save();x.translate(px,py);x.scale(s,s);x.fillStyle=col;x.beginPath();x.moveTo(-36,-150);x.lineTo(36,-150);x.lineTo(76,0);x.lineTo(-76,0);x.fill();x.strokeStyle=col;x.lineWidth=18;x.lineCap='round';x.beginPath();x.moveTo(-32,-134);x.lineTo(-74,-76);x.moveTo(32,-134);x.lineTo(74,-76);x.stroke();x.fillStyle='#E8E2D6';x.beginPath();x.roundRect(-62,-262,124,100,18);x.fill();x.fillStyle='#10161A';x.beginPath();x.roundRect(-50,-250,100,76,10);x.fill();x.fillStyle='#3BE388';x.font='700 38px monospace';x.fillText(face,0,-199);x.restore()}
+function agent(px,py,s,col,face){x.save();x.translate(px,py);x.scale(s,s);x.fillStyle=col;x.beginPath();x.moveTo(-36,-150);x.lineTo(36,-150);x.lineTo(76,0);x.lineTo(-76,0);x.fill();x.strokeStyle=col;x.lineWidth=18;x.lineCap='round';x.beginPath();x.moveTo(-32,-134);x.lineTo(-74,-76);x.moveTo(32,-134);x.lineTo(74,-76);x.stroke();x.fillStyle='#E8E2D6';x.beginPath();x.roundRect(-62,-262,124,100,18);x.fill();x.fillStyle='#10161A';x.beginPath();x.roundRect(-50,-250,100,76,10);x.fill();x.fillStyle='#E65355';x.font='700 38px monospace';x.fillText(face,0,-199);x.restore()}
 const A=[['#8FB8F0','kremík','^_^'],['#E9A84A','spieva','♪_♪'],['#C79BE8','kým','o_o'],['#E0706B','čakáme','♥_♥']];
 A.forEach(([col,w,f],i)=>{const px=165+i*290;agent(px,480,1.25,col,f);
  x.strokeStyle=col;x.lineWidth=6;x.setLineDash([12,12]);x.beginPath();x.moveTo(px,505);x.lineTo(px,672);x.stroke();x.setLineDash([]);
  x.fillStyle=col;x.beginPath();x.roundRect(px-130,690,260,96,16);x.fill();x.fillStyle='#10141C';x.font='700 50px monospace';x.fillText(w,px,754)});
 x.fillStyle='#10141C';x.fillRect(170,560,860,66);x.fillStyle='#F5F5F2';x.font='700 46px monospace';x.fillText('Čo číta agent: báseň',W/2,609);
-x.fillStyle='#1FBF62';x.fillRect(0,836,W,4);x.fillStyle='#F5F5F2';x.font='500 30px monospace';x.fillText('ilustrácia princípu, nie skutočný záber',W/2,880);
+x.fillStyle='#E60608';x.fillRect(0,836,W,4);x.fillStyle='#F5F5F2';x.font='500 30px monospace';x.fillText('ilustrácia princípu, nie skutočný záber',W/2,880);
 </script></body></html>

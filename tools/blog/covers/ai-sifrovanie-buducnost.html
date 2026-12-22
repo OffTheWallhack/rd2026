@@ -23,7 +23,7 @@ pts.forEach(([a,b])=>{x.fillStyle='#5AB4FF';x.beginPath();x.arc(a,b,5,0,7);x.fil
 // keyhole
 x.fillStyle='#0B0C0B';x.beginPath();x.arc(cx,540,34,0,7);x.fill();x.beginPath();x.moveTo(cx-18,560);x.lineTo(cx+18,560);x.lineTo(cx+30,650);x.lineTo(cx-30,650);x.closePath();x.fill();
 // green crack
-x.strokeStyle='#1FBF62';x.lineWidth=5;x.shadowColor='#1FBF62';x.shadowBlur=22;
+x.strokeStyle='#E60608';x.lineWidth=5;x.shadowColor='#E60608';x.shadowBlur=22;
 x.beginPath();x.moveTo(cx+90,380);x.lineTo(cx+60,440);x.lineTo(cx+105,490);x.lineTo(cx+70,560);x.lineTo(cx+120,620);x.lineTo(cx+95,690);x.stroke();
 x.lineWidth=3;x.beginPath();x.moveTo(cx+105,490);x.lineTo(cx+165,520);x.stroke();x.shadowBlur=0;
 // side labels
@@ -43,8 +43,8 @@ for(let k=0;k<8;k++){const y0=Math.floor(r()*H*.85),hh=4+Math.floor(r()*18),sh=M
 x.font='500 22px monospace';x.fillStyle='rgba(199,155,255,.8)';x.fillText('|0⟩',232,375);x.fillText('|1⟩',232,585);
 // ASCII columns
 x.font='500 15px monospace';const chars='01{}<>#=/\\·';
-for(let yy=20;yy<800;yy+=19)for(let xx=10;xx<W;xx+=12){const fade=Math.max(0,(200-xx)/200)+Math.max(0,(xx-1460)/140);if(r()>fade*.6)continue;x.fillStyle=`rgba(31,191,98,${.06+r()*.2*fade})`;x.fillText(chars[Math.floor(r()*chars.length)],xx,yy)}
+for(let yy=20;yy<800;yy+=19)for(let xx=10;xx<W;xx+=12){const fade=Math.max(0,(200-xx)/200)+Math.max(0,(xx-1460)/140);if(r()>fade*.6)continue;x.fillStyle=`rgba(230,6,8,${.06+r()*.2*fade})`;x.fillText(chars[Math.floor(r()*chars.length)],xx,yy)}
 let vg=x.createRadialGradient(W/2,H/2,300,W/2,H/2,1000);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.5)');x.fillStyle=vg;x.fillRect(0,0,W,H);
-x.fillStyle='rgba(31,191,98,.9)';x.fillRect(0,812,W,3);
-x.fillStyle='#1FBF62';x.fillRect(60,836,14,14);x.fillStyle='#F5F5F2';x.font='500 26px monospace';x.fillText('ŠIFROVANIE · trhlina na papieri · aktualizuj a nepanikár',90,850);
+x.fillStyle='rgba(230,6,8,.9)';x.fillRect(0,812,W,3);
+x.fillStyle='#E60608';x.fillRect(60,836,14,14);x.fillStyle='#F5F5F2';x.font='500 26px monospace';x.fillText('ŠIFROVANIE · trhlina na papieri · aktualizuj a nepanikár',90,850);
 </script></body></html>

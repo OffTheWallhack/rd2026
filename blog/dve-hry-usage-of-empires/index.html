@@ -14,23 +14,24 @@
 <meta property="og:type" content="article">
 <meta property="og:locale" content="sk_SK">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F5F5F2">
+<meta name="theme-color" content="#09090E">
 <meta name="author" content="Robert Ďurica">
 <meta name="goatcounter" content="https://durica.goatcounter.com/count">
-<link rel="icon" type="image/png" sizes="192x192" href="../../img/icons/mark-192.png">
-<link rel="icon" type="image/png" sizes="32x32" href="../../img/icons/favicon-32.png">
-<link rel="apple-touch-icon" href="../../img/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../../img/icons/mark-192.png?v=3d">
+<link rel="icon" type="image/png" sizes="32x32" href="../../img/icons/favicon-32.png?v=3d">
+<link rel="apple-touch-icon" href="../../img/icons/apple-touch-icon.png?v=3d">
 <link rel="manifest" href="../../manifest.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="Robert Ďurica – blog" href="https://durica.si/blog/feed.xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/big-shoulders.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/barlow-400.woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/common.css">
-<link rel="stylesheet" href="../../assets/blog.css">
+<link rel="stylesheet" href="../../assets/blog.css?v=3d">
 <link rel="stylesheet" href="../../appky/robos.css">
+<link rel="stylesheet" href="../../assets/brand.css">
+<link rel="stylesheet" href="../../assets/blog3d.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Staviam dve hry s AI. Takto vznikli a ako fungujú.", "description": "Usage of Empires dostal za pár dní vyše 30 nových verzií a popri ňom vznikla druhá hra, Usage of Empires II. Obe sú o dedine, ktorá žije, ale hrajú sa úplne inak. Tu je, ako ich staviam, ako fungujú a čo je nové.", "datePublished": "2026-10-24", "dateModified": "2026-10-24", "inLanguage": "sk", "url": "https://durica.si/blog/dve-hry-usage-of-empires/", "author": {"@type": "Person", "name": "Robert Ďurica", "url": "https://durica.si/kto-som/"}, "publisher": {"@type": "Person", "name": "Robert Ďurica"}, "image": "https://durica.si/img/blog/dve-hry-usage-of-empires-og.jpg"}</script>
 </head>
-<body>
+<body class="dk">
 <a class="skip" href="#main">Preskočiť na obsah</a>
 <div class="progress" aria-hidden="true"></div>
 <header class="bar">
@@ -39,17 +40,20 @@
     <div class="bar-r">
       <a class="nav-link" href="../../blog/">Blog</a>
       <a class="nav-link" href="../../kto-som/">Kto som</a>
-      <a class="btn btn-dark btn-sm wa" href="#">Napíš mi</a>
+      <a class="btn btn-dark btn-sm" href="../../#cennik" data-en="Prices">Cenník</a>
     </div>
   </div>
 </header>
-<main id="main" class="wrap blog">
+<main id="main" class="blog">
   <article class="post">
+    <header class="p-head"><span class="p-w" aria-hidden="true"></span><div class="wrap">
     <p class="label"><a href="../">Blog</a> · <time datetime="2026-10-24">24. októbra 2026</time></p>
     <h1>Staviam dve hry s AI. Takto vznikli a ako fungujú.</h1>
     <p class="lead">Usage of Empires dostal za pár dní vyše 30 nových verzií a popri ňom vznikla druhá hra, Usage of Empires II. Obe sú o dedine, ktorá žije, ale hrajú sa úplne inak. Tu je, ako ich staviam, ako fungujú a čo je nové.</p>
     <p class="tags"><span class="chip">AI</span><span class="chip">hry</span><span class="chip">vibecoding</span><span class="chip">Usage of Empires</span></p>
-    <figure class="post-cover"><img src="../../img/blog/dve-hry-usage-of-empires.webp" width="1600" height="900" alt="Dve hry vedľa seba: izometrická pixel-art dedina Usage of Empires a jesenná dedina z Usage of Empires II pri jazere" fetchpriority="high"></figure>
+    </div></header>
+    <div class="p-sheet"><div class="p-col">
+    <figure class="post-cover"><span class="pc-i"><span class="pc-w"><img class="ph" src="../../img/blog/dve-hry-usage-of-empires.webp" width="800" height="450" fetchpriority="high" alt="Dve hry vedľa seba: izometrická pixel-art dedina Usage of Empires a jesenná dedina z Usage of Empires II pri jazere"></span><span class="ob" aria-hidden="true"><img src="../../img/brand/3d/stit_a.webp" width="440" height="440" alt=""><img src="../../img/brand/3d/stit_b.webp" width="440" height="440" alt=""></span></span></figure>
     <div class="prose">
 <p>Pred pár dňami som písal, že hra <a href="../usage-of-empires-hraj/">Usage of Empires je hrateľná</a>. Odvtedy sa stalo dosť vecí. Prvá hra dostala vyše 30 nových verzií. A popri nej vznikla druhá, <b>Usage of Empires II</b>. Je to tiež stratégia o dedine, ale s iným hraním.</p>
 <p>V tomto článku nájdeš tri veci: ako obe hry vznikajú, ako fungujú a čo je v nich nové.</p>
@@ -176,9 +180,10 @@
     
     <div class="post-cta">
       <p><b data-en="Want to try something like this yourself?">Chceš si niečo také vyskúšať sám?</b> <span data-en="I’ll show you on your own stuff. The first chat is free.">Ukážem ti to na tvojich vlastných veciach. Prvý rozhovor je zadarmo.</span></p>
-      <a class="btn btn-green" href="../../#spolu" data-en="Let’s do it together →">Poďme spolu →</a>
+      <a class="btn btn-red" href="../../#cennik" data-en="See prices">Pozri cenník</a>
     </div>
-    <section class="more-posts" aria-labelledby="mp-h"><h2 id="mp-h"><span class="dot" aria-hidden="true"></span>Ďalšie články</h2><div class="mp-grid"><a class="mp" href="../muse-rozhovory-reklamy/"><span><small>22. decembra 2026</small><b>Čo povieš AI, uvidíš v reklame? Meta chce použiť rozhovory s Muse na Instagrame</b></span><img src="../../img/blog/muse-rozhovory-reklamy-sm.webp" width="800" height="450" loading="lazy" alt=""></a><a class="mp" href="../1-iphone-0-pocitacov-tim-botov/"><span><small>21. decembra 2026</small><b>1 iPhone, 0 počítačov a tím botov: ako mi celý systém beží z telefónu</b></span><img src="../../img/blog/1-iphone-0-pocitacov-tim-botov-sm.webp" width="800" height="450" loading="lazy" alt=""></a><a class="mp" href="../ai-agenti-svadba-dcera/"><span><small>21. decembra 2026</small><b>AI agenti mali ladiť čip. Prednosť dostala svadba a „dcéra“</b></span><img src="../../img/blog/ai-agenti-svadba-dcera-sm.webp" width="800" height="450" loading="lazy" alt=""></a></div><p class="mp-all"><a class="btn" href="../">Všetky články →</a></p></section>
+    </div></div>
+    <section class="more-posts wrap" aria-labelledby="mp-h"><h2 id="mp-h" data-en="More articles">Ďalšie články</h2><div class="bl3"><a class="pc" data-t="bezpecnost" href="../muse-rozhovory-reklamy/"><span class="pc-i" style="--fl:#292429"><span class="pc-w"><span class="pc-s"><img class="pb" src="../../img/blog/muse-rozhovory-reklamy-b.webp" srcset="../../img/blog/muse-rozhovory-reklamy-bs.webp 520w, ../../img/blog/muse-rozhovory-reklamy-b.webp 1296w" sizes="(min-width: 60rem) 25rem, (min-width: 44rem) 33vw, 36vw" width="1296" height="729" loading="lazy" alt=""></span></span><span class="pc-s pc-v"><img class="pf" src="../../img/blog/muse-rozhovory-reklamy-f.webp" srcset="../../img/blog/muse-rozhovory-reklamy-fs.webp 520w, ../../img/blog/muse-rozhovory-reklamy-f.webp 1296w" sizes="(min-width: 60rem) 25rem, (min-width: 44rem) 33vw, 36vw" width="1296" height="729" loading="lazy" alt=""></span></span><span class="pc-t"><b>Čo povieš AI, uvidíš v reklame? Meta chce použiť rozhovory s Muse na Instagrame</b><small>22. decembra 2026</small></span></a><a class="pc" data-t="svet" href="../1-iphone-0-pocitacov-tim-botov/"><span class="pc-i" style="--fl:#361f24"><span class="pc-w"><span class="pc-s"><img class="pb" src="../../img/blog/1-iphone-0-pocitacov-tim-botov-b.webp" srcset="../../img/blog/1-iphone-0-pocitacov-tim-botov-bs.webp 520w, ../../img/blog/1-iphone-0-pocitacov-tim-botov-b.webp 1296w" sizes="(min-width: 60rem) 25rem, (min-width: 44rem) 33vw, 36vw" width="1296" height="729" loading="lazy" alt=""></span></span><span class="pc-s pc-v"><img class="pf" src="../../img/blog/1-iphone-0-pocitacov-tim-botov-f.webp" srcset="../../img/blog/1-iphone-0-pocitacov-tim-botov-fs.webp 520w, ../../img/blog/1-iphone-0-pocitacov-tim-botov-f.webp 1296w" sizes="(min-width: 60rem) 25rem, (min-width: 44rem) 33vw, 36vw" width="1296" height="729" loading="lazy" alt=""></span></span><span class="pc-t"><b>1 iPhone, 0 počítačov a tím botov: ako mi celý systém beží z telefónu</b><small>21. decembra 2026</small></span></a><a class="pc" data-t="bezpecnost" href="../ai-agenti-svadba-dcera/"><span class="pc-i" style="--fl:#2e272c"><span class="pc-w"><span class="pc-s"><img class="pb" src="../../img/blog/ai-agenti-svadba-dcera-b.webp" srcset="../../img/blog/ai-agenti-svadba-dcera-bs.webp 520w, ../../img/blog/ai-agenti-svadba-dcera-b.webp 1296w" sizes="(min-width: 60rem) 25rem, (min-width: 44rem) 33vw, 36vw" width="1296" height="729" loading="lazy" alt=""></span></span><span class="pc-s pc-v"><img class="pf" src="../../img/blog/ai-agenti-svadba-dcera-f.webp" srcset="../../img/blog/ai-agenti-svadba-dcera-fs.webp 520w, ../../img/blog/ai-agenti-svadba-dcera-f.webp 1296w" sizes="(min-width: 60rem) 25rem, (min-width: 44rem) 33vw, 36vw" width="1296" height="729" loading="lazy" alt=""></span></span><span class="pc-t"><b>AI agenti mali ladiť čip. Prednosť dostala svadba a „dcéra“</b><small>21. decembra 2026</small></span></a><a class="pc" data-t="bezpecnost" href="../ai-hracky-pod-stromcek/"><span class="pc-i" style="--fl:#231c21"><span class="pc-w"><span class="pc-s"><img class="pb" src="../../img/blog/ai-hracky-pod-stromcek-b.webp" srcset="../../img/blog/ai-hracky-pod-stromcek-bs.webp 520w, ../../img/blog/ai-hracky-pod-stromcek-b.webp 1296w" sizes="(min-width: 60rem) 25rem, (min-width: 44rem) 33vw, 36vw" width="1296" height="729" loading="lazy" alt=""></span></span><span class="pc-s pc-v"><img class="pf" src="../../img/blog/ai-hracky-pod-stromcek-f.webp" srcset="../../img/blog/ai-hracky-pod-stromcek-fs.webp 520w, ../../img/blog/ai-hracky-pod-stromcek-f.webp 1296w" sizes="(min-width: 60rem) 25rem, (min-width: 44rem) 33vw, 36vw" width="1296" height="729" loading="lazy" alt=""></span></span><span class="pc-t"><b>AI hračka pod stromček? Obchody ich práve sťahujú z predaja</b><small>21. decembra 2026</small></span></a></div><p class="mp-all"><a class="btn" href="../" data-en="All articles">Všetky články</a></p></section>
   </article>
 </main>
 <footer class="foot">

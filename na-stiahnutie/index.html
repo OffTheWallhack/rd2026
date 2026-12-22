@@ -9,17 +9,15 @@
 <link rel="canonical" href="https://durica.si/na-stiahnutie/">
 <meta property="og:title" content="Na stiahnutie zadarmo – Robert Ďurica">
 <meta property="og:image" content="https://durica.si/img/og.jpg">
-<meta name="theme-color" content="#F5F5F2">
+<meta name="theme-color" content="#09090E">
 <meta name="goatcounter" content="https://durica.goatcounter.com/count">
-<link rel="icon" type="image/png" sizes="192x192" href="../img/icons/mark-192.png">
-<link rel="icon" type="image/png" sizes="32x32" href="../img/icons/favicon-32.png">
-<link rel="icon" type="image/png" sizes="48x48" href="../img/icons/favicon-48.png">
-<link rel="apple-touch-icon" href="../img/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../img/icons/mark-192.png?v=3d">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/icons/favicon-32.png?v=3d">
+<link rel="icon" type="image/png" sizes="48x48" href="../img/icons/favicon-48.png?v=3d">
+<link rel="apple-touch-icon" href="../img/icons/apple-touch-icon.png?v=3d">
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Robert Ďurica">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/archivo-latin.woff2" crossorigin>
 <link rel="stylesheet" href="../assets/common.css">
 <link rel="stylesheet" href="../appky/robos.css">
 <style>
@@ -43,7 +41,7 @@
 .dl-act { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; }
 .dl-art { font: 500 .9rem var(--mono); color: var(--pulse-ink); }
 .dls-note { max-width: 44rem; color: var(--muted); font-size: .95rem; padding-bottom: 1rem; }
-.dls-cta { margin: 1.5rem 0 clamp(3rem, 8vw, 5rem); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.4rem 1.5rem; border-radius: 16px; background: linear-gradient(135deg, #22C27B, #1FAF6F 55%, #179A5F); color: #0B1A12; box-shadow: 5px 5px 0 var(--ink); }
+.dls-cta { margin: 1.5rem 0 clamp(3rem, 8vw, 5rem); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.4rem 1.5rem; border-radius: 16px; background: linear-gradient(135deg, #F5181A, #EC0406 55%, #B80204); color: #0B1A12; box-shadow: 5px 5px 0 var(--ink); }
 .dls-cta b { font-size: 1.25rem; display: block; }
 .dls-cta p { margin: .2rem 0 0; }
 @media (max-width: 30rem) { .dl { grid-template-columns: 5.6rem 1fr; gap: .8rem; padding: .9rem; } .dl-act .btn { padding-left: .9rem; padding-right: .9rem; } }
@@ -52,7 +50,7 @@
 html.js .desk { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: 1.4rem .8rem; padding: clamp(1.4rem, 4vw, 2.4rem); margin: 2rem 0 1rem; border: 1.5px solid var(--ink); border-radius: 18px; box-shadow: 6px 6px 0 var(--pulse); background: radial-gradient(rgba(22,22,22,.1) 1px, transparent 1.3px) 0 0 / 14px 14px, #FBFBF8; }
 html.js .dls { display: none; }
 .dicon { display: grid; justify-items: center; gap: .55rem; padding: .6rem .3rem; background: none; border: 0; border-radius: 12px; cursor: pointer; color: var(--ink); font: 500 .88rem/1.25 var(--f); text-align: center; }
-.dicon:hover, .dicon:focus-visible { background: rgba(31,175,111,.14); outline: 0; }
+.dicon:hover, .dicon:focus-visible { background: rgba(236,4,6,.14); outline: 0; }
 .dicon:focus-visible { box-shadow: 0 0 0 2px var(--pulse); }
 .dicon .doc { position: relative; width: 4.6rem; height: 5.9rem; border-radius: 6px 20px 6px 6px; background: #fff; border: 1.5px solid var(--ink); box-shadow: 3px 3px 0 rgba(22,22,22,.18); overflow: hidden; transition: transform .25s cubic-bezier(.2,.8,.2,1); }
 .dicon:hover .doc { transform: translateY(-5px) rotate(-2deg); }
@@ -63,7 +61,7 @@ html.js .dls { display: none; }
 .dwin { width: min(34rem, calc(100% - 1.5rem)); padding: 0; border: 1.5px solid var(--ink); border-radius: 14px; background: #fff; color: var(--ink); box-shadow: 6px 6px 0 var(--pulse); overflow: hidden; }
 .dwin::backdrop { background: rgba(10,12,10,.5); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
 .dwin-bar { display: flex; align-items: center; gap: .45rem; padding: .6rem .8rem; background: #161616; color: #B9B9B0; font: .74rem var(--mono); }
-.dwin-bar i { width: 11px; height: 11px; border-radius: 50%; background: #4A4B47; } .dwin-bar i:nth-child(1) { background: #E5534B; cursor: pointer; } .dwin-bar i:nth-child(2) { background: #E2B33D; } .dwin-bar i:nth-child(3) { background: #1FAF6F; }
+.dwin-bar i { width: 11px; height: 11px; border-radius: 50%; background: #4A4B47; } .dwin-bar i:nth-child(1) { background: #E5534B; cursor: pointer; } .dwin-bar i:nth-child(2) { background: #E2B33D; } .dwin-bar i:nth-child(3) { background: #EC0406; }
 .dwin-bar span { margin-left: .4rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dwin-in { display: grid; grid-template-columns: 8rem 1fr; gap: 1.1rem; padding: 1.2rem; align-items: start; }
 @media (max-width: 30rem) { .dwin-in { grid-template-columns: 1fr; } .dwin-in .dwin-paper { max-width: 9rem; } }
@@ -80,6 +78,7 @@ html.js .dls { display: none; }
 .dl-nl-f input { flex: 1; min-width: 0; min-height: 48px; padding: 0 .9rem; font: 1rem var(--f); border: 1.5px solid #3A3B38; border-radius: var(--r); background: #222321; color: #fff; }
 @media (max-width: 30rem) { .dl-nl-f { flex-direction: column; } }
 </style>
+<link rel="stylesheet" href="../assets/brand.css">
 </head>
 <body>
 <a class="skip" href="#main" data-en="Skip to content">Preskočiť na obsah</a>

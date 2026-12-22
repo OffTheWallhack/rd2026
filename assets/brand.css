@@ -1,0 +1,74 @@
+/* durica.si – 3D street art brand (december 2026). Načítava sa po common.css a prepisuje jeho farby, písmo a prvky.
+   Pravidlá: Archivo jediné písmo. Asfalt/betón/biela základ, červená len na predmety a tlačidlá, zelená len WhatsApp a „online“. */
+@font-face { font-family: Archivo; src: url(fonts/archivo-latin-ext.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0; }
+@font-face { font-family: Archivo; src: url(fonts/archivo-latin.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212; }
+html:root { --f: Archivo, system-ui, -apple-system, "Segoe UI", sans-serif; --mono: var(--f); --hand: var(--f);
+  --bg: #F0EEE9; --bg-2: #E4E1DA; --ink: #09090E; --muted: #55535B; --line: #D3CFC6; --pulse: #EC0406; --pulse-ink: #BF0305;
+  --night: #09090E; --night-2: #17171C; --night-text: #F4F3F6; --night-muted: #B6B5BB; --r: 0px; --wrap: 77.5rem; background: #09090E; }
+.dk, .bar, .foot, .tabbar { --bg: #09090E; --bg-2: #1B1B21; --ink: #FFFFFF; --muted: #B6B5BB; --line: #303038; --pulse-ink: #FF7A76; color: #F4F3F6; }
+html { font-size: 100%; } html body { font-size: 1.0625rem; line-height: 1.55; overflow-x: clip; }
+body.dk { background: #09090E; } body:not(.dk) { background: #09090E; } body:not(.dk) main { background: #F0EEE9; box-shadow: 0 0 0 100vmax #F0EEE9; clip-path: inset(0 -100vmax); }
+h1, h2, h3, html .prose h2, html .prose h3 { font-stretch: 122%; font-weight: 800; letter-spacing: -.02em; text-wrap: balance; }
+html .label { text-transform: none; letter-spacing: 0; font: 650 .95rem var(--f); font-stretch: 112%; }
+:focus-visible { outline-color: currentColor; border-radius: 0; }
+
+/* horná lišta */
+html .bar { background: color-mix(in srgb, #09090E 86%, transparent); border-bottom-color: transparent; }
+html .bar.scrolled { background: color-mix(in srgb, #09090E 95%, transparent); box-shadow: 0 1px 0 #26262C; }
+html .brand { font-stretch: 118%; font-weight: 750; }
+html .brand .dot { width: 1.35rem; height: 2.5rem; border-radius: 0; background: url(../img/brand/duriica-D.svg) center / contain no-repeat; box-shadow: none; animation: none; }
+html .brand .dot::after { display: none; }
+html .dd, html .cust-pop { background: #1B1B21; color: #fff; border: 0; border-radius: 0; box-shadow: 0 24px 50px rgba(0,0,0,.6); }
+html .dd a:hover, html .dd a:focus-visible { background: #303038; } html .dd span { color: #B6B5BB; }
+html .nav-link { font-stretch: 108%; font-weight: 600; } html .sx-btn { color: #fff; border-color: transparent; }
+
+/* tlačidlá: hrubý lakovaný kus */
+html .btn { font-weight: 700; font-stretch: 112%; border: 0; box-shadow: inset 0 0 0 2px currentColor; min-height: 50px; transition: transform .12s, background .2s, color .2s; }
+html .btn-sm { min-height: 44px; }
+html .btn:hover { background: var(--ink); color: var(--bg); }
+html .btn-dark, html .btn-green:not(.wa):not(.btn-wa):not(#chaosWa):not(#callWa):not(#tyWa), html .btn-red { background: linear-gradient(#F5181A, #E00305); color: #fff; box-shadow: inset 0 2px 0 #FF7775, inset 0 -4px 0 #930103; }
+html .btn-dark:hover, html .btn-green:not(.wa):not(.btn-wa):not(#chaosWa):not(#callWa):not(#tyWa):hover, html .btn-red:hover { background: linear-gradient(#FF2E30, #F00406); color: #fff; }
+html .btn-green.wa, html .btn-wa, html #chaosWa, html #callWa, html #tyWa { background: linear-gradient(#2FE074, #22C55E); color: #06210F; box-shadow: inset 0 2px 0 #97F5BA, inset 0 -4px 0 #11863C; }
+html .btn-green.wa:hover, html .btn-wa:hover, html #chaosWa:hover, html #callWa:hover, html #tyWa:hover { background: linear-gradient(#4BEB8A, #2BD46A); color: #06210F; }
+html .btn:active { transform: translateY(3px); }
+html .bar .btn { min-height: 40px; }
+html .chip { border-radius: 0; font: 600 .85rem var(--f); background: var(--bg-2); border: 0; color: var(--ink); padding: .25rem .6rem; }
+html .yt { border-radius: 0; font: 650 .9rem var(--f); color: var(--ink); border: 0; border-bottom: 2px solid var(--pulse); padding: 0; } html .yt:hover { background: none; color: var(--pulse-ink); }
+
+/* spodná lišta v mobile */
+html .tabbar { background: rgba(23,23,28,.95); border-radius: 0; box-shadow: 0 16px 34px rgba(0,0,0,.55), inset 0 1px 0 #3A3A42; }
+html .tabbar a, html .tabbar .ro-tab { border-radius: 0; color: #C5C4CA; font-size: .72rem; font-weight: 600; }
+html .tabbar a[aria-current="page"] { background: none; color: #fff; box-shadow: inset 0 -3px 0 var(--pulse); }
+html .foot { background: #09090E; border-top: 1px solid #26262C; font: .92rem/1.6 var(--f); color: #B6B5BB; } html .foot a { color: inherit; }
+html .aisi-toast { border-radius: 0; background: #1B1B21; box-shadow: 0 18px 40px rgba(0,0,0,.5); }
+html .sx-in, html .sx li[role=option], html .sx-x, html .pt, html .sm-card, html .story-modal img { border-radius: 0 !important; }
+html .sx-top input { font-family: var(--f); } html .sx li[aria-selected=true] > i { background: #EC0406; color: #fff; } html .sx li[aria-selected=true] { background: #09090E; } html .sx-g { letter-spacing: 0; text-transform: none; font-size: .88rem; }
+html .pt { background: transparent; box-shadow: inset 0 0 0 2px var(--line); border: 0; color: var(--ink); min-height: 44px; } html .pt:hover { box-shadow: inset 0 0 0 2px var(--ink); }
+html .socials { font: 650 1rem var(--f); }
+
+/* papierové podstránky */
+html .dl, html .sluzba, html .sluzby-contact, html .dwin, html.js .desk { border-radius: 0; border: 0; box-shadow: none; }
+html .dl:first-child { box-shadow: none; } html .dls-cta { border-radius: 0; background: #09090E; color: #fff; box-shadow: none; } html .dls-cta .btn { color: #fff; }
+html .dls-head .label, html .blog-head .label { display: none; }
+html .hl { background: none !important; }
+
+/* karta článku: spoločná pre titulku, blog aj „ďalšie články“ */
+.pc { position: relative; display: flex; flex-direction: column; text-decoration: none; color: #fff; background: #1B1B21; min-width: 0; }
+.pc-i { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #26262C; } .pc-i img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.pc:hover .pc-i img { transform: scale(1.05); }
+.pc-t { display: grid; gap: .5rem; padding: 1.1rem 6rem 1.3rem 1.15rem; align-content: start; flex: 1; min-height: 8.6rem; } .pc-t b { font-weight: 750; font-stretch: 114%; font-size: 1.16rem; line-height: 1.18; letter-spacing: -.01em; text-wrap: pretty; } .pc-t small { font-size: .9rem; color: #B6B5BB; }
+.pc-o { position: absolute; right: -.2rem; bottom: -.7rem; width: 6.6rem; height: 6.6rem; filter: drop-shadow(0 12px 12px rgba(0,0,0,.55)); transition: transform .5s cubic-bezier(.2,.8,.2,1); pointer-events: none; }
+.pc:hover .pc-o { transform: rotate(-9deg) scale(1.1); }
+.pc p { margin: 0; color: #D3D2D8; font-size: 1rem; }
+@media (min-width: 60rem) { .pc.big { grid-column: 1 / -1; display: grid; grid-template-columns: 1.45fr 1fr; } .pc.big .pc-i { aspect-ratio: auto; min-height: 25rem; } .pc.big .pc-t { padding: 2rem 2rem 11rem; gap: .9rem; } .pc.big b { font-size: clamp(1.6rem, 2.5vw, 2.3rem); font-weight: 800; font-stretch: 120%; line-height: 1.06; } .pc.big .pc-o { width: 13.5rem; height: 13.5rem; right: -.8rem; bottom: -1.6rem; } }
+@media (max-width: 59.99rem) { .pc.big .pc-t { padding-bottom: 5.4rem; padding-right: 1.15rem; } .pc.big b { font-size: 1.5rem; font-weight: 800; font-stretch: 118%; } .pc.big .pc-o { width: 8.4rem; height: 8.4rem; } }
+.pc:not(.big) p { display: none; }
+
+/* mobil: menšie články ako kompaktné riadky */
+@media (max-width: 37.99rem) { .bl, .bl3 { gap: .8rem !important; } .pc:not(.big):not([hidden]) { display: grid; grid-template-columns: 7.6rem minmax(0, 1fr); } .pc:not(.big) .pc-i { aspect-ratio: auto; min-height: 7.4rem; } .pc:not(.big) .pc-t { min-height: 0; padding: .9rem .9rem .9rem 1.3rem; } .pc:not(.big) b { font-size: 1.06rem; } .pc:not(.big) .pc-o { left: 4.7rem; right: auto; bottom: -.7rem; width: 4.4rem; height: 4.4rem; } }
+@media (max-width: 47.99rem) { html .bar-in { flex-wrap: nowrap; gap: .4rem; } html .brand { font-size: .95rem; gap: .45rem; } html .bar-r { gap: .15rem; } html .bar .btn { padding: 0 .75rem; font-size: .88rem; } }
+@media (max-width: 23rem) { html .brand .bn-l { display: none; } }
+html .nl { border: 0; border-radius: 0; box-shadow: none; background: #09090E; color: #fff; } html .nl-txt > span { color: #C9C8CF; } html .nl-f input { border-radius: 0; border: 0; background: #fff; color: #09090E; }
+@media (prefers-reduced-motion: reduce) { .pc *, .btn { transition: none !important; } }
+html .dl-nl { border-radius: 0; box-shadow: none; background: #09090E; } html .dl-nl input { border-radius: 0; background: #fff; color: #09090E; border: 0; }
+@media (max-width: 26rem) { html .brand { font-size: .86rem; gap: .35rem; } html .bar .sx-btn { width: 30px; } html .bar .btn { padding: 0 .6rem; font-size: .84rem; } }

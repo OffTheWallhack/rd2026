@@ -14,23 +14,23 @@
 <meta property="og:type" content="article">
 <meta property="og:locale" content="sk_SK">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F5F5F2">
+<meta name="theme-color" content="#09090E">
 <meta name="author" content="Robert Ďurica">
 <meta name="goatcounter" content="https://durica.goatcounter.com/count">
-<link rel="icon" type="image/png" sizes="192x192" href="../../img/icons/mark-192.png">
-<link rel="icon" type="image/png" sizes="32x32" href="../../img/icons/favicon-32.png">
-<link rel="apple-touch-icon" href="../../img/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../../img/icons/mark-192.png?v=3d">
+<link rel="icon" type="image/png" sizes="32x32" href="../../img/icons/favicon-32.png?v=3d">
+<link rel="apple-touch-icon" href="../../img/icons/apple-touch-icon.png?v=3d">
 <link rel="manifest" href="../../manifest.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="Robert Ďurica – blog" href="https://durica.si/blog/feed.xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/archivo-latin.woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/common.css">
-<link rel="stylesheet" href="../../assets/blog.css">
+<link rel="stylesheet" href="../../assets/blog.css?v=3d">
 <link rel="stylesheet" href="../../appky/robos.css">
+<link rel="stylesheet" href="../../assets/brand.css">
+<link rel="stylesheet" href="../../assets/blog3d.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Hra z jednej vety: Unity spustilo test AI tvorcu hier v prehliadači", "description": "Unity, firma za jedným z najznámejších herných enginov, pustila prvých ľudí do Unity Spark. Napíšeš, akú hru chceš, a AI ti z toho postaví hrateľnú verziu priamo v prehliadači. Čo to vie, kde je háčik a prečo to nie je len hračka pre gamerov.", "datePublished": "2026-12-03", "dateModified": "2026-12-03", "inLanguage": "sk", "url": "https://durica.si/blog/unity-spark-hra-z-vety/", "author": {"@type": "Person", "name": "Robert Ďurica", "url": "https://durica.si/kto-som/"}, "publisher": {"@type": "Person", "name": "Robert Ďurica"}, "image": "https://durica.si/img/blog/unity-spark-hra-z-vety-og.jpg"}</script>
 </head>
-<body>
+<body class="dk">
 <a class="skip" href="#main">Preskočiť na obsah</a>
 <div class="progress" aria-hidden="true"></div>
 <header class="bar">
@@ -39,16 +39,20 @@
     <div class="bar-r">
       <a class="nav-link" href="../../blog/">Blog</a>
       <a class="nav-link" href="../../kto-som/">Kto som</a>
-      <a class="btn btn-dark btn-sm wa" href="#">Napíš mi</a>
+      <a class="btn btn-dark btn-sm" href="../../#cennik" data-en="Prices">Cenník</a>
     </div>
   </div>
 </header>
-<main id="main" class="wrap blog">
+<main id="main" class="blog">
   <article class="post">
+    <header class="p-head"><div class="wrap">
+    <img class="p-o" src="../../img/brand/obj_gamepad.webp" width="640" height="640" alt="">
     <p class="label"><a href="../">Blog</a> · <time datetime="2026-12-03">3. decembra 2026</time></p>
     <h1>Hra z jednej vety: Unity spustilo test AI tvorcu hier v prehliadači</h1>
     <p class="lead">Unity, firma za jedným z najznámejších herných enginov, pustila prvých ľudí do Unity Spark. Napíšeš, akú hru chceš, a AI ti z toho postaví hrateľnú verziu priamo v prehliadači. Čo to vie, kde je háčik a prečo to nie je len hračka pre gamerov.</p>
     <p class="tags"><span class="chip">AI</span><span class="chip">hry</span><span class="chip">vibecoding</span><span class="chip">nástroje</span></p>
+    </div></header>
+    <div class="p-sheet"><div class="p-col">
     <figure class="post-cover"><img src="../../img/blog/unity-spark-hra-z-vety.webp" width="1600" height="900" alt="Ilustrácia: veľká textová bublina s blikajúcim kurzorom, z ktorej vyrastajú farebné kocky, plošinky a malá závodná dráha, s glitch efektom a zeleným kódom" fetchpriority="high"></figure>
     <div class="prose">
 <p>Máš v hlave hru, ktorú si vždy chcel spraviť? Unity práve otvorilo dvere nástroju, ktorý sľubuje presne toto. Volá sa <b>Unity Spark</b> a podľa správ z 2. a 3. decembra spustilo jeho uzavretú betu (testovaciu verziu len pre pozvaných).</p>
@@ -92,9 +96,10 @@
     <aside class="sources"><p class="label">Zdroje</p><ul><li><a href="https://www.invenglobal.com/articles/29428/unity-spark-launches-closed-beta-for-ai-game-creation" target="_blank" rel="noopener">Inven Global: Unity Spark Launches Closed Beta for AI Game Creation</a></li><li><a href="https://www.digitaltoday.co.kr/en/view/134277/unity-begins-closed-beta-of-unity-spark-ai-game-creation-platform" target="_blank" rel="noopener">Digital Today: Unity begins closed beta of Unity Spark AI game creation platform</a></li><li><a href="https://x.com/unitygames/status/2128128251297988680" target="_blank" rel="noopener">Unity for Games na X: Unity Spark je v uzavretej bete</a></li><li><a href="https://unity.com/blog/how-to-use-unity-spark" target="_blank" rel="noopener">Unity blog: How to use Unity Spark – návod pre začiatočníkov</a></li><li><a href="https://unity.com/news/google-and-unity-partner-on-new-ai-gaming-platform-for-the-next-era-of-interactive-entertainment" target="_blank" rel="noopener">Unity: Google and Unity Partner on New AI Gaming Platform</a></li><li><a href="https://www.pocketgamer.biz/unity-unveils-spark-ai-game-maker-with-google-playground-integration/" target="_blank" rel="noopener">PocketGamer.biz: Unity unveils Spark AI game maker with Google Playground integration</a></li><li><a href="https://gamedeveloper.com/programming/unity-unveils-unity-spark-an-prompt-based-tool-for-google-s-ai-games-platform" target="_blank" rel="noopener">Game Developer: Unity unveils Unity Spark, a prompt-based tool for Google&#x27;s AI game platform</a></li></ul></aside>
     <div class="post-cta">
       <p><b data-en="Want to try something like this yourself?">Chceš si niečo také vyskúšať sám?</b> <span data-en="I’ll show you on your own stuff. The first chat is free.">Ukážem ti to na tvojich vlastných veciach. Prvý rozhovor je zadarmo.</span></p>
-      <a class="btn btn-green" href="../../#spolu" data-en="Let’s do it together →">Poďme spolu →</a>
+      <a class="btn btn-red" href="../../#cennik" data-en="See prices">Pozri cenník</a>
     </div>
-    <section class="more-posts" aria-labelledby="mp-h"><h2 id="mp-h"><span class="dot" aria-hidden="true"></span>Ďalšie články</h2><div class="mp-grid"><a class="mp" href="../muse-rozhovory-reklamy/"><span><small>22. decembra 2026</small><b>Čo povieš AI, uvidíš v reklame? Meta chce použiť rozhovory s Muse na Instagrame</b></span><img src="../../img/blog/muse-rozhovory-reklamy-sm.webp" width="800" height="450" loading="lazy" alt=""></a><a class="mp" href="../1-iphone-0-pocitacov-tim-botov/"><span><small>21. decembra 2026</small><b>1 iPhone, 0 počítačov a tím botov: ako mi celý systém beží z telefónu</b></span><img src="../../img/blog/1-iphone-0-pocitacov-tim-botov-sm.webp" width="800" height="450" loading="lazy" alt=""></a><a class="mp" href="../ai-agenti-svadba-dcera/"><span><small>21. decembra 2026</small><b>AI agenti mali ladiť čip. Prednosť dostala svadba a „dcéra“</b></span><img src="../../img/blog/ai-agenti-svadba-dcera-sm.webp" width="800" height="450" loading="lazy" alt=""></a></div><p class="mp-all"><a class="btn" href="../">Všetky články →</a></p></section>
+    </div></div>
+    <section class="more-posts wrap" aria-labelledby="mp-h"><h2 id="mp-h" data-en="More articles">Ďalšie články</h2><div class="bl3"><a class="pc" data-t="bezpecnost" href="../muse-rozhovory-reklamy/"><span class="pc-i"><img src="../../img/blog/muse-rozhovory-reklamy-sm.webp" width="800" height="450" loading="lazy" alt=""></span><span class="pc-t"><b>Čo povieš AI, uvidíš v reklame? Meta chce použiť rozhovory s Muse na Instagrame</b><small>22. decembra 2026</small></span><img class="pc-o" src="../../img/brand/obj_zamok.webp" width="640" height="640" loading="lazy" alt=""></a><a class="pc" data-t="svet" href="../1-iphone-0-pocitacov-tim-botov/"><span class="pc-i"><img src="../../img/blog/1-iphone-0-pocitacov-tim-botov-sm.webp" width="800" height="450" loading="lazy" alt=""></span><span class="pc-t"><b>1 iPhone, 0 počítačov a tím botov: ako mi celý systém beží z telefónu</b><small>21. decembra 2026</small></span><img class="pc-o" src="../../img/brand/obj_koleso.webp" width="640" height="640" loading="lazy" alt=""></a><a class="pc" data-t="bezpecnost" href="../ai-agenti-svadba-dcera/"><span class="pc-i"><img src="../../img/blog/ai-agenti-svadba-dcera-sm.webp" width="800" height="450" loading="lazy" alt=""></span><span class="pc-t"><b>AI agenti mali ladiť čip. Prednosť dostala svadba a „dcéra“</b><small>21. decembra 2026</small></span><img class="pc-o" src="../../img/brand/obj_zamok.webp" width="640" height="640" loading="lazy" alt=""></a></div><p class="mp-all"><a class="btn" href="../" data-en="All articles">Všetky články</a></p></section>
   </article>
 </main>
 <footer class="foot">

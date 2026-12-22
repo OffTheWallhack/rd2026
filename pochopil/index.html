@@ -2,17 +2,20 @@
 <html lang="sk">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17171C">
 <meta name="description" content="si/pochopil – zložité témy vysvetlené jednoducho: financie a trhy, veda a výskum, technológie, zdravie a šport, práca a kariéra. Každá téma začína otázkou.">
 <meta property="og:title" content="si/pochopil">
 <meta property="og:description" content="Zložité témy vysvetlené jednoducho. Každá začína otázkou.">
+<meta property="og:image" content="https://durica.si/pochopil/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://durica.si/pochopil/">
 <link rel="icon" href="ikony/icon-192.png">
 <link rel="apple-touch-icon" href="ikony/icon-192.png">
 <meta name="apple-mobile-web-app-title" content="si/pochopil">
 <title>si/pochopil</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/big-shoulders.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/barlow-400.woff2" crossorigin>
 <style>
 /* VOICE: pokojný osobný zošit, jasné vysvetlenia bez žargónu
    IDEA: vytlačená vedecká tabuľa – každá téma je jedna doska s obrázkom a poznámkami
@@ -373,25 +376,32 @@ footer{color:var(--mut);font-size:14px}
 @media(max-width:600px){:is(#it-roly,#it-vyvojari,#it-prevadzka,#it-kvalita-dizajn,#it-riadenie,#it-data-sap) .flow .st{flex:none}}
 :is(#it-roly,#it-vyvojari,#it-prevadzka,#it-kvalita-dizajn,#it-riadenie,#it-data-sap) :is(button,.ai-series a,.it-link):active{transform:scale(.97)}
 </style>
+<link rel="stylesheet" href="../assets/skin.css">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
-<body>
+<body class="s-poch">
+<a class="sk-back s-dom" href="/"><img src="../img/brand/duriica-D.svg" alt="">durica.si</a>
 
-<header class="band home" id="home"><div class="wrap wide">
+<div class="home" id="home">
+<header class="sk-h"><div class="wrap wide">
+  <span class="sk-o" aria-hidden="true"><img src="../img/brand/3d/ziarovka_a.webp" width="440" height="440" alt=""><img src="../img/brand/3d/ziarovka_b.webp" width="440" height="440" alt=""></span>
   <h1 class="hero">si/pochopil</h1>
   <p class="lead">Otázky, na ktoré som chcel poznať odpoveď. Každá je vysvetlená jednoducho, s obrázkom a slovníčkom.</p>
   <div class="search">
     <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     <input type="search" id="q" placeholder="Hľadaj, napr. dlhopisy, prvočísla, obličky…" aria-label="Hľadať v otázkach" autocomplete="off">
   </div>
+</div></header>
+<div class="pap"><div class="wrap wide">
   <div class="tags" id="tags" role="group" aria-label="Filtrovať podľa témy"></div>
   <p class="mut count" id="count" aria-live="polite"></p>
   <div class="cards" id="cards"></div>
   <div class="empty" id="empty" hidden><p>Nič som nenašiel. Skús iné slovo alebo inú tému.</p><button type="button" id="reset">Zobraziť všetky otázky</button></div>
-</div></header>
+</div></div>
+</div>
 
 <!-- ===== TÉMA 23 ===== -->
-<article class="band" id="ai-pri-adhd" data-title="Ako využívať umelú inteligenciu pri ADHD" data-date="12. 12. 2026" data-tags="zdravie tech">
+<article class="band" id="ai-pri-adhd" data-vec="ziarovka" data-title="Ako využívať umelú inteligenciu pri ADHD" data-date="12. 12. 2026" data-tags="zdravie tech">
 <div class="wrap">
   <p class="q">Ako môže umelá inteligencia pomôcť človeku s ADHD – a kde je pasca?</p>
   <p class="mut meta"></p>
@@ -475,7 +485,7 @@ footer{color:var(--mut);font-size:14px}
 </article>
 
 <!-- ===== TÉMA 22 ===== -->
-<article class="band" id="kofein-adhd" data-title="Kofeín, dopamín a noradrenalín: prečo niekoho s ADHD káva upokojí" data-date="12. 12. 2026" data-tags="zdravie veda">
+<article class="band" id="kofein-adhd" data-vec="bateria" data-title="Kofeín, dopamín a noradrenalín: prečo niekoho s ADHD káva upokojí" data-date="12. 12. 2026" data-tags="zdravie veda">
 <div class="wrap">
   <p class="q">Prečo sa niekto s ADHD po káve alebo energeťáku cíti normálne a vie po ňom aj pokojne zaspať?</p>
   <p class="mut meta"></p>
@@ -554,7 +564,7 @@ footer{color:var(--mut);font-size:14px}
 </article>
 
 <!-- ===== TÉMA 16 – séria IT roly 1/6 ===== -->
-<article class="band" id="it-roly" data-title="IT roly 1/6 · Mapa: kto čo robí" data-date="7. 12. 2026" data-tags="tech praca">
+<article class="band" id="it-roly" data-vec="bublina" data-title="IT roly 1/6 · Mapa: kto čo robí" data-date="7. 12. 2026" data-tags="tech praca">
 <div class="wrap">
   <p class="q">Čo vlastne robia všetky tie IT roly – back-end, DevOps, QA, Scrum Master, SAP…?</p>
   <p class="mut meta"></p>
@@ -662,7 +672,7 @@ footer{color:var(--mut);font-size:14px}
 </article>
 
 <!-- ===== TÉMA 17 – séria IT roly 2/6 ===== -->
-<article class="band" id="it-vyvojari" data-title="IT roly 2/6 · Vývojári" data-date="7. 12. 2026" data-tags="tech praca">
+<article class="band" id="it-vyvojari" data-vec="okno" data-title="IT roly 2/6 · Vývojári" data-date="7. 12. 2026" data-tags="tech praca">
 <div class="wrap">
   <p class="q">Aký je rozdiel medzi back-endom, front-endom, full-stackom a mobilným vývojárom?</p>
   <p class="mut meta"></p>
@@ -774,7 +784,7 @@ footer{color:var(--mut);font-size:14px}
 </article>
 
 <!-- ===== TÉMA 18 – séria IT roly 3/6 ===== -->
-<article class="band" id="it-prevadzka" data-title="IT roly 3/6 · DevOps, administrátor, security" data-date="7. 12. 2026" data-tags="tech praca">
+<article class="band" id="it-prevadzka" data-vec="zubac" data-title="IT roly 3/6 · DevOps, administrátor, security" data-date="7. 12. 2026" data-tags="tech praca">
 <div class="wrap">
   <p class="q">Čo robí DevOps, administrátor a človek na security?</p>
   <p class="mut meta"></p>
@@ -873,7 +883,7 @@ footer{color:var(--mut);font-size:14px}
 </article>
 
 <!-- ===== TÉMA 19 – séria IT roly 4/6 ===== -->
-<article class="band" id="it-kvalita-dizajn" data-title="IT roly 4/6 · Test / QA a UX/UI" data-date="7. 12. 2026" data-tags="tech praca">
+<article class="band" id="it-kvalita-dizajn" data-vec="sprej" data-title="IT roly 4/6 · Test / QA a UX/UI" data-date="7. 12. 2026" data-tags="tech praca">
 <div class="wrap">
   <p class="q">Čo robí tester (QA) a aký je rozdiel medzi UX a UI?</p>
   <p class="mut meta"></p>
@@ -969,7 +979,7 @@ footer{color:var(--mut);font-size:14px}
 </article>
 
 <!-- ===== TÉMA 20 – séria IT roly 5/6 ===== -->
-<article class="band" id="it-riadenie" data-title="IT roly 5/6 · Projektový manažér, Scrum Master, analytici" data-date="7. 12. 2026" data-tags="tech praca">
+<article class="band" id="it-riadenie" data-vec="stopky" data-title="IT roly 5/6 · Projektový manažér, Scrum Master, analytici" data-date="7. 12. 2026" data-tags="tech praca">
 <div class="wrap">
   <p class="q">Čo robí projektový manažér, Scrum Master, business analytik a analytik v IT?</p>
   <p class="mut meta"></p>
@@ -1093,7 +1103,7 @@ footer{color:var(--mut);font-size:14px}
 </article>
 
 <!-- ===== TÉMA 21 – séria IT roly 6/6 ===== -->
-<article class="band" id="it-data-sap" data-title="IT roly 6/6 · Dáta, architekt a SAP" data-date="7. 12. 2026" data-tags="tech praca">
+<article class="band" id="it-data-sap" data-vec="kocka" data-title="IT roly 6/6 · Dáta, architekt a SAP" data-date="7. 12. 2026" data-tags="tech praca">
 <div class="wrap">
   <p class="q">Čo je data science, DWH a BI, čo robí IT architekt a čo je vlastne SAP?</p>
   <p class="mut meta"></p>
@@ -1189,7 +1199,7 @@ footer{color:var(--mut);font-size:14px}
 </article>
 
 <!-- ===== TÉMA 15 ===== -->
-<article class="band" id="svetlo-ucenie" data-title="Svetlo a učenie: jedno biele stropné, alebo viac teplých svetiel?" data-date="6. 12. 2026" data-tags="zdravie veda">
+<article class="band" id="svetlo-ucenie" data-vec="oko" data-title="Svetlo a učenie: jedno biele stropné, alebo viac teplých svetiel?" data-date="6. 12. 2026" data-tags="zdravie veda">
 <div class="wrap">
   <p class="q">Ako vplýva svetlo na človeka pri učení? Aké osvetlenie je na učenie najlepšie: jedno biele svetlo na strope, alebo viac teplých svetiel po izbe?</p>
   <p class="mut meta"></p>
@@ -1253,7 +1263,7 @@ footer{color:var(--mut);font-size:14px}
     <div class="bar"><div class="t"><span>Zamračená obloha vonku</span><span>~10 000 lx</span></div><div class="tr"><div class="f" style="width:80%;background:var(--red)"></div></div></div>
     <div class="bar"><div class="t"><span>Priame slnko</span><span>~100 000 lx</span></div><div class="tr"><div class="f" style="width:100%;background:var(--red)"></div></div></div>
   </div>
-  <p class="mut">Modré pruhy sú odporúčania pre hodiny v mozgu (Brown a kol. 2022), sivé sú bežné izby a normy, červené jasné svetlo a vonkajšie prostredie. Hodnoty sú orientačné.</p>
+  <p class="mut">Čierne pruhy sú odporúčania pre hodiny v mozgu (Brown a kol. 2022), sivé sú bežné izby a normy, červené jasné svetlo a vonkajšie prostredie. Hodnoty sú orientačné.</p>
 
   <h3>Skús si to: tvoja izba podľa osvetlenia a času</h3>
   <p>Vyber, ako svietiš, a kedy sa učíš. Obrázok ukáže, kde vzniká svetlo a tieň. Pod ním je zhrnutie, čo z toho podľa výskumu vyplýva. Luxy sú hrubý odhad pre bežnú izbu, nie meranie.</p>
@@ -1403,7 +1413,7 @@ footer{color:var(--mut);font-size:14px}
   <div class="sv-claims" id="svClaims"></div>
 
   <h3>Všetky štúdie na jednom mieste</h3>
-  <p>Filtruj podľa oblasti. Farba okraja ukazuje, ako silný je dôkaz podľa typu a veľkosti štúdie: <b class="sv-k2">modrá</b> = silnejší, <b class="sv-k1">sivá</b> = stredný, <b class="sv-k0">červená</b> = slabý alebo len korelácia. Hodnotenie je môj odhad podľa dizajnu štúdie, nie oficiálna známka.</p>
+  <p>Filtruj podľa oblasti. Farba bodky ukazuje, ako silný je dôkaz podľa typu a veľkosti štúdie: <b class="sv-k2">čierna</b> = silnejší, <b class="sv-k1">sivá</b> = stredný, <b class="sv-k0">červená</b> = slabý alebo len korelácia. Hodnotenie je môj odhad podľa dizajnu štúdie, nie oficiálna známka.</p>
   <div class="board" id="svSt">
     <div class="dr-pills" id="svStP" role="group" aria-label="Filtrovať štúdie"></div>
     <p class="mut" id="svStC" style="margin:0" aria-live="polite"></p>
@@ -1436,7 +1446,7 @@ footer{color:var(--mut);font-size:14px}
 </article>
 
 <!-- ===== TÉMA 14 ===== -->
-<article class="band" id="sfinga-voda" data-title="Je Sfinga staršia, než si myslíme? Voda, hlava a konšpirácie" data-date="5. 12. 2026" data-tags="veda">
+<article class="band" id="sfinga-voda" data-vec="lupa" data-title="Je Sfinga staršia, než si myslíme? Voda, hlava a konšpirácie" data-date="5. 12. 2026" data-tags="veda">
 <div class="wrap">
   <p class="q">Je Sfinga zvetraná vodou, a ak áno, kedy tam pršalo? Mohla mať pôvodne inú hlavu a mohli ju Egypťania len nájsť? A čo sú to za reči o medených kábloch, rezonancii a rampe pre rakety?</p>
   <p class="mut meta"></p>
@@ -1481,7 +1491,7 @@ footer{color:var(--mut);font-size:14px}
   <p>Ak by to bola pravda, ostáva veľká otázka: <strong>kto ju vtedy vytesal?</strong> Schoch dnes odkazuje na Göbekli Tepe v Turecku (asi 12 000 rokov), ktoré podľa neho ukazuje, že vyspelá kultúra mohla existovať skôr, než sa čakalo. V Gíze samotnej taký nález chýba.</p>
 
   <h3>Kedy tam vlastne pršalo? Skús si to na osi času</h3>
-  <p>Klikni na obdobie alebo na značku. Modré pásy sú klimatické údaje, červené sú tvrdenia o veku Sfingy. Prepínač priblíži alebo oddiali os.</p>
+  <p>Klikni na obdobie alebo na značku. Tmavé pásy sú klimatické údaje, červené sú tvrdenia o veku Sfingy. Prepínač priblíži alebo oddiali os.</p>
   <div class="board" id="sfxTime">
     <div class="dr-pills" id="sfxTimeP" role="group" aria-label="Rozsah osi"></div>
     <div class="sfx-track" id="sfxTrack" role="group" aria-label="Os času, roky dozadu"></div>
@@ -1649,7 +1659,7 @@ footer{color:var(--mut);font-size:14px}
 </article>
 
 <!-- ===== TÉMA 13 ===== -->
-<article class="band" id="zivot-vo-vesmire" data-title="Zložky života na asteroidoch a hádanka K2-18b" data-date="5. 12. 2026" data-tags="veda">
+<article class="band" id="zivot-vo-vesmire" data-vec="planeta" data-title="Zložky života na asteroidoch a hádanka K2-18b" data-date="5. 12. 2026" data-tags="veda">
 <div class="wrap">
   <p class="q">Našla japonská sonda na asteroide všetky zložky potrebné na vznik života? A existuje planéta, na ktorej sa našli plyny, čo by mohli pochádzať od živých organizmov?</p>
   <p class="mut meta"></p>
@@ -1845,7 +1855,7 @@ footer{color:var(--mut);font-size:14px}
 </article>
 
 <!-- ===== TÉMA 12 ===== -->
-<article class="band" id="bitcoin-ai-kvantum" data-title="Rozlúskla AI Bitcoin? Šifry, kvantové počítače a cena" data-date="4. 12. 2026" data-tags="financie tech">
+<article class="band" id="bitcoin-ai-kvantum" data-vec="zamok" data-title="Rozlúskla AI Bitcoin? Šifry, kvantové počítače a cena" data-date="4. 12. 2026" data-tags="financie tech">
 <div class="wrap">
   <p class="q">Ako ovplyvnilo „rozšifrovanie“ novými AI modelmi cenu bitcoinu? Dá sa bitcoin rozšifrovať, kde je ten problém a kam pôjde cena?</p>
   <p class="mut meta"></p>
@@ -2043,7 +2053,7 @@ footer{color:var(--mut);font-size:14px}
 </article>
 
 <!-- ===== TÉMA 11 ===== -->
-<article class="band" id="ble-pasivne" data-title="Bluetooth Low Energy a etický hacking" data-date="4. 12. 2026" data-tags="tech">
+<article class="band" id="ble-pasivne" data-vec="telefon" data-title="Bluetooth Low Energy a etický hacking" data-date="4. 12. 2026" data-tags="tech">
 <div class="wrap">
   <p class="q">Čo o mne prezradí telefón v taške cez Bluetooth – a ako sa dá legálne učiť etický hacking?</p>
   <p class="mut meta"></p>
@@ -2077,7 +2087,7 @@ footer{color:var(--mut);font-size:14px}
   <p>Pasívne skenovanie znamená, že zariadenie len počúva rádiový priestor. Nič nevysiela, nič sa nepripája, nič nemení.</p>
   <p>Predstavte si to ako počúvanie rozhlasu: rádiová stanica vysiela, vy len ladíte frekvenciu. Nemôžete stanicu ovplyvniť, len prijímate, čo už vysiela do éteru.</p>
   <p>Rozdiel oproti aktívnemu útoku:</p>
-  <table class="stack">
+  <table class="stack dv">
     <thead><tr><th>Pasívne skenovanie</th><th>Aktívny útok</th></tr></thead>
     <tbody>
       <tr><td>Len počúva</td><td>Vysiela, pripája sa, podvádza</td></tr>
@@ -2128,12 +2138,12 @@ footer{color:var(--mut);font-size:14px}
   <h3>Čo sa naopak NEDÁ (a kde ľudia panikária zbytočne)</h3>
   <p>Toto je dôležité, veľa článkov straší zbytočne. Pasívnym BLE skenom nemôžete:</p>
   <ul class="bl-no">
-    <li>❌ <strong>Prečítať vaše správy, kontakty, fotky:</strong> BLE reklamy neobsahujú osobné dáta.</li>
-    <li>❌ <strong>Zistiť vaše heslo alebo prihlasovacie údaje:</strong> tie nikdy nie sú v reklamných balíčkoch.</li>
-    <li>❌ <strong>Ovládnuť vaše zariadenie:</strong> na to treba aktívne pripojenie a často párovanie.</li>
-    <li>❌ <strong>Sledovať vás na diaľku kilometrov:</strong> BLE má dosah rádovo 10–100 metrov (výnimočne viac s dobrým adaptérom). Nie je to GPS ani mobilný signál.</li>
-    <li>❌ <strong>Zistiť vašu polohu presne:</strong> len hrubý odhad „je/nie je blízko“.</li>
-    <li>❌ <strong>Prečítať šifrovanú komunikáciu:</strong> moderné BLE je šifrované.</li>
+    <li><strong>Prečítať vaše správy, kontakty, fotky:</strong> BLE reklamy neobsahujú osobné dáta.</li>
+    <li><strong>Zistiť vaše heslo alebo prihlasovacie údaje:</strong> tie nikdy nie sú v reklamných balíčkoch.</li>
+    <li><strong>Ovládnuť vaše zariadenie:</strong> na to treba aktívne pripojenie a často párovanie.</li>
+    <li><strong>Sledovať vás na diaľku kilometrov:</strong> BLE má dosah rádovo 10–100 metrov (výnimočne viac s dobrým adaptérom). Nie je to GPS ani mobilný signál.</li>
+    <li><strong>Zistiť vašu polohu presne:</strong> len hrubý odhad „je/nie je blízko“.</li>
+    <li><strong>Prečítať šifrovanú komunikáciu:</strong> moderné BLE je šifrované.</li>
   </ul>
   <p class="bl-fix"><strong>Upresnenie:</strong> šifrovaná býva komunikácia po pripojení, nie samotné reklamy. Tie sú zvyčajne čitateľné pre každého, preto sa vyššie dá zistiť názov či výrobca. A dosah „10–100 m“ platí pre bežné zariadenia. Režim Long Range z Bluetooth 5.0 (pozri časť Pre pokročilých) sa môže dostať ďaleko za túto hranicu, ale stále ide o stovky metrov až ~1 km v otvorenom priestore, nie o kilometre cez mesto.</p>
   <p><strong>Praktický dôsledok:</strong> pasívne skenovanie je skôr o „viditeľnosti“ a súkromí než o krádeži dát. Niekto zistí, že ste tam, aké máte zariadenie, a možno ho identifikuje. To samo o sebe nie je katastrofa, ale v kombinácii s inými informáciami to môže byť problém.</p>
@@ -2141,7 +2151,7 @@ footer{color:var(--mut);font-size:14px}
   <h3>Reálne riziká, na ktoré si dať pozor</h3>
   <h4 class="bl-h4">1. Tracking cez MAC adresu</h4>
   <p>Staršie BLE zariadenia vysielali pevnú MAC adresu. To znamenalo, že ak vás niekto naskenoval na mieste A a potom na mieste B, vedel spojiť, že ide o to isté zariadenie, a teda sledovať pohyb. Moderné telefóny (iOS, Android) to riešia randomizáciou MAC adresy: adresa sa mení každých pár minút. Staršie hodinky a náramky to však často nerobia dodnes.</p>
-  <p>👉 <strong>Riziko:</strong> lacné fitness náramky a staršie smart hodinky vás môžu prezradiť, ak niekto skenuje opakovane na rôznych miestach.</p>
+  <p><strong>Riziko:</strong> lacné fitness náramky a staršie smart hodinky vás môžu prezradiť, ak niekto skenuje opakovane na rôznych miestach.</p>
   <h4 class="bl-h4">2. „Digitálny fingerprint“ zariadenia</h4>
   <p>Aj s randomizovanou MAC adresou sa dá zariadenie často identifikovať podľa kombinácie názvu, výrobcu, UUID služieb a správania. Ak máte unikátnu zostavu (napr. konkrétne slúchadlá + hodinky + telefón), je to ako odtlačok prsta.</p>
   <h4 class="bl-h4">3. Senzory v okolí (nie len vaše zariadenia)</h4>
@@ -2161,7 +2171,7 @@ footer{color:var(--mut);font-size:14px}
     <li><strong>Pri citlivých zariadeniach (medicínske, detské) overte, ako vysielajú.</strong> Niektoré detské hodinky vysielajú identifikátor nepretržite.</li>
     <li><strong>Nezabúdajte na fyzickú bezpečnosť.</strong> BLE je len jedna časť. Wi-Fi a mobilný signál majú väčší dosah.</li>
   </ol>
-  <div class="sum"><p style="margin:0">⚠️ <b>Najdôležitejšie:</b> väčšina bežných ľudí nemusí panikáriť. BLE úniky sú nízkorizikové, ale reálne. Ide o to vedieť, že existujú, a správať sa podľa toho.</p></div>
+  <div class="sum"><p style="margin:0"><b>Najdôležitejšie:</b> väčšina bežných ľudí nemusí panikáriť. BLE úniky sú nízkorizikové, ale reálne. Ide o to vedieť, že existujú, a správať sa podľa toho.</p></div>
 
   <h3>Praktická časť: ako si to vyskúšať sám (legálne)</h3>
   <p>Toto je edukačná časť. Skenujte len svoje zariadenia alebo priestor, na ktorý máte povolenie.</p>
@@ -2185,7 +2195,7 @@ footer{color:var(--mut);font-size:14px}
     <li>Aktívne útoky (pripájanie, podvrhnutie, odpočúvanie komunikácie) sú nelegálne bez povolenia a môžu byť trestné.</li>
     <li>Použitie v práci alebo na verejnosti na sledovanie ľudí si vyžaduje právny základ (súhlas, oprávnený záujem).</li>
   </ul>
-  <p>👉 <strong>Prakticky:</strong> učte sa na vlastných zariadeniach, v domácom prostredí alebo na legálnych platformách (napr. cvičné laby). Ak plánujete čokoľvek nasadiť na verejnosti, poraďte sa s právnikom.</p>
+  <p><strong>Prakticky:</strong> učte sa na vlastných zariadeniach, v domácom prostredí alebo na legálnych platformách (napr. cvičné laby). Ak plánujete čokoľvek nasadiť na verejnosti, poraďte sa s právnikom.</p>
 
 
 
@@ -2239,14 +2249,14 @@ footer{color:var(--mut);font-size:14px}
   <h3>Pasívne gadgety: len počúvajú, nič nemenia</h3>
   <p>Áno, existujú gadgety, ktoré sú <strong>pasívne</strong>. Len „počúvajú“ alebo čítajú to, čo zariadenia v okolí už vysielajú, a nič nemenia ani neničia. Tu sú tie, ktoré sú dostupné a relatívne bezpečné na učenie.</p>
   <dl>
-    <dt>📡 Flipper Zero (multi-tool)</dt>
+    <dt>Flipper Zero (multi-tool)</dt>
     <dd>Asi najznámejší „hacker multitool“. Je navrhnutý tak, aby signály čítal, ukladal a prípadne emuloval, ale nič fyzicky neničí. <strong>Pasívne zachytí</strong> RFID karty a prívesky (125 kHz), NFC štítky, infračervené signály (napr. z diaľkových ovládačov) a Sub-GHz rádiové signály (napr. z ovládačov brán). <strong>Dôležité obmedzenie:</strong> šifrované veci neprekoná. Neprečíta šifrované kľúče od áut, bankové karty ani systémy chránené šifrovaním či časovými kódmi. Je to skvelý nástroj na pochopenie toho, ako fungujú bezdrôtové protokoly.</dd>
-    <dt>📶 Blacksight Scout (Wi-Fi a Bluetooth prieskum)</dt>
+    <dt>Blacksight Scout (Wi-Fi a Bluetooth prieskum)</dt>
     <dd>Špecializovaný nástroj na pasívny prieskum bezdrôtového priestoru. Funguje v režime monitorovania (monitor mode) na 2,4 GHz a 5 GHz Wi-Fi a súčasne skenuje Bluetooth/BLE. Zbiera všetko, čo zariadenia v okolí už vysielajú: Wi-Fi rámce a Bluetooth reklamy. Pri BLE podľa výrobcu dekóduje bežné GATT profily, takže vidíš, aké typy zariadení sú v okolí (napr. aj medicínske prístroje). Výhoda: nemusíš nič hackovať, len „počúvaš“ verejný priestor.
       <br><span class="mut">Doplnenie: výrobca ho predáva za 499 $ ako profesionálny nástroj pre penetračných testerov na prieskum pred testom. Teda skôr pre firmy s objednaným testom než na domáce učenie.</span></dd>
-    <dt>💳 Chameleon Ultra (RFID/NFC špecialista)</dt>
+    <dt>Chameleon Ultra (RFID/NFC špecialista)</dt>
     <dd>Ak ťa zaujímajú len čipové karty a štítky, toto je presnejšie zameraný nástroj: kompaktný čítač a emulátor RFID/NFC kariet. Vie čítať a ukladať RFID a NFC dáta a analyzovať ich. Je to open-source alternatíva k drahším nástrojom, ako je Proxmark3.</dd>
-    <dt>💰 ESP32-Paxcounter (DIY za pár eur)</dt>
+    <dt>ESP32-Paxcounter (DIY za pár eur)</dt>
     <dd>Ak chceš začať úplne od nuly a lacno, toto je skvelý projekt. Z lacnej vývojovej dosky ESP32 (do 20 €) spravíš pasívny senzor. Pasívne deteguje Wi-Fi „probe requests“ (otázky telefónu „je tu moja sieť?“) a Bluetooth reklamy v okolí. Dokáže odhadnúť počet ľudí a prechádzajúcich zariadení bez ukladania osobných identifikačných údajov (počíta len unikátne zariadenia). Je to výborný spôsob, ako sa naučiť, ako pasívny zber funguje na nízkej úrovni.</dd>
   </dl>
 
@@ -2259,7 +2269,7 @@ footer{color:var(--mut);font-size:14px}
   </div>
 
   <div class="bl-warn">
-    <p><strong>⚠️ Čo radšej obísť (ak chceš „nič neničiť“)</strong></p>
+    <p><strong>Čo radšej obísť (ak chceš „nič neničiť“)</strong></p>
     <ul style="margin:0 0 10px">
       <li><strong>WiFi Pineapple:</strong> hoci má pasívny režim, je to primárne nástroj na vytváranie falošných prístupových bodov a útoky Man-in-the-Middle (niekto sa vloží medzi teba a sieť). To už aktívne zasahuje do komunikácie iných ľudí a bez výslovného povolenia je to vo väčšine krajín nelegálne.</li>
       <li><strong>Hardvérové keyloggery:</strong> zariadenia, ktoré sa vkladajú medzi klávesnicu a počítač a zaznamenávajú stlačené klávesy. Sú tiež pasívne, ale ich jediný účel je tajné odpočúvanie. Na učenie nie sú vhodné a ich použitie na cudzích zariadeniach je trestné.</li>
@@ -2269,12 +2279,12 @@ footer{color:var(--mut);font-size:14px}
 
   <h3>Dá sa začať s iPhonom?</h3>
   <p>Áno, ale s výraznými obmedzeniami oproti gadgetom. Apple drží iOS dosť „pod zámkom“, takže telefón ti poslúži skôr ako úzky výrez do sveta pasívneho zberu, nie ako plnohodnotný nástroj.</p>
-  <h4 class="bl-h4">📱 NFC a RFID na iPhone: obmedzené, ale použiteľné</h4>
+  <h4 class="bl-h4">NFC a RFID na iPhone: obmedzené, ale použiteľné</h4>
   <p>iPhone (od modelu 7) má vstavaný NFC čip, určený hlavne na platby. Na učenie a čítanie tagov však existuje legálna cesta cez aplikácie tretích strán, napríklad <strong>NFC Tools &amp; RFID Reader</strong> alebo <strong>NFC Reader - Tag Scanner</strong>. Prečítajú obsah bežných NFC tagov na frekvencii 13,56 MHz (štandardy NTAG, MIFARE, FeliCa atď.). Zobrazia text alebo URL, pripoja ťa na Wi-Fi alebo ukážu surové hex dáta.</p>
   <p><strong>Kde narazíš na stenu:</strong> iOS má prísne obmedzenia v rozhraní Core NFC. Neprečítaš „surové“ RFID karty, ktoré nemajú štruktúru NDEF, a nebudeš môcť posielať vlastné nízkoúrovňové príkazy (APDU) do čipov, čo je pri pokročilom skúmaní bežné. iPhone proste nie je univerzálny RFID čítač.</p>
   <p class="bl-fix"><strong>Upresnenie:</strong> od iOS 13 vie Core NFC čítať aj niektoré tagy bez NDEF (napr. ich identifikátor) a posielať príkazy APDU na čipy ISO 7816, ale len pre aplikácie (AID), ktoré si appka vopred nahlási Applu. Voľné skúmanie ľubovoľných kariet to teda nie je. Karty 125 kHz iPhone neprečíta vôbec, lebo na túto frekvenciu nemá hardvér.</p>
 
-  <h4 class="bl-h4">📡 Wi-Fi a Bluetooth: iba Bluetooth, a to len BLE</h4>
+  <h4 class="bl-h4">Wi-Fi a Bluetooth: iba Bluetooth, a to len BLE</h4>
   <p>Toto je najväčšie sklamanie, ak čakáš pasívny prieskum okolia.</p>
   <ul>
     <li><strong>Wi-Fi je úplne mimo.</strong> iOS neumožňuje žiadnej aplikácii prepnúť Wi-Fi čip do pasívneho režimu (monitor mode) ani skenovať okolité siete. Aplikácia, ktorá tvrdí, že to robí, len háda alebo klame. V aplikáciách vidíš len sieť, na ktorú si práve pripojený.</li>
@@ -2283,7 +2293,7 @@ footer{color:var(--mut);font-size:14px}
   <p class="bl-fix"><strong>Upresnenie:</strong> appky na iPhone nevidia skutočnú MAC adresu zariadenia. iOS im namiesto nej dá vlastný náhodný identifikátor (UUID), ktorý platí len pre tvoj telefón. Výrobcu teda appka spozná z dát v reklame, nie z MAC adresy.</p>
 
   <div class="sum">
-    <p style="margin:0"><b>💎 Telefón vs. gadget:</b> iPhone ti dá ochutnávku. Prečítaš si svoje NFC tagy a naskenuješ BLE zariadenia v izbe. Na skutočné „pasívne počúvanie priestoru“ (Wi-Fi, Sub-GHz signály, surové RFID) však budeš potrebovať externý hardvér: Flipper, Chameleon alebo čítačku pripojenú k telefónu.</p>
+    <p style="margin:0"><b>Telefón vs. gadget:</b> iPhone ti dá ochutnávku. Prečítaš si svoje NFC tagy a naskenuješ BLE zariadenia v izbe. Na skutočné „pasívne počúvanie priestoru“ (Wi-Fi, Sub-GHz signály, surové RFID) však budeš potrebovať externý hardvér: Flipper, Chameleon alebo čítačku pripojenú k telefónu.</p>
   </div>
 
   <h3>Prečo web + iPhone nefunguje</h3>
@@ -2299,7 +2309,7 @@ footer{color:var(--mut);font-size:14px}
   <h3>Dva prompty: postav si vlastný BLE skener s AI</h3>
   <p>Oba prompty môžeš skopírovať do Clauda alebo Groka. Používaj výsledok len na svoje zariadenia alebo v priestore s povolením.</p>
 
-  <h4 class="bl-h4">📝 Prompt #1: webová appka (Web Bluetooth)</h4>
+  <h4 class="bl-h4">Prompt #1: webová appka (Web Bluetooth)</h4>
   <div class="bl-code"><button type="button" class="bl-copy" data-for="blP1">Kopírovať</button><pre id="blP1"><code>Vytvor mi jednu HTML stránku (single file, žiadny backend) s názvom 
 "BLE Passive Scanner Demo", ktorá používa Web Bluetooth API.
 
@@ -2329,7 +2339,7 @@ a aké sú limity oproti natívnej appke.</code></pre></div>
   <p><strong>Poznámka:</strong> <code>requestLEScan()</code> je experimentálne a v Chrome je skryté za prepínačom (flagom) Experimental Web Bluetooth Scanning v <code>chrome://flags</code>. Bez flagu appka spadne na <code>requestDevice()</code>, čo je menej „pasívne“, ale aspoň niečo.</p>
   <p class="bl-fix"><strong>Upresnenie:</strong> v aktuálnom Chrome sa prepínač volá <strong>Experimental Web Platform features</strong> (<code>chrome://flags/#enable-experimental-web-platform-features</code>). Podľa stavu implementácie skenovanie reklám funguje len v Chrome na Androide a na Macu. A <code>requestDevice()</code> nič neskenuje do tabuľky: otvorí okno, kde si vyberieš jedno zariadenie.</p>
 
-  <h4 class="bl-h4">📝 Prompt #2: reálny pasívny sken (Python, beží na PC)</h4>
+  <h4 class="bl-h4">Prompt #2: reálny pasívny sken (Python, beží na PC)</h4>
   <p>Toto je skutočný pasívny sken bez pripájania. Beží na Windows, Macu aj Linuxe s Bluetooth adaptérom.</p>
   <div class="bl-code"><button type="button" class="bl-copy" data-for="blP2">Kopírovať</button><pre id="blP2"><code>Napíš mi Python skript "ble_passive_scan.py", ktorý pasívne skenuje 
 Bluetooth Low Energy zariadenia v okolí.
@@ -2355,14 +2365,14 @@ Nakoniec mi vysvetli, ako to spustiť na Windows a Macu a aké sú limity.</code
   <p>Na Macu alebo Windows takýto skript reálne nájde BLE zariadenia v okolí (slúchadlá, hodinky, senzory, smart hodinky susedov…). Presne to je „pasívne počúvanie“.</p>
   <p class="bl-fix"><strong>Upresnenie:</strong> na Macu ani bleak nevidí MAC adresu. macOS mu dá rovnako ako iOS len náhradný identifikátor (UUID). Skutočnú adresu uvidíš na Windows a Linuxe.</p>
 
-  <h4 class="bl-h4">💡 Tipy na používanie promptov</h4>
+  <h4 class="bl-h4">Tipy na používanie promptov</h4>
   <ul>
     <li>Ak Claude alebo Grok vráti niečo pokazené, napíš: „Nefunguje X, tu je chyba: [error]. Oprav to.“</li>
     <li>K promptu #1 môžeš pridať: „Pridaj aj graf RSSI v čase (Canvas alebo Chart.js).“</li>
     <li>K promptu #2 môžeš pridať: „Ulož výsledky do CSV po skončení.“</li>
   </ul>
 
-  <h3>🔬 Pre pokročilých: ako BLE funguje pod kapotou</h3>
+  <h3>Pre pokročilých: ako BLE funguje pod kapotou</h3>
   <p>Táto časť posúva tému z roviny „čo je BLE“ do roviny „ako to naozaj funguje a kde sú hranice“. Všetko je edukačné, bez návodov na útok.</p>
 
   <h4 class="bl-h4">1. Protokolový stack: čo sa deje medzi čipom a reklamou</h4>
@@ -2378,7 +2388,7 @@ Nakoniec mi vysvetli, ako to spustiť na Windows a Macu a aké sú limity.</code
     <div class="bl-ch" id="blCh" aria-hidden="true"></div>
     <p class="mut" style="margin:0;font-size:13px">Vľavo 2402 MHz (kanál 37), v strede 2426 MHz (kanál 38), vpravo 2480 MHz (kanál 39).</p>
   </div>
-  <p>👉 <strong>Kľúčové:</strong> reklamný balíček má maximálne 31 bajtov (v staršom formáte), v rozšírenom (BLE 5) až 255 bajtov. To je málo, preto výrobcovia musia vyberať, čo do reklamy dajú. A práve to, čo si vyberú, prezrádza ich zámer.</p>
+  <p><strong>Kľúčové:</strong> reklamný balíček má maximálne 31 bajtov (v staršom formáte), v rozšírenom (BLE 5) až 255 bajtov. To je málo, preto výrobcovia musia vyberať, čo do reklamy dajú. A práve to, čo si vyberú, prezrádza ich zámer.</p>
   <p class="bl-fix"><strong>Upresnenie:</strong> 255 bajtov je limit jedného rozšíreného paketu. Rozšírené reklamy sa dajú reťaziť, takže spolu môžu niesť až 1650 bajtov.</p>
 
   <p><strong>Skús si to:</strong> poskladaj reklamu. Každá položka zaberá dĺžku a typ (2 bajty) plus samotné dáta.</p>
@@ -2409,7 +2419,7 @@ Nakoniec mi vysvetli, ako to spustiť na Windows a Macu a aké sú limity.</code
     <div class="dr-pills" id="blAdP" role="group" aria-label="Typ reklamy"></div>
     <div class="dr-det"><div class="box" id="blAdD" aria-live="polite"></div></div>
     <div class="bl-strip" id="blAdS" aria-hidden="true"></div>
-    <p class="mut" style="margin:0">Pás ukazuje 20 reklám za sebou (vymyslený vzorec hodiniek): sivá = non-connectable, modrá = connectable.</p>
+    <p class="mut" style="margin:0">Pás ukazuje 20 reklám za sebou (vymyslený vzorec hodiniek): sivá = non-connectable, čierna = connectable.</p>
   </div>
 
   <h4 class="bl-h4">3. MAC randomizácia a prečo nie je všeliek</h4>
@@ -2419,7 +2429,7 @@ Nakoniec mi vysvetli, ako to spustiť na Windows a Macu a aké sú limity.</code
     <li>Staršie BLE zariadenia (náramky, senzory, autá) randomizáciu nerobia vôbec. Vysielajú pevnú adresu roky.</li>
     <li>Aj randomizovanú MAC sa dá „prebiť“. Ak zariadenie vysiela stále rovnakú kombináciu (názov + výrobca + UUID + vzorec RSSI), skener ho spozná aj po zmene adresy. Tomu sa hovorí <strong>fingerprinting</strong> a presne to robia komerčné analytické systémy v nákupných centrách.</li>
   </ul>
-  <p>👉 <strong>Praktický dôsledok:</strong> randomizácia pomáha proti jednoduchému sledovaniu, ale proti cielenému fingerprintingu nestačí. Preto sa v novších štandardoch (Bluetooth 5.4) zavádza RPA (Resolvable Private Address) s rotáciou a šifrovaním.</p>
+  <p><strong>Praktický dôsledok:</strong> randomizácia pomáha proti jednoduchému sledovaniu, ale proti cielenému fingerprintingu nestačí. Preto sa v novších štandardoch (Bluetooth 5.4) zavádza RPA (Resolvable Private Address) s rotáciou a šifrovaním.</p>
   <p class="bl-fix"><strong>Upresnenie:</strong> RPA (súkromná adresa, ktorú vie rozlúštiť len spárované zariadenie) nie je novinka 5.4. Existuje od Bluetooth 4.x a dnešné telefóny ju bežne používajú. Novinkou Bluetooth 5.4 sú <strong>šifrované reklamné dáta</strong> (Encrypted Advertising Data), ktoré riešia práve problém fingerprintingu z obsahu reklamy.</p>
 
   <p><strong>Skús si to:</strong> jeden telefón a jeden starší náramok sú hodinu v kaviarni. Telefón zmení adresu každých 15 minút. Koľko „zariadení“ napočíta skener?</p>
@@ -2451,7 +2461,7 @@ Nakoniec mi vysvetli, ako to spustiť na Windows a Macu a aké sú limity.</code
     <li>zvukový alarm po 8–24 hodinách odlúčenia od majiteľa,</li>
     <li>detekciu neznámych trackerov v nastaveniach.</li>
   </ul>
-  <p>👉 <strong>Osvetový bod:</strong> ak máte podozrenie, že vás niekto sleduje trackerom, naskenujte okolie BLE skenerom (appky ako Tracker Detect od Apple alebo AirGuard na Androide). Je to legálne a je to presne ten „pasívny sken“, ktorý má reálne využitie.</p>
+  <p><strong>Osvetový bod:</strong> ak máte podozrenie, že vás niekto sleduje trackerom, naskenujte okolie BLE skenerom (appky ako Tracker Detect od Apple alebo AirGuard na Androide). Je to legálne a je to presne ten „pasívny sken“, ktorý má reálne využitie.</p>
 
   <h4 class="bl-h4">6. Známe BLE zraniteľnosti: história, ktorá učí</h4>
   <p>Dôležité pre pochopenie, prečo je bezpečnosť BLE náročná. Bez návodov, len historické prípady:</p>
@@ -2461,7 +2471,7 @@ Nakoniec mi vysvetli, ako to spustiť na Windows a Macu a aké sú limity.</code
     <dt>BLESA (2020)</dt><dd>„Bluetooth Low Energy Spoofing Attack“. Problém pri opätovnom pripájaní: zariadenie sa dalo presvedčiť, že komunikuje s dôveryhodným partnerom, hoci nekomunikovalo. Ukázal, že párovanie BLE má slabé miesta v implementáciách.</dd>
     <dt>BLEEDINGBIT (2018)</dt><dd>Zraniteľnosti v BLE čipoch (Texas Instruments, napr. v podnikových Wi-Fi prístupových bodoch), ktoré umožňovali obísť bezpečnostné hranice a dostať sa do siete.</dd>
   </dl>
-  <p>👉 <strong>Poučenie:</strong> samotný BLE protokol je relatívne bezpečný, ale zdrojom zraniteľností sú implementácie výrobcov. Preto sú bezpečnostné aktualizácie firmvéru dôležité, aj pri slúchadlách a náramkoch.</p>
+  <p><strong>Poučenie:</strong> samotný BLE protokol je relatívne bezpečný, ale zdrojom zraniteľností sú implementácie výrobcov. Preto sú bezpečnostné aktualizácie firmvéru dôležité, aj pri slúchadlách a náramkoch.</p>
 
   <h4 class="bl-h4">7. Bluetooth 5.x: čo sa mení a prečo je to zaujímavé</h4>
   <table class="stack">
@@ -2474,7 +2484,7 @@ Nakoniec mi vysvetli, ako to spustiť na Windows a Macu a aké sú limity.</code
       <tr><td><strong>Bluetooth 6.0</strong> (2024)</td><td>Channel Sounding</td><td>Presnejšie meranie vzdialenosti a ďalšie rozšírenia.</td></tr>
     </tbody>
   </table>
-  <p>👉 <strong>Zaujímavý dôsledok:</strong> čím novší štandard, tým menej pasívne skenovanie odhalí. Vývoj ide smerom k súkromiu, ale staršie zariadenia tu budú ešte roky.</p>
+  <p><strong>Zaujímavý dôsledok:</strong> čím novší štandard, tým menej pasívne skenovanie odhalí. Vývoj ide smerom k súkromiu, ale staršie zariadenia tu budú ešte roky.</p>
 
   <h4 class="bl-h4">8. BLE v medicíne a priemysle: kde je riziko najvyššie</h4>
   <p>Téma, ktorá sa málo spomína, ale je kritická:</p>
@@ -2483,7 +2493,7 @@ Nakoniec mi vysvetli, ako to spustiť na Windows a Macu a aké sú limity.</code
     <li><strong>Priemyselné senzory</strong> (teplota, tlak, vlhkosť): často vysielajú dáta ako non-connectable, aby šetrili batériu. Niekedy bez šifrovania.</li>
     <li><strong>Detské hodinky a GPS trackery</strong>: vysielajú polohu a ID dieťaťa. Ak nie sú zabezpečené, je to priamy bezpečnostný problém.</li>
   </ul>
-  <p>👉 <strong>Osvetový bod:</strong> pri kúpe akéhokoľvek BLE zariadenia (najmä pre deti alebo seniorov) si overte, či komunikuje šifrovane a či dostáva aktualizácie firmvéru.</p>
+  <p><strong>Osvetový bod:</strong> pri kúpe akéhokoľvek BLE zariadenia (najmä pre deti alebo seniorov) si overte, či komunikuje šifrovane a či dostáva aktualizácie firmvéru.</p>
 
   <h4 class="bl-h4">9. Ako vyzerá reálny „BLE fingerprint“ v praxi</h4>
   <p>Predstavte si, že niekto 10 minút pasívne skenuje na jednom mieste. Bez akéhokoľvek útoku z toho dokáže vyčítať:</p>
@@ -2554,7 +2564,7 @@ Nakoniec mi vysvetli, ako to spustiť na Windows a Macu a aké sú limity.</code
 </article>
 
 <!-- ===== TÉMA 6 – séria AI systémy 1/5 ===== -->
-<article class="band" id="ai-systemy" data-title="AI systémy 1/5 · Typy a architektúra" data-date="3. 12. 2026" data-tags="tech">
+<article class="band" id="ai-systemy" data-vec="cip" data-title="AI systémy 1/5 · Typy a architektúra" data-date="3. 12. 2026" data-tags="tech">
 <div class="wrap">
   <p class="q">Aké typy AI systémov existujú a ako sú postavené?</p>
   <p class="mut meta"></p>
@@ -2671,7 +2681,7 @@ Nakoniec mi vysvetli, ako to spustiť na Windows a Macu a aké sú limity.</code
 </article>
 
 <!-- ===== TÉMA 7 – séria AI systémy 2/5 ===== -->
-<article class="band" id="ai-agenti" data-title="AI systémy 2/5 · Agenti" data-date="3. 12. 2026" data-tags="tech">
+<article class="band" id="ai-agenti" data-vec="robot" data-title="AI systémy 2/5 · Agenti" data-date="3. 12. 2026" data-tags="tech">
 <div class="wrap">
   <p class="q">Ako sa navrhujú agentové systémy?</p>
   <p class="mut meta"></p>
@@ -2696,7 +2706,7 @@ Nakoniec mi vysvetli, ako to spustiť na Windows a Macu a aké sú limity.</code
     <ol class="ai-log" id="agLog"></ol>
     <div class="dr-nav">
       <span class="mut" id="agCnt" aria-live="polite"></span>
-      <div style="display:flex;gap:8px"><button type="button" id="agPrev">← Späť</button><button type="button" id="agNext">Ďalší krok →</button></div>
+      <div style="display:flex;gap:8px"><button type="button" id="agPrev">Späť</button><button type="button" id="agNext">Ďalší krok</button></div>
     </div>
   </div>
   <p>Všimni si dve veci: model <strong>nič nerobí sám</strong> – len napíše „chcem zavolať nástroj X s týmito údajmi“ a orchestrácia to vykoná. A pred krokom, ktorý sa nedá vrátiť (odoslanie mailu), sa <strong>opýta človeka</strong>.</p>
@@ -2778,7 +2788,7 @@ Nakoniec mi vysvetli, ako to spustiť na Windows a Macu a aké sú limity.</code
 </article>
 
 <!-- ===== TÉMA 8 – séria AI systémy 3/5 ===== -->
-<article class="band" id="rag-pipeline" data-title="AI systémy 3/5 · RAG a dátové pipeline" data-date="3. 12. 2026" data-tags="tech">
+<article class="band" id="rag-pipeline" data-vec="dokument" data-title="AI systémy 3/5 · RAG a dátové pipeline" data-date="3. 12. 2026" data-tags="tech">
 <div class="wrap">
   <p class="q">Čo je RAG a čo sú dátové pipeline?</p>
   <p class="mut meta"></p>
@@ -2884,7 +2894,7 @@ Nakoniec mi vysvetli, ako to spustiť na Windows a Macu a aké sú limity.</code
 </article>
 
 <!-- ===== TÉMA 9 – séria AI systémy 4/5 ===== -->
-<article class="band" id="llm-infra" data-title="AI systémy 4/5 · LLM infraštruktúra" data-date="3. 12. 2026" data-tags="tech">
+<article class="band" id="llm-infra" data-vec="okno" data-title="AI systémy 4/5 · LLM infraštruktúra" data-date="3. 12. 2026" data-tags="tech">
 <div class="wrap">
   <p class="q">Čo je LLM infraštruktúra?</p>
   <p class="mut meta"></p>
@@ -2980,7 +2990,7 @@ Nakoniec mi vysvetli, ako to spustiť na Windows a Macu a aké sú limity.</code
 </article>
 
 <!-- ===== TÉMA 10 – séria AI systémy 5/5 ===== -->
-<article class="band" id="observabilita-cicd" data-title="AI systémy 5/5 · Observabilita a CI/CD" data-date="3. 12. 2026" data-tags="tech">
+<article class="band" id="observabilita-cicd" data-vec="majak" data-title="AI systémy 5/5 · Observabilita a CI/CD" data-date="3. 12. 2026" data-tags="tech">
 <div class="wrap">
   <p class="q">Čo je observabilita a CI/CD?</p>
   <p class="mut meta"></p>
@@ -3085,7 +3095,7 @@ Nakoniec mi vysvetli, ako to spustiť na Windows a Macu a aké sú limity.</code
 </article>
 
 <!-- ===== TÉMA 5 ===== -->
-<article class="band" id="drony-hranice" data-title="Ochrana hraníc pred dronmi" data-date="2. 12. 2026" data-tags="tech">
+<article class="band" id="drony-hranice" data-vec="vysielacka" data-title="Ochrana hraníc pred dronmi" data-date="2. 12. 2026" data-tags="tech">
 <div class="wrap">
   <p class="q">Ako sa vo svete chránia hranice pred dronmi?</p>
   <p class="mut meta"></p>
@@ -3239,7 +3249,7 @@ Nakoniec mi vysvetli, ako to spustiť na Windows a Macu a aké sú limity.</code
 </article>
 
 <!-- ===== TÉMA 4 ===== -->
-<article class="band" id="p-np" data-title="P vs NP" data-date="1. 12. 2026" data-tags="tech veda">
+<article class="band" id="p-np" data-vec="kocka" data-title="P vs NP" data-date="1. 12. 2026" data-tags="tech veda">
 <div class="wrap">
   <p class="q">Čo je P = NP a prečo sa o tom hovorí ako o najväčšej otázke informatiky?</p>
   <p class="mut meta"></p>
@@ -3322,7 +3332,7 @@ Nakoniec mi vysvetli, ako to spustiť na Windows a Macu a aké sú limity.</code
 </article>
 
 <!-- ===== TÉMA 3 ===== -->
-<article class="band" id="kreatin-oblicky" data-title="Kreatín a obličky" data-date="1. 12. 2026" data-tags="zdravie">
+<article class="band" id="kreatin-oblicky" data-vec="medaila" data-title="Kreatín a obličky" data-date="1. 12. 2026" data-tags="zdravie">
 <div class="wrap">
   <p class="q">Je pravda, že kreatín ničí obličky?</p>
   <p class="mut meta"></p>
@@ -3395,7 +3405,7 @@ Nakoniec mi vysvetli, ako to spustiť na Windows a Macu a aké sú limity.</code
 </article>
 
 <!-- ===== TÉMA 2 ===== -->
-<article class="band" id="riemann" data-title="Riemannova hypotéza" data-date="1. 12. 2026" data-tags="veda">
+<article class="band" id="riemann" data-vec="otaznik" data-title="Riemannova hypotéza" data-date="1. 12. 2026" data-tags="veda">
 <div class="wrap">
   <p class="q">Ako môže niekto vymyslieť matematický problém, ktorý potom nikto nevie vyriešiť?</p>
   <p class="mut meta"></p>
@@ -3428,7 +3438,7 @@ Nakoniec mi vysvetli, ako to spustiť na Windows a Macu a aké sú limity.</code
       <div><small>Skutočný počet prvočísel</small><strong id="pReal">168</strong></div>
       <div><small>Riemannov hladký odhad</small><strong id="pEst">177</strong></div>
     </div>
-    <p class="mut" style="margin:0"><span style="color:var(--red)">Červené schody</span> = skutočné prvočísla. <span style="color:var(--blue)">Modrá krivka</span> = hladký odhad. Hypotéza tvrdí, že schody od krivky nikdy neodbehnú ďalej, ako je „najmenšie možné“.</p>
+    <p class="mut" style="margin:0"><span style="color:var(--red)">Červené schody</span> = skutočné prvočísla. <span style="color:var(--blue)">Čierna krivka</span> = hladký odhad. Hypotéza tvrdí, že schody od krivky nikdy neodbehnú ďalej, ako je „najmenšie možné“.</p>
   </div>
 
   <h3>Čo vlastne Riemann tipol</h3>
@@ -3451,7 +3461,7 @@ Nakoniec mi vysvetli, ako to spustiť na Windows a Macu a aké sú limity.</code
       <text x="16" y="76" fill="var(--mut)" font-size="12">nuly padnúť</text>
       <text x="16" y="92" fill="var(--mut)" font-size="12">(šedý pás)</text>
     </svg>
-    <p class="mut" style="margin:0">Prvých 10 núl (červené bodky) v správnej výške. Vedci vedia, že nuly musia byť niekde v šedom páse. Hypotéza tvrdí, že sú presne na modrej čiare v jeho strede.</p>
+    <p class="mut" style="margin:0">Prvých 10 núl (červené bodky) v správnej výške. Vedci vedia, že nuly musia byť niekde v šedom páse. Hypotéza tvrdí, že sú presne na čiernej čiare v jeho strede.</p>
   </div>
 
   <h3>Čo už vieme</h3>
@@ -3471,7 +3481,7 @@ Nakoniec mi vysvetli, ako to spustiť na Windows a Macu a aké sú limity.</code
     <dt>Prvočíslo</dt><dd>Číslo deliteľné len 1 a sebou samým (2, 3, 5, 7, 11…).</dd>
     <dt>Zeta funkcia</dt><dd>Riemannov vzorec, v ktorom sú „zakódované“ všetky prvočísla.</dd>
     <dt>Nula funkcie</dt><dd>Miesto, kde funkcia vychádza presne 0.</dd>
-    <dt>Kritická priamka</dt><dd>Tá modrá čiara (reálna časť ½), na ktorej majú podľa hypotézy ležať všetky zaujímavé nuly.</dd>
+    <dt>Kritická priamka</dt><dd>Tá čierna čiara (reálna časť ½), na ktorej majú podľa hypotézy ležať všetky zaujímavé nuly.</dd>
   </dl>
 
   <p class="src" style="margin-top:28px">Zdroje: <a href="https://www.anthropic.com/research/riemann-zeta">Anthropic – Claude a zeta funkcia</a> · <a href="https://techcrunch.com/2026/08/11/an-unreleased-anthropic-model-made-progress-on-one-of-maths-biggest-unsolved-problems/">TechCrunch</a> · <a href="https://www.scientificamerican.com/article/which-million-dollar-math-problem-could-ai-solve-next/">Scientific American</a> · <a href="https://www.claymath.org/millennium/riemann-hypothesis/">Clay Mathematics Institute</a></p>
@@ -3479,7 +3489,7 @@ Nakoniec mi vysvetli, ako to spustiť na Windows a Macu a aké sú limity.</code
 </article>
 
 <!-- ===== TÉMA 1 ===== -->
-<article class="band" id="dlhopisy-francuzsko" data-title="Dlhopisy a dlh Francúzska" data-date="1. 12. 2026" data-tags="financie">
+<article class="band" id="dlhopisy-francuzsko" data-vec="kufrik" data-title="Dlhopisy a dlh Francúzska" data-date="1. 12. 2026" data-tags="financie">
 <div class="wrap">
   <p class="q">Prečo sa píše, že Francúzsko stojí pred bankrotom, a čo s tým majú dlhopisy?</p>
   <p class="mut meta"></p>
@@ -3560,7 +3570,7 @@ Nakoniec mi vysvetli, ako to spustiť na Windows a Macu a aké sú limity.</code
 </div>
 </article>
 
-<footer class="band"><div class="wrap wide">Nové témy pribúdajú hore.</div></footer>
+<footer class="band"><div class="wrap wide">Nové témy pribúdajú hore. Ďalšie veci nájdeš na <a href="/">durica.si</a> a na Instagrame <a href="https://www.instagram.com/duriica/">@duriica</a>.</div></footer>
 
 <script>
 {
@@ -3572,9 +3582,13 @@ Nakoniec mi vysvetli, ako to spustiť na Windows a Macu a aké sú limity.</code
   const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
   const tagsOf=a=>(a.dataset.tags||'').split(' ').filter(t=>TAGS[t]);
   const data=arts.map(a=>({a,id:a.id,q:a.querySelector('.q')?.textContent||a.dataset.title,title:a.dataset.title,date:a.dataset.date,tags:tagsOf(a),text:norm(a.textContent)}));
+  const VEC={financie:'kufrik',veda:'planeta',zdravie:'medaila',tech:'cip',praca:'kufrik'},vecOf=a=>a.dataset.vec||VEC[tagsOf(a)[0]]||'ziarovka';   // data-vec: 3D predmet témy (mená v tools/3d/README.md)
   arts.forEach(a=>{
     const m=a.querySelector('.meta');if(m)m.innerHTML=esc(a.dataset.date)+tagsOf(a).map(t=>`<a class="tag" href="#tag-${t}">${TAGS[t]}</a>`).join('');
-    const w=a.querySelector('.wrap');const b=document.createElement('a');b.className='back';b.href='#';b.textContent='← Všetky otázky';w.prepend(b);
+    const w=a.querySelector('.wrap');const b=document.createElement('a');b.className='back';b.href='#';b.textContent='Všetky otázky';
+    // tmavá hlavička témy s 3D predmetom: otázka, dátum a nadpis; text ostáva na papieri
+    const H=document.createElement('header');H.className='sk-h th';H.innerHTML=`<div class="wrap"><span class="sk-o" aria-hidden="true"><img src="../img/brand/3d/${vecOf(a)}_a.webp" loading="lazy" alt=""><img src="../img/brand/3d/${vecOf(a)}_b.webp" loading="lazy" alt=""></span></div>`;
+    H.firstChild.append(...[w.querySelector(':scope>h2'),w.querySelector(':scope>.q'),m].filter(Boolean));a.prepend(H);const P=document.createElement('div');P.className='pap';w.replaceWith(P);P.append(w);w.prepend(b);
     const b2=b.cloneNode(true);b2.style.marginTop='28px';w.append(b2);
   });
   const used=Object.keys(TAGS).filter(t=>data.some(d=>d.tags.includes(t)));
@@ -3585,6 +3599,7 @@ Nakoniec mi vysvetli, ako to spustiť na Windows a Macu a aké sú limity.</code
     const q=norm(qIn.value.trim());
     const list=data.filter(d=>(!tag||d.tags.includes(tag))&&(!q||q.split(/\s+/).every(w=>d.text.includes(w))));
     cards.innerHTML=list.map((d,i)=>`<a class="card" href="#${d.id}" style="animation-delay:${Math.min(i,8)*30}ms">
+      <img class="i3" src="../img/brand/3d/m/${vecOf(d.a)}.webp" width="192" height="192" loading="lazy" alt="">
       <div class="tl">${d.tags.map(t=>`<span>${TAGS[t]}</span>`).join('')}</div>
       <p class="cq">${esc(d.q)}</p>
       <p class="ct"><b>${esc(d.title)}</b><span>${esc(d.date)}</span></p></a>`).join('');
@@ -3914,7 +3929,7 @@ Nakoniec mi vysvetli, ako to spustiť na Windows a Macu a aké sú limity.</code
     $('agChips').innerHTML=CH.map((c,i)=>`<span class="${i===ST[si][0]?'on':''}">${c}</span>`).join('');
     $('agLog').innerHTML=ST.slice(0,si+1).map((s,i)=>`<li class="${i===si?'cur':''}"><small>${CH[s[0]]}</small>${s[1]}</li>`).join('');
     $('agCnt').textContent=`Krok ${si+1} z ${ST.length}`;
-    prev.disabled=si===0;next.textContent=si===ST.length-1?'Od začiatku ↺':'Ďalší krok →';
+    prev.disabled=si===0;next.textContent=si===ST.length-1?'Od začiatku':'Ďalší krok';
   };
   prev.addEventListener('click',()=>{if(si>0){si--;drawAg()}});
   next.addEventListener('click',()=>{si=si===ST.length-1?0:si+1;drawAg()});
@@ -3933,7 +3948,7 @@ Nakoniec mi vysvetli, ako to spustiť na Windows a Macu a aké sú limity.</code
     pills(rqEl,RQ.map(x=>x.q),rq);
     $('ragBars').innerHTML=top.map(([k,v],i)=>`<div class="bar"><div class="t"><span>${i<2?'<strong>✔ </strong>':''}[${k}] ${KB[k]}</span><span>${nf(v,2)}</span></div><div class="tr"><div class="f" style="width:${v*100}%;background:${i<2?'var(--blue)':'var(--line)'}"></div></div></div>`).join('');
     $('ragPrompt').innerHTML=`<small>Toto reálne dostane model</small>Odpovedaj len z podkladov. Ak v nich odpoveď nie je, povedz to.<br>Podklady: ${top.slice(0,2).map(([k])=>`[${k}] ${KB[k]}`).join(' ')}<br>Otázka: ${Q.q}<br><br><small>Odpoveď modelu</small>${Q.a}`;
-    $('ragNote').textContent='✔ a modrá = dva najbližšie kúsky, ktoré idú do promptu. Čísla podobnosti sú ilustračné. '+Q.note;
+    $('ragNote').textContent='✔ a čierny pruh = dva najbližšie kúsky, ktoré idú do promptu. Čísla podobnosti sú ilustračné. '+Q.note;
   };
   rqEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rq=+b.dataset.i;drawRag()});
   drawRag();
@@ -3986,7 +4001,7 @@ Nakoniec mi vysvetli, ako to spustiť na Windows a Macu a aké sú limity.</code
   /* Kopírovanie promptov */
   document.querySelectorAll('#ble-pasivne .bl-copy').forEach(b=>b.addEventListener('click',async()=>{
     const t=$(b.dataset.for).textContent;
-    try{await navigator.clipboard.writeText(t);b.textContent='Skopírované ✓'}
+    try{await navigator.clipboard.writeText(t);b.textContent='Skopírované'}
     catch(e){const r=document.createRange();r.selectNodeContents($(b.dataset.for));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Označené, stlač Ctrl+C'}
     setTimeout(()=>b.textContent='Kopírovať',2200);
   }));
@@ -4364,7 +4379,7 @@ Nakoniec mi vysvetli, ako to spustiť na Windows a Macu a aké sú limity.</code
       const ng=s.v[i]*b[1]/1000;
       return `<div class="bar"><div class="t"><span>${b[0]}</span><span>${nf(s.v[i])} pmol/g <span class="mut" style="font-weight:400">(≈ ${nf(ng)} ng/g)</span></span></div><div class="tr"><div class="f" style="width:${Math.max(1.5,s.v[i]/mx*100)}%;background:${i<3?'var(--blue)':'var(--red)'}"></div></div></div>`;
     }).join('');
-    $('lifeNucN').innerHTML=`<strong>${s.l}.</strong> ${s.n} Modré sú pyrimidíny (uracil, tymín, cytozín), červené puríny (adenín, guanín). pmol/g je biliónina mólu na gram, ng/g miliardtina gramu na gram. Prepočet na ng/g je môj, orientačný.`;
+    $('lifeNucN').innerHTML=`<strong>${s.l}.</strong> ${s.n} Čierne sú pyrimidíny (uracil, tymín, cytozín), červené puríny (adenín, guanín). pmol/g je biliónina mólu na gram, ng/g miliardtina gramu na gram. Prepočet na ng/g je môj, orientačný.`;
   };
   pills($('lifeNucP'),NUC.map(x=>x.l),0);drawNuc();
   $('lifeNucP').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ni=+b.dataset.i;press($('lifeNucP'),ni);drawNuc()});

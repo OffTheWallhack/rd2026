@@ -20,26 +20,10 @@
 <link rel="stylesheet" href="/assets/common.css">
 <link rel="stylesheet" href="/appky/robos.css">
 <style>
-body { background: #111211; color: #EDEDE8; }
-.label { color: #A3A39B; }
-.bar { background: color-mix(in srgb, #111211 86%, transparent); border-bottom-color: #2C2D2A; }
-.cust-btn, .lang, .aisi { border-color: #2C2D2A; color: #A3A39B; }
-.lang .on, .aisi .on { color: #fff; }
-.bar .btn-dark { background: #fff; color: #111211; border-color: #fff; }
-.bar .btn-dark:hover { background: var(--pulse); border-color: var(--pulse); color: #0B1A12; }
-.btn { border-color: #EDEDE8; color: #EDEDE8; }
-.btn:hover { background: #EDEDE8; color: #111211; }
-.foot { border-top-color: #2C2D2A; color: #A3A39B; }
-
-.lost { padding-top: clamp(2rem, 6vw, 3.5rem); padding-bottom: clamp(3rem, 8vw, 5rem); }
-.lost h1 { font-size: clamp(2.4rem, 7vw, 4.4rem); line-height: .98; letter-spacing: -.04em; margin: .5rem 0 .8rem; color: #fff; }
-.lost h1 span + span { color: var(--pulse); }
-.lost .sub { color: #A3A39B; font-size: clamp(1.05rem, 2.4vw, 1.2rem); max-width: 34em; margin: 0 0 1.75rem; }
-.game { position: relative; border: 1px solid #2C2D2A; border-radius: 12px; background: #151614; overflow: hidden; touch-action: manipulation; cursor: pointer; user-select: none; -webkit-user-select: none; }
-.game canvas { display: block; width: 100%; height: clamp(15rem, 34vw, 19rem); }
-.game:focus-visible { outline: 3px solid var(--pulse); outline-offset: 3px; }
-.hud { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; margin: .75rem 0 2rem; font: .8rem var(--mono); color: #A3A39B; }
-.hud b { color: var(--pulse); font-weight: 500; }
+.lost { position: relative; padding-top: 1.4rem; padding-bottom: 3rem; } .lost h1 { max-width: calc(100% - 7.5rem); font-size: clamp(1.8rem, 7.6vw, 3.4rem); line-height: 1.02; margin: 0 0 .6rem; color: #fff; text-wrap: balance; } .lost h1 span + span { color: #FF3B3D; } .lost .sub { color: #DEDDE3; font-size: 1rem; line-height: 1.45; max-width: 34rem; margin: 0 0 1.2rem; } .lost .obj { position: absolute; right: .5rem; top: .2rem; width: 8.4rem; height: 8.4rem; } .lost .obj img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.game { position: relative; border-radius: 1.5rem; background: #0B0B0F; box-shadow: inset 0 0 0 1px #ffffff1f; overflow: hidden; touch-action: manipulation; cursor: pointer; user-select: none; -webkit-user-select: none; } .game canvas { display: block; width: 100%; height: clamp(15rem, 34vw, 19rem); } .game:focus-visible { outline: 2px solid #FF3B3D; outline-offset: 3px; }
+.hud { display: flex; justify-content: space-between; gap: 1rem; margin: .7rem .3rem 1.6rem; font-size: .95rem; color: #C9C8CF; } .hud b { color: #fff; font-variant-numeric: tabular-nums; }
+@media (min-width: 48rem) { .lost { padding-top: 2.4rem; } .lost .obj { width: 15rem; height: 15rem; right: 2rem; top: -1rem; } .lost h1 { max-width: 60%; } }
 </style>
 <link rel="stylesheet" href="/assets/brand.css">
 </head>
@@ -57,7 +41,7 @@ body { background: #111211; color: #EDEDE8; }
 </header>
 
 <main id="main" class="wrap lost">
-  <p class="label">404</p>
+  <span class="obj" aria-hidden="true"><img src="/img/brand/3d/skate_a.webp" alt=""><img src="/img/brand/3d/skate_b.webp" alt=""></span>
   <h1><span data-en="This page went to a skate contest.">Táto stránka odišla na skate súťaž.</span> <span data-en="You can stay.">Ty môžeš ostať.</span></h1>
   <p class="sub" data-en="The page you’re looking for doesn’t exist. While you’re here, jump a few cones. Space, arrow up or a tap.">Stránka, ktorú hľadáš, neexistuje. Kým si tu, preskoč pár kužeľov. Medzerník, šípka hore alebo ťuknutie.</p>
 
@@ -67,9 +51,9 @@ body { background: #111211; color: #EDEDE8; }
   <div class="hud"><span><span data-en="Score">Skóre</span> <b id="sc">0</b></span><span><span data-en="Best">Najlepšie</span> <b id="hi">0</b></span></div>
 
   <div class="actions">
-    <a class="btn btn-green" href="/" data-en="Back to services">Späť na služby</a>
+    <a class="btn btn-green" href="/" data-en="Home">Domov</a>
     <a class="btn" href="/kto-som/" data-en="Who I am">Kto som</a>
-    <a class="btn" href="/#hovor" data-en="Free 15-min call">15 min hovor zadarmo</a>
+    <a class="btn" href="/blog/" data-en="Blog">Blog</a>
   </div>
 </main>
 
@@ -142,12 +126,12 @@ body { background: #111211; color: #EDEDE8; }
     });
     // skater
     var sp = y > 0.3 ? AIR : ROLL, top = ground - sp.length + 1 - Math.round(y);
-    sp.forEach(function (line, i) { for (var k = 0; k < line.length; k++) if (line[k] !== " ") px(PX + k, top + i, line[k], i === 3 ? "#E9F06A" : "#EC0406"); });
+    sp.forEach(function (line, i) { for (var k = 0; k < line.length; k++) if (line[k] !== " ") px(PX + k, top + i, line[k], i === 3 ? "#EDEDE8" : "#EC0406"); });
     var m = MSG[RD.lang];
     if (state === "ready") text(Math.max(1, Math.floor(ground / 2) - 1), m.start, "#EDEDE8");
     if (state === "over") {
       text(Math.max(1, Math.floor(ground / 2) - 2), m.over, "#D62B3A");
-      if (newBest) text(Math.max(2, Math.floor(ground / 2) - 1), m.best + " · " + best, "#E9F06A");
+      if (newBest) text(Math.max(2, Math.floor(ground / 2) - 1), m.best + " · " + best, "#FF3B3D");
       text(Math.max(3, Math.floor(ground / 2)), m.again, "#A3A39B");
     }
   }

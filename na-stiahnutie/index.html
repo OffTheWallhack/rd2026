@@ -5,7 +5,7 @@
 <script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Na stiahnutie zadarmo: checklist a pravidlá pre AI – Robert Ďurica</title>
-<meta name="description" content="Zadarmo a bez registrácie: AI príručka po ľudsky, checklist, čo zautomatizovať vo firme, 10 pravidiel bezpečnej práce s AI pre tím (podľa EU AI Act čl. 4) a moje CV.">
+<meta name="description" content="Zadarmo a bez registrácie: AI príručka po ľudsky, checklist, čo vo firme zautomatizovať, 10 pravidiel bezpečnej práce s AI pre tím (podľa EU AI Act čl. 4) a moje CV.">
 <link rel="canonical" href="https://durica.si/na-stiahnutie/">
 <meta property="og:title" content="Na stiahnutie zadarmo – Robert Ďurica">
 <meta property="og:image" content="https://durica.si/img/og.jpg">
@@ -21,67 +21,11 @@
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/barlow-400.woff2" crossorigin>
 <link rel="stylesheet" href="../assets/common.css">
 <link rel="stylesheet" href="../appky/robos.css">
-<style>
-.dls-head { max-width: 44rem; padding-top: clamp(2.5rem, 7vw, 4.5rem); }
-.dls-head .label { display: flex; align-items: center; gap: .5rem; color: var(--pulse-ink); }
-.dls-head h1 { font-size: clamp(2.4rem, 7vw, 4rem); line-height: 1.02; letter-spacing: -.04em; margin: .5rem 0 .8rem; }
-.dls-head .lead { font-size: clamp(1.1rem, 2.4vw, 1.3rem); color: #33332F; margin: 0; }
-.dls { display: grid; gap: 1.25rem; padding: 2rem 0 1rem; }
-@media (min-width: 48rem) { .dls { grid-template-columns: repeat(2, 1fr); } }
-.dl { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1.1rem; align-items: start; padding: 1.1rem; border: 1.5px solid var(--ink); border-radius: 14px; background: #fff; }
-
-.dl:first-child { box-shadow: 5px 5px 0 var(--pulse); }
-.dl-paper { display: block; background: radial-gradient(rgba(22,22,22,.08) 1px, transparent 1.2px) 0 0 / 12px 12px, #EFEFE9; border-radius: 10px; padding: .6rem; }
-.dl-txt { display: block; }
-.dl-paper img { display: block; width: 100%; height: auto; border-radius: 3px; box-shadow: 0 10px 24px rgba(0,0,0,.18); rotate: -2deg; transition: rotate .3s, translate .3s; }
-.dl:hover .dl-paper img { rotate: 0deg; translate: 0 -6px; }
-.dl-txt .label { display: flex; align-items: center; gap: .45rem; color: var(--pulse-ink); margin: 0; }
-.dl h2 { font-size: clamp(1.25rem, 2.6vw, 1.5rem); letter-spacing: -.02em; line-height: 1.15; margin: .4rem 0 .5rem; }
-.dl-txt > p:not(.label):not(.dl-meta) { margin: 0 0 .6rem; color: #33332F; font-size: .97rem; }
-.dl-meta { font: .78rem var(--mono); color: var(--muted); margin: 0 0 .9rem; }
-.dl-act { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; }
-.dl-art { font: 500 .9rem var(--mono); color: var(--pulse-ink); }
-.dls-note { max-width: 44rem; color: var(--muted); font-size: .95rem; padding-bottom: 1rem; }
-.dls-cta { margin: 1.5rem 0 clamp(3rem, 8vw, 5rem); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.4rem 1.5rem; border-radius: 16px; background: linear-gradient(135deg, #F5181A, #EC0406 55%, #B80204); color: #0B1A12; box-shadow: 5px 5px 0 var(--ink); }
-.dls-cta b { font-size: 1.25rem; display: block; }
-.dls-cta p { margin: .2rem 0 0; }
-@media (max-width: 30rem) { .dl { grid-template-columns: 5.6rem 1fr; gap: .8rem; padding: .9rem; } .dl-act .btn { padding-left: .9rem; padding-right: .9rem; } }
-/* desktop view: files as icons, a window opens on click (cards stay as the no-JS fallback) */
-.desk { display: none; }
-html.js .desk { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: 1.4rem .8rem; padding: clamp(1.4rem, 4vw, 2.4rem); margin: 2rem 0 1rem; border: 1.5px solid var(--ink); border-radius: 18px; box-shadow: 6px 6px 0 var(--pulse); background: radial-gradient(rgba(22,22,22,.1) 1px, transparent 1.3px) 0 0 / 14px 14px, #FBFBF8; }
-html.js .dls { display: none; }
-.dicon { display: grid; justify-items: center; gap: .55rem; padding: .6rem .3rem; background: none; border: 0; border-radius: 12px; cursor: pointer; color: var(--ink); font: 500 .88rem/1.25 var(--f); text-align: center; }
-.dicon:hover, .dicon:focus-visible { background: rgba(236,4,6,.14); outline: 0; }
-.dicon:focus-visible { box-shadow: 0 0 0 2px var(--pulse); }
-.dicon .doc { position: relative; width: 4.6rem; height: 5.9rem; border-radius: 6px 20px 6px 6px; background: #fff; border: 1.5px solid var(--ink); box-shadow: 3px 3px 0 rgba(22,22,22,.18); overflow: hidden; transition: transform .25s cubic-bezier(.2,.8,.2,1); }
-.dicon:hover .doc { transform: translateY(-5px) rotate(-2deg); }
-.dicon .doc::before { content: ""; position: absolute; right: -1.5px; top: -1.5px; width: 1.4rem; height: 1.4rem; background: linear-gradient(225deg, #FBFBF8 50%, var(--ink) 50%); border-bottom-left-radius: 6px; }
-.dicon .doc img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: .96; }
-.dicon .doc em { position: absolute; left: 0; right: 0; bottom: 0; padding: .2rem 0; font: 700 .62rem var(--mono); font-style: normal; letter-spacing: .12em; background: var(--ink); color: #fff; }
-.dicon small { display: block; font: .7rem var(--mono); color: var(--muted); }
-.dwin { width: min(34rem, calc(100% - 1.5rem)); padding: 0; border: 1.5px solid var(--ink); border-radius: 14px; background: #fff; color: var(--ink); box-shadow: 6px 6px 0 var(--pulse); overflow: hidden; }
-.dwin::backdrop { background: rgba(10,12,10,.5); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
-.dwin-bar { display: flex; align-items: center; gap: .45rem; padding: .6rem .8rem; background: #161616; color: #B9B9B0; font: .74rem var(--mono); }
-.dwin-bar i { width: 11px; height: 11px; border-radius: 50%; background: #4A4B47; } .dwin-bar i:nth-child(1) { background: #E5534B; cursor: pointer; } .dwin-bar i:nth-child(2) { background: #E2B33D; } .dwin-bar i:nth-child(3) { background: #EC0406; }
-.dwin-bar span { margin-left: .4rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.dwin-in { display: grid; grid-template-columns: 8rem 1fr; gap: 1.1rem; padding: 1.2rem; align-items: start; }
-@media (max-width: 30rem) { .dwin-in { grid-template-columns: 1fr; } .dwin-in .dwin-paper { max-width: 9rem; } }
-.dwin-paper img { width: 100%; height: auto; border-radius: 4px; border: 1px solid var(--line); box-shadow: 0 8px 20px rgba(0,0,0,.15); rotate: -2deg; }
-.dwin-txt h2 { font-size: 1.35rem; letter-spacing: -.02em; line-height: 1.15; margin: 0 0 .5rem; }
-.dwin-txt p { margin: 0 0 .7rem; color: #33332F; font-size: .97rem; }
-.dwin-txt .dl-meta { font: .78rem var(--mono); color: var(--muted); }
-@media (prefers-reduced-motion: no-preference) { .dwin[open] { animation: popIn .3s cubic-bezier(.2,.8,.2,1); } @keyframes popIn { from { opacity: 0; transform: translateY(14px) scale(.96); } } }
-.dl-nl { margin: .5rem 0 1.5rem; display: grid; gap: .9rem 1.5rem; align-items: center; padding: clamp(1.1rem, 3vw, 1.6rem); border: 1.5px solid var(--ink); border-radius: 16px; background: #161616; color: #F5F5F2; box-shadow: 5px 5px 0 var(--pulse); }
-@media (min-width: 56rem) { .dl-nl { grid-template-columns: 1fr minmax(0, 26rem); } }
-.dl-nl b { display: block; font-size: 1.25rem; letter-spacing: -.02em; margin-bottom: .2rem; }
-.dl-nl span { color: #B9B9B0; }
-.dl-nl-f { display: flex; gap: .5rem; }
-.dl-nl-f input { flex: 1; min-width: 0; min-height: 48px; padding: 0 .9rem; font: 1rem var(--f); border: 1.5px solid #3A3B38; border-radius: var(--r); background: #222321; color: #fff; }
-@media (max-width: 30rem) { .dl-nl-f { flex-direction: column; } }
-</style>
 <link rel="stylesheet" href="../assets/brand.css">
+<link rel="stylesheet" href="../assets/blog3d.css">
+<link rel="stylesheet" href="../assets/strana.css">
 </head>
-<body>
+<body class="dk">
 <a class="skip" href="#main" data-en="Skip to content">Preskočiť na obsah</a>
 <div class="progress" aria-hidden="true"></div>
 <header class="bar">
@@ -94,64 +38,67 @@ html.js .dls { display: none; }
   </div>
 </header>
 
-<main id="main" class="wrap">
-  <header class="dls-head">
+<main id="main" class="blog">
+  <header class="hl"><span class="p-w" aria-hidden="true"></span><div class="wrap">
     <h1 data-en="Free downloads">Na stiahnutie zadarmo</h1>
-    <p class="lead" data-en="No e-mail, no sign-up. Click an icon like on a desktop. The files are in Slovak.">Žiadny email, žiadna registrácia. Klikni na ikonu ako na ploche a otvorí sa ti okno.</p>
-  </header>
-  <div class="desk" id="desk" aria-label="Súbory na stiahnutie"></div>
-  <dialog class="dwin" id="dwin" aria-labelledby="dwinT"><div class="dwin-bar"><i title="Zavrieť"></i><i></i><i></i><span id="dwinName">súbor.pdf</span></div><div class="dwin-in"><div class="dwin-paper"></div><div class="dwin-txt"></div></div></dialog>
-  <div class="dls">
-    <article class="dl rv">
-      <a class="dl-paper" href="../stiahni/ai-prirucka.pdf" download="AI-prirucka-Robert-Durica.pdf"><img src="../img/stiahni/ai-prirucka.webp" width="600" height="848" loading="lazy" alt="Náhľad: AI príručka"></a>
-      <div class="dl-txt">
-        <p class="label"><span class="dot" aria-hidden="true"></span> Príručka</p>
-        <h2>AI príručka</h2>
-        <p>Umelá inteligencia po ľudsky: 14 pojmov (AI, LLM, agent…), AGI a superinteligencia, ako písať prompty, 10 hotových promptov, môj tím AI botov a ťahák na 7 dní.</p>
-        <p class="dl-meta">PDF · 17 strán · 102 kB</p>
-        <div class="dl-act"><a class="btn btn-dark" href="../stiahni/ai-prirucka.pdf" download="AI-prirucka-Robert-Durica.pdf">Stiahnuť PDF</a><a class="dl-art" href="../blog/prvych-30-minut-s-ai/">Ako s tým začať →</a></div>
+    <p class="lead" data-en="No e-mail, no sign-up. Flip through it here first. The files are in Slovak.">Bez e-mailu a bez registrácie. Najprv si to tu prelistuj, potom stiahni.</p>
+    <span class="ob" aria-hidden="true"><img src="../img/brand/3d/dokument_a.webp" width="440" height="440" alt=""><img src="../img/brand/3d/dokument_b.webp" width="440" height="440" alt=""></span>
+  </div></header>
+  <div class="p-sheet"><div class="wrap">
+    <div class="sb">
+      <article class="big">
+        <div class="vj"><figure><img src="n/prirucka-01.webp" data-big="n/prirucka-01v.webp" width="300" height="424" alt="AI príručka, titulná strana"></figure><figure><img src="n/prirucka-06.webp" data-big="n/prirucka-06v.webp" width="300" height="424" loading="lazy" alt="Strana 6: motor, auto a autopilot"></figure><figure><img src="n/prirucka-07.webp" data-big="n/prirucka-07v.webp" width="300" height="424" loading="lazy" alt="Strana 7: od chatbota k superinteligencii"></figure></div>
+        <div>
+          <h2>AI príručka</h2>
+          <p data-en="AI in plain Slovak: 14 terms, how to write prompts, 10 ready-made prompts, my team of AI bots and a 7-day plan.">Umelá inteligencia po ľudsky: 14 pojmov, ako písať prompty, 10 hotových promptov, môj tím AI botov a ťahák na prvých 7 dní.</p>
+          <p class="meta" data-en="PDF · 17 pages · 2 MB">PDF · 17 strán · 2 MB</p>
+          <p class="cta"><a class="btn btn-red" href="../stiahni/ai-prirucka.pdf" download="AI-prirucka-Robert-Durica.pdf" data-en="Download PDF">Stiahnuť PDF</a><a class="btn" href="../blog/prvych-30-minut-s-ai/" data-en="How to start">Ako začať</a></p>
+        </div>
+        <div class="ns" aria-label="Strany príručky"><figure><img src="n/prirucka-01.webp" data-big="n/prirucka-01v.webp" width="300" height="424" loading="lazy" alt="AI príručka, strana 1"></figure><figure><img src="n/prirucka-02.webp" data-big="n/prirucka-02v.webp" width="300" height="424" loading="lazy" alt="AI príručka, strana 2"></figure><figure><img src="n/prirucka-03.webp" data-big="n/prirucka-03v.webp" width="300" height="424" loading="lazy" alt="AI príručka, strana 3"></figure><figure><img src="n/prirucka-04.webp" data-big="n/prirucka-04v.webp" width="300" height="424" loading="lazy" alt="AI príručka, strana 4"></figure><figure><img src="n/prirucka-05.webp" data-big="n/prirucka-05v.webp" width="300" height="424" loading="lazy" alt="AI príručka, strana 5"></figure><figure><img src="n/prirucka-06.webp" data-big="n/prirucka-06v.webp" width="300" height="424" loading="lazy" alt="AI príručka, strana 6"></figure><figure><img src="n/prirucka-07.webp" data-big="n/prirucka-07v.webp" width="300" height="424" loading="lazy" alt="AI príručka, strana 7"></figure><figure><img src="n/prirucka-08.webp" data-big="n/prirucka-08v.webp" width="300" height="424" loading="lazy" alt="AI príručka, strana 8"></figure><figure><img src="n/prirucka-09.webp" data-big="n/prirucka-09v.webp" width="300" height="424" loading="lazy" alt="AI príručka, strana 9"></figure><figure><img src="n/prirucka-10.webp" data-big="n/prirucka-10v.webp" width="300" height="424" loading="lazy" alt="AI príručka, strana 10"></figure><figure><img src="n/prirucka-11.webp" data-big="n/prirucka-11v.webp" width="300" height="424" loading="lazy" alt="AI príručka, strana 11"></figure><figure><img src="n/prirucka-12.webp" data-big="n/prirucka-12v.webp" width="300" height="424" loading="lazy" alt="AI príručka, strana 12"></figure><figure><img src="n/prirucka-13.webp" data-big="n/prirucka-13v.webp" width="300" height="424" loading="lazy" alt="AI príručka, strana 13"></figure><figure><img src="n/prirucka-14.webp" data-big="n/prirucka-14v.webp" width="300" height="424" loading="lazy" alt="AI príručka, strana 14"></figure><figure><img src="n/prirucka-15.webp" data-big="n/prirucka-15v.webp" width="300" height="424" loading="lazy" alt="AI príručka, strana 15"></figure><figure><img src="n/prirucka-16.webp" data-big="n/prirucka-16v.webp" width="300" height="424" loading="lazy" alt="AI príručka, strana 16"></figure><figure><img src="n/prirucka-17.webp" data-big="n/prirucka-17v.webp" width="300" height="424" loading="lazy" alt="AI príručka, strana 17"></figure></div>
+      </article>
+      <article>
+        <div class="vj"><figure><img src="n/checklist-01.webp" data-big="n/checklist-01v.webp" width="300" height="424" loading="lazy" alt="Checklist, strana 1"></figure><figure><img src="n/checklist-02.webp" data-big="n/checklist-02v.webp" width="300" height="424" loading="lazy" alt="Checklist, strana 2"></figure></div>
+        <div>
+          <h2>Čo vo firme zautomatizovať</h2>
+          <p data-en="Tick what people do by hand, add the hours and see what it costs you a month.">Zaškrtni, čo robíte ručne, dopíš hodiny a vyjde ti, koľko vás to stojí mesačne.</p>
+          <p class="meta" data-en="Checklist · 2 pages">Checklist · 2 strany</p>
+          <p class="cta"><a class="btn btn-red" href="checklist-automatizacia.pdf" download data-en="Download PDF">Stiahnuť PDF</a></p>
+        </div>
+      </article>
+      <article>
+        <div class="vj"><figure><img src="n/bezpecne-01.webp" data-big="n/bezpecne-01v.webp" width="300" height="424" loading="lazy" alt="Bezpečne s AI, 10 pravidiel"></figure></div>
+        <div>
+          <h2>Bezpečne s AI</h2>
+          <p data-en="10 rules for your team: what never to paste in and what to always check. With a line to sign.">10 pravidiel pre tím: čo do AI nikdy nedávať a čo vždy overiť. S miestom na podpis.</p>
+          <p class="meta" data-en="1 page to hang up · EU AI Act, Article 4">1 strana na zavesenie · EU AI Act, čl. 4</p>
+          <p class="cta"><a class="btn btn-red" href="bezpecne-s-ai.pdf" download data-en="Download PDF">Stiahnuť PDF</a><a class="btn" href="../blog/co-ai-nikdy-nedavat/" data-en="Why">Prečo</a></p>
+        </div>
+      </article>
+      <article>
+        <div class="vj"><figure><img src="n/cv-01.webp" data-big="n/cv-01v.webp" width="300" height="424" loading="lazy" alt="Životopis, strana 1"></figure><figure><img src="n/cv-02.webp" data-big="n/cv-02v.webp" width="300" height="424" loading="lazy" alt="Životopis, strana 2"></figure></div>
+        <div>
+          <h2 data-en="My CV">Moje CV</h2>
+          <p data-en="Everything I’ve done, on two pages.">Všetko, čo som robil, na dvoch stranách.</p>
+          <p class="meta" data-en="PDF · 2 pages">PDF · 2 strany</p>
+          <p class="cta"><a class="btn btn-red" href="../cv-robert-durica-sk.pdf" download data-en="Slovak">Slovensky</a><a class="btn" href="../cv-robert-durica.pdf" download data-en="English">Anglicky</a></p>
+        </div>
+      </article>
+    </div>
+    <div class="dv2">
+      <form class="kt t ma" data-nosi onsubmit="event.preventDefault();var e=this.querySelector('input').value.trim();if(e)location.href='mailto:r@durica.si?subject='+encodeURIComponent('Nové súbory: prihlásenie')+'&body='+encodeURIComponent('Ahoj Robo, pošli mi prosím nový súbor, keď ho spravíš.\nMôj e-mail: '+e);">
+        <span class="ob" aria-hidden="true"><img src="../img/brand/3d/darcek_a.webp" width="440" height="440" loading="lazy" alt=""><img src="../img/brand/3d/darcek_b.webp" width="440" height="440" loading="lazy" alt=""></span>
+        <h2 data-en="Want the next file first?">Chceš ďalší súbor ako prvý?</h2>
+        <p data-en="Leave your e-mail. When I make a new cheat sheet or guide, I’ll send it to you.">Nechaj mi e-mail. Keď spravím nový ťahák alebo príručku, pošlem ti ho.</p>
+        <div class="nf"><input type="email" required placeholder="tvoj@email.sk" aria-label="E-mail" autocomplete="email"><button class="btn btn-red" type="submit" data-en="Send me new files">Posielaj mi novinky</button></div>
+      </form>
+      <div class="kt c ma">
+        <span class="ob" aria-hidden="true"><img src="../img/brand/3d/telefon_a.webp" width="440" height="440" loading="lazy" alt=""><img src="../img/brand/3d/telefon_b.webp" width="440" height="440" loading="lazy" alt=""></span>
+        <h2 data-en="Want it set up in your company?">Chceš to rovno nastaviť vo firme?</h2>
+        <p data-en="15 minutes on a call, free. I’ll tell you what’s worth doing first.">15 minút na telefóne, zadarmo. Poviem ti, čo sa oplatí ako prvé.</p>
+        <p><a class="btn" href="../#hovor" data-en="Book a free call">Dohodnúť hovor</a></p>
       </div>
-    </article>
-    <article class="dl rv">
-      <a class="dl-paper" href="checklist-automatizacia.pdf" download><img src="checklist-automatizacia.webp" width="480" height="679" loading="lazy" alt="Náhľad: Čo vo firme zautomatizovať"></a>
-      <div class="dl-txt">
-        <p class="label"><span class="dot" aria-hidden="true"></span> Checklist</p>
-        <h2>Čo vo firme zautomatizovať</h2>
-        <p>Zaškrtni, čo u vás robí človek ručne, dopíš hodiny a na druhej strane zistíš, kde sa oplatí začať. Na konci ti vyjde, koľko vás to stojí mesačne.</p>
-        <p class="dl-meta">PDF · 2 strany · 306 kB</p>
-        <div class="dl-act"><a class="btn btn-dark" href="checklist-automatizacia.pdf" download>Stiahnuť PDF</a><a class="dl-art" href="../blog/prvych-30-minut-s-ai/">Ako s tým začať →</a></div>
-      </div>
-    </article>
-    <article class="dl rv">
-      <a class="dl-paper" href="bezpecne-s-ai.pdf" download><img src="bezpecne-s-ai.webp" width="480" height="679" loading="lazy" alt="Náhľad: Bezpečne s AI: 10 pravidiel"></a>
-      <div class="dl-txt">
-        <p class="label"><span class="dot" aria-hidden="true"></span> Pravidlá pre tím</p>
-        <h2>Bezpečne s AI: 10 pravidiel</h2>
-        <p>Čo do AI nikdy nedávať a čo vždy overiť. Jedna strana na vytlačenie do kancelárie, s miestom na podpis. Postavené na článku 4 EU AI Act.</p>
-        <p class="dl-meta">PDF · 1 strana · 247 kB</p>
-        <div class="dl-act"><a class="btn btn-dark" href="bezpecne-s-ai.pdf" download>Stiahnuť PDF</a><a class="dl-art" href="../blog/co-ai-nikdy-nedavat/">Prečítaj si prečo →</a></div>
-      </div>
-    </article>
-    <article class="dl rv">
-      <a class="dl-paper" href="../cv-robert-durica-sk.pdf" download><img src="cv.webp" width="480" height="679" loading="lazy" alt="Náhľad: CV Roberta Ďuricu"></a>
-      <div class="dl-txt">
-        <p class="label"><span class="dot" aria-hidden="true"></span> <span data-en="About me">O mne</span></p>
-        <h2 data-en="My CV">Moje CV</h2>
-        <p data-en="Everything I’ve done, on two pages. In Slovak and in English.">Všetko, čo som robil, na dvoch stranách. Po slovensky aj po anglicky.</p>
-        <p class="dl-meta">PDF · 2 strany · ~1,1 MB</p>
-        <div class="dl-act"><a class="btn btn-dark" href="../cv-robert-durica-sk.pdf" download>CV · SK</a><a class="btn" href="../cv-robert-durica.pdf" download>CV · EN</a></div>
-      </div>
-    </article>
-  </div>
-  <form class="dl-nl rv" data-nosi onsubmit="event.preventDefault();var e=this.querySelector('input').value.trim();if(e)location.href='mailto:r@durica.si?subject='+encodeURIComponent('Nové súbory: prihlásenie')+'&body='+encodeURIComponent('Ahoj Robo, pošli mi prosím nový súbor, keď ho spravíš.\\nMôj e-mail: '+e);">
-    <div><b data-en="Want the next file first?">Chceš ďalší súbor ako prvý?</b><span data-en="Leave your e-mail. When I make a new cheat sheet or guide, I’ll send it to you.">Nechaj mi e-mail. Keď spravím nový ťahák alebo príručku, pošlem ti ho.</span></div>
-    <div class="dl-nl-f"><input type="email" required placeholder="tvoj@email.sk" aria-label="E-mail" autocomplete="email"><button class="btn btn-green" type="submit" data-en="Send me new files">Posielaj mi novinky</button></div>
-  </form>
-  <p class="dls-note" data-en="Something missing that would help you? Message me and I may make it next.">Chýba ti tu niečo, čo by ti pomohlo? Napíš mi, možno to bude ďalší súbor.</p>
-  <div class="dls-cta rv">
-    <div><b data-en="Want it set up in your company?">Chceš to rovno nastaviť u vás vo firme?</b><p data-en="15 minutes on a call, free. I’ll tell you what’s worth doing first.">15 minút na telefóne, zadarmo. Poviem ti, čo sa oplatí ako prvé.</p></div>
-    <a class="btn btn-dark" href="../#hovor" data-en="Book a free call">Dohodnúť hovor</a>
-  </div>
+    </div>
+  </div></div>
 </main>
 
 <footer class="foot">
@@ -160,31 +107,9 @@ html.js .dls { display: none; }
     <p><a href="../">Služby</a> · <a href="../blog/">Blog</a> · <a href="../ochrana-udajov/" data-en="Privacy">Ochrana údajov</a> · © 2026 Robert Ďurica</p>
   </div>
 </footer>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Obrázok"><span class="lb-count"></span><button class="lb-x" type="button" aria-label="Zavrieť">✕</button><button class="lb-p" type="button" aria-label="Predchádzajúci">‹</button><div class="lb-stage"></div><button class="lb-n" type="button" aria-label="Ďalší">›</button><p class="lb-cap"></p></div>
 <script src="../assets/common.js"></script>
 <script src="../appky/robos.js" defer></script>
-<script>
-(function () {
-  var desk = document.getElementById("desk"), win = document.getElementById("dwin"); if (!desk || !win || !win.showModal) { document.documentElement.classList.remove("js"); return; }
-  var cards = document.querySelectorAll(".dls .dl");
-  cards.forEach(function (c, i) {
-    var img = c.querySelector(".dl-paper img"), h = c.querySelector("h2").textContent, meta = c.querySelector(".dl-meta").textContent, href = c.querySelector(".dl-paper").getAttribute("href");
-    var b = document.createElement("button"); b.type = "button"; b.className = "dicon";
-    b.innerHTML = "<span class='doc'><img alt='' loading='lazy'><em>PDF</em></span><span></span>"; b.querySelector("img").src = img.src; b.lastChild.textContent = h;
-    b.addEventListener("click", function () {
-      win.querySelector("#dwinName").textContent = (href.split("/").pop() || h);
-      win.querySelector(".dwin-paper").innerHTML = ""; var im = img.cloneNode(); im.removeAttribute("loading"); win.querySelector(".dwin-paper").appendChild(im);
-      var t = win.querySelector(".dwin-txt"); t.innerHTML = "";
-      var h2 = document.createElement("h2"); h2.id = "dwinT"; h2.textContent = h; t.appendChild(h2);
-      [].slice.call(c.querySelectorAll(".dl-txt > p:not(.label):not(.dl-meta)")).forEach(function (p) { t.appendChild(p.cloneNode(true)); });
-      var m = document.createElement("p"); m.className = "dl-meta"; m.textContent = meta; t.appendChild(m);
-      var act = c.querySelector(".dl-act").cloneNode(true); t.appendChild(act); win.showModal();
-    });
-    desk.appendChild(b);
-  });
-  win.querySelector(".dwin-bar i").addEventListener("click", function () { win.close(); });
-  win.addEventListener("click", function (e) { if (e.target === win) win.close(); });
-})();
-</script>
 <script src="/stats.js" defer></script>
 </body>
 </html>

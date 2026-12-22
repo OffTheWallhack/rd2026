@@ -49,7 +49,7 @@
           "<a href='" + ROOT + "stiahni/ai-prirucka.pdf' download='AI-prirucka-Robert-Durica.pdf'><b data-en='AI handbook'>AI príručka</b><span data-en='AI in plain words, 17 pages'>AI po ľudsky, 17 strán</span></a>" +
           "<a href='" + ROOT + "na-stiahnutie/checklist-automatizacia.pdf' download><b>Checklist</b><span data-en='What to automate in a company'>Čo vo firme zautomatizovať</span></a>" +
           "<a href='" + ROOT + "na-stiahnutie/bezpecne-s-ai.pdf' download><b data-en='Safe with AI'>Bezpečne s AI</b><span data-en='10 rules for your team'>10 pravidiel pre tím</span></a>" +
-          "<a href='" + ROOT + "na-stiahnutie/'><b data-en='All files →'>Všetky súbory →</b><span data-en='incl. my CV'>aj moje CV</span></a></span>");
+          "<a href='" + ROOT + "na-stiahnutie/'><b data-en='All files'>Všetky súbory</b><span data-en='incl. my CV'>aj moje CV</span></a></span>");
         nav.appendChild(wrap);
       } else nav.appendChild(a);
       var t = document.createElement("a"); t.href = l[0]; if (cur) t.setAttribute("aria-current", "page");
@@ -202,7 +202,7 @@
   // glass bars match what is under them: light over the light parts, darker over the red one ([data-pod] in brand.css).
   // Positions are measured only when the page changes size, scrolling just compares numbers.
   (function () {
-    var secs = document.querySelectorAll(".shop, .p-sheet, .free, body:not(.dk) main, body:not(.dk) :is(.dl-nl, .dls-cta), .p-sheet .post-cta"), bars = [], zones = [];
+    var secs = document.querySelectorAll(".shop, .p-sheet, .free, body:not(.dk) main, body:not(.dk) :is(.dl-nl, .dls-cta), .p-sheet :is(.post-cta, .kt.t, .kt.c)"), bars = [], zones = [];
     if (!secs.length) return;
     function paint() {
       bars.forEach(function (b) {
@@ -212,7 +212,7 @@
       });
     }
     function measure() {
-      zones = [].map.call(secs, function (s) { var r = s.getBoundingClientRect(); return [r.top + window.scrollY, r.bottom + window.scrollY, s.matches(".free") ? "c" : s.matches(".dl-nl, .dls-cta, .post-cta") ? "t" : "s"]; });
+      zones = [].map.call(secs, function (s) { var r = s.getBoundingClientRect(); return [r.top + window.scrollY, r.bottom + window.scrollY, s.matches(".free, .kt.c") ? "c" : s.matches(".dl-nl, .dls-cta, .post-cta, .kt.t") ? "t" : "s"]; });
       bars = [bar, document.querySelector(".tabbar")].filter(function (b) { return b && b.offsetHeight; }).map(function (b) { var r = b.getBoundingClientRect(); return [b, r.top + r.height / 2]; });
       paint();
     }
@@ -225,7 +225,7 @@
     var lb = document.getElementById("lb"); if (!lb) return;
     var stage = lb.querySelector(".lb-stage"), cap = lb.querySelector(".lb-cap"), cnt = lb.querySelector(".lb-count");
     var group = [], idx = 0, lastFocus = null;
-    var SEL = ".rm .th, .sk-media .m, .rl-media .m, .off .m, .pol, .sheet-mini, .post-shots figure";
+    var SEL = ".rm .th, .sk-media .m, .rl-media .m, .off .m, .pol, .sheet-mini, .post-shots figure, .vj figure, .ns figure";
     function media(fig) { return fig.querySelector("img, video"); }
     function show(i) {
       idx = (i + group.length) % group.length;
@@ -236,7 +236,7 @@
         el = document.createElement("video"); el.muted = true; el.loop = true; el.playsInline = true; el.controls = true; el.autoplay = true;
         el.setAttribute("playsinline", ""); el.poster = m.poster;
         var src = m.querySelector("source"); el.src = src ? src.src : m.currentSrc;
-      } else { el = document.createElement("img"); el.src = m.currentSrc || m.src; el.alt = m.alt; }
+      } else { el = document.createElement("img"); el.src = m.dataset.big || m.currentSrc || m.src; el.alt = m.alt; }
       stage.appendChild(el);
       var fc = fig.querySelector("figcaption"); cap.textContent = fc ? (fc.innerText || fc.textContent).replace(/\s*\n+\s*/g, " · ") : (m.alt || "");
       cnt.textContent = group.length > 1 ? (idx + 1) + " / " + group.length : "";

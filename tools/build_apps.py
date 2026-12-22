@@ -115,28 +115,19 @@ if new_hashes != hashes and not CHECK:
     hash_file.write_text(json.dumps(new_hashes, indent=1, sort_keys=True) + '\n')
 
 # ---------------------------------------------------------------- linky
-ARROW = '<svg class="arr ga" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>'
-IMG_H = {176: 352, 150: 300, 104: 208}
-
-
 def linky_card(a):
     lk = a['linky']
     ext = is_ext(a['url'])
     href = a['url'] if ext else '../' + a['url']
     target = ' target="_blank" rel="noopener"' if ext else ''
-    cls = f'lk game g{lk["h"]}' + (' dark' if lk.get('dark') else '') + (' fx-pulse' if lk.get('pulse') else '')
-    shade = '<i class="shade side"></i>' if lk['shade'] == 'side' else f'<i class="shade" style="background:{lk["shade"]}"></i>'
-    kick = f'      <span class="k">{esc(lk["kicker"])}</span>\n' if lk.get('kicker') else ''
-    badge = f'      <span class="st">{esc(lk["badge"])}</span>\n' if lk.get('badge') else ''
-    gt = 'gt' if lk.get('kicker') else 'gt s'
-    return (f'    <a class="{cls}" href="{esc(href)}"{target} data-gc="{lk["gc"]}">\n'
-            f'      <img src="img/{lk["banner"]}" alt="" width="880" height="{IMG_H[lk["h"]]}" loading="lazy" decoding="async" draggable="false">\n'
-            f'      {shade}\n{kick}{badge}'
-            f'      <span class="{gt}"><b>{esc(lk["title"])}</b><em>{esc(lk["line"])}</em></span>\n'
-            '    </a>\n')
+    pos = f' style="object-position:{lk["pos"]}"' if lk.get('pos') else ''
+    badge = f'<i class="st">{esc(lk["badge"])}</i>' if lk.get('badge') else ''
+    return (f'      <a class="lk t" href="{esc(href)}"{target} data-gc="{lk["gc"]}">'
+            f'<span class="im"><img src="img/{lk["banner"]}" alt="" width="720" height="480" loading="lazy" decoding="async" draggable="false"{pos}>{badge}</span>'
+            f'<b>{esc(lk["title"])}</b><em>{esc(lk["line"])}</em></a>\n')
 
 
-ROBOS_LINK = '    <a class="all" href="../appky/" data-gc="robos"><span>Všetky appky v robOS</span></a>\n'
+ROBOS_LINK = '    <a class="all" href="../appky/" data-gc="robos">Všetky appky v robOS</a>\n'
 
 linky = read('linky/index.html')
 for sec in data['linkySections']:
@@ -145,10 +136,10 @@ for sec in data['linkySections']:
     if not cards:
         body = ''
     else:
-        body = (f'    <h2 class="sec"><span>{sec["title"]}</span><i aria-hidden="true"></i><span class="s2">{esc(sec["note"])}</span></h2>\n\n'
-                + '\n'.join(linky_card(a) for a in cards))
+        body = (f'    <h2 class="sec"><img src="../img/brand/3d/m/{sec["icon"]}.webp" width="192" height="192" loading="lazy" alt="">{esc(sec["title"])}</h2>\n'
+                + '    <div class="tg">\n' + ''.join(linky_card(a) for a in cards) + '    </div>\n')
         if sec.get('robosLink'):
-            body += '\n' + ROBOS_LINK
+            body += ROBOS_LINK
     linky = replace_between(linky, sec['id'], body, '    ')
 write_if_changed('linky/index.html', linky)
 

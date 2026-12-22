@@ -24,6 +24,7 @@ robOS má **jeden zoznam appiek: `apps.json`** (v koreni repa). Z neho sa samo r
    - `win` – veľkosť okna na počítači `[šírka, výška]`
    - `embed: false` – na počítači (plocha Win95) sa appka nedá vložiť do okna, otvorí sa v novej karte
    - na telefóne a iPade sa každá appka otvára v novej karte na celú obrazovku (`embed` ani `away` tam nehrajú rolu)
+   - `linky` – karta na `durica.si/linky`: `section` (`nove`, `hry` alebo `nastroje`), `order`, `title`, `line` (krátky popis), `gc` (názov do štatistiky), `banner` (obrázok 720×480 v `linky/img/`), dobrovoľne `badge` (napr. `alfa verzia`) a `pos` (ktorá časť obrázka ostane vidno pri orezaní, napr. `50% 0`)
    - `visibility: "public"` – bez toho sa appka nezobrazí nikde
 4. Spusti `python3 tools/build_apps.py` (alebo nechaj na GitHub Action `robOS – prepísať z apps.json`, ktorá to urobí po každom pushi do `apps.json`).
 5. Skontroluj `python3 tools/build_apps.py --check`. Ak vypíše „Všetko sedí.“, je hotovo.

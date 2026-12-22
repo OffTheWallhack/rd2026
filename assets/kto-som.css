@@ -25,3 +25,10 @@ html body h2 { font-size: var(--t2); line-height: 1.06; margin: .2rem 0 .45rem; 
 html .ch-y { font-size: 1.6rem; } html .ch h3 { font-size: var(--t3); margin-bottom: .35rem; } html .ch-b > p { font-size: var(--t5); line-height: 1.48; margin-bottom: .8rem; } html .ch-b > p.label { font-size: var(--t6); } html .facts .r { font-size: var(--t5); line-height: 1.42; }
 html .tiles b, html .app b, html .season b { font: 600 var(--t4)/1.2 var(--f); letter-spacing: 0; } html .kid-stats b { font-size: 1.35rem; letter-spacing: 0; } html .kid-stats span, html .app p, html .season p { font-size: var(--t6); } html .dj-txt > p, html .work > div > p:not(.label), html .tl li { font-size: var(--t5); line-height: 1.48; } html .band-row { font: 800 var(--t3) var(--fh); letter-spacing: 0; }
 @media (min-width: 48rem) { html .ch-y { font-size: 2.4rem; } html .kid-stats b { font-size: 1.7rem; } }
+
+/* 3D ikonky namiesto čiarových */
+.i3 { display: block; width: 3.1rem; height: 3.1rem; flex: none; } .now-list .i3 { width: 2.9rem; height: 2.9rem; margin: -.3rem .1rem -.3rem -.25rem; align-self: center; } html .now-list li { flex-wrap: nowrap; align-items: center; } .now-list li > span:not(.tag) { flex: 1; min-width: 0; } .now-list .tag { flex: none; margin-left: auto; } html .now-list .yt { flex: none; margin-left: auto; text-decoration: none; color: #fff; }
+html .tiles a { position: relative; justify-content: end; min-height: 5.9rem; padding-right: 4rem; } .tiles .i3 { position: absolute; right: .35rem; top: 50%; translate: 0 -50%; width: 3.9rem; height: 3.9rem; transition: scale .3s; } .tiles a:hover .i3 { scale: 1.08; }
+@media (min-width: 48rem) { html .tiles a { min-height: 8.4rem; padding-right: 6.4rem; } .tiles .i3 { width: 6rem; height: 6rem; right: .7rem; } .now-list .i3 { width: 3.6rem; height: 3.6rem; } }
+@media (min-width: 48rem) and (max-width: 63.99rem) { html .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 23rem) { html .tiles a { min-height: 7.9rem; padding: .7rem; } .tiles .i3 { top: .4rem; translate: none; width: 3.2rem; height: 3.2rem; } html .tiles b { font-size: .95rem; } }

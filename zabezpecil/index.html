@@ -8,17 +8,16 @@
 <link rel="canonical" href="https://durica.si/zabezpecil/">
 <meta property="og:title" content="Zabezpeč si účty skôr, ako ti ich hacknú">
 <meta property="og:description" content="Checklist na jeden večer: heslá, 2FA a odhlásenie cudzích zariadení vo všetkých appkách. Aj kvíz Rozpoznáš podvod?">
-<meta property="og:image" content="https://durica.si/img/og.jpg">
+<meta property="og:image" content="https://durica.si/zabezpecil/og.jpg">
 <meta property="og:url" content="https://durica.si/zabezpecil/">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="sk_SK">
-<meta name="theme-color" content="#F5F5F2">
+<meta name="theme-color" content="#17171C">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-title" content="si/zabezpecil">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/big-shoulders.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/barlow-400.woff2" crossorigin>
 <style>
 :root{--bg:#F5F5F2;--card:#fff;--ink:#161616;--mut:#5C5C55;--line:#DCDCD4;--red:#C1121F;--red-soft:#FBE9EA;--ok:#1FAF6F;--ok-ink:#0F7A4A;--f:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--pad:clamp(18px,5vw,40px);--ease:cubic-bezier(.2,.8,.2,1)}
 *,*::before,*::after{box-sizing:border-box;min-width:0}
@@ -202,7 +201,7 @@ footer .acts{margin-top:14px}
 
 /* verzia pre rodičov */
 #mama{display:none;padding:24px 0 10px}
-body.mama main>*:not(#mama){display:none}
+body.mama .hero,body.mama .pap>.wrap>*:not(#mama){display:none}
 body.mama #mama{display:block}
 body.mama .top .prog,body.mama .bar{visibility:hidden}
 #mama h2{font-size:clamp(30px,7vw,40px);margin-bottom:8px}
@@ -241,20 +240,22 @@ body.mama .top .prog,body.mama .bar{visibility:hidden}
   a{text-decoration:none}
 }
 </style>
+<link rel="stylesheet" href="../assets/skin.css">
 </head>
-<body class="os-ios">
+<body class="os-ios s-zab">
 
 <header class="top">
   <div class="wrap top-in">
-    <a class="back" href="/">← durica.si</a>
+    <a class="back sk-back" href="/"><img src="../img/brand/duriica-D.svg" alt="">durica.si</a>
     <div class="prog" aria-live="polite"><span class="lv" id="lv">Nováčik</span><span class="ct" id="cnt">0 / 0</span></div>
   </div>
   <div class="bar" aria-hidden="true"><i id="bar"></i></div>
 </header>
 
-<main class="wrap">
+<main>
 
-<div class="hero">
+<div class="hero sk-h"><div class="wrap">
+  <span class="sk-o" aria-hidden="true"><img src="../img/brand/3d/stit_a.webp" width="440" height="440" alt=""><img src="../img/brand/3d/stit_b.webp" width="440" height="440" alt=""></span>
   <span class="tag mono">Dôležité upozornenie</span>
   <h1>Zabezpeč si účty skôr, ako ti ich hacknú</h1>
   <p class="lead">Kamarátovi hackli naraz WhatsApp, Instagram aj Telegram. Hackerovi stačila jedna správa a jeden kód. Tento checklist ti zaberie jeden večer. Odškrtávaj si ho, postup sa ti uloží v telefóne.</p>
@@ -262,7 +263,8 @@ body.mama .top .prog,body.mama .bar{visibility:hidden}
     <button class="btn" type="button" data-mama>Verzia pre rodičov</button>
   </div>
   <p class="meta">Aktualizované 10. 12. 2026 · Nič tu nie je platené ani sponzorované. Názvy v menu sa môžu líšiť podľa verzie a jazyka appky.</p>
-</div>
+</div></div>
+<div class="pap"><div class="wrap">
 
 <!-- Čo používaš -->
 <div class="pick" id="pouzivam">
@@ -279,9 +281,9 @@ body.mama .top .prog,body.mama .bar{visibility:hidden}
 <div class="sec">
   <h2>3 pravidlá, ktoré ťa ochránia hneď</h2>
   <div class="rules">
-    <div class="rule"><b>1. Kód nikomu nepošli. Nikdy.</b><p>Prišiel ti 6-miestny kód, o ktorý si nežiadal? Niekto sa práve skúša dostať do tvojho účtu. Hacker ti často píše z účtu kamaráta, že ti kód poslal omylom.</p></div>
-    <div class="rule"><b>2. Neklikaj na „hlasuj za mňa“.</b><p>Hlasovania, súťaže a „pozri, si na fotke“ od známych bývajú pasca. Na stránku z takého linku nikdy nezadávaj číslo ani heslo.</p></div>
-    <div class="rule"><b>3. Banka si heslá ani kódy nepýta.</b><p>Ani cez telefón, ani SMS, ani e-mailom. Ak ich od teba niekto chce, ukonči hovor a zavolaj do banky sám.</p></div>
+    <div class="rule"><img class="i3" src="../img/brand/3d/m/bublina.webp" width="192" height="192" loading="lazy" alt=""><b>Kód nikomu nepošli. Nikdy.</b><p>Prišiel ti 6-miestny kód, o ktorý si nežiadal? Niekto sa práve skúša dostať do tvojho účtu. Hacker ti často píše z účtu kamaráta, že ti kód poslal omylom.</p></div>
+    <div class="rule"><img class="i3" src="../img/brand/3d/m/medaila.webp" width="192" height="192" loading="lazy" alt=""><b>Neklikaj na „hlasuj za mňa“.</b><p>Hlasovania, súťaže a „pozri, si na fotke“ od známych bývajú pasca. Na stránku z takého linku nikdy nezadávaj číslo ani heslo.</p></div>
+    <div class="rule"><img class="i3" src="../img/brand/3d/m/kufrik.webp" width="192" height="192" loading="lazy" alt=""><b>Banka si heslá ani kódy nepýta.</b><p>Ani cez telefón, ani SMS, ani e-mailom. Ak ich od teba niekto chce, ukonči hovor a zavolaj do banky sám.</p></div>
   </div>
 </div>
 
@@ -305,12 +307,12 @@ body.mama .top .prog,body.mama .bar{visibility:hidden}
       <p><b>Tomášovi už účet nepatrí.</b> Hacker sa doňho dostal rovnako, cez kód od jeho kamaráta.</p>
       <p>Teraz píše z tvojho účtu všetkým tvojim kontaktom presne tú istú správu. Alebo si pýta peniaze „na pár dní“.</p>
       <p>Jediné, čo ho zastaví: <b>overovanie v dvoch krokoch</b> a pravidlo, že kód nepošleš nikomu.</p>
-      <button class="ghost" type="button" id="replay">↻ Prehrať znova</button>
+      <button class="ghost" type="button" id="replay">Prehrať znova</button>
     </div>
   </div>
 </div>
 
-<div class="four">
+<div class="four"><span class="sk-o" aria-hidden="true"><img src="../img/brand/3d/fajka_a.webp" width="440" height="440" loading="lazy" alt=""><img src="../img/brand/3d/fajka_b.webp" width="440" height="440" loading="lazy" alt=""></span>
   <h2>Pri každom účte urob tieto 4 veci</h2>
   <ol>
     <li><b>Nové heslo.</b> Vygeneruje ti ho správca hesiel. Každá stránka má iné.</li>
@@ -327,7 +329,7 @@ body.mama .top .prog,body.mama .bar{visibility:hidden}
 
 <!-- 1 -->
 <section class="tier" id="dnes">
-  <div class="tier-h"><span class="n">01</span><h2>Najdôležitejšie, sprav dnes</h2></div>
+  <div class="tier-h"><span class="n"><img class="i3" src="../img/brand/3d/m/zamok.webp" width="192" height="192" loading="lazy" alt=""></span><h2>Najdôležitejšie, sprav dnes</h2></div>
   <p class="sub">Cez e-mail a telefón sa dá dostať do všetkého ostatného. Preto idú prvé. Ťukni na kartu a otvorí sa.</p>
 
   <details class="app" data-app="spravca" data-min="10">
@@ -449,7 +451,7 @@ body.mama .top .prog,body.mama .bar{visibility:hidden}
 
 <!-- 2 -->
 <section class="tier" id="siete">
-  <div class="tier-h"><span class="n">02</span><h2>Sociálne siete a chaty</h2></div>
+  <div class="tier-h"><span class="n"><img class="i3" src="../img/brand/3d/m/bublina.webp" width="192" height="192" loading="lazy" alt=""></span><h2>Sociálne siete a chaty</h2></div>
   <p class="sub">Tu hackeri berú účty najčastejšie a potom z nich píšu tvojim známym.</p>
 
   <details class="app" data-app="meta" data-min="6">
@@ -551,7 +553,7 @@ body.mama .top .prog,body.mama .bar{visibility:hidden}
 
 <!-- 3 -->
 <section class="tier" id="peniaze">
-  <div class="tier-h"><span class="n">03</span><h2>Peniaze a nákupy</h2></div>
+  <div class="tier-h"><span class="n"><img class="i3" src="../img/brand/3d/m/kufrik.webp" width="192" height="192" loading="lazy" alt=""></span><h2>Peniaze a nákupy</h2></div>
   <p class="sub">Všade, kde máš uloženú kartu alebo peniaze.</p>
   <details class="app" data-app="peniaze" data-min="10">
     <summary><span class="t">PayPal, e-shopy, krypto</span><span class="min">~10 min</span><span class="st"></span><i class="chev"></i></summary>
@@ -568,7 +570,7 @@ body.mama .top .prog,body.mama .bar{visibility:hidden}
 
 <!-- 4 -->
 <section class="tier" id="doplnkove">
-  <div class="tier-h"><span class="n">04</span><h2>Doplnkové, aby ti nič neušlo</h2></div>
+  <div class="tier-h"><span class="n"><img class="i3" src="../img/brand/3d/m/kocka.webp" width="192" height="192" loading="lazy" alt=""></span><h2>Doplnkové, aby ti nič neušlo</h2></div>
   <p class="sub">Menej kritické, ale tiež sa dajú zneužiť.</p>
   <details class="app" data-app="ostatne" data-min="15">
     <summary><span class="t">Ostatné účty a domácnosť</span><span class="min">~15 min</span><span class="st"></span><i class="chev"></i></summary>
@@ -588,7 +590,7 @@ body.mama .top .prog,body.mama .bar{visibility:hidden}
 
 <!-- kvíz -->
 <section class="tier" id="kviz">
-  <div class="tier-h"><span class="n">05</span><h2>Rozpoznáš podvod?</h2></div>
+  <div class="tier-h"><span class="n"><img class="i3" src="../img/brand/3d/m/otaznik.webp" width="192" height="192" loading="lazy" alt=""></span><h2>Rozpoznáš podvod?</h2></div>
   <p class="sub">5 správ, aké chodia ľuďom naozaj. Tipni si.</p>
   <p class="score" id="score">Skóre: 0 / 5</p>
   <div class="quiz" id="quiz">
@@ -602,7 +604,7 @@ body.mama .top .prog,body.mama .bar{visibility:hidden}
 
 <!-- hackli -->
 <section class="tier" id="hackli">
-  <div class="tier-h"><span class="n">06</span><h2>Už ťa hackli?</h2></div>
+  <div class="tier-h"><span class="n"><img class="i3" src="../img/brand/3d/m/majak.webp" width="192" height="192" loading="lazy" alt=""></span><h2>Už ťa hackli?</h2></div>
   <div class="sos">
     <ol>
       <li><b>Najprv e-mail.</b> Z iného zariadenia zmeň heslo do e-mailu a odhlás všetky zariadenia.</li>
@@ -616,7 +618,7 @@ body.mama .top .prog,body.mama .bar{visibility:hidden}
 </section>
 
 <section class="tier" id="potom">
-  <div class="tier-h"><span class="n">07</span><h2>Raz za pol roka</h2></div>
+  <div class="tier-h"><span class="n"><img class="i3" src="../img/brand/3d/m/stopky.webp" width="192" height="192" loading="lazy" alt=""></span><h2>Raz za pol roka</h2></div>
   <details class="app" data-app="polrok" data-min="5">
     <summary><span class="t">Pravidelná kontrola</span><span class="min">~5 min</span><span class="st"></span><i class="chev"></i></summary>
     <div class="bd">
@@ -625,14 +627,14 @@ body.mama .top .prog,body.mama .bar{visibility:hidden}
         <li><label><input type="checkbox" data-id="r-pm"><span>Pozriem sa do správcu hesiel na slabé a opakované heslá</span></label></li>
         <li><label><input type="checkbox" data-id="r-cal"><span>Pridal som si pripomienku do kalendára</span></label></li>
       </ul>
-      <div class="links"><button class="btn sm dark" type="button" id="ics">📅 Pripomeň mi o pol roka</button></div>
+      <div class="links"><button class="btn sm dark" type="button" id="ics">Pripomeň mi o pol roka</button></div>
     </div>
   </details>
 </section>
 
 <!-- verzia pre rodičov -->
 <section id="mama" aria-label="Verzia pre rodičov">
-  <button class="ghost" type="button" data-mama>← Celý návod</button>
+  <button class="ghost" type="button" data-mama>Celý návod</button>
   <h2 style="margin-top:18px">5 vecí, ktoré ťa ochránia</h2>
   <p class="lead">Stačí to spraviť raz. Ak niečo nejde, ukáž túto stránku niekomu z rodiny.</p>
   <ol class="big">
@@ -645,6 +647,7 @@ body.mama .top .prog,body.mama .bar{visibility:hidden}
   <div class="acts"><a class="btn wa" id="wa-mama" href="#" rel="noopener">Pošli to rodičom na WhatsApp</a></div>
 </section>
 
+</div></div>
 </main>
 
 <footer>
@@ -653,7 +656,7 @@ body.mama .top .prog,body.mama .bar{visibility:hidden}
     <div class="acts">
       <a class="btn wa" id="wa-share" href="#" rel="noopener">Pošli rodičom</a>
       <button class="btn" type="button" id="share">Zdieľať</button>
-      <button class="btn" type="button" id="print">🖨 Vytlačiť</button>
+      <button class="btn" type="button" id="print">Vytlačiť</button>
     </div>
     <p>Pripravil <a href="/">Robert Ďurica</a> · durica.si</p>
     <button class="ghost" type="button" id="reset">Vymazať moje odškrtnutia</button>
@@ -665,7 +668,7 @@ body.mama .top .prog,body.mama .bar{visibility:hidden}
 
 <div class="ov" id="win" role="dialog" aria-modal="true" aria-label="Hotovo">
   <div class="panel win">
-    <div class="big">🛡️</div>
+    <div class="big"><img src="../img/brand/3d/m/stit.webp" width="120" height="120" alt="" style="margin:0 auto"></div>
     <h2>Pevnosť!</h2>
     <p>Všetko máš zabezpečené. Teraz pomôž ostatným, pošli im to.</p>
     <div class="acts">
@@ -676,7 +679,7 @@ body.mama .top .prog,body.mama .bar{visibility:hidden}
   </div>
 </div>
 
-<button class="btn dark tilt" type="button" id="tilt">📱 Nakláňaj mobilom</button>
+<button class="btn dark tilt" type="button" id="tilt">Nakláňaj mobilom</button>
 <canvas id="conf" aria-hidden="true"></canvas>
 <div class="toast" id="toast" role="status"></div>
 

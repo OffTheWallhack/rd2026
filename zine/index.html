@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
-<title>Zine.sk · Tvoje fotky patria na papier</title>
+<title>Zine.sk · Jeden papier, osem strán</title>
 <meta name="description" content="Urob si zine z fotiek priamo v mobile. Filtre, pasparty, texty ako v IG storke. Appka poukladá strany na papier a ukáže, ako ho poskladať.">
-<meta name="theme-color" content="#f5f1e8">
+<meta name="theme-color" content="#0f5a49">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -14,68 +14,55 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="ikony/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="ikony/icon-180.png">
-<meta property="og:title" content="zine.sk – zine z fotiek, tlač doma">
+<meta property="og:title" content="Zine.sk: jeden papier, osem strán">
 <meta property="og:description" content="Filtre, pasparty, texty ako v IG storke. Appka poukladá strany na papier a ukáže, ako ho poskladať.">
 <meta property="og:image" content="https://durica.si/zine/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Archivo:wght@500;700&family=Bebas+Neue&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Bungee&family=Caveat:wght@600&family=Courier+Prime&family=DM+Serif+Display&family=Fraunces:wght@600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=Oswald:wght@600&family=Playfair+Display:wght@700&family=Rubik+Mono+One&family=Sedgwick+Ave&family=Shrikhand&family=Space+Mono&family=Syne:wght@800&display=swap">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Archivo:wght@500;700&family=Bebas+Neue&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Bungee&family=Caveat:wght@600&family=Courier+Prime&family=DM+Serif+Display&family=Fraunces:wght@600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=Oswald:wght@600&family=Playfair+Display:wght@700&family=Rubik+Mono+One&family=Sedgwick+Ave&family=Shrikhand&family=Space+Mono&family=Syne:wght@800&display=swap">
+<link rel="preload" href="pismo/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script data-goatcounter="https://durica.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
+<script>try{document.documentElement.dataset.mat=localStorage.getItem("zine_mat")||"zelena"}catch(e){}</script>
 <a class="skip" href="#hMain">Preskočiť na obsah</a>
 
 <!-- DOMOV -->
 <section id="home" class="view home">
+<div class="mat">
   <header class="hhead">
-    <span class="caps hmark"><span>Zine.sk</span><span class="hdash" aria-hidden="true">—</span><span data-t="mark">foto zine appka</span></span>
-    <button id="lang" class="lang caps" type="button" aria-label="Switch to English">EN</button>
+    <span class="logo">Zine.sk</span>
+    <button id="matBtn" class="hb" type="button" aria-label="Farba podložky" data-ta="matColorT"><i></i></button>
+    <button id="lang" class="hb" type="button" aria-label="Switch to English">EN</button>
   </header>
   <main id="hMain" class="hmain">
-    <section class="brand" aria-labelledby="hTitle">
-      <p class="caps blabel" data-t="label">Pre fotografov / dizajnérov / študentov</p>
-      <h1 id="hTitle" class="wordmark">Zine.sk</h1>
-      <p class="tagline" data-t="tagline">Tvoje fotky patria na papier.</p>
-      <p class="lead" data-t="lead">Jednoduchá appka, ktorá z tvojich fotiek spraví zine na tlač doma. Málo nástrojov, editoriálny výsledok.</p>
-      <div class="bcta">
+    <section class="hero" aria-labelledby="hTitle">
+      <div class="nums" aria-hidden="true"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i></div>
+      <h1 id="hTitle"><span class="l1" data-t="hl1">Jeden papier,</span> <span class="l2" data-t="hl2">osem strán.</span></h1>
+      <div class="hfold"><canvas id="hFold" role="img" aria-label="Papier, ktorý sa skladá na zine" data-ta="foldAria"></canvas></div>
+      <div class="scrub">
+        <input id="hScrub" type="range" min="0" max="1" step="0.001" value="0" aria-label="Poskladať papier" data-ta="scrubAria">
+        <span class="sc-l" style="left:0" data-t="sc1">Papier</span><span class="sc-l" style="left:19%" data-t="sc2">Strih</span><span class="sc-l" style="left:46%" data-t="sc3">Prehyb</span><span class="sc-l" style="left:72%" data-t="sc4">Kríž</span><span class="sc-l" style="left:100%" data-t="sc5">Zine</span>
+      </div>
+      <div class="hcta">
         <button id="hNew" class="btn btn-pri" type="button" data-t="newZine">Vytvoriť zine</button>
-        <button id="hImport" class="btn btn-ghost" type="button" data-t="openFile">Otvoriť zo súboru</button>
-      </div>
-    </section>
-
-    <ol class="flow caps" aria-label="Postup">
-      <li data-t="fUp">Nahraj</li><li data-t="fCo">Zlož</li><li data-t="fPr">Vytlač</li>
-    </ol>
-
-    <section class="btiles" aria-label="Zine.sk v skratke">
-      <div class="bt bt-cover" aria-hidden="true">
-        <div class="mock"><span class="mk-logo">Zine.sk</span><span class="mk-photo"></span><span class="mk-foot"><span>No. 01</span><span data-t="mkSub">Foto zine</span></span></div>
-      </div>
-      <div class="bt bt-blue"><span class="bnum">8</span><span class="bcap" data-t="t8">strán z jedného papiera A4</span></div>
-      <div class="bt bt-ink"><span class="caps bstack" data-t="tApp">Foto zine appka</span><span class="bline" aria-hidden="true"></span></div>
-      <div class="bt bt-beta"><span class="bnum bnum-ink">0 €</span><span class="bcap" data-t="tBeta">počas bety, PDF na tlač zadarmo</span></div>
-    </section>
-
-    <figure class="spread" aria-labelledby="spCap">
-      <div class="sp-book" aria-hidden="true">
-        <div class="sp-page sp-l"><img src="foto/ufo.webp" alt="" width="900" height="1107" loading="lazy" decoding="async"></div>
-        <div class="sp-page sp-r"><img src="foto/park.webp" alt="" width="1000" height="727" loading="lazy" decoding="async"><span class="sp-txt">Pod UFOm</span><span class="sp-no">06 / 07</span></div>
-      </div>
-      <figcaption id="spCap" data-t="spCap">Ukážka dvojstrany: skatepark Pod UFOm, Bratislava.</figcaption>
-    </figure>
-
-    <section class="tpls" aria-labelledby="hTplTitle">
-      <h2 id="hTplTitle" data-t="tplTitle">Začni so šablónou</h2>
-      <div class="tlist">
-        <button class="tcard" type="button" data-tpl="skate"><span class="tprev"><img src="foto/tpl-skate.webp" alt="" width="360" height="510" loading="lazy" decoding="async"></span><b data-t="tplSkate">Skate jam</b><small data-t="tplSkateD">Fotoreport z akcie, 8 strán</small></button>
-        <button class="tcard" type="button" data-tpl="invite"><span class="tprev"><img src="foto/tpl-invite.webp" alt="" width="360" height="510" loading="lazy" decoding="async"></span><b data-t="tplInvite">Pozvánka</b><small data-t="tplInviteD">Program akcie na 1 papier</small></button>
+        <p class="lead" data-t="lead">Nahraj fotky, uprav ich v mobile a vytlač doma. Zadarmo.</p>
       </div>
     </section>
 
     <section id="hProjects" class="projects" aria-labelledby="hProjTitle">
-      <h2 id="hProjTitle" data-t="yourZines">Tvoje ziny</h2>
+      <div class="sechead"><h2 id="hProjTitle" data-t="yourZines">Tvoje ziny</h2><button id="hImport" class="tbtn" type="button" data-t="openFile">Otvoriť zo súboru</button></div>
       <div id="hList" class="plist"></div>
+    </section>
+
+    <section class="tpls" aria-labelledby="hTplTitle">
+      <div class="sechead"><h2 id="hTplTitle" data-t="tplTitle">Začni so šablónou</h2></div>
+      <div class="trow">
+        <button class="tcard" type="button" data-tpl="skate"><span class="book"><img class="in" src="foto/tpl-skate-in.webp" alt="" loading="lazy" decoding="async"><span class="cov"><img src="foto/tpl-skate.webp" alt="" width="360" height="509" loading="lazy" decoding="async"></span></span><b data-t="tplSkate">Skate jam</b><small data-t="tplSkateD">Fotoreport z akcie</small></button>
+        <button class="tcard" type="button" data-tpl="invite"><span class="book"><img class="in" src="foto/tpl-invite-in.webp" alt="" loading="lazy" decoding="async"><span class="cov"><img src="foto/tpl-invite.webp" alt="" width="360" height="509" loading="lazy" decoding="async"></span></span><b data-t="tplInvite">Pozvánka</b><small data-t="tplInviteD">Program akcie</small></button>
+        <button class="tcard" type="button" data-tpl="year"><span class="book"><img class="in" src="foto/tpl-year-in.webp" alt="" loading="lazy" decoding="async"><span class="cov"><img src="foto/tpl-year.webp" alt="" width="360" height="509" loading="lazy" decoding="async"></span></span><b data-t="tplYear">Rok 2026</b><small data-t="tplYearD">Štyri ročné obdobia</small></button>
+      </div>
     </section>
 
     <section class="how" aria-labelledby="hHowTitle">
@@ -86,16 +73,16 @@
         <li data-t="how3">Hýb fotkami, pridaj filtre, pasparty a texty.</li>
         <li data-t="how4">Stiahni PDF, vytlač doma, prestrihni a poskladaj podľa návodu.</li>
       </ol>
+      <button id="hGuide" class="btn btn-ghost" type="button" data-t="foldGuide">Návod na skladanie</button>
     </section>
 
-    <p id="hInstall" class="note" hidden data-t="installTip">Tip: pridaj si appku na plochu (Zdieľať → Pridať na plochu). Inak môže iPhone po pár dňoch projekty zmazať.</p>
-    <p class="note" data-t="privacy">Fotky ostávajú v tvojom mobile. Nikam ich neposielame.</p>
-
     <footer class="hfoot">
-      <button id="hGuide" class="btn btn-ghost" type="button" data-t="foldGuide">Návod na skladanie</button>
+      <p id="hInstall" class="note" hidden data-t="installTip">Tip: pridaj si appku na plochu (Zdieľať → Pridať na plochu). Inak môže iPhone po pár dňoch projekty zmazať.</p>
+      <p class="note" data-t="privacy">Fotky ostávajú v tvojom mobile. Nikam ich neposielame.</p>
       <a href="/" class="hlink">durica.si</a>
     </footer>
   </main>
+</div>
 </section>
 
 <!-- EDITOR -->
@@ -113,8 +100,8 @@
     <button id="eGuides" class="stage-chip" type="button" aria-pressed="true" data-t="margins">Okraje</button>
     <p id="hint" class="hint" aria-live="polite"></p>
   </div>
-  <div id="sheet" class="sheet" hidden></div>
   <nav id="strip" class="strip" aria-label="Strany"></nav>
+  <div id="sheet" class="sheet" hidden></div>
   <nav id="dock" class="dock" aria-label="Nástroje"></nav>
 </section>
 
@@ -148,6 +135,7 @@
 <input type="file" id="fileOne" accept="image/*" hidden>
 <input type="file" id="fileProj" accept=".zine,application/json" hidden>
 
+<script src="fold.js"></script>
 <script src="app.js"></script>
 <script src="/stats.js" defer></script>
 </body>

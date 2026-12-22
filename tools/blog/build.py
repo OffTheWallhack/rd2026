@@ -320,10 +320,11 @@ def build_post(p, newer, older, posts=()):
     nosi = " data-nosi" if p.get("nosi") else ""   # posts about the AI/SI rename keep their wording
     body = f"""  <article class="post"{nosi}>
     <header class="p-head"><span class="p-w" aria-hidden="true"></span><div class="wrap">
-    <p class="label"><a href="../">Blog</a> · <span data-en="{topic(p)[2]}">{topic(p)[1]}</span> · <time datetime="{p['date']}"{den(p, 'title_en', en_date(p['date']))}>{sk_date(p['date'])}</time></p>
+    <p class="label"><a href="../">Blog</a> · <span data-en="{topic(p)[2]}">{topic(p)[1]}</span> · <time datetime="{p['date']}"{den(p, 'title_en', en_date(p['date']))}>{sk_date(p['date'])}</time><span class="rt" data-en=" · {citanie(p)} min read"> · {citanie(p)} min čítania</span></p>
     <h1{den(p, 'title_en', p.get('title_en', ''))}>{esc(p['title'])}</h1>
     <p class="lead"{den(p, 'lead_en', p.get('lead_en', ''))}>{esc(p['lead'])}</p>
     <p class="tags">{tags_html(p)}</p>
+    <div class="post-tools"></div>
     </div></header>
     <div class="p-sheet"><div class="p-col">
     {cover_fig}{fakty(p)}{toc}<div class="prose">

@@ -37,6 +37,7 @@ if (!calm && 'IntersectionObserver' in window) {
 const wakes = ['scroll', 'pointerdown', 'keydown'], idle = window.requestIdleCallback || (f => setTimeout(f, 300));
 function boot() {
   wakes.forEach(n => removeEventListener(n, boot));
+  $$('.hi img').forEach(i => { i.loading = 'eager'; if (i.decode) i.decode().catch(() => {}); });   // fotky pripravené vopred, pri zmene roka nič nezabliká
   idle(() => import('./d3d.js').then(m => m.start({
     canvas: $('#gl'), url: new URL('../img/brand/D.glb', import.meta.url).href, seq: SEQ, calm,
     onLost: () => stage.classList.remove('live'), onBack: () => stage.classList.add('live')

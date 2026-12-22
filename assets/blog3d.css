@@ -1,5 +1,5 @@
 /* blog v 3D brande: tmavá hlavička, čítanie na papieri */
-.blog { padding: 0 !important; overflow-x: clip; }
+.blog { padding: 0 !important; }
 .b-idx { padding-block: 1.1rem 1.8rem; }
 html .b-idx h1 { font-size: 2.2rem; line-height: 1; margin: 0 0 .4rem; color: #fff; } html .b-idx .lead { color: #C9C8CF; font-size: 1rem; line-height: 1.45; margin: 0; }
 .b-f { display: flex; gap: .4rem; margin: .5rem calc(var(--pad) * -1) .7rem; padding: 6px var(--pad); overflow-x: auto; scrollbar-width: none; } .b-f button { position: relative; flex: none; border: 1px solid #4A4A54; min-height: 2.15rem; padding: 0 .75rem; background: none; color: #fff; font: 600 .88rem var(--f); cursor: pointer; } .b-f button::after { content: ""; position: absolute; inset: -6px -2px; } .b-f button[aria-pressed="true"] { background: #fff; border-color: #fff; color: #09090E; }

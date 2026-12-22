@@ -6,7 +6,11 @@ html:root { --f: Archivo, system-ui, -apple-system, "Segoe UI", sans-serif; --mo
   --bg: #F0EEE9; --bg-2: #E4E1DA; --ink: #09090E; --muted: #55535B; --line: #D3CFC6; --pulse: #EC0406; --pulse-ink: #BF0305;
   --night: #09090E; --night-2: #17171C; --night-text: #F4F3F6; --night-muted: #B6B5BB; --r: 0px; --wrap: 77.5rem; background: #09090E; }
 .dk, .bar, .foot, .tabbar { --bg: #09090E; --bg-2: #1B1B21; --ink: #FFFFFF; --muted: #B6B5BB; --line: #303038; --pulse-ink: #FF7A76; color: #F4F3F6; }
-html { font-size: 100%; } html body { font-size: 1.0625rem; line-height: 1.55; overflow-x: clip; }
+html { font-size: 100%; } html body { font-size: 1.0625rem; line-height: 1.55; }
+/* POZOR: na body, main ani inom obale okolo prišpendlených častí (position: sticky) nesmie byť overflow clip ani hidden.
+   Safari na iPhone potom počíta ich polohu nepresne a pri scrollovaní trasú o 1 až 3 body (chyba WebKit 247130).
+   Čo pretŕča do strany, sa orezáva až v konkrétnej sekcii. */
+html body, html main { overflow: visible; }
 body.dk { background: #09090E; } body:not(.dk) { background: #09090E; } body:not(.dk) main { display: flow-root; background: #F0EEE9; box-shadow: 0 0 0 100vmax #F0EEE9; clip-path: inset(0 -100vmax); }
 h1, h2, h3, html .prose h2, html .prose h3 { font-stretch: 122%; font-weight: 800; letter-spacing: -.02em; text-wrap: balance; }
 html .label { text-transform: none; letter-spacing: 0; font: 650 .95rem var(--f); font-stretch: 112%; }

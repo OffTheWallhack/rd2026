@@ -1122,8 +1122,9 @@ body.dh #hud .speed,body.dh #hud .score,body.dh #combo,body.dh #timer{display:no
 <div class="curtain" id="curtain"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
-<script src="gfx.js?v=2"></script>
-<script src="offroad.js?v=2"></script>
+<script src="gfx.js?v=3"></script>
+<script src="props.js?v=1"></script>
+<script src="offroad.js?v=3"></script>
 <script>
 (() => {
 'use strict';
@@ -2412,14 +2413,14 @@ const TRAIL = (() => {
   return { p: out, s: len, total: s };
 })();
 function trailInfo(x, z) {
-  let best = 1e9, bs = 0;
+  let best = 1e9, bs = 0, sg = 1;
   const p = TRAIL.p;
   for (let i = 1; i < p.length; i++) {
     const ax = p[i - 1][0], az = p[i - 1][1], bx = p[i][0], bz = p[i][1], dx = bx - ax, dz = bz - az, L2 = dx * dx + dz * dz;
     const t = clamp(((x - ax) * dx + (z - az) * dz) / L2, 0, 1), d = Math.hypot(x - (ax + dx * t), z - (az + dz * t));
-    if (d < best) { best = d; bs = TRAIL.s[i - 1] + (TRAIL.s[i] - TRAIL.s[i - 1]) * t; }
+    if (d < best) { best = d; bs = TRAIL.s[i - 1] + (TRAIL.s[i] - TRAIL.s[i - 1]) * t; sg = (x - ax) * dz - (z - az) * dx > 0 ? 1 : -1; }
   }
-  return { d: best, s: bs };
+  return { d: best, s: bs, lat: best * sg };
 }
 function trailAt(s) {
   s = clamp(s, 0, TRAIL.total);
@@ -2439,7 +2440,10 @@ function hillLin(z) {
 const hillY = z => .25 * hillLin(z - 4) + .5 * hillLin(z) + .25 * hillLin(z + 4);
 const snowLine = x => 106 + 4 * Math.sin(x * .13);
 function terrainH(x, z) {
-  if (WRL === 'off') return OW.built === 2 ? OFR.hAt(x, z).h : offH(x, z);
+  if (WRL === 'off') return OW.built === 2 ? OFO.hAt(x, z).h : offH(x, z);
+  return dvHill(x, z);
+}
+function dvHill(x, z) {
   if (z <= 50 || x <= 34) return 0;
   const sx = lerp(smooth(34, 44, x), 1, smooth(62, 70, z));
   let h = hillY(z) * sx;
@@ -2617,17 +2621,16 @@ function sbox(x, z, w, d, h, c, rot, y0) { addBoxObs(x, z, w / 2, d / 2, rot || 
 function scyl(x, z, r, h, c, y0) { addCircObs(x, z, r, h + (y0 || 0)); pcyl(x, z, r, h, c, y0); }
 function stree(x, z, s, kind) { addCircObs(x, z, .62 * (s || 1), 9); TREES.push({ x, z, s: s || 1, k: kind || (z > snowLine(x) - 2 && x > 30 ? 2 : 0) }); }
 function vtree(x, z, s, kind) { TREES.push({ x, z, s: s || 1, k: kind || (z > snowLine(x) - 2 && x > 30 ? 2 : 0) }); }
-const PAL = ['#d9b98b', '#e2a28c', '#e9dcc0', '#b9cfa6', '#a9c4d6', '#cf8f7a', '#e6c76b', '#c9b3d0'];
-const CARC = ['#a33a2e', '#2f4f7a', '#d6d6d2', '#2d2f33', '#7d8a46', '#c79a2b', '#6b6e75', '#8a3d5c'];
+const PAL = ['#c9ae86', '#c49a86', '#d8ceb6', '#aab398', '#a7b4bc', '#b98d79', '#cdb274', '#bdb3ad', '#d9d2c2', '#c2a58e'];
+const CARC = ['#8c2f27', '#2c4668', '#c9cac8', '#26282c', '#5f6b45', '#b08a35', '#6b6e75', '#dedcd4', '#3f5a63', '#7a2f45'];
 function parkedCar(x, z, rot, ci) {
-  const c = CARC[ci % CARC.length], a = rot || 0;
-  sbox(x, z, 1.9, 4.4, 1.35, c, a, .22);                                       // body
-  pbox(x - Math.sin(a) * .25, z + Math.cos(a) * .25, 1.7, .6, 2.3, '#1a222c', -a, 1.57);   // cabin sits slightly behind the middle
+  const a = rot || 0; addBoxObs(x, z, .95, 2.2, a, 1.55); PW.car(x, 0, z, -a, [0, 1, 2, 4, 0, 1, 2, 3, 4][(ci * 5) % 9], CARC[ci % CARC.length]);
 }
 
+const HOUSE = [], HEDGE = [];                        // leafy hedges {x, z, ry, s}
+let PW = null;                           // the baker of static props (props.js)
 function genWalls() {
-  const wStyle = { 0: { c: ['#2e6bb0', '#c4472b', '#3f7f4f', '#d99a2b', '#6b7a86'], h: 2.6, t: 1.3 }, 8: { c: ['#8c8f93'], h: 1.1, t: .6 }, 10: { c: ['#3d5c33'], h: 1.8, t: 1.2 }, 11: { c: ['#3d5c33'], h: 1.8, t: 1.2 }, 12: { c: ['#a1a3a7'], h: 1.5, t: .7 } };
-  for (let q = 14; q <= 20; q++) wStyle[q] = { c: ['#9c9ea2'], h: .85, t: .6 };   // concrete road barriers
+  const CONT = ['#2f5f94', '#a8442f', '#3f7350', '#bd8a35', '#66727c', '#8c3a33'];
   WALK.forEach((r, ri) => {
     const [x0, x1, z0, z1, style] = r;
     const sides = [
@@ -2643,6 +2646,8 @@ function genWalls() {
         else if (cur) { runs.push(cur); cur = null; }
       }
       if (cur) runs.push(cur);
+      const ryA = sd.hz ? 0 : Math.PI / 2, ryIn = Math.atan2(-sd.nx, -sd.nz);           // along the wall / facing the road
+      const at = (s, out) => sd.hz ? [s, sd.e + sd.nz * out] : [sd.e + sd.nx * out, s];
       runs.forEach(([s0, s1]) => {
         s1 = Math.min(s1, sd.a1); s0 = Math.max(s0, sd.a0);
         const len = s1 - s0, mid = (s0 + s1) / 2; if (len < .3) return;
@@ -2654,96 +2659,118 @@ function genWalls() {
           }
           return;
         }
-        const ws = wStyle[ri] || { c: ['#999'], h: 1.4, t: .8 };
-        const th = style === 'b' ? 2.4 : ws.t, hh = style === 'b' ? 12 : ws.h;
-        const cx = sd.hz ? mid : sd.e + sd.nx * th / 2, cz = sd.hz ? sd.e + sd.nz * th / 2 : mid;
+        const th = style === 'b' ? 2.4 : ri === 0 ? 1.3 : ri === 12 ? .7 : ri === 10 || ri === 11 ? 1.2 : .6, hh = style === 'b' ? 12 : ri === 0 ? 2.6 : ri === 12 ? 1.5 : ri === 10 || ri === 11 ? 1.8 : ri === 8 ? 1.1 : .85;
+        const [cx, cz] = at(mid, th / 2);
         addBoxObs(cx, cz, sd.hz ? len / 2 : th / 2, sd.hz ? th / 2 : len / 2, 0, hh);
-        if (style === 'b') {
+        if (style === 'b') {                                                 // old-town houses facing the street
+          if (len < 2.6) return;                                              // a corner: the side of the next house is there already
           for (let s = s0; s < s1 - .01;) {
-            let l = 7 + jrnd() * 6; if (s1 - s - l < 5) l = s1 - s; const m2 = s + l / 2, depth = 7.5, h = 8.5 + jrnd() * 5.5;
-            const bx = sd.hz ? m2 : sd.e + sd.nx * depth / 2, bz = sd.hz ? sd.e + sd.nz * depth / 2 : m2;
-            BB.push({ x: bx, z: bz, w: sd.hz ? l + .02 : depth, d: sd.hz ? depth : l + .02, h, c: PAL[Math.floor(jrnd() * PAL.length)] });
+            let l = 7 + jrnd() * 6; if (s1 - s - l < 5) l = s1 - s; const [bx, bz] = at(s + l / 2, 3.75);
+            HOUSE.push({ x: bx, z: bz, ry: ryIn, l: l + .02, h: 8.6 + Math.floor(jrnd() * 3) * 1.9 + jrnd() * .8, c: PAL[Math.floor(jrnd() * PAL.length)], o: { shop: jrnd() < (ri === 6 ? .62 : .3), awn: ri === 6 ? 1 : 0, back: 1 } });
             s += l;
           }
         } else if (ri === 0) {                                              // containers stacked along the yard wall
           for (let s = s0; s < s1 - .01;) {
-            let l = 6; if (s1 - s < 8) l = s1 - s; const m2 = s + l / 2, col = ws.c[Math.floor(jrnd() * ws.c.length)];
-            const bx = sd.hz ? m2 : sd.e + sd.nx * th / 2, bz = sd.hz ? sd.e + sd.nz * th / 2 : m2;
-            pbox(bx, bz, sd.hz ? l - .05 : 2.44, 2.6, sd.hz ? 2.44 : l - .05, col, 0, 0);
-            if (jrnd() < .45) pbox(bx, bz, sd.hz ? l - .05 : 2.44, 2.6, sd.hz ? 2.44 : l - .05, ws.c[Math.floor(jrnd() * ws.c.length)], 0, 2.6);
+            let l = 6.06; if (s1 - s < 8) l = s1 - s; const [bx, bz] = at(s + l / 2, 1.24), L2 = Math.min(l - .05, 6.06), fl = jrnd() < .5 ? Math.PI : 0;
+            PW.container(bx, 0, bz, ryA + Math.PI / 2 + fl, CONT[Math.floor(jrnd() * CONT.length)], L2);
+            if (jrnd() < .45) PW.container(bx, 2.6, bz, ryA + Math.PI / 2 + (jrnd() - .5) * .03, CONT[Math.floor(jrnd() * CONT.length)], L2, 1);
             s += l;
           }
-        } else {
-          pbox(cx, cz, sd.hz ? len : th, hh, sd.hz ? th : len, ws.c[0], 0, 0);
-          if (ri === 12) pbox(cx, cz, sd.hz ? len : th * .5, .08, sd.hz ? th * .5 : len, '#4a4d52', 0, hh);
-          if (ri >= 14) pbox(cx, cz, sd.hz ? len : th * .5, .06, sd.hz ? th * .5 : len, '#e8c21a', 0, hh);   // yellow top edge
+        } else if (ri === 10 || ri === 11) {                                // clipped hedge along the park roads
+          const n = Math.max(1, Math.round(len / 1.15)); for (let i = 0; i < n; i++) { const [bx, bz] = at(s0 + (i + .5) * len / n, .6); HEDGE.push({ x: bx, z: bz, ry: jrnd() * 6.28, s: 1 + jrnd() * .12 }); }
+        } else if (ri === 12) {                                             // concrete wall of the skate park with painted panels
+          PW.at(cx, 0, cz, ryIn).box(0, 0, 0, len, hh, th, '#a9a8a3', PROPS.M.conc).box(0, hh, 0, len + .06, .09, th + .16, '#8f8f8b', PROPS.M.conc);
+          const n = Math.floor(len / 3.4), GC = ['#c23a4b', '#2f7f8c', '#d9a02f', '#4a4f9c', '#3f8a4d', '#d9d5ca', '#222327']; PW.near(() => { for (let i = 0; i < n; i++) { if (jrnd() < .3) continue; const u = -len / 2 + (i + .5) * len / n, w = 1.3 + jrnd(), a = GC[Math.floor(jrnd() * GC.length)], b = GC[Math.floor(jrnd() * GC.length)], zf = th / 2 + .012; PW.quad([u - w, .2, zf], [u + w, .28, zf], [u + w * .9, 1.32, zf], [u - w * .92, 1.24, zf], a, PROPS.M.plast); for (let k = 0; k < 5; k++) { const q = u - w * .8 + k * w * .4, h1 = .5 + jrnd() * .5; PW.quad([q - .16, .36, zf + .008], [q + .1, .36, zf + .008], [q + .24, .36 + h1, zf + .008], [q, .4 + h1, zf + .008], k % 2 ? b : '#e9e6dc', PROPS.M.plast); } } });
+        } else {                                                            // concrete road blocks
+          const n = Math.max(1, Math.round(len / 2.4)); for (let i = 0; i < n; i++) { const [bx, bz] = at(s0 + (i + .5) * len / n, .3); PW.jersey(bx, 0, bz, ryA, len / n, '#a6a49d', ri >= 14 ? '#d2ae22' : null); }
         }
       });
     });
   });
 }
+// houses are drawn when all of them are known: a window that would look into the neighbour's wall is left out
+function drawHouses() {
+  HOUSE.forEach(q => { const co = Math.cos(q.ry), si = Math.sin(q.ry); q.o.hid = (X, Z) => { const x = q.x + X * co + Z * si, z = q.z - X * si + Z * co; return HOUSE.some(b => { if (b === q) return false; const dx = x - b.x, dz = z - b.z, c = Math.cos(b.ry), s = Math.sin(b.ry), u = dx * c - dz * s, v = dx * s + dz * c; return Math.abs(u) < b.l / 2 - .05 && Math.abs(v) < 3.7; }); }; PW.house(q.x, 0, q.z, q.ry, q.l, 7.5, q.h, q.c, q.o); });
+}
+// a solid prop: the obstacle is a box or a circle, the look comes from props.js
+const oBox = (x, z, w, d, h, rot, y0) => addBoxObs(x, z, w / 2, d / 2, rot || 0, h + (y0 || 0));
 
 function populate() {
+  const P = PW, M = PROPS.M, H = Math.PI / 2, W2 = '#e6e2d6';
   // ---- loading yard ----
-  sbox(-15.55, -78, 2.5, 8, 2.6, '#2e6bb0'); pbox(-15.55, -78, 2.5, 2.6, 8, '#d99a2b', 0, 2.6);
-  sbox(-8.45, -78, 2.5, 8, 2.6, '#c4472b');
-  sbox(21, -68, 3, 17, 3.2, '#d8d8d4'); sbox(21, -58, 2.6, 3.2, 3.4, '#cc2230');
-  sbox(13, -64, 1.4, 1.4, 1.1, '#b88a54'); sbox(15, -58.5, 1.4, 1.4, 1.1, '#b88a54'); sbox(15, -58.5, 1, 1, .8, '#a67848', 0, 1.1);
-  sbox(0, -76, 1.6, 3, 2.2, '#f0b020', .4);
-  [[8, -72], [9, -73], [7.3, -73.3], [-22, -60], [-22.8, -61.1], [14, -50], [-20, -48.5]].forEach(p => scyl(p[0], p[1], .45, 1, '#c93a2b'));
-  scyl(-21, -52, .75, 1.2, '#121214'); scyl(-22.4, -53.2, .75, 1.2, '#121214'); scyl(-21.7, -52.6, .7, 1.2, '#121214', 1.2);
-  sbox(-14, -50, 3, 1, .9, '#e8e8e4', 0); sbox(5, -72, 1, 3, 1, '#e8e8e4', .1);
-  // ---- alley, crossing ----
-  scyl(-3.05, -43, .5, 1.1, '#2d6a3a'); sbox(3.0, -39.5, .9, 1.7, 1.0, '#8a6a45'); scyl(-3.1, -35, .45, 1.1, '#555a60');   // bins and a post hug the house walls
+  oBox(-15.55, -78, 2.5, 8, 2.6); P.container(-15.55, 0, -78, 0, '#2f5f94', 7.9); P.container(-15.55, 2.6, -78, .02, '#bd8a35', 7.9, 1);
+  oBox(-8.45, -78, 2.5, 8, 2.6); P.container(-8.45, 0, -78, 0, '#a8442f', 7.9);
+  { // a box truck by the wall
+    oBox(21, -68, 3, 17, 3.2); oBox(21, -58, 2.6, 3.2, 3.4); const w = '#dcdcd6', dk = [.03, .03, .035];
+    P.at(21, 0, -68, 0).blob(3.6, 20, .8); P.box(0, .95, 0, 2.55, 2.75, 15.6, w, M.paint).box(0, .72, 0, 2.3, .26, 15.6, dk, M.iron).box(0, 1.5, 0, 2.58, .5, 15.4, '#2c4f86', M.paint).box(0, .95, -7.82, 2.4, 2.7, .06, '#c9c9c3', M.paint).box(0, .95, -7.86, .05, 2.6, .05, dk, M.plast);
+    [-6.4, -5.1, -3.8, 5].forEach(z => [-1, 1].forEach(s => { P.cyl(s * 1.05, .5, z, .5, .5, .34, 12, dk, M.rub, { ax: 'x' }).cyl(s * 1.07, .5, z, .26, .26, .35, 8, [.4, .4, .42], M.steel, { ax: 'x' }); }));
+    P.at(21, 0, -58, 0).box(0, .6, 0, 2.5, 2.5, 2.3, '#9c2a2a', M.paint, { t: .94, tz: .9 }).box(0, 1.9, .35, 2.38, .85, 1.9, [.05, .07, .09], M.glass).box(0, .35, .5, 2.5, .6, 1.7, dk, M.iron).box(0, 3.1, -.3, 2.2, .5, 1.5, '#9c2a2a', M.paint, { tz: .5 });
+    [-1, 1].forEach(s => P.cyl(s * 1.05, .5, .2, .5, .5, .34, 12, dk, M.rub, { ax: 'x' }).box(s * .85, .75, 1.32, .4, .22, .08, [.8, .84, .88], M.glass)); }
+  oBox(13, -64, 1.4, 1.4, 1.1); P.crate(13, 0, -64, .2, 1.4, 1.1, 1.4); oBox(15, -58.5, 1.4, 1.4, 1.1); P.crate(15, 0, -58.5, 0, 1.4, 1.1, 1.4); addBoxObs(15, -58.5, .5, .5, 0, 1.9); P.crate(15, 1.1, -58.5, .3, 1, .8, 1);
+  P.pallet(10.6, 0, -65, .3, '#7f8d96', .9); addBoxObs(10.6, -65, .6, .5, -.3, 1);
+  oBox(0, -76, 1.6, 3, 2.2, .4); P.at(0, 0, -76, -.4).forklift(); P.blob(1.9, 3.2, .7);
+  [[8, -72, 0], [9, -73, 1], [7.3, -73.3, 0], [-22, -60, 2], [-22.8, -61.1, 0], [14, -50, 0], [-20, -48.5, 1]].forEach(p => { addCircObs(p[0], p[1], .38, 1); P.drum(p[0], 0, p[1], ['#a8392c', '#2c5a92', '#c0922e'][p[2]]); });
+  [[-21, -52, 4], [-22.4, -53.2, 3], [-21.7, -51, 2]].forEach(p => { addCircObs(p[0], p[1], .6, 1.2); P.tyres(p[0], 0, p[1], p[2]); });
+  oBox(-14, -50, 3, 1, .9); P.jersey(-14, 0, -50, 0, 3, '#c9c6bc', '#a8392c'); oBox(5, -72, 1, 3, 1, .1); P.jersey(5, 0, -72, H - .1, 3, '#c9c6bc', '#a8392c');
+  [[-25, -46.6], [25, -46.6], [-25, -81.4], [25, -81.4]].forEach(([x, z]) => P.lamp(x, 0, z, Math.atan2(-x, -64 - z), 8.5, 1));
+  // ---- alley, crossing: bins and a post hug the house walls ----
+  const bin = (x, z, ry, c) => { addCircObs(x, z, .42, 1.1); P.bin(x, 0, z, ry, c); };
+  bin(-3.05, -43, H, '#2d5a3a'); oBox(3.0, -39.5, .9, 1.7, 1.0); P.crate(3.05, 0, -39.9, 0, .8, .9, .8); P.crate(3.05, 0, -39, .1, .8, .6, .8); bin(-3.1, -35, H, '#4c5258');
   // ---- dead end and the turning pocket ----
-  scyl(-8.4, -27.9, .45, 1.0, '#2d6a3a');
+  bin(-8.4, -27.95, 0, '#2d5a3a');
   parkedCar(-27.6, -18.7, 0, 0); parkedCar(-24.6, -18.7, 0, 3); parkedCar(-18.2, -18.7, 0, 6);
-  sbox(-30.7, -31, 2.0, 5.0, 2.2, '#e8e8e8'); sbox(-19, -37.7, 2.4, 1.4, 1.5, '#2e5e3a');
-  scyl(-14.2, -17.8, .5, 1.1, '#555a60'); scyl(-14.2, -37.4, .5, 1.1, '#555a60');
+  oBox(-30.7, -31, 2.0, 5.0, 2.2); P.car(-30.7, 0, -31, 0, 3, '#e4e4e0'); oBox(-19, -37.7, 2.4, 1.4, 1.5); P.skip(-19, 0, -37.7, 0, 2.4, 1.4, 1.5, '#31573c');
+  addCircObs(-14.2, -17.8, .45, 1.1); P.bin(-14.2, 0, -17.8, Math.PI, '#4c5258'); addCircObs(-14.2, -37.4, .3, 1.1); P.bollard(-14.2, 0, -37.4);
   // ---- arch alley ----
-  scyl(-2.85, -20, .4, 1.0, '#b5651d'); sbox(2.8, -12.2, .7, 1.6, 1.1, '#7a8a99'); scyl(-2.85, -6.8, .4, 1.0, '#b5651d');
-  pbox(0, -16, 8.6, 5, 3.4, '#cdb99b', 0, 3.7);                                // the arch
+  const barrelP = (x, z) => { addCircObs(x, z, .38, 1); P.at(x, 0, z, 0).lathe(0, 0, 0, [[.28, 0], [.34, .3], [.36, .5], [.34, .7], [.28, 1], [.24, .96], [0, .96]], 12, '#6e4526', M.wood).cyl(0, .22, 0, .345, .35, .06, 12, [.2, .2, .2], M.iron, { nc: 1 }).cyl(0, .72, 0, .35, .345, .06, 12, [.2, .2, .2], M.iron, { nc: 1 }); };
+  barrelP(-2.8, -20); oBox(2.8, -12.2, .7, 1.6, 1.1); P.planter(2.82, 0, -12.6, .34).planter(2.82, 0, -11.7, .34); barrelP(-2.8, -6.8);
+  P.at(0, 0, -16, 0); { const c = '#c2ab88', n = 9, r = 3.0, y0 = 3.7 - 1.0;                    // the arch: a stone bridge between the houses with a window over the street
+    P.box(0, 4.9, 0, 6.6, 3.2, 3.4, c, M.wall); P.box(0, 8.1, 0, 7, .22, 3.8, '#8d8272', M.conc);
+    for (let i = 0; i < n; i++) { const a = Math.PI * i / n, b = Math.PI * (i + 1) / n, p = [Math.cos(a) * r, y0 + Math.sin(a) * 1.75], q = [Math.cos(b) * r, y0 + Math.sin(b) * 1.75]; for (const s of [1, -1]) { const A = [p[0], p[1], s * 1.7], B = [p[0] * 1.12, 4.95, s * 1.7], C2 = [q[0] * 1.12, 4.95, s * 1.7], D = [q[0], q[1], s * 1.7]; s > 0 ? P.quad(A, B, C2, D, c, M.wall) : P.quad(B, A, D, C2, c, M.wall); const E = [p[0] * 1.07, p[1] + .16, s * 1.76], F = [q[0] * 1.07, q[1] + .16, s * 1.76], A2 = [p[0], p[1], s * 1.76], D2 = [q[0], q[1], s * 1.76]; s > 0 ? P.quad(A2, E, F, D2, i % 2 ? '#a39784' : '#b0a48f', M.conc) : P.quad(E, A2, D2, F, i % 2 ? '#a39784' : '#b0a48f', M.conc); } P.quad([p[0], p[1], 1.7], [q[0], q[1], 1.7], [q[0], q[1], -1.7], [p[0], p[1], -1.7], '#8f8470', M.wall); }
+    for (const s of [-1, 1]) { P.box(s * 3.12, 0, 0, .26, y0 + .3, 3.4, '#9a8f7b', M.conc); for (const f of [-1, 1]) for (const x of [-1.6, 0, 1.6]) { P.box(x, 5.7, f * 1.72, .95, 1.5, .06, W2, M.wall); P.box(x, 5.78, f * 1.75, .75, 1.32, .05, [.05, .06, .08], M.glass); } } }
   addBoxObs(0, -16, 4.3, 1.7, 0, 8.7, { cam: true, y0: 3.7 });
   // ---- town square ----
-  scyl(0, 17, 3.7, .7, '#a3a39f'); pcyl(0, 17, 3.2, .6, '#4d8fc7', .1); pcyl(0, 17, .6, 2.6, '#b2b2ae'); pcyl(0, 17, 1.4, .3, '#b2b2ae', 2.1);
-  [[-12, 8], [12, 9], [-12, 26], [12, 26], [0, 29.5], [-6, 2.2]].forEach(p => stree(p[0], p[1], 1.05, 1));
-  [2, 10, 18, 26, 34].forEach(z => { stree(-24.5, z, 1, 1); stree(24.5, z, 1, 1); });
-  for (let k = 0; k < 4; k++) {
-    const a = k * Math.PI / 2 + .6, bx = Math.cos(a) * 6.4, bz = 17 + Math.sin(a) * 6.4;
-    sbox(bx, bz, 1.9, .55, .5, '#8a5a32', a + Math.PI / 2, .1); pbox(bx + Math.cos(a) * .24, bz + Math.sin(a) * .24, 1.9, .5, .12, '#8a5a32', -(a + Math.PI / 2), .6);
-  }
-  [[-19, 10], [-19, 16]].forEach(p => { sbox(p[0], p[1], 3, 2, 2.4, '#ece6d6'); pbox(p[0], p[1], 3.3, .35, 2.3, '#c8302c', 0, 2.4); });
-  sbox(-19, 28, 3, 2, 2.4, '#ece6d6'); pbox(-19, 28, 3.3, .35, 2.3, '#e6a82b', 0, 2.4);
-  sbox(-13, 28, 3, 2, 2.4, '#ece6d6'); pbox(-13, 28, 3.3, .35, 2.3, '#2f6fb0', 0, 2.4);
-  [[15, 5], [17.4, 7], [14.6, 9.4]].forEach(p => { scyl(p[0], p[1], .55, .85, '#e8e4dc'); });
-  [[-15, 3], [15, 3], [-22, 35.5], [22, 35.5]].forEach(p => { scyl(p[0], p[1], .22, 5.2, '#2a2c30'); pbox(p[0], p[1], .7, .25, .7, '#f2e6b8', 0, 5.2); });
-  sbox(24, 33.5, 2.0, 5.2, 2.2, '#f3f3f3', .2);
+  addCircObs(0, 17, 3.75, .78); P.fountain(0, 0, 17);
+  [[-12, 8], [12, 9], [-12, 26], [12, 26], [0, 29.5], [-6, 2.2]].forEach(p => { stree(p[0], p[1], 1.05, 1); addCircObs(p[0], p[1], .95, .5); P.planter(p[0], 0, p[1], .95); });
+  [2, 10, 18, 26, 34].forEach(z => { stree(-24.5, z, 1, 1); stree(24.5, z, 1, 1); P.at(-24.5, 0, z, 0).box(0, 0, 0, 1.5, .1, 1.5, '#8a857a', M.conc); P.at(24.5, 0, z, 0).box(0, 0, 0, 1.5, .1, 1.5, '#8a857a', M.conc); });
+  for (let k = 0; k < 4; k++) { const a = k * H + .6, bx = Math.cos(a) * 6.4, bz = 17 + Math.sin(a) * 6.4; addBoxObs(bx, bz, .95, .28, a + H, .6); P.bench(bx, 0, bz, H - a); }
+  const stall = (x, z, ry, a) => { oBox(x, z, 3, 2, 2.4); P.stall(x, 0, z, ry, ry % Math.PI ? 2.1 : 3, ry % Math.PI ? 3 : 2.1, a, W2); };
+  stall(-19, 10, 0, '#a83430'); stall(-19, 16, Math.PI, '#3a6b48'); stall(-19, 28, Math.PI, '#c08a2e'); stall(-13, 28, Math.PI, '#33628f');
+  [[15, 5], [17.4, 7], [14.6, 9.4]].forEach((p, i) => { addCircObs(p[0], p[1], .9, .85); P.table(p[0], 0, p[1], ['#3f6b50', '#8a4a35', '#3f6b50'][i]); P.parasol(p[0], 0, p[1], '#a83430', W2); });
+  [[-15, 3], [15, 2], [-22, 35.5], [22, 35.5], [-8.6, 22], [8.6, 22]].forEach(p => { addCircObs(p[0], p[1], .22, 5.2); P.lantern(p[0], 0, p[1], 4.7); });
+  oBox(24, 33.5, 2.0, 5.2, 2.2, .2); P.car(24, 0, 33.5, -.2, 3, '#e9e7e0');
+  [[-3.4, -3.2], [3.4, -3.2], [-6.6, 37.2], [6.6, 37.2]].forEach(p => { addCircObs(p[0], p[1], .16, 1); P.bollard(p[0], 0, p[1]); });
+  { // the church tower behind the west side of the square
+    const c = '#cfc5ae', s = '#9b9180'; P.at(-43, 0, 17, H).blob(10, 10, .5); P.box(0, 0, 0, 7, 21, 7, c, M.wall).box(0, 0, 0, 7.4, 1.2, 7.4, s, M.conc); [7, 14, 20.6].forEach(y => P.box(0, y, 0, 7.5, .4, 7.5, s, M.conc));
+    [0, H, Math.PI, -H].forEach(a => { P.at(-43, 0, 17, a); P.box(0, 15.2, 3.45, 1.7, 3.6, .2, s, M.conc).box(0, 15.4, 3.5, 1.2, 3.1, .2, [.03, .03, .035], M.plast).cyl(0, 11.4, 3.55, 1.25, 1.25, .16, 20, '#e8e4d8', M.plast, { ax: 'z' }).box(0, 11.35, 3.66, .12, .9, .04, [.03, .03, .03], M.plast).box(.3, 11.36, 3.66, .7, .12, .04, [.03, .03, .03], M.plast).box(0, 4, 3.45, 1, 2.4, .2, [.05, .06, .08], M.glass); });
+    P.at(-43, 0, 17, 0).lathe(0, 21, 0, [[4.7, 0], [4.4, .8], [3.2, 2], [2.9, 3.4], [3.3, 4.6], [2.6, 6.2], [1.1, 7.6], [.9, 9.4], [1.2, 10], [.3, 11.4], [.06, 14.4], [0, 14.5]], 8, '#3f6f62', [.5, .4, 0]); P.box(-0, 0, -8, 9, 11, 12, c, M.wall).box(0, 11, -8, 9.8, 3.4, 12.6, '#7a4a35', M.tile, { t: .08, tz: 1 }); }
   // ---- street + car park ----
-  scyl(34.5, 5.2, .3, 1, '#d6b020'); scyl(34.5, 16.8, .3, 1, '#d6b020');
+  [[34.5, 5.2], [34.5, 16.8]].forEach(p => { addCircObs(p[0], p[1], .22, 1); P.bollard(p[0], 0, p[1], '#c79f28'); });
   const slotX = i => 47 + 3.1 * i;
-  for (let i = 0; i < 15; i++) { if (i !== 10) parkedCar(slotX(i), 30.4, 0, i + 1); }
-  for (let i = 0; i < 15; i++) { if (i === 3 || i === 4 || i === 9) continue; parkedCar(slotX(i), -8.9, 0, i + 5); }
-  for (let i = -1; i < 16; i++) pbox(slotX(i) + 1.55, 30.6, .12, .03, 6.2, '#e8e8e0', 0, .012);
-  for (let i = -1; i < 16; i++) pbox(slotX(i) + 1.55, -8.8, .12, .03, 6.2, '#e8e8e0', 0, .012);
+  for (let i = 0; i < 15; i++) { if (i !== 10) parkedCar(slotX(i), 30.4, i * 7 % 3 ? 0 : Math.PI, i + 1); }
+  for (let i = 0; i < 15; i++) { if (i === 3 || i === 4 || i === 9) continue; parkedCar(slotX(i), -8.9, i * 5 % 3 ? 0 : Math.PI, i + 5); }
   parkedCar(66, 17, .5, 2); parkedCar(87, 6, -.3, 4);
-  scyl(60, 10, 2.2, .5, '#5c6b4f'); stree(60, 10, 1.1, 1); scyl(84, 20, 2.2, .5, '#5c6b4f'); stree(84, 20, 1.1, 1);
-  [[52, 2], [72, 2], [92, 2], [52, 20], [72, 21], [92, 20]].forEach(p => { scyl(p[0], p[1], .28, 6, '#2a2c30'); pbox(p[0], p[1], .8, .3, .8, '#f2e6b8', 0, 6); });
-  [[44, 25], [44, 27], [44, -2], [45, -4]].forEach(p => scyl(p[0], p[1], .5, .5, '#d9d9d6'));
+  [[60, 10], [84, 20]].forEach(p => { addCircObs(p[0], p[1], 2.15, .5); P.planter(p[0], 0, p[1], 2.05); stree(p[0], p[1], 1.1, 1); for (let k = 0; k < 3; k++) HEDGE.push({ x: p[0] + Math.cos(k * 2.1) * 1.15, z: p[1] + Math.sin(k * 2.1) * 1.15, ry: k, s: .5, y: .3 }); });
+  [[52, 2], [72, 2], [92, 2], [52, 20], [72, 21], [92, 20]].forEach(p => { addCircObs(p[0], p[1], .25, 6); P.lamp(p[0], 0, p[1], 0, 8, 2); });
+  [[44, 25], [44, 27], [44, -2], [45, -4]].forEach(p => { addCircObs(p[0], p[1], .5, .5); P.planter(p[0], 0, p[1], .46); });
+  P.sign(41, 0, 4.6, -H, 3); P.sign(41, 0, 17.4, -H, 3);
   // ---- junction roads ----
-  scyl(-4.9, 44, .45, 1, '#2d6a3a'); scyl(5, 49, .45, 1, '#555a60'); parkedCar(-18, 62, 0, 1); (() => { const c = parkedCar; c(21, 54, 0, 6); })();
+  bin(-4.9, 44, H, '#2d5a3a'); addCircObs(5, 49, .3, 1); P.bollard(5, 0, 49); parkedCar(-18, 62.4, H, 1); parkedCar(21, 53.6, H, 6);
+  [[-5.4, 41], [5.4, 52.6]].forEach(p => P.lantern(p[0], 0, p[1], 4.7));
   // ---- skate park ----
-  sbox(-74, 72, 3.6, 24, 2.2, '#8f9aa3'); sbox(-71.2, 72, 2, 22, 1.4, '#9aa5ae'); sbox(-69.6, 72, 1.2, 20, .7, '#a7b0b7');
-  sbox(-52, 76, 8, 8, .7, '#c7c2b6'); sbox(-52, 76, 4.2, 4.2, .5, '#bdb8ac', 0, .7);
-  sbox(-61.5, 58, 9, .35, .9, '#bf3b2e', .12); sbox(-44, 54, 8, .35, .9, '#bf3b2e', -.1);
-  sbox(-37, 98, 5, 3, 1.2, '#a8a8a5'); sbox(-37, 95.8, 5, 1.6, .8, '#a8a8a5'); sbox(-37, 94.5, 5, 1, .4, '#a8a8a5');
-  scyl(-62, 87, 6.0, 1.0, '#b7b4ab'); scyl(-62, 87, 4.4, .25, '#9a978e', 1.0);
-  sbox(-52, 100.4, 22, 3, 1.8, '#8f9aa3'); sbox(-69, 100.4, 10, 3, 1.8, '#8f9aa3');
-  sbox(-52, 63, 9, 1.2, .5, '#d0ccc2'); sbox(-32.4, 72, 1.2, 9, .5, '#d0ccc2');
-  scyl(-34, 46, .5, 1, '#2d6a3a'); scyl(-34.8, 99, .5, 1, '#2d6a3a'); sbox(-45, 46, 2, .6, .5, '#8a5a32');
-  [[-72, 52], [-70, 46], [-34, 66], [-56, 92], [-50, 55]].forEach(p => scyl(p[0], p[1], .3, .8, '#ff5a1f'));
+  oBox(-73, 72, 5.4, 24, 2.2); addBoxObs(-69.9, 72, .8, 11.5, 0, .9); P.quarter(-71.9, 0, 72, H, 23.6, 4, 2.2, 1.9);
+  oBox(-52, 76, 8, 8, .7); P.funbox(-52, 0, 76, 0, 4.2, 4.2, .75, 1.85); oBox(-52, 76, 4.2, 4.2, 1.1); P.ledge(-52, .75, 76, 0, 3.6, .42, .9);
+  oBox(-61.5, 58, 9, .35, .9, .12); P.rail(-61.5, 0, 58, -.12, 9, .7, [.5, .08, .05]); oBox(-44, 54, 8, .35, .9, -.1); P.rail(-44, 0, 54, .1, 8, .7, [.5, .08, .05]);
+  oBox(-37, 98, 5, 3, 1.2); oBox(-37, 95.8, 5, 1.6, .8); oBox(-37, 94.5, 5, 1, .4); P.at(-37, 0, 97, 0).blob(5.6, 6.6, .5); [[1.0, 3, 1.2], [-1.05, 1.1, .96], [-1.85, .8, .72], [-2.55, .8, .48], [-3.0, .6, .24]].forEach(q => P.at(-37, 0, 97, 0).box(0, 0, q[0], 5, q[2], q[1] + .4, '#9a9992', M.conc)); P.at(-37, 0, 94.8, 0).cyl(0, 1.25, 0, .045, .045, 3.4, 7, [.6, .12, .06], M.steel, { ax: 'z' });
+  addCircObs(-62, 87, 6.0, 1.0); P.at(-62, 0, 87, 0).blob(13, 13, .45).lathe(0, 0, 0, [[6.05, 0], [5.6, .12], [5.2, .34], [4.9, .7], [4.75, 1.02], [4.4, 1.05], [4.3, .95], [0, .95]], 30, '#a5a49e', [.6, .05, 0]).lathe(0, 0, 0, [[4.8, 1.0], [4.78, 1.07], [4.68, 1.07]], 30, [.5, .52, .54], M.steel);
+  oBox(-52, 100.4, 22, 3, 1.8); P.quarter(-52, 0, 100.1, Math.PI, 22, 2.4, 1.8, 1.3); oBox(-69, 100.4, 10, 3, 1.8); P.quarter(-69, 0, 100.1, Math.PI, 10, 2.4, 1.8, 1.3, [.42, .2, .14]);
+  oBox(-52, 63, 9, 1.2, .5); P.ledge(-52, 0, 63, 0, 9, .5, 1.2); oBox(-32.4, 72, 1.2, 9, .5); P.ledge(-32.4, 0, 72, H, 9, .5, 1.2, '#8f4a3a');
+  bin(-34, 46, 0, '#2d5a3a'); bin(-34.8, 99, Math.PI, '#2d5a3a'); oBox(-45, 46, 2, .7, .5); P.bench(-45, 0, 46, 0);
+  [[-72, 52], [-70, 46], [-34, 66], [-56, 92], [-50, 55]].forEach(p => { addCircObs(p[0], p[1], .22, .8); P.cone(p[0], 0, p[1], 1.1); });
+  [[-76.8, 60], [-76.8, 84], [-29.4, 56], [-29.4, 84]].forEach(p => P.lamp(p[0], 0, p[1], p[0] < -50 ? H : -H, 9, 1));
   // ---- bike park and the snow slope along the trail ----
-  const T = TRAIL.total;
-  const side = (s, off) => { const a = trailAt(s), b = trailAt(s + 1.2), tx = Math.sin(a.th), tz = Math.cos(a.th); void b; return { x: a.x + tz * off, z: a.z - tx * off, th: a.th }; };
+  const T = TRAIL.total, Y = (x, z) => terrainH(x, z);
+  const side = (s, off) => { const a = trailAt(s), tx = Math.sin(a.th), tz = Math.cos(a.th); return { x: a.x + tz * off, z: a.z - tx * off, th: a.th }; };
   for (let s = 14; s < T - 4; s += 2.1) {
     [-1, 1].forEach(sg => {
       const o = side(s, sg * 5.4 + (jrnd() - .5) * .5);
@@ -2753,29 +2780,21 @@ function populate() {
     });
   }
   // wooden berms and tables sitting at the outer edge of the corridor
-  [[40, -1], [66, 1], [92, -1], [118, 1]].forEach(([s, sg]) => {
-    const o = side(s, sg * 3.7), a = trailAt(s);
-    sbox(o.x, o.z, 1.0, 6.4, .8, '#9a6a3a', -a.th + 0 * Math.PI, 0);
-  });
-  [[52, 1], [80, -1]].forEach(([s, sg]) => {
-    const o = side(s, sg * 3.9), a = trailAt(s);
-    sbox(o.x, o.z, 3.0, 5.0, 1.0, '#a8794a', -a.th); pbox(o.x, o.z, 3.0, .12, 5.0, '#c79a63', a.th * 0 - a.th, 1.0);
-  });
+  const planks = (x, z, th, w, l, h) => { P.at(x, Y(x, z) - .15, z, th); const n = Math.round(l / .24); for (let i = 0; i < n; i++) P.box(0, h + .06, -l / 2 + (i + .5) * l / n, w, .07, l / n - .03, PROPS.mul('#8f6840', .85 + jrnd() * .3), M.wood); P.box(0, 0, 0, w - .1, h + .06, l - .1, '#5d4128', M.wood); };
+  [[40, -1], [66, 1], [92, -1], [118, 1]].forEach(([s, sg]) => { const o = side(s, sg * 3.7), a = trailAt(s); oBox(o.x, o.z, 1.0, 6.4, Y(o.x, o.z) + .8, -a.th); planks(o.x, o.z, a.th, 1, 6.4, .8); });
+  [[52, 1], [80, -1]].forEach(([s, sg]) => { const o = side(s, sg * 3.9), a = trailAt(s); oBox(o.x, o.z, 3.0, 5.0, Y(o.x, o.z) + 1.0, -a.th); planks(o.x, o.z, a.th, 3, 5, 1); });
   // start arch + snow banks + lift pylons + hut + piste machine
-  (() => {
-    const a = trailAt(11), cs = Math.cos(a.th), sn = Math.sin(a.th);
-    [-1, 1].forEach(sg => { scyl(a.x + cs * sg * 4.4, a.z - sn * sg * 4.4, .3, 6, '#cf2b2b'); });
-    pbox(a.x, a.z, 9.4, .7, .5, '#cf2b2b', a.th, 5.6);
-  })();
-  [[130, -1], [158, 1], [176, -1]].forEach(([s, sg]) => { const o = side(s, sg * 3.2); scyl(o.x, o.z, 1.5, 1.1, '#f1f5fa'); });
-  [[112, 1], [140, -1]].forEach(([s, sg]) => { const o = side(s, sg * 4.2); scyl(o.x, o.z, .4, 9, '#44484f'); pbox(o.x, o.z, 3.2, .3, .3, '#44484f', 0, 8.7); });
-  (() => { const o = side(124, 4.1), a = trailAt(124); sbox(o.x, o.z, 2.8, 5.8, 2.1, '#d8503a', -a.th); pbox(o.x, o.z, 2.4, .9, 2.4, '#222', -a.th, 2.1); })();
-  (() => { const o = side(146, -6.9); sbox(o.x, o.z, 7, 6, 3.2, '#8a5d3b'); pbox(o.x, o.z, 7.6, .5, 6.6, '#e9eef3', 0, 3.2); })();
-  // ---- summit dock ----
-  sbox(78, 187.2, 14, 3.4, 1.2, '#222226'); pbox(78, 187.2, 14.2, .12, 3.5, '#ffb21a', 0, 1.2);
-  sbox(74.95, 181.2, 1.8, 3, 2.6, '#18181c'); sbox(81.05, 181.2, 1.8, 3, 2.6, '#18181c');
-  pbox(74.95, 181.2, 1.2, .2, .1, '#ffb21a', 0, 1.6); pbox(81.05, 181.2, 1.2, .2, .1, '#ffb21a', 0, 1.6);
-  [[62, 176], [92, 176], [60, 186], [94, 186]].forEach(p => { scyl(p[0], p[1], .3, 7, '#44484f'); pbox(p[0], p[1], 2.6, .5, .5, '#f2f6ff', 0, 7); });
+  { const a = trailAt(11), cs = Math.cos(a.th), sn = Math.sin(a.th), y = Y(a.x, a.z); [-1, 1].forEach(sg => addCircObs(a.x + cs * sg * 4.4, a.z - sn * sg * 4.4, .3, y + 6)); P.at(a.x, y - .1, a.z, a.th); [-1, 1].forEach(sg => P.box(sg * 4.4, 0, 0, .55, 5.8, .55, '#a8322c', M.cloth)); P.box(0, 5.4, 0, 9.35, .95, .6, '#a8322c', M.cloth); for (let i = 0; i < 9; i++) for (const f of [-1, 1]) P.box(-4 + i, 5.62, f * .31, .5, .5, .02, i % 2 ? '#ece8dc' : '#1c1c1e', M.cloth); }
+  [[130, -1], [158, 1], [176, -1]].forEach(([s, sg]) => { const o = side(s, sg * 3.2), y = Y(o.x, o.z); addCircObs(o.x, o.z, 1.5, y + 1.1); P.at(o.x, y - .2, o.z, s).lathe(0, 0, 0, [[1.75, 0], [1.6, .5], [1.2, 1], [.6, 1.25], [0, 1.3]], 9, '#e6edf5', [.8, 0, 0]); });
+  [[112, 1], [140, -1]].forEach(([s, sg]) => { const o = side(s, sg * 4.2), y = Y(o.x, o.z); addCircObs(o.x, o.z, .4, y + 9); P.at(o.x, y - .2, o.z, o.th); P.cyl(0, 0, 0, .42, .26, 9.1, 10, '#6d747b', M.steel).box(0, 8.9, 0, 3.4, .3, .34, '#6d747b', M.steel); [-1, 1].forEach(k => { for (let j = -1; j <= 1; j++) P.cyl(k * 1.55, 8.85, j * .5, .2, .2, .14, 8, [.05, .05, .05], M.rub, { ax: 'x' }); }); });
+  { const o = side(124, 4.1), a = trailAt(124), y = Y(o.x, o.z), c = '#a8402e', dk = [.04, .04, .045]; oBox(o.x, o.z, 2.8, 5.8, y + 2.1, -a.th); P.at(o.x, y - .1, o.z, a.th).blob(4, 6.6, .6); [-1, 1].forEach(s => P.ext([[s * 1.35 - .5, .05], [s * 1.35 + .5, .05], [s * 1.35 + .5, .85], [s * 1.35 - .5, .85]], -2.4, 2.4, dk, M.rub)); P.box(0, .5, -.3, 2.2, .9, 4.4, c, M.paint).box(0, 1.4, .7, 2.0, 1.2, 1.9, c, M.paint, { t: .86 }).box(0, 1.55, .74, 2.04, .85, 1.9, [.05, .07, .09], M.glass, { t: .88 }).box(0, .3, 3.0, 3.4, .95, .22, '#c79a2e', M.steel, { rx: -.2 }).box(0, .15, -2.9, 3.2, .3, .8, dk, M.iron); }
+  { const o = side(146, -6.9), y = Y(o.x, o.z), L = '#6f4a2e'; oBox(o.x, o.z, 7, 6, y + 3.2); P.at(o.x, y - .4, o.z, 0).box(0, 0, 0, 7, .8, 6, '#77716a', M.conc); for (let i = 0; i < 9; i++) P.box(0, .8 + i * .31, 0, 7 + (i % 2) * .1, .28, 6 + (i % 2) * .1, PROPS.mul(L, i % 2 ? 1 : .82), M.wood); P.box(0, 3.55, 0, 8.4, 2.2, 7.2, '#e6edf4', [.8, 0, 0], { t: 1, tz: .04 }); [[-1.9, 3.06, 0], [1.9, 3.06, 0]].forEach(q => { P.box(q[0], 1.6, q[1], 1.1, 1.1, .1, '#d8cfb8', M.wood).box(q[0], 1.7, q[1] + .04, .9, .9, .08, [.4, .27, .12], [.2, .2, 3]); }); P.box(0, .8, 3.05, 1, 2.1, .1, '#3b2416', M.wood).box(2.2, 4.2, -.8, .7, 1.9, .7, '#8a7f74', M.conc); }
+  // ---- summit dock: a stage with speaker stacks, the car backs in between them ----
+  { const y = Y(78, 184), K = [.02, .02, .024], A = '#c98f1f'; oBox(78, 187.2, 14, 3.4, y + 1.2); P.at(78, Y(78, 187.2) - .3, 187.2, 0).box(0, 0, 0, 14, 1.5, 3.4, K, M.plast).box(0, 1.5, 0, 14.2, .1, 3.5, '#3a3b40', M.wood).box(0, 1.36, -1.74, 14.1, .12, .04, A, M.neon);
+    [-6.6, 6.6].forEach(x => P.box(x, 1.6, 1.2, .3, 6, .3, '#8d9196', M.steel)); P.box(0, 7.4, 1.2, 13.6, .34, .34, '#8d9196', M.steel); for (let i = 0; i < 6; i++) P.cyl(-5 + i * 2, 7.0, 1.0, .16, .2, .4, 8, K, M.iron).box(-5 + i * 2, 6.94, 1.0, .24, .05, .24, i % 2 ? [.95, .35, .1] : [.3, .5, 1], M.lamp);
+    P.box(0, 1.6, .2, 3, 1, .9, K, M.plast).box(0, 2.0, -.27, 2.6, .1, .03, A, M.neon);
+    [74.95, 81.05].forEach(x => { oBox(x, 181.2, 1.8, 3, y + 2.6); P.at(x, Y(x, 181.2) - .2, 181.2, 0).blob(2.4, 3.6, .6).box(0, 0, 0, 1.8, .4, 3, K, M.plast); [0, 1].forEach(k => { P.box(0, .4 + k * 1.2, 0, 1.76, 1.16, 2.9, [.028, .028, .032], M.plast); [-1, 1].forEach(s => [-.7, .7].forEach(z => { P.cyl(s * .87, 1 + k * 1.2, z, .46, .46, .06, 14, [.07, .07, .08], M.plast, { ax: 'x' }).cyl(s * .9, 1 + k * 1.2, z, .18, .18, .05, 10, [.02, .02, .02], M.plast, { ax: 'x' }); })); }); }); }
+  [[62, 176], [92, 176], [60, 186], [94, 186]].forEach(p => { const y = Y(p[0], p[1]); addCircObs(p[0], p[1], .3, y + 7); P.mast(p[0], y - .2, p[1], Math.atan2(78 - p[0], 180 - p[1]), 7); });
 }
 
 function bigTexture(kind) {
@@ -2889,146 +2908,119 @@ function buildScenery(g, W) {
 /* ================= DOVOZ: PRIEMYSELNÁ ZÓNA, warehouses and road works south of the car park ================= */
 const DV = { movers: [], anim: [], dome: [] };
 function buildIndustry() {
-  const g = JW.g, mat = (c, o) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: .6 }, o || {}));
-  const add = (m, x, y, z) => { m.position.set(x, y, z); m.castShadow = true; g.add(m); return m; };
-  const box = (w, h, d, c, o) => new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat(c, o));
-  const lamp = (x, z) => { scyl(x, z, .22, 7, '#4a4d52'); pbox(x, z, 1.4, .2, .3, '#4a4d52', 0, 6.8); pbox(x, z, .6, .14, .5, '#fff2c4', 0, 6.6); };
-  const sign = (x, z, c, ry) => { scyl(x, z, .08, 2.2, '#8c8f93'); pbox(x, z, .9, .9, .08, c, ry || 0, 1.6); pbox(x, z, .7, .7, .06, '#111', ry || 0, 1.7); };
-  const barrier = (x, z, len, ry) => {                        // red-white road-works barrier on two feet
-    pbox(x, z, len, .22, .1, '#e8392b', ry, .65); pbox(x, z, len, .22, .1, '#ffffff', ry, .87);
-    [-1, 1].forEach(e => { const dx = Math.cos(ry || 0) * e * (len / 2 - .3), dz = -Math.sin(ry || 0) * e * (len / 2 - .3); pbox(x + dx, z + dz, .12, 1.1, .12, '#333', ry, 0); pbox(x + dx, z + dz, .5, .06, .5, '#333', ry, 0); });
-  };
+  const g = JW.g, P = PW, M = PROPS.M, BL = '#3d5478', YE = '#c9a21e', mat = (c, o) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: .6 }, o || {}));
+  const strip = (x, z, w, d, c) => PB.push({ x, y: .012, z, w, h: .012, d, ry: 0, c });
   // A: road works (x 53..63, z -24..-77): a lane closed with cones you slalom through, dashed centre line, signs
-  for (let z = -27; z > -76; z -= 4) pbox(58, z, .15, .02, 1.8, '#e9e9e2', 0, .012);                       // centre line
-  for (let k = 0; k < 5; k++) { const x = k % 2 ? 59.6 : 56.4, z = -33 - 10 * k; scyl(x, z, .3, .72, '#ff6a1a'); pbox(x, z, .7, .04, .7, '#ff6a1a', 0, 0); pbox(x, z, .36, .12, .36, '#ffffff', 0, .36); }   // cones with a white band
-  [[54.1, -30], [61.9, -40], [54.1, -50], [61.9, -60], [54.1, -70]].forEach(([x, z]) => barrier(x, z, 2.2, 0));
-  sign(53.6, -27, '#e8392b', 0); sign(62.4, -27, '#ffd21f', 0); sign(53.6, -74, '#ffd21f', Math.PI);
-  pbox(55.6, -28, 1.2, .9, .9, '#ff6a1a', 0, 0); pbox(55.6, -28, .9, .9, .6, '#111', 0, .3);                  // a compressor, by the sign
-  for (let z = -31; z > -75; z -= 3.5) { pbox(62.6, z, .5, .04, 3.2, '#8d8d88', 0, .012); }                    // pavement edge
+  for (let k = 0; k < 5; k++) { const x = k % 2 ? 59.6 : 56.4, z = -33 - 10 * k; addCircObs(x, z, .3, .72); P.cone(x, 0, z, 1.35); }
+  [[54.1, -30], [61.9, -40], [54.1, -50], [61.9, -60], [54.1, -70]].forEach(([x, z]) => P.works(x, 0, z, 0, 2.2));
+  P.sign(53.6, 0, -26.6, 0, 0); P.sign(62.4, 0, -26.6, 0, 1); P.sign(53.6, 0, -74, Math.PI, 2);
+  P.at(55.2, 0, -27.8, 0).blob(1.8, 1.4, .6).box(0, .3, 0, 1.3, .75, .9, '#b8542a', M.paint, { t: .92 }).box(0, .5, .46, .8, .4, .03, [.03, .03, .03], M.plast); [-1, 1].forEach(s => P.cyl(s * .55, .26, 0, .26, .26, .16, 10, [.03, .03, .03], M.rub, { ax: 'x' }));
   // B: warehouse street (x 63..97, z -77..-87): pipe racks over the road, a hall with roller doors, two forklifts crossing
   [68, 71].forEach((x, i) => {
-    const grp = new THREE.Group();
-    [-88.6, -75.4].forEach(z => { const post = box(.5, 6.2, .5, '#5a5e66'); post.position.set(0, 3.1, z + 82); grp.add(post); });
-    const beam = box(.5, .4, 14.4, '#5a5e66'); beam.position.y = 6.0; grp.add(beam);
-    [[-.0, 5.5, '#a7adb5'], [.0, 4.9, '#c7772a'], [0, 4.4, '#a7adb5']].forEach(([dx, y, c], k) => { const pipe = new THREE.Mesh(new THREE.CylinderGeometry(.18 + k * .04, .18 + k * .04, 14.4, 10), mat(c, { metalness: .5, roughness: .35 })); pipe.rotation.x = Math.PI / 2; pipe.position.set(dx + (k - 1) * .35 * (i ? -1 : 1), y, 0); grp.add(pipe); });
-    grp.position.set(x, 0, -82); grp.traverse(m => { if (m.isMesh) m.castShadow = true; }); g.add(grp); HIDE_TOP.push(grp);
+    const grp = PROPS.single(w => { const s = '#6a7078'; w.at(0, 0, 0, 0); [-6.6, 6.6].forEach(z => { w.box(0, 0, z, .42, 6.2, .42, s, M.steel).box(0, 0, z, .9, .16, .9, '#8f8f8b', M.conc).box(0, 0, z, .46, 1.1, .46, YE, M.iron); }); w.box(0, 5.9, 0, .36, .34, 14, s, M.steel); [[-.4, 5.45, .2, '#a7adb5'], [0, 5.35, .26, '#a8642c'], [.4, 5.45, .2, '#a7adb5']].forEach(([dx, y, r, c]) => { w.cyl(dx * (i ? -1 : 1), y, 0, r, r, 14.4, 12, c, M.steel, { ax: 'z' }); for (let k = -3; k <= 3; k++) w.cyl(dx * (i ? -1 : 1), y, k * 2, r + .04, r + .04, .1, 12, '#8d9298', M.steel, { ax: 'z' }); }); });
+    grp.position.set(x, 0, -82); g.add(grp); HIDE_TOP.push(grp);
   });
   addBoxObs(69.5, -82, 2.3, 7.2, 0, 6.4, { cam: true, y0: 4.1 });                                                                      // the camera ducks under the pipes
-  pbox(78, -95.2, 40, 7.2, 13.6, '#c9ccd1', 0, 0); pbox(78, -95.2, 40.4, .4, 14, '#4a5f82', 0, 7.2); pbox(78, -95.2, 40.6, .9, 14.2, '#3b4150', 0, 7.6);   // the hall
-  pbox(78, -88.25, 40, .5, .3, '#4a5f82', 0, 3.4); pbox(63, -88.3, 6, 1.2, .2, '#1b3a6b', 0, 5.2);                                             // blue stripe, company board
-  [66, 76, 86, 92].forEach(x => { pbox(x, -88.3, 3.6, 3.2, .18, '#5f6771', 0, 0); for (let y = .5; y < 3.2; y += .6) pbox(x, -88.2, 3.6, .05, .22, '#3f454d', 0, y); });   // roller doors
-  [[57, -88.4], [100.2, -88.4], [64, -75.6], [80, -75.6], [98.4, -76.4]].forEach(([x, z]) => lamp(x, z));
-  [[73.0, -86.3], [74.3, -86.3], [73.65, -86.3, 1.1]].forEach(([x, z, y]) => { if (y) pbox(x, z, 1.2, .9, 1.0, '#2e8b57', 0, y); else sbox(x, z, 1.2, 1.0, 1.1, '#2e8b57'); });   // pallets of goods stacked by the first door
-  const forklift = () => {
-    const grp = new THREE.Group(), yel = mat('#f2b61b'), dk = mat('#2a2c30');
-    const body = new THREE.Mesh(new THREE.BoxGeometry(1.25, .8, 1.9), yel); body.position.set(0, .75, -.25); grp.add(body);
-    const cw = new THREE.Mesh(new THREE.BoxGeometry(1.25, .6, .5), dk); cw.position.set(0, .9, -1.3); grp.add(cw);
-    const seat = new THREE.Mesh(new THREE.BoxGeometry(.6, .5, .5), dk); seat.position.set(0, 1.35, -.5); grp.add(seat);
-    [[-.55, .95], [.55, .95], [-.55, -.7], [.55, -.7]].forEach(([x, z]) => { const p = new THREE.Mesh(new THREE.BoxGeometry(.08, 1.1, .08), dk); p.position.set(x, 1.7, z); grp.add(p); });
-    const roof = new THREE.Mesh(new THREE.BoxGeometry(1.3, .08, 1.8), dk); roof.position.set(0, 2.25, .1); grp.add(roof);
-    [-.42, .42].forEach(x => { const m = new THREE.Mesh(new THREE.BoxGeometry(.12, 2.6, .14), dk); m.position.set(x, 1.4, 1.0); grp.add(m); });
-    [-.3, .3].forEach(x => { const f = new THREE.Mesh(new THREE.BoxGeometry(.12, .06, 1.1), mat('#9aa0a8', { metalness: .6, roughness: .35 })); f.position.set(x, .18, 1.6); grp.add(f); });
-    [[-.7, .9], [.7, .9], [-.7, -.9], [.7, -.9]].forEach(([x, z]) => { const w = new THREE.Mesh(new THREE.CylinderGeometry(.32, .32, .3, 12), dk); w.rotation.z = Math.PI / 2; w.position.set(x, .32, z); grp.add(w); });
-    const lt = new THREE.Mesh(new THREE.SphereGeometry(.12, 8, 6), new THREE.MeshBasicMaterial({ color: 0xff8a1a })); lt.position.set(0, 2.38, -.5); grp.add(lt);
-    grp.traverse(m => { if (m.isMesh) m.castShadow = true; }); g.add(grp); return grp;
-  };
+  P.hall(78, 0, -95.2, 0, 40, 13.6, 8, '#b4b9c0', BL, [-12, -2, 8, 14.8]);
+  [[57, -88.6, 0], [100.2, -88.6, 0], [64, -75.4, Math.PI], [80, -75.4, Math.PI], [98.4, -76.2, Math.PI]].forEach(([x, z, r]) => P.lamp(x, 0, z, r, 8, 1));
+  oBox(73.65, -86.3, 2.4, .9, 1); P.pallet(73.0, 0, -86.3, 0, '#4b7a5f', .95); P.pallet(74.35, 0, -86.3, .05, '#7f8d96', .8); P.pallet(73.6, 1.07, -86.3, -.04, '#4b7a5f', .8);
   [[80, 0], [86, Math.PI]].forEach(([x, ph]) => {                  // each one drives slowly across the whole road and back: at the ends the lane is free
     const z0 = -82, amp = 3.9, o = addBoxObs(x, z0, .7, 1.25, 0, 2.3, { sweep: [x - 1.2, x + 1.2, z0 - amp - 1.8, z0 + amp + 1.8] });
-    const mesh = forklift();
+    const mesh = PROPS.single(w => { w.at(0, 0, 0, 0).forklift(); w.box(0, .3, 1.35, 1.1, .8, .9, '#b08a58', M.cloth).box(0, .2, 1.35, 1.2, .1, 1, '#7a5a38', M.wood); }); g.add(mesh);
     DV.movers.push({ o, mesh, x0: x, z0, ex: 0, ez: 1, amp, w: .55, ph, y: 0 });
   });
-  pbox(83, -89.4, 8, .18, 2, '#ffd21f', 0, 0); for (let x = 77; x <= 89; x += 1.6) pbox(x, -76.8, .4, .04, 1.6, '#ffd21f', 0, .012);   // yellow floor marking of the forklift crossing on both sides
-  sign(76.2, -76.6, '#ffd21f', Math.PI); sign(90.4, -87.4, '#ffd21f', 0);
+  for (let x = 77; x <= 89; x += 1.6) { strip(x, -78.2, .5, 1.6, YE); strip(x, -85.8, .5, 1.6, YE); }                                         // the crossing of the forklifts
+  P.sign(76.2, 0, -76.4, Math.PI, 1); P.sign(90.4, 0, -87.6, 0, 1);
   // C: dug-up road (x 87..97, z -77..-39): every trench covers most of the road, a steel plate bridges the gap, the gap switches sides
   [[-72, 87, 91.8], [-63, 92.2, 97], [-54, 87, 91.8]].forEach(([z, a, b]) => {
     HOLES.push({ k: 'r', x: (a + b) / 2, z, hx: (b - a) / 2, hz: 1.2, c: 1, s: 0, ty: 'crack', fm: 1, hc: 0 });
-    pbox((a + b) / 2, z, b - a, .03, 2.4, '#2a221b', 0, .05);                                               // the open trench
-    pbox((a + b) / 2, z - 1.75, b - a, .5, .9, '#6b5a46', 0, 0); pbox((a + b) / 2, z + 1.75, b - a, .5, .9, '#6b5a46', 0, 0);   // piles of dug earth
-    [z - 1.5, z + 1.5].forEach(zz => barrier((a + b) / 2, zz, b - a - .4, 0));
-    const gx = a === 87 ? (91.8 + 97) / 2 : (87 + 92.2) / 2;                                               // the free side gets a steel plate
-    pbox(gx, z, 5.0, .05, 3.2, '#7d8086', 0, .012); pbox(gx, z, 4.6, .02, 2.8, '#8c9096', 0, .07);
+    P.at((a + b) / 2, 0, z, 0).box(0, -.47, 0, b - a + .2, .05, 2.6, [.05, .032, .02], M.cloth);
+    const q = a === 87 ? a + 1.5 : b - 1.5;                                                                       // the dug earth lies at the outer side of the trench
+    P.heap(q, 0, z - 2.1, .1, 2.7, 1.5, .75, [.12, .075, .045]); P.heap(q, 0, z + 2.1, -.1, 2.6, 1.4, .65, [.13, .082, .05]);
+    [z - 1.5, z + 1.5].forEach(zz => P.works((a + b) / 2, 0, zz, 0, b - a - .3));
+    const gx = a === 87 ? (91.8 + 97) / 2 : (87 + 92.2) / 2;                                                       // the free side gets a steel plate
+    P.at(gx, 0, z, 0).box(0, 0, 0, 5.0, .035, 3.2, '#6f7278', [.42, .6, 0]); P.near(() => { for (let i = 0; i < 12; i++) for (let j = 0; j < 6; j++) P.box(-2.2 + i * .4, .035, -1.3 + j * .52, .16, .008, .05, '#8b8e93', M.steel, { ry: (i + j) % 2 ? .7 : -.7 }); });
   });
-  sign(97.4, -76, '#e8392b', Math.PI); pbox(96.4, -75.4, 1.0, .5, .9, '#ff6a1a', 0, 0);
-  { const grp = new THREE.Group(), yl = mat('#e9a21a'), dk = mat('#2a2c30');          // a small excavator parked by the trenches
-    const tr = new THREE.Mesh(new THREE.BoxGeometry(2.4, .7, 3.2), dk); tr.position.y = .5; grp.add(tr);
-    const cab = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.3, 2.4), yl); cab.position.set(0, 1.55, -.2); grp.add(cab);
-    const win = new THREE.Mesh(new THREE.BoxGeometry(1.0, .9, 1.0), mat('#1d2a3a', { roughness: .2 })); win.position.set(-.5, 1.95, -.6); grp.add(win);
-    const boom = new THREE.Mesh(new THREE.BoxGeometry(.45, .5, 3.4), yl); boom.position.set(.5, 2.6, 1.6); boom.rotation.x = -.5; grp.add(boom);
-    const arm = new THREE.Mesh(new THREE.BoxGeometry(.4, .4, 2.6), yl); arm.position.set(.5, 2.1, 3.6); arm.rotation.x = .9; grp.add(arm);
-    const bucket = new THREE.Mesh(new THREE.BoxGeometry(.9, .7, .8), dk); bucket.position.set(.5, .9, 4.4); grp.add(bucket);
-    grp.position.set(99.5, 0, -66); grp.rotation.y = -1.2; grp.traverse(m => { if (m.isMesh) m.castShadow = true; }); g.add(grp); }
+  P.sign(97.4, 0, -76, Math.PI, 1); addCircObs(96.2, -75.2, .3, .7); P.cone(96.2, 0, -75.2, 1.2);
+  P.digger(100.2, 0, -65, -1.2);
   // D: loading dock (against the south wall z=-51): concrete curbs, a dock with a roller door, a canopy over the bay
-  [78.6, 83.4].forEach(x => { sbox(x, -48.5, .5, 5, .55, '#b8b8b4'); pbox(x, -48.5, .54, .06, 5.04, '#e8c21a', 0, .55); });
-  pbox(78.2, -57.5, 16.4, 6.5, 12, '#c9ccd1', 0, 0); pbox(78.2, -57.5, 16.8, .4, 12.4, '#4a5f82', 0, 6.5);     // the dock building
-  pbox(81, -51.6, 10, 1.2, .7, '#8a8d92', 0, 0); pbox(81, -51.6, 10, .12, .75, '#e8c21a', 0, 1.2);            // dock face with a yellow edge
-  pbox(81, -51.35, 3.6, 3.0, .18, '#5f6771', 0, 1.2); for (let y = 1.6; y < 4.2; y += .6) pbox(81, -51.3, 3.6, .05, .22, '#3f454d', 0, y);
-  [[76.5, -51.4], [85.5, -51.4]].forEach(([x, z]) => { pbox(x, z, 1.0, .9, .6, '#2a2c30', 0, 1.2); });          // rubber bumpers
-  { const can = box(10, .25, 6.5, '#55606e'); can.position.set(81, 4.3, -48.2); g.add(can); HIDE_TOP.push(can); addBoxObs(81, -48.2, 5, 3.25, 0, 4.6, { cam: true, y0: 4.2 });
-    [[76.6, -45.4], [85.4, -45.4]].forEach(([x, z]) => { const post = box(.3, 4.3, .3, '#55606e'); post.position.set(x, 2.15, z); g.add(post); addCircObs(x, z, .25, 4.3); });
-    const lt = new THREE.Mesh(new THREE.BoxGeometry(2.2, .08, .4), new THREE.MeshBasicMaterial({ color: 0xfff1c0 })); lt.position.set(81, 4.15, -48); g.add(lt); HIDE_TOP.push(lt); }
-  pbox(81, -48.5, 4.3, .02, 4.9, '#e8c21a', 0, .012); pbox(81, -48.5, 3.9, .02, 4.5, '#4d4f55', 0, .02);         // yellow bay marking
-  lamp(74.2, -39.8); lamp(88.4, -38.3);
+  [78.6, 83.4].forEach(x => { oBox(x, -48.5, .5, 5, .55); P.at(x, 0, -48.5, 0).blob(1, 5.4, .5).box(0, 0, 0, .5, .5, 5, '#a9a8a2', M.conc).box(0, .5, 0, .5, .06, 5, YE, M.plast); });
+  P.hall(78.2, 0, -57.5, 0, 16.4, 12, 7, '#b4b9c0', BL, []);
+  P.at(81, 0, -51.45, 0).box(0, 0, 0, 10, 1.2, .5, '#8e8d88', M.conc).box(0, 1.1, .02, 10, .12, .52, YE, M.plast).box(0, 1.2, .06, 4, 3.3, .2, BL, M.steel); for (let i = 0; i < 10; i++) P.box(0, 1.22 + i * .3, .15, 3.5, .27, .08, i % 2 ? '#8d9299' : '#7f848b', M.steel); [-1, 1].forEach(s => P.box(s * 1.95, 1.2, .5, .35, 3.2, .8, [.03, .03, .035], M.rub).box(s * 1.5, .55, .33, .3, .6, .2, [.03, .03, .03], M.rub));
+  { const can = PROPS.single(w => { w.at(0, 0, 0, 0).box(0, 0, 0, 10, .2, 6.5, '#5b6776', M.steel).box(0, -.16, 3.1, 10, .34, .2, BL, M.steel); for (let i = -4; i <= 4; i++) w.box(i * 1.15, -.14, 0, .1, .16, 6.3, '#4a5563', M.steel); w.box(0, -.2, .3, 2.4, .08, .3, [1, .93, .78], M.lamp); }); can.position.set(81, 4.3, -48.2); g.add(can); HIDE_TOP.push(can); addBoxObs(81, -48.2, 5, 3.25, 0, 4.6, { cam: true, y0: 4.2 });
+    [[76.6, -45.4], [85.4, -45.4]].forEach(([x, z]) => { P.at(x, 0, z, 0).blob(.8, .8, .5).box(0, 0, 0, .26, 4.3, .26, '#5b6776', M.steel).box(0, 0, 0, .34, 1, .34, YE, M.iron); addCircObs(x, z, .25, 4.3); }); }
+  P.lamp(74.2, 0, -38.6, 0, 8, 1); P.lamp(88.4, 0, -38.3, 0, 8, 1);
   // the block between the roads: silos, an office container, a yard with trailers and a radio mast
-  [[66, -60], [66, -65]].forEach(([x, z]) => { pcyl(x, z, 2.2, 9, '#c4c8ce'); pcyl(x, z, .5, 2.4, '#c4c8ce', 9); pcyl(x, z, 2.3, .3, '#4a5f82', 5); });
-  pbox(75, -69, 6.1, 2.6, 2.5, '#eef0f2', 0, 0); pbox(75, -69, 6.3, .2, 2.7, '#4a5f82', 0, 2.6); [[73.5, -67.7], [76.5, -67.7]].forEach(([x, z]) => pbox(x, z, 1.1, 1.0, .06, '#1d2a3a', 0, 1.0));   // office container
-  [[83, -70]].forEach(([x, z]) => { pbox(x, z, 2.5, 2.7, 12, '#e4e6ea', 0, 1.1); pbox(x, z - 2, 2.4, .6, 7, '#2a2c30', 0, .5); pbox(x, z - 5.2, 1.6, .5, 1.2, '#2a2c30', 0, .5); });   // a parked trailer
-  { const grp = new THREE.Group(); const m = new THREE.Mesh(new THREE.CylinderGeometry(.22, .5, 18, 8), mat('#8c8f93', { metalness: .4 })); m.position.y = 9; grp.add(m);
-    [5, 10, 15].forEach(y => { const r = new THREE.Mesh(new THREE.TorusGeometry(.6 + (18 - y) * .04, .05, 6, 14), mat('#8c8f93')); r.rotation.x = Math.PI / 2; r.position.y = y; grp.add(r); });
-    const lt = new THREE.Mesh(new THREE.SphereGeometry(.22, 8, 6), new THREE.MeshBasicMaterial({ color: 0xff2a2a })); lt.position.y = 18.2; grp.add(lt);
-    grp.position.set(66.5, 0, -55); grp.traverse(q => { if (q.isMesh) q.castShadow = true; }); g.add(grp);
+  P.silo(66, 0, -60, 2.2, 9); P.silo(66, 0, -65.4, 2.2, 9);
+  P.at(75, 0, -69, 0).blob(6.8, 3.2, .6).box(0, .1, 0, 6.1, 2.6, 2.5, '#d5d8da', M.paint).box(0, 2.7, 0, 6.3, .16, 2.7, BL, M.iron).box(0, .1, 0, 6.2, .2, 2.6, BL, M.iron); [-1.6, 1.6].forEach(x => P.box(x, 1.1, 1.24, 1.3, 1, .06, [.05, .07, .09], [.1, .3, 3])); P.box(0, .1, 1.24, .9, 2.1, .06, '#7d8288', M.iron);
+  P.at(83, 0, -70, 0).blob(3.2, 13, .7).box(0, 1.05, 0, 2.5, 2.7, 12, '#d8dade', M.paint).box(0, .8, 0, 2.2, .25, 11.6, [.03, .03, .035], M.iron).box(0, 1.6, 0, 2.52, .5, 11.8, '#a8442f', M.paint); [-4.4, -3.1, -1.8].forEach(z => [-1, 1].forEach(s => P.cyl(s * 1.0, .5, z, .5, .5, .34, 12, [.03, .03, .033], M.rub, { ax: 'x' }).cyl(s * 1.02, .5, z, .26, .26, .35, 8, [.4, .4, .42], M.steel, { ax: 'x' }))); [-1, 1].forEach(s => P.box(s * .8, 0, 4, .12, .9, .12, '#8d9196', M.steel));
+  { P.at(66.5, 0, -55, 0); const w = 1.1, h = 19, g1 = '#a8aeb4'; for (const a of [-1, 1]) for (const b of [-1, 1]) P.box(a * w / 2, 0, b * w / 2, .1, h, .1, g1, M.steel); for (let i = 0; i < 14; i++) for (const f of [0, 1, 2, 3]) { const y = .7 + i * 1.32, ry = f * Math.PI / 2, s = i % 2 ? 1 : -1; P.box(Math.sin(ry) * w / 2, y, Math.cos(ry) * w / 2, 1.7, .05, .05, i % 4 < 2 ? '#a8342a' : g1, M.steel, { rz: s * .87, ry }); } [[14, 0], [15.5, 2], [16.4, 4]].forEach(([y, a]) => P.cyl(Math.cos(a) * .9, y, Math.sin(a) * .9, .5, .5, .3, 14, '#d5d8da', M.plast, { ax: a === 2 ? 'z' : 'x' }));
+    const lt = new THREE.Mesh(new THREE.SphereGeometry(.22, 8, 6), new THREE.MeshBasicMaterial({ color: 0xff2a2a })); lt.position.set(66.5, 19.3, -55); g.add(lt);
     DV.anim.push(t => { lt.material.color.setHex(Math.sin(t * 3) > 0 ? 0xff2a2a : 0x3a0808); }); }
-  { const grp = new THREE.Group(), yl = mat('#f2b61b'), top = new THREE.Group();                 // a tower crane turning slowly over the yard
-    const mast = new THREE.Mesh(new THREE.BoxGeometry(1.1, 24, 1.1), yl); mast.position.y = 12; grp.add(mast);
-    const jib = new THREE.Mesh(new THREE.BoxGeometry(.7, .7, 26), yl); jib.position.set(0, .35, 7); top.add(jib);
-    const cj = new THREE.Mesh(new THREE.BoxGeometry(.7, .7, 8), yl); cj.position.set(0, .35, -4); top.add(cj);
-    const cw = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.4, 1.6), mat('#6b6e75')); cw.position.set(0, -.5, -7.4); top.add(cw);
-    const cab = new THREE.Mesh(new THREE.BoxGeometry(1.4, 1.4, 1.6), mat('#2a2c30')); cab.position.set(0, -.6, 1.2); top.add(cab);
-    const apex = new THREE.Mesh(new THREE.ConeGeometry(.6, 4, 4), yl); apex.position.set(0, 2.7, 0); top.add(apex);
-    const cable = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, 9, 4), mat('#333')); cable.position.set(0, -4.5, 15); top.add(cable);
-    const load = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.0, 1.6), mat('#8a5a32')); load.position.set(0, -9.2, 15); top.add(load);
-    top.position.y = 24.3; grp.add(top); grp.position.set(86, 0, -64); grp.traverse(q => { if (q.isMesh) q.castShadow = true; }); g.add(grp);
-    DV.anim.push(t => { top.rotation.y = 2.2 + Math.sin(t * .07) * 1.1; }); }
+  { const lat = (w, h, len, c, ax) => { const s = .5; for (const a of [-1, 1]) for (const b of [-1, 1]) ax ? w.box(a * s, h + (b > 0 ? .9 : 0), len[0] + len[1] / 2, .12, .12, len[1], c, M.paint) : w.box(a * s, 0, b * s, .16, h, .16, c, M.paint); }, Y = [.72, .42, .03];   // a tower crane turning slowly over the yard
+    P.at(86, 0, -64, 0).box(0, 0, 0, 3, .6, 3, '#9a9992', M.conc); lat(P, 24, null, Y, 0); for (let i = 0; i < 17; i++) for (const f of [0, 1, 2, 3]) { const ry = f * Math.PI / 2; P.box(Math.sin(ry) * .5, 1.3 + i * 1.38, Math.cos(ry) * .5, 1.62, .07, .07, Y, M.paint, { rz: (i % 2 ? 1 : -1) * .9, ry }); }
+    const top = PROPS.single(w => { w.at(0, 0, 0, 0); lat(w, 0, [-8, 28], Y, 1); for (let i = 0; i < 20; i++) { w.box(0, .45, -7.4 + i * 1.4, 1.0, .06, .06, Y, M.paint, { rz: i % 2 ? .75 : -.75 }); [-1, 1].forEach(s => w.box(s * .5, .4, -7.4 + i * 1.4, .06, .06, 1.55, Y, M.paint, { rx: i % 2 ? .6 : -.6 })); } w.box(0, -.9, -7.2, 1.8, 1.7, 1.8, '#7d7f84', M.conc).box(.95, -1.1, 1.3, 1.1, 1.5, 1.5, '#d8dade', M.paint).box(.95, -.7, 1.4, 1.14, .8, 1.5, [.05, .07, .09], M.glass).box(0, .9, 0, .5, 3.6, .5, Y, M.paint, { t: .3 }).box(0, -8.8, 15, .05, 8.8, .05, [.05, .05, .05], M.iron).box(0, -9.6, 15, 1.6, .9, 1.6, '#7a5a38', M.wood); });
+    top.position.set(86, 24.3, -64); g.add(top); DV.anim.push(t => { top.rotation.y = 2.2 + Math.sin(t * .07) * 1.1; }); }
   // trees and bushes around the zone, a fence of young trees along the outer edge
-  for (let i = 0; i < 20; i++) { const side = i % 4, t = (i * 37 % 100) / 100; const x = side < 2 ? 44 + t * 60 : (side === 2 ? 38 - 4 * jrnd() : 108 + 4 * jrnd()), z = side < 2 ? (side ? -96 : -27) - jrnd() * 3 : -30 - t * 58; if (z < -89 && x > 56 && x < 100) continue; vtree(x, z, .8 + jrnd() * .4, i % 3 ? 1 : 0); }
-  [[69, -53], [72, -74], [78, -74], [68.5, -72]].forEach(([x, z]) => vtree(x, z, .7 + jrnd() * .3, 1));
+  for (let i = 0; i < 20; i++) { const side = i % 4, t = (i * 37 % 100) / 100; const x = side < 2 ? 44 + t * 60 : (side === 2 ? 38 - 4 * jrnd() : 108 + 4 * jrnd()), z = side < 2 ? (side ? -96 : -27) - jrnd() * 3 : -30 - t * 58; if (z < -86 && x > 54 && x < 102) continue; if (z > -31 && x > 52 && x < 82) continue; vtree(x, z, .8 + jrnd() * .4, i % 3 ? 1 : 0); }
+  [[69, -53], [72, -74], [78.6, -74.4], [68.5, -72]].forEach(([x, z]) => vtree(x, z, .7 + jrnd() * .3, 1));
 }
 function dvUpdate() {
   const t = job.t;
-  for (const m of DV.movers) { const q = Math.sin(t * m.w + m.ph) * m.amp; m.o.x = m.x0 + m.ex * q; m.o.z = m.z0 + m.ez * q; m.mesh.position.set(m.o.x, m.y, m.o.z); }
+  for (const m of DV.movers) { const q = Math.sin(t * m.w + m.ph) * m.amp; m.o.x = m.x0 + m.ex * q; m.o.z = m.z0 + m.ez * q; m.mesh.position.set(m.o.x, m.y, m.o.z); m.mesh.rotation.y = Math.cos(t * m.w + m.ph) > 0 ? 0 : Math.PI; }
   for (const f of DV.anim) f(t);
+}
+/* ground of the town world: the same terrain and car physics as in the wilderness (offroad.js), paved areas are flat patches on top */
+let OFJ = null;
+const dvSink = (x, z) => { for (let i = 0; i < WALK.length; i++) { const r = WALK[i]; if (r[5] && x > r[0] + .7 && x < r[1] - .7 && z > r[2] + .7 && z < r[3] - .7) return holeD0(x, z) < 1 ? 0 : .16; } return 0; };
+function holeD0(x, z) { let d = 99; for (let i = 0; i < WLD.dovoz.holes.length; i++) d = Math.min(d, holeD(WLD.dovoz.holes[i], x, z)); return d; }
+function dvH(x, z) {
+  const out = Math.max(34 - x, x - 100, 0), oz = Math.max(z - 190, 0), dd = Math.hypot(out, oz); let h = dvHill(clamp(x, 34, 100), clamp(z, 50, 190));
+  if (dd > 0) h = h * (1 - smooth(0, 34, dd));                              // the hill fades to flat ground around it
+  if (z <= 50) h = 0;
+  const w = walkIdx(x, z), pv = w >= 0 && WALK[w][5];
+  if (!pv && z < 50 || x < 34 && !pv) { let near = 99; for (const r of WALK) if (r[5]) near = Math.min(near, Math.hypot(Math.max(r[0] - x, x - r[1], 0), Math.max(r[2] - z, z - r[3], 0))); h += smooth(6, 40, near) * (1.4 + 1.3 * Math.sin(x * .07 + 1) * Math.sin(z * .06 + 2)) * (1 - smooth(96, 128, Math.abs(x))) * (1 - smooth(70, 114, -z)) * (1 - smooth(180, 226, z)); }   // gentle waves out in the fields
+  const d = holeD0(x, z); if (d < 0) h -= 1.15 * smooth(0, .5, -d);
+  return h;
+}
+function dvMats(x, z, A) {
+  A[0] = 1; A[1] = A[2] = A[3] = A[4] = A[5] = 0; A[6] = 99; A[7] = 0;
+  if (holeD0(x, z) < .8) { A[0] = 0; A[1] = 1; A[5] = -.55; return; }
+  const n = Math.sin(x * .31 + z * .17) * Math.sin(z * .27 - x * .11);
+  let near = 99; for (const r of WALK) if (r[5]) near = Math.min(near, Math.hypot(Math.max(r[0] - x, x - r[1], 0), Math.max(r[2] - z, z - r[3], 0)));
+  const e = 1 - smooth(.6, 2.6 + n, near); A[1] += e * .8; A[2] += e * .4; A[0] -= e * .8;
+  if (x > 26 && z > 48) {
+    const ti = trailInfo(x, z), sl = snowLine(x), sn = smooth(sl - 4, sl + 3, z + n * 3), hl = smooth(26, 34, x) * smooth(46, 52, z) * (1 - smooth(100, 112, x)), tr = (1 - smooth(2.7, 4.3, ti.d)) * hl;
+    A[6] = hl > .9 ? ti.lat : 99; A[7] = ti.s; A[0] = Math.max(A[0], .001) * (1 - tr); A[1] = Math.max(A[1], tr); A[4] = -1 * hl;
+    const top = smooth(166, 172, z) * hl; if (top > 0) { A[2] = top * .9; A[1] *= 1 - top; A[6] = lerp(A[6], 99, top); }
+    const s2 = sn * smooth(16, 34, x); A[3] = s2; A[0] *= 1 - s2; A[1] *= 1 - s2; A[2] *= 1 - s2 * .75;
+  }
+}
+function dvReady() {
+  if (OFJ) return OFJ;
+  OFJ = OFFROAD({ S, input, lerp, clamp, smooth, oTI: (x, z) => x > 30 && x < 104 && z > 46 && z < 194 ? { d: trailInfo(x, z).d, hw: 2 } : { d: holeD0(x, z) < 2 ? 0 : 60, hw: 2 }, offH: dvH, oZone: () => 'A', scene, WX, mats: dvMats, sink: dvSink, sid: (x, z) => surfAt(x, z), sound, tune: { a: .86, top: .8 }, get model() { return model; }, get P() { return P; }, get carKey() { return carKey; } });
+  OFJ.init(); return OFJ;
 }
 function buildJobWorld() {
   if (JW.built) return; JW.built = true;
-  genWalls(); populate(); buildIndustry(); buildObsGrid();
+  PW = new PROPS.World(34, 90210);
+  genWalls(); drawHouses(); populate(); buildIndustry(); buildObsGrid(); WLD.dovoz.holes = HOLES; dvReady();
   const g = JW.g;
-  // --- ground: a big grass plane + a decal per walkable rectangle ---
-  const base = new THREE.Mesh(new THREE.PlaneGeometry(520, 560), new THREE.MeshStandardMaterial({ color: 0x3d5a31, roughness: 1 }));
-  base.rotation.x = -Math.PI / 2; base.position.set(0, -.04, 52); base.receiveShadow = true; g.add(base);
-  const texs = { a: bigTexture('a'), c: bigTexture('c'), k: bigTexture('k') }, tsize = { a: 21, c: 4, k: 6 };
-  WALK.forEach(r => {
-    if (!r[5]) return;
-    const w = r[1] - r[0], d = r[3] - r[2], geo = new THREE.PlaneGeometry(w, d), uv = geo.attributes.uv;
-    for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * w / tsize[r[6]], uv.getY(i) * d / tsize[r[6]]);
-    const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: texs[r[6]], color: new THREE.Color(r[5][0] * (r[6] === 'a' ? 1.9 : 1), r[5][1] * (r[6] === 'a' ? 1.9 : 1), r[5][2] * (r[6] === 'a' ? 1.9 : 1)), roughness: .95, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
-    m.rotation.x = -Math.PI / 2; m.position.set((r[0] + r[1]) / 2, .01, (r[2] + r[3]) / 2); m.receiveShadow = true; g.add(m);
-  });
-  // --- hill (with a skirt that fades to the flat ground around it) ---
-  (() => {
-    const x0 = 0, x1 = 134, z0 = 50, z1 = 222, st = 1.5, nx = Math.round((x1 - x0) / st), nz = Math.round((z1 - z0) / st), pos = new Float32Array((nx + 1) * (nz + 1) * 3), col = new Float32Array((nx + 1) * (nz + 1) * 3), idx = [];
-    for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) {
-      const x = x0 + i * st, z = z0 + j * st, k = (j * (nx + 1) + i) * 3, cx2 = clamp(x, 34, 100), cz2 = clamp(z, 50, 190);
-      const dd = Math.hypot(Math.max(34 - x, x - 100, 0), Math.max(z - 190, 0)), fall = 1 - smooth(0, 34, dd);
-      const gi = groundInfo(cx2, cz2), n = (Math.sin(x * 1.7) * Math.sin(z * 2.3)) * .025, edge = dd > 0 ? smooth(0, 20, dd) : 0;
-      pos[k] = x; pos[k + 1] = terrainH(cx2, cz2) * fall - (dd > 0 ? .02 : 0); pos[k + 2] = z;
-      const cc = mix3(gi.col, [.24, .36, .19], edge * .6);
-      col[k] = cc[0] + n; col[k + 1] = cc[1] + n; col[k + 2] = cc[2] + n;
-    }
-    for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const a = j * (nx + 1) + i, b = a + 1, c = a + nx + 1, d = c + 1; idx.push(a, c, b, b, c, d); }
-    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.BufferAttribute(col, 3)); geo.setIndex(idx); geo.computeVertexNormals();
-    const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .96 })); m.receiveShadow = true; g.add(m);
-    JW.hill = m;
-  })();
-  buildScenery(g, { PB, BB, CY, TREES, DOME: DV.dome });
+  OFJ.terrain(g);
+  // --- paved patches; the dug-up road is cut around its trenches ---
+  const texs = { a: bigTexture('a'), c: bigTexture('c'), k: bigTexture('k') }, tsize = { a: 21, c: 5, k: 9 }, pats = [];
+  WALK.forEach((r, i) => { if (!r[5]) return; let L = [[r[0], r[1], r[2], r[3]]]; HOLES.forEach(h => { const a = h.x - h.hx, b = h.x + h.hx, c = h.z - h.hz, d = h.z + h.hz, out = []; L.forEach(q => { if (b <= q[0] || a >= q[1] || d <= q[2] || c >= q[3]) { out.push(q); return; } if (c > q[2]) out.push([q[0], q[1], q[2], c]); if (d < q[3]) out.push([q[0], q[1], d, q[3]]); if (a > q[0]) out.push([q[0], a, Math.max(c, q[2]), Math.min(d, q[3])]); if (b < q[1]) out.push([b, q[1], Math.max(c, q[2]), Math.min(d, q[3])]); }); L = out; }); L.forEach(q => pats.push([q, r])); });
+  ['a', 'c', 'k'].forEach(kd => { const pos = [], uv = [], col = [], ix = [], nr = []; pats.filter(p => p[1][6] === kd).forEach(([q, r]) => { const b = pos.length / 3, t = tsize[kd], k = kd === 'a' ? 1.9 : 1, c = new THREE.Color(r[5][0] * k, r[5][1] * k, r[5][2] * k); [[q[0], q[2]], [q[1], q[2]], [q[1], q[3]], [q[0], q[3]]].forEach(([x, z]) => { pos.push(x, .01, z); uv.push(x / t, z / t); col.push(c.r, c.g, c.b); nr.push(0, 1, 0); }); ix.push(b, b + 2, b + 1, b, b + 3, b + 2); });
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(nr, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); geo.setIndex(ix);
+    const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: texs[kd], vertexColors: true, roughness: .95, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })); m.receiveShadow = true; g.add(m); });
+  dvPaint(g);
+  TREES.forEach(t => { if (t.k === 0 && t.z < 52) t.k = 1; });
+  buildScenery(g, { PB, BB, CY, TREES, DOME: DV.dome, lite: true });
+  leafyHedges(g, HEDGE);
+  { const tl = []; for (let i = 0; i < 1500; i++) { const x = 34 + jrnd() * 66, z = 50 + jrnd() * 60, ti = trailInfo(x, z); if (ti.d < 3.6 || z > snowLine(x) - 3) continue; tl.push([x, terrainH(x, z), z, .25 + jrnd() * .4, jrnd() < .5 ? 0xdfe8b8 : 0xb9cc8c]); }
+    WALK.forEach(r => { if (!r[5] || r[4] !== 'f') return; for (let i = 0; i < 40; i++) { const e = Math.floor(jrnd() * 4), t = jrnd(), o = .9 + jrnd() * 5, x = e < 2 ? lerp(r[0], r[1], t) : e === 2 ? r[0] - o : r[1] + o, z = e > 1 ? lerp(r[2], r[3], t) : e ? r[2] - o : r[3] + o; if (walkIdx(x, z) >= 0) continue; tl.push([x, 0, z, .22 + jrnd() * .4, jrnd() < .5 ? 0xdfe8b8 : 0xb9cc8c]); } });
+    const tg = GFX.tufts(tl, 33); while (tg.children.length) { const m = tg.children[0]; g.add(m); GFX.lod(m, null, 40, false); } }
+  JW.info = PW.done(g, { lim: 46, h: (x, z) => terrainH(x, z) });
   // --- minimap background ---
   const mc = document.createElement('canvas'); mc.width = 110; mc.height = 148; const cx = mc.getContext('2d');
   const MX = x => (WORLD.x1 - x) * .5, MZ = z => (WORLD.z1 - z) * .5;
@@ -3039,7 +3031,24 @@ function buildJobWorld() {
   });
   cx.strokeStyle = '#d6c6a4'; cx.lineWidth = 3.4; cx.beginPath(); TRAIL.p.forEach((p, i) => { cx[i ? 'lineTo' : 'moveTo'](MX(p[0]), MZ(p[1])); }); cx.stroke();
   cx.fillStyle = 'rgba(245,250,255,.55)'; { const zz = 106; cx.fillRect(MX(100), MZ(190), 33, (190 - zz) * .5); }
-  JW.minimap = { c: mc, MX, MZ }; lmDecorDovoz(g);
+  JW.minimap = { c: mc, MX, MZ }; lmDecorDovoz(g); GFX.warm(g, camera);
+}
+// hedges and bushes: leaf cards like the trees, in a rounded box
+function leafyHedges(g, list) {
+  const m = new Map(), M4 = new THREE.Matrix4(), Q4 = new THREE.Quaternion(), UPV = new THREE.Vector3(0, 1, 0); list.forEach(p => { const k = Math.floor(p.x / 33) + ',' + Math.floor(p.z / 33); (m.get(k) || m.set(k, []).get(k)).push(p); });
+  m.forEach(L => { const mk = (geo, sh) => { const im = new THREE.InstancedMesh(GFX.treeGeo(geo), GFX.treeMat('leaf'), L.length); L.forEach((p, i) => im.setMatrixAt(i, M4.compose(new THREE.Vector3(p.x, p.y || 0, p.z), Q4.setFromAxisAngle(UPV, p.ry), new THREE.Vector3(p.s, p.s, p.s)))); im.castShadow = sh; im.computeBoundingSphere(); g.add(im); return im; }; const a = mk('hedge', true), b = mk('hedgeFar', false); b.visible = false; GFX.lod(a, b, 40); });
+}
+// painted lines of the town world: stalls, lanes, arrows, the crossing, the loading bay
+function dvPaint(g) {
+  const W = '#d9d8cf', Y = '#c9a21e', pos = [], col = [], ix = [], c = new THREE.Color(); const q = (x, z, w, d, cc, ry) => { c.set(cc); const b = pos.length / 3, co = Math.cos(ry || 0), si = Math.sin(ry || 0); [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([u, v]) => { const a = u * w / 2, e = v * d / 2; pos.push(x + a * co + e * si, .016, z - a * si + e * co); col.push(c.r, c.g, c.b); }); ix.push(b, b + 2, b + 1, b, b + 3, b + 2); };
+  const slotX = i => 47 + 3.1 * i; for (let i = -1; i < 16; i++) { q(slotX(i) + 1.55, 30.6, .12, 6.2, W); q(slotX(i) + 1.55, -8.8, .12, 6.2, W); }
+  for (let z = -27; z > -76; z -= 4) q(58, z, .14, 1.8, W); [53.4, 62.6].forEach(x => q(x, -50.5, .12, 52, W)); for (let x = 65; x < 97; x += 4) q(x, -82, 1.8, .14, W);
+  for (let x = 44; x < 95; x += 5) q(x, 11, 2.2, .14, W); for (let i = 0; i < 6; i++) q(38.9, 7.2 + i * 1.5, 2.2, .7, W); for (let z = 41; z < 63; z += 4) q(0, z, .14, 1.9, W); for (let x = -28; x < -6; x += 4) q(x, 58, 1.9, .14, W); for (let x = 9; x < 33; x += 4) q(x, 58, 1.9, .14, W);
+  [[52, 6, 0], [80, 16, Math.PI], [70, 2, Math.PI / 2]].forEach(([x, z, r]) => { const f = [Math.sin(r), Math.cos(r)]; q(x, z, .2, 2.4, W, r); q(x + f[0] * 1.1 + f[1] * .3, z + f[1] * 1.1 - f[0] * .3, .2, 1, W, r - .7); q(x + f[0] * 1.1 - f[1] * .3, z + f[1] * 1.1 + f[0] * .3, .2, 1, W, r + .7); });
+  q(81, -46.1, 4.3, .12, Y); [78.95, 83.05].forEach(x => q(x, -48.5, .12, 4.9, Y)); for (let i = 0; i < 6; i++) q(-12 + (i % 2 ? 1.55 : -1.55), -81.4 + (i >> 1) * 2.4, .14, 1.6, Y); q(-12, -74.3, 3.3, .14, Y);
+  for (let i = -5; i <= 5; i++) { q(i * 4.6, -61, .12, 3, W); }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(pos.map((_, i) => i % 3 === 1 ? 1 : 0), 3)); geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); geo.setIndex(ix);
+  const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .8, transparent: true, opacity: .82, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 })); m.receiveShadow = true; m.renderOrder = 1; g.add(m);
 }
 
 /* ---------- DOVOZ: tasks, physics, markers, HUD ---------- */
@@ -3503,11 +3512,11 @@ function buildOffWorld() {
   buildOffMinimap(); lmDecorOff(g); GFX.warm(g, camera);
   // sky tint markers: purple glow at the summit is created by the neon trees; nothing else needed
 }
-let OFR = null;                                          // the off-road module: ground, rocks, water, mud and the car physics (offroad.js)
+let OFO = null, OFR = null;                                          // the off-road module: ground, rocks, water, mud and the car physics (offroad.js)
 function offReady() {
-  if (OFR) return OFR;
-  OFR = OFFROAD({ S, input, lerp, clamp, smooth, oTI, offH, oZone, scene, WX, mats: offMats, sid: offSid, sound, get model() { return model; }, get P() { return P; }, get carKey() { return carKey; } });
-  OFR.init(); return OFR;
+  if (OFO) return OFR = OFO;
+  OFR = OFO = OFFROAD({ S, input, lerp, clamp, smooth, oTI, offH, oZone, scene, WX, mats: offMats, sid: offSid, sound, get model() { return model; }, get P() { return P; }, get carKey() { return carKey; } });
+  OFO.init(); return OFO;
 }
 /* style: long slides and clean jumps are announced and add to the mission score */
 const STY = { d: 0, o: 0, a: 0, x: 0, z: 0, pts: 0, bd: 0, bj: 0 };
@@ -3622,20 +3631,20 @@ const LEVELS = [
     return { id: 'l11', name: 'OKRUH PARKOVISKOM', car: 'zubor', world: 'lot', start: [-54, -38, E], lesson: 'Celé parkovisko dokola. Brzdi pred zákrutou, nie v nej. Na konci zastav v boxe.', tasks, cones: boxCones(-52, -30, SS, 2.6, 4.2), par: 75 }; })(),
   // --- town, Zubor ---
   { id: 'd1', name: 'NAKLADACIA RAMPA', car: 'zubor', world: 'dovoz', start: JOB_START, lesson: 'Zacúvaj medzi kontajnery, vylož aparatúru a vyjdi von. Pri cúvaní sa kamera sama prepne zhora.',
-    tasks: [dv('bay'), { id: 'unl', name: 'VYLOŽ', hint: 'Stoj v ráme a počkaj, kým sa vyloží aparatúra', type: 'unload', x: -12, z: -78.5, r: 2.4, secs: 3, from: [-12, -70, 0], sign: 'VYKLADÁM' }, { id: 'ext', name: 'VYJDI Z RAMPY', hint: 'Vyjdi dopredu na ulicu', type: 'gate', x: -10, z: -60, r: 3.6, from: [-12, -70, 0] }], par: 55 },
+    tasks: [dv('bay'), { id: 'unl', name: 'VYLOŽ', hint: 'Stoj v ráme a počkaj, kým sa vyloží aparatúra', type: 'unload', x: -12, z: -78.5, r: 2.4, secs: 3, from: [-12, -70, 0], sign: 'VYKLADÁM' }, { id: 'ext', name: 'VYJDI Z RAMPY', hint: 'Vyjdi dopredu na ulicu', type: 'gate', x: -10, z: -60, r: 3.6, from: [-12, -70, 0] }], par: 37 },
   { id: 'dr', name: 'DLHÉ CÚVANIE', car: 'zubor', world: 'dovoz', start: [-21, -28, -Math.PI / 2], lesson: 'Vycúvaj celú slepú uličku na ulicu. Pozeraj na mapu hore, kamera ide zhora, kým cúvaš.',
-    tasks: [{ id: 'r1', name: 'CÚVAJ', hint: 'Cúvaj stredom uličky', type: 'gate', x: -14, z: -27.4, r: 3, rev: true, from: [-21, -28, -Math.PI / 2], sign: 'CÚVAJ ▶' }, { id: 'r2', name: 'CÚVAJ', hint: 'Drž stred, nedotkni sa stien', type: 'gate', x: -7, z: -27, r: 3, rev: true, from: [-14, -27.4, -Math.PI / 2], sign: 'CÚVAJ ▶' }, { id: 'r3', name: 'VYCÚVAJ NA ULICU', hint: 'Cúvaj až na ulicu', type: 'gate', x: 1, z: -26.5, r: 3.4, rev: true, from: [-7, -27, -Math.PI / 2], sign: 'ULICA' }], par: 40 },
-  { id: 'd2', name: 'STARÉ MESTO', car: 'zubor', world: 'dovoz', start: dvFrom('alley'), lesson: 'Jednosmerka medzi domami. Drž stred, pri stenách sú smetiaky.', tasks: [dv('alley')], par: 28 },
-  { id: 'd3', name: 'SLEPÁ ULIČKA', car: 'zubor', world: 'dovoz', start: dvFrom('dead'), lesson: 'Zájdi na koniec a otoč sa na tri razy. Cúvanie s citom.', tasks: [dv('dead'), dv('turn')], par: 55 },
-  { id: 'd4', name: 'OBLÚK', car: 'zubor', world: 'dovoz', start: dvFrom('arch'), lesson: 'Pod oblúkom je miesto, ale nie na chyby. Rovno a pokojne.', tasks: [dv('arch')], par: 30 },
-  { id: 'd5', name: 'NÁMESTIE', car: 'zubor', world: 'dovoz', start: dvFrom('square'), lesson: 'Fontána, stromy a lavičky. Nájdi si cestu a nezrýchľuj.', tasks: [dv('square')], par: 35 },
-  { id: 'd6', name: 'PARKOVISKO', car: 'zubor', world: 'dovoz', start: dvFrom('park'), lesson: 'Zacúvaj medzi dve zaparkované autá.', tasks: [dv('park')], par: 60 },
-  { id: 'd7', name: 'SKATE PARK', car: 'zubor', world: 'dovoz', start: dvFrom('skate'), lesson: 'Rampy a bazény hádžu autom. Nedovoľ mu rozkývať sa.', tasks: [dv('skate'), dv('skate2')], par: 70 },
-  { id: 'd8', name: 'KOPEC', car: 'zubor', world: 'dovoz', start: dvFrom('tr40'), lesson: 'Hlina, sneh a serpentíny až k pódiu. Na snehu zabúda zatáčať aj brzdiť.', tasks: [dv('tr40'), dv('tr100'), dv('tr150'), dv('top')], par: 150 },
+    tasks: [{ id: 'r1', name: 'CÚVAJ', hint: 'Cúvaj stredom uličky', type: 'gate', x: -14, z: -27.4, r: 3, rev: true, from: [-21, -28, -Math.PI / 2], sign: 'CÚVAJ ▶' }, { id: 'r2', name: 'CÚVAJ', hint: 'Drž stred, nedotkni sa stien', type: 'gate', x: -7, z: -27, r: 3, rev: true, from: [-14, -27.4, -Math.PI / 2], sign: 'CÚVAJ ▶' }, { id: 'r3', name: 'VYCÚVAJ NA ULICU', hint: 'Cúvaj až na ulicu', type: 'gate', x: 1, z: -26.5, r: 3.4, rev: true, from: [-7, -27, -Math.PI / 2], sign: 'ULICA' }], par: 27 },
+  { id: 'd2', name: 'STARÉ MESTO', car: 'zubor', world: 'dovoz', start: dvFrom('alley'), lesson: 'Jednosmerka medzi domami. Drž stred, pri stenách sú smetiaky.', tasks: [dv('alley')], par: 19 },
+  { id: 'd3', name: 'SLEPÁ ULIČKA', car: 'zubor', world: 'dovoz', start: dvFrom('dead'), lesson: 'Zájdi na koniec a otoč sa na tri razy. Cúvanie s citom.', tasks: [dv('dead'), dv('turn')], par: 37 },
+  { id: 'd4', name: 'OBLÚK', car: 'zubor', world: 'dovoz', start: dvFrom('arch'), lesson: 'Pod oblúkom je miesto, ale nie na chyby. Rovno a pokojne.', tasks: [dv('arch')], par: 20 },
+  { id: 'd5', name: 'NÁMESTIE', car: 'zubor', world: 'dovoz', start: dvFrom('square'), lesson: 'Fontána, stromy a lavičky. Nájdi si cestu a nezrýchľuj.', tasks: [dv('square')], par: 24 },
+  { id: 'd6', name: 'PARKOVISKO', car: 'zubor', world: 'dovoz', start: dvFrom('park'), lesson: 'Zacúvaj medzi dve zaparkované autá.', tasks: [dv('park')], par: 41 },
+  { id: 'd7', name: 'SKATE PARK', car: 'zubor', world: 'dovoz', start: dvFrom('skate'), lesson: 'Rampy a bazény hádžu autom. Nedovoľ mu rozkývať sa.', tasks: [dv('skate'), dv('skate2')], par: 48 },
+  { id: 'd8', name: 'KOPEC', car: 'zubor', world: 'dovoz', start: dvFrom('tr40'), lesson: 'Hlina, sneh a serpentíny až k pódiu. Na snehu zabúda zatáčať aj brzdiť.', tasks: [dv('tr40'), dv('tr100'), dv('tr150'), dv('top')], par: 102 },
   { id: 'd9', name: 'TESNÉ CÚVANIE', car: 'zubor', world: 'dovoz', start: [0, -27, SS], lesson: 'Vycúvaj celou uličkou a popod oblúk na námestie. Pozeraj zhora na steny a smetiaky.',
-    tasks: [{ id: 'tc1', name: 'CÚVAJ', hint: 'Cúvaj stredom uličky', type: 'gate', x: 0, z: -17, r: 2.4, rev: true, from: [0, -27, SS], sign: 'CÚVAJ ▲' }, { id: 'tc2', name: 'POD OBLÚK', hint: 'Cúvaj pod oblúkom, drž stred', type: 'gate', x: 0, z: -6, r: 2.2, rev: true, from: [0, -17, SS], sign: 'OBLÚK' }, { id: 'tc3', name: 'VYCÚVAJ NA NÁMESTIE', hint: 'Cúvaj ešte kúsok, až kým si von', type: 'gate', x: 0, z: 3, r: 3.4, rev: true, from: [0, -6, SS], sign: 'VON' }], par: 40 },
+    tasks: [{ id: 'tc1', name: 'CÚVAJ', hint: 'Cúvaj stredom uličky', type: 'gate', x: 0, z: -17, r: 2.4, rev: true, from: [0, -27, SS], sign: 'CÚVAJ ▲' }, { id: 'tc2', name: 'POD OBLÚK', hint: 'Cúvaj pod oblúkom, drž stred', type: 'gate', x: 0, z: -6, r: 2.2, rev: true, from: [0, -17, SS], sign: 'OBLÚK' }, { id: 'tc3', name: 'VYCÚVAJ NA NÁMESTIE', hint: 'Cúvaj ešte kúsok, až kým si von', type: 'gate', x: 0, z: 3, r: 3.4, rev: true, from: [0, -6, SS], sign: 'VON' }], par: 27 },
   { id: 'd10', name: 'PRIEJAZD MESTOM', car: 'zubor', world: 'dovoz', start: dvFrom('alley'), lesson: 'Celé mesto jedným ťahom: ulička, oblúk, námestie a cúvanie na parkovisko. Nezabúdaj, že Zubor je široký.',
-    tasks: [dv('alley'), dv('arch'), dv('square'), dv('park')], par: 110 },
+    tasks: [dv('alley'), dv('arch'), dv('square'), dv('park')], par: 75 },
   // --- wilderness, Sugga ---
   { id: 'o1', name: 'LÚKA', car: 'sugga', world: 'off', start: OFF_START, lesson: 'Sugga je ľahšia a nižšia. Slalom medzi kmeňmi na rozcvičku.', tasks: ofs(1, 2), par: 22 },
   { id: 'o2', name: 'HRBOLY A SKOK', car: 'sugga', world: 'off', start: null, lesson: 'Hrbole ťa hádžu. Na rampu nabehni rovno a dopadni rovno.', tasks: ofs(3, 4), par: 20 },
@@ -3733,7 +3742,7 @@ function updMarker(dt, okNow) {
   mkRing.scale.set(T.r * k, 1, T.r * k);
   const c = okNow ? 0x39e075 : 0xffb21a;
   mkRing.material.color.setHex(c); mkPark.userData.m.color.setHex(c); mkBeam.material.color.setHex(c);
-  { const d = Math.hypot(camera.position.x - T.x, camera.position.z - T.z); mkBeam.material.opacity = job.kind === 'off' ? .05 + .2 * smooth(16, 60, d) : .3; }   // off-road the beam thins out close up, so the ground stays readable
+  { const d = Math.hypot(camera.position.x - T.x, camera.position.z - T.z); mkBeam.material.opacity = job.kind === 'lot' ? .12 + .14 * smooth(14, 40, d) : .05 + .2 * smooth(16, 60, d); }   // off-road the beam thins out close up, so the ground stays readable
   MK.position.y = terrainH(T.x, T.z) + .08;
 }
 
@@ -3801,7 +3810,7 @@ function groundTrack(dt) {                                       // wilderness: 
 }
 function jobPhysics(dt) {
   jobFX.dmg = 0; jobFX.big = 0; jobFX.scrape = 0;
-  if (job.kind === 'off') return offPhysics(dt);
+  if (job.kind !== 'lot' && OFR) return offPhysics(dt);
   if (job.fall > 0) { fallStep(dt); return; }
   if (S.air) { airStep(dt); return; }
   if (S.rolled) rolloverStep(dt);
@@ -3815,8 +3824,7 @@ function jobPhysics(dt) {
   S.x = clamp(S.x, WORLD.x0, WORLD.x1); S.z = clamp(S.z, WORLD.z0, WORLD.z1);
   collideJob(dt);
   S.sid = sid; hapticSurface(dt, sid);
-  if (job.kind === 'off') groundTrack(dt);
-  else if (HOLES.length) { const h = holeAt(S.x, S.z); if (h) startFall(h); }
+  if (HOLES.length) { const h = holeAt(S.x, S.z); if (h) startFall(h); }
 }
 
 /* damage + HUD */
@@ -3840,7 +3848,7 @@ function jobStepHud() {
 function jobRespawn(roll) {
   if (!job.on || !game.running || (game.paused && !roll)) return;
   const T = TASKS[job.i], f = T.from ? (typeof T.from === 'function' ? T.from() : T.from) : job.level.start;
-  Object.assign(S, CAR_RESET); S.x = f[0]; S.z = f[1]; S.th = f[2]; job.fall = 0; S.air = false; S.vy = 0; S.gy = job.kind === 'lot' ? 0 : terrainH(S.x, S.z); fadeEl.style.opacity = 0;
+  Object.assign(S, CAR_RESET); S.x = f[0]; S.z = f[1]; S.th = f[2]; job.fall = 0; S.air = false; S.vy = 0; S.gy = job.kind === 'lot' ? 0 : terrainH(S.x, S.z); if (OFR) OFR.O.on = false; fadeEl.style.opacity = 0;
   STY.d = STY.a = 0; job.resets++; if (roll) { job.rolls++; jobDamage(25); popText('PREVRÁTIL SI SA  +25 % škoda', true); } else { jobDamage(3); popText('SPÄŤ NA STANICU  +3 % škoda', true); } shake = 0;
   updateCamera(0, true);
 }
@@ -3918,7 +3926,7 @@ function jobFrame(dt) {
   if (job.kind === 'lot') return lotFrame(dt);
   if (job.kind === 'off') offUpdate(dt); else dvUpdate();
   { const tp = settings.cam === 'top' || revCam; for (let i = 0; i < HIDE_TOP.length; i++) if (HIDE_TOP[i].visible === tp) HIDE_TOP[i].visible = !tp; }
-  const sub = job.kind === 'off' ? 1 : 4; for (let i = 0; i < sub; i++) { jobPhysics(dt / sub); if (jobFX.dmg > 0) { job.pop += jobFX.dmg; jobDamage(jobFX.dmg); } }
+  { jobPhysics(dt); if (jobFX.dmg > 0) { job.pop += jobFX.dmg; jobDamage(jobFX.dmg); } }
   if (job.kind === 'off') offStyle(dt);
   if (jobFX.big > 2.2) { shake = Math.min(1, shake + jobFX.big / 16); }
   if (jobFX.scrape > 0 && !reduced) { const n = Math.random() < .5 ? 1 : 0; if (n) puff(jobFX.sx, jobFX.sz, S.vx * .1, S.vz * .1, .5); }
@@ -3936,7 +3944,7 @@ function jobFrame(dt) {
   stats.dist += S.speed * dt; stats.time += dt; if (S.speed > runMaxSpd) runMaxSpd = S.speed;
   elSpd.textContent = Math.round(S.speed * 3.6);
   sound.setEngine(P.engine);
-  if (job.kind === 'off' && OFR) { const O = OFR.O; sound.surface(['tarmac', 'grass', 'snow', 'snow', 'ice', 'sand', 'sand', 'sand'][S.sid || 1]); sound.update(clamp(rpmOf() + O.spin * .25 + (S.air ? .2 : 0), 0, 1), S.thr, S.air ? 0 : clamp(S.speed / 18, 0, 1) * .22 + clamp(O.slip / 7, 0, 1) * .55 + (jobFX.scrape > 0 ? .3 : 0)); }
+  if (OFR) { const O = OFR.O; sound.surface(['tarmac', 'grass', 'snow', 'snow', 'ice', 'sand', 'sand', 'sand'][S.sid || 1]); sound.update(clamp(rpmOf() + O.spin * .25 + (S.air ? .2 : 0), 0, 1), S.thr, S.air ? 0 : clamp(S.speed / 18, 0, 1) * .22 + clamp(O.slip / 7, 0, 1) * .55 + (jobFX.scrape > 0 ? .3 : 0)); }
   else sound.update(clamp(.18 + S.speed / 22 + S.thr * .25, 0, 1), S.thr, jobFX.scrape > 0 ? .5 : 0);
   if (!fin) jobHudTick(dt);
 }
@@ -3957,8 +3965,8 @@ function jobSetWorld(on) {
   const lot = job.kind === 'lot';
   job.on = on; JW.g.visible = on && !lot && job.kind !== 'off'; OW.g.visible = on && job.kind === 'off'; if (!on) { fadeEl.style.opacity = 0; job.fall = 0; S.air = false; }
   lotObjs.forEach(o => { o.visible = !on || lot; });
-  markMesh.visible = !(on && job.kind === 'off');
-  if (OFR) { const of = on && job.kind === 'off'; OFR.show(of); if (!of) { GFX.U.gMud.w = 0; sound.surface('tarmac'); } }
+  markMesh.visible = !(on && !lot);
+  if (OFR) { const of = on && !lot; for (const q of [OFO, OFJ]) if (q) q.show(of && q === OFR); if (!of) { GFX.U.gMud.w = 0; sound.surface('tarmac'); } }
   scene.fog.near = on && !lot ? 140 : 110; scene.fog.far = on && !lot ? 300 : 230;
   ring.visible = disc.visible = false;
 }
@@ -3966,12 +3974,12 @@ function jobStart() {
   const L = job.level, off = job.kind === 'off', lot = job.kind === 'lot', pre = off ? 'off' : 'job';
   const st = L ? L.start : (off ? OFF_START : JOB_START);
   if (off) buildOffWorld(); else if (!lot) { setWorld('dovoz'); buildJobWorld(); }
-  if (!lot) setWorld(off ? 'off' : 'dovoz');
+  if (!lot) { setWorld(off ? 'off' : 'dovoz'); OFR = off ? OFO : OFJ; [OFO, OFJ].forEach(q => q && q !== OFR && q.show(false)); }
   TASKS = L ? L.tasks : (off ? TASKS_OFF : TASKS_DOVOZ); NT = TASKS.length;
   JP = carKey === 'sugga' ? JP_SUGGA : carKey === 'mini' ? JP_MINI : JP_FOR[carKey] || JP_ZUBOR; JENV.spd = JP.spd; SURFX = JP.tr ? SURF.map(q => { const k = q.ice ? JP.tr * .22 : JP.tr; return { name: q.name, grip: q.grip + (1 - q.grip) * k, acc: q.acc + (1 - q.acc) * k * .7, drag: q.drag * (1 - k * .5) }; }) : SURF;
   Object.assign(job, { i: 0, dmg: 0, t: 0, hold: 0, over: false, resets: 0, rolls: 0, cone: 0, pop: 0, beepT: 0, slowPop: 0, best: store.get(pre + 'Best', 0), bestT: store.get(pre + 'BestT', 0) });
   Object.assign(S, CAR_RESET, { x: st[0], z: st[1], th: st[2], gy: lot ? 0 : terrainH(st[0], st[1]), tp: 0, tr: 0, vy: 0, air: false });
-  job.fall = 0; fadeEl.style.opacity = 0; clearMarks(); clearCargo(); if (off && OFR) { OFR.show(true); OFR.clear(); OFR.O.on = false; styReset(); }
+  job.fall = 0; fadeEl.style.opacity = 0; clearMarks(); clearCargo(); if (!lot && OFR) { OFR.show(true); OFR.clear(); OFR.O.on = false; styReset(); }
   if (lot) { resetCar(); Object.assign(S, { x: st[0], z: st[1], th: st[2] }); lvCones(L ? L.cones : null); setAmbient(false); coneHits = 0; lotCone0 = 0; }
   else lvCones(null);
   jEl.jDmgV.textContent = '0 %'; jEl.jDmgBar.style.transform = 'scaleX(0)'; jEl.jDmgBar.parentNode.classList.remove('hot');
@@ -4002,7 +4010,7 @@ function setAmbient(on) {
   balls.forEach(b => { b.hid = !on; b.m.visible = on; });
 }
 const GRADES = [[9000, 'S'], [7500, 'A'], [5500, 'B'], [3500, 'C'], [0, 'D']];
-const JOB_PAR = 480;
+const JOB_PAR = 330;
 function jobScore() { return Math.round(Math.max(0, 10000 - job.dmg * 70 - Math.max(0, job.t - (job.kind === 'off' ? 210 : JOB_PAR)) * 6 - job.resets * 150) + (job.kind === 'off' ? Math.min(3000, STY.pts) : 0)); }
 
 function endJob(ok) {
@@ -4666,13 +4674,13 @@ function buildSteer() {
     if (id === null && val !== 0) {
       // like a real wheel: it unwinds by itself only while the car is rolling, slowly when slow, quickly when fast
       const kmh = (HW.on ? Math.abs(HW.p.v) : S.speed) * 3.6;
-      const ofs = job.on && job.kind === 'off';                                       // off-road the wheel has to come back fast, one bend follows another
+      const ofs = job.on && job.kind !== 'lot';                                       // off-road the wheel has to come back fast, one bend follows another
       const back = (kmh * .035 + (ofs ? 1.4 : 0)) * dt;
       val = Math.sign(val) * Math.max(0, Math.abs(val) - back);
       val *= Math.exp(-(kmh * .014 + (ofs ? 3 : 0)) * dt);
       if (Math.abs(val) < .004) val = 0;
     }
-    touch.steer = -Math.sign(val) * (job.on && job.kind === 'off' ? Math.min(1, 1.12 * Math.pow(Math.abs(val), 1.12)) : Math.pow(Math.abs(val), 1.35)); kn.style.transform = `translateX(${val * (sl.clientWidth / 2 - 20)}px)`; requestAnimationFrame(spring);
+    touch.steer = -Math.sign(val) * (job.on && job.kind !== 'lot' ? Math.min(1, 1.12 * Math.pow(Math.abs(val), 1.12)) : Math.pow(Math.abs(val), 1.35)); kn.style.transform = `translateX(${val * (sl.clientWidth / 2 - 20)}px)`; requestAnimationFrame(spring);
   })();
 }
 
@@ -4707,7 +4715,7 @@ window.addEventListener('resize', layoutStage);
 let revCam = false;
 function updateCamera(dt, snap) {
   if (window.__freeCam) return;
-  const menu = game.view === 'menu', GY = job.on && job.kind === 'off' && OFR && OFR.O.on && !job.fall && !snap ? OFR.O.cy : S.gy;   // off-road the camera does not copy every bump
+  const menu = game.view === 'menu', GY = job.on && job.kind !== 'lot' && OFR && OFR.O.on && !job.fall && !snap ? OFR.O.cy : S.gy;   // off-road the camera does not copy every bump
   if (!menu && settings.cam === 'pov' && model && model.car.parent) {
     pvPlace(dt, S.steer / Math.max(.05, P.steerMax || .6), S.speed * 3.6, rpmOf() * 6200, gear);
     sun.position.set(S.x - 18, 40 + (job.on || DR.on ? GY : 0), S.z - 10); sun.target.position.set(S.x, job.on || DR.on ? GY : 0, S.z);
@@ -4717,7 +4725,7 @@ function updateCamera(dt, snap) {
   // chase state is always kept up to date so the fly-in from the menu starts from the right place
   const cp = CAMS[settings.cam] || CAMS.chase;
   const vF = S.vx * Math.sin(S.th) + S.vz * Math.cos(S.th);
-  if (menu || !game.running) revCam = false; else if (vF < -.5 && settings.cam !== 'free' && !(job.on && job.kind === 'off' && !(input.rev > .05 || (!input.gm && input.brake > .1)))) revCam = true; else if (vF > 1.4 || (revCam && job.on && job.kind === 'off' && input.gas > .1)) revCam = false;
+  if (menu || !game.running) revCam = false; else if (vF < -.5 && settings.cam !== 'free' && !(job.on && job.kind !== 'lot' && !(input.rev > .05 || (!input.gm && input.brake > .1)))) revCam = true; else if (vF > 1.4 || (revCam && job.on && job.kind !== 'lot' && input.gas > .1)) revCam = false;
   const topCam = settings.cam === 'top' || revCam;
   let yawT = S.th;
   const jobW = job.on && job.kind !== 'lot';
@@ -4727,7 +4735,7 @@ function updateCamera(dt, snap) {
   const hard = snap || menu;
   cam.yaw = hard ? yawT : lerpAng(cam.yaw, yawT, 1 - Math.exp(-dt * 3.6));
   let dT = (8.6 + S.speed * .1) * cp.d, hT = (3.3 + S.speed * .035) * cp.h;
-  if (jobW) { dT = (8.6 + S.speed * .15) * cp.d; hT = (6.3 + S.speed * .08) * cp.h; }
+  if (jobW) { dT = (8.4 + S.speed * .16) * cp.d; hT = (5.3 + S.speed * .07) * cp.h; }
   if (offCam) { dT = (8.3 + S.speed * .13) * cp.d; hT = (4.9 + S.speed * .06) * cp.h; }
   { const ck = model ? clamp(model.len / 5.6, .9, 1.3) : 1; dT *= ck; hT *= ck; }   // longer cars sit a little farther from the camera
   if (topCam) { dT = 2.4; hT = (job.on ? 17 : 16) + (revCam ? 3 : 0) + S.speed * .12; }
@@ -4763,7 +4771,7 @@ function updateCamera(dt, snap) {
   const gyc = (job.on || DR.on) && !menu ? GY : 0;
   camera.position.set(S.x + Math.sin(C.a) * C.r + sx, C.h + sy + gyc, S.z + Math.cos(C.a) * C.r);
   cam.look.set(C.lx, C.ly, C.lz);
-  if (job.on && !menu) {
+  if (job.on && !menu && !topCam) {
     const tc = camClear(cam.look.x, cam.look.y, cam.look.z, camera.position.x, camera.position.y, camera.position.z);
     camPull = snap ? tc : lerp(camPull, tc, 1 - Math.exp(-dt * (tc < camPull ? 16 : 2.5)));
     if (camPull < .999) { const k = Math.max(.32, camPull * .9); camera.position.x = cam.look.x + (camera.position.x - cam.look.x) * k; camera.position.z = cam.look.z + (camera.position.z - cam.look.z) * k; camera.position.y += (1 - k) * 5; }
@@ -4842,16 +4850,20 @@ function pvPlace(dt, steer, kmh, rpm, gl) {
   }
 }
 // the mirrors outside the highway: little cameras on the car looking back (only in the cabin view)
+// a mirror draws the whole scene again, so only one of them is refreshed at a time: the middle one more often than the side ones
+let mirN = 0;
+function mirDraw(place) {
+  mirN++; const q = settings.q; if (q < 2 && mirN % 2) return; const n = q < 2 ? mirN >> 1 : mirN, i = q < 1 ? 0 : [0, 1, 0, 2][n % 4], m = HW.mirrors[i]; if (!m.mesh.visible) return;
+  place(m, i); const au = renderer.shadowMap.autoUpdate; renderer.shadowMap.autoUpdate = false;      // shadows of the last picture are good enough
+  HW.cockpit.visible = false; renderer.setRenderTarget(m.rt); renderer.render(scene, m.cam); renderer.setRenderTarget(null); renderer.shadowMap.autoUpdate = au; HW.cockpit.visible = true;
+}
 function pvMirrors() {
   if (!PV.on || !PV.cab || !HW.mirrors) return;
-  const body = model.body; body.getWorldQuaternion(_pvQ); HW.cockpit.visible = false;
-  HW.mirrors.forEach((m, i) => {
-    if (!m.mesh.visible) return;
+  const body = model.body; body.getWorldQuaternion(_pvQ);
+  mirDraw((m, i) => {
     _pvV.set(PV.eye.x + (i === 1 ? .95 : i === 2 ? -1.15 : -.2), PV.eye.y + (i ? -.15 : .05), PV.eye.z + (i ? .2 : -.3)).applyMatrix4(body.matrixWorld);
     m.cam.position.copy(_pvV); m.cam.quaternion.copy(_pvQ).multiply(PV.qm.setFromAxisAngle(_pvUp, i === 1 ? .2 : i === 2 ? -.2 : 0));
-    renderer.setRenderTarget(m.rt); renderer.render(scene, m.cam);
   });
-  renderer.setRenderTarget(null); HW.cockpit.visible = true;
 }
 function pvCabOff() { if (HW.cockpit && HW.cockpit.parent === camera) { camera.remove(HW.cockpit); if (HW.cam) HW.cam.add(HW.cockpit); } }
 function pvOff() {
@@ -4898,7 +4910,7 @@ function updateCarVisual(dt) {
     const tpT = S.air ? -Math.atan2(S.vy, Math.max(2, S.speed)) : -Math.atan(gx * fx_ + gz * fz_);
     S.tp = lerp(S.tp, tpT, 1 - Math.exp(-dt * (S.air ? 4 : 9))); S.tr = lerp(S.tr, S.air ? 0 : Math.atan(gx * Math.cos(S.th) - gz * Math.sin(S.th)), 1 - Math.exp(-dt * 9));
     model.car.rotation.order = 'YXZ'; model.car.rotation.x = S.tp; model.car.rotation.z = S.tr;
-  } else if (job.on && job.kind === 'off' && game.view !== 'menu' && !job.fall && OFR && OFR.O.on) {
+  } else if (job.on && job.kind !== 'lot' && game.view !== 'menu' && !job.fall && OFR && OFR.O.on) {
     OFR.frame(dt, reduced); OFR.pose(dt); S.tp = -OFR.O.pit; S.tr = OFR.O.rol;
   } else if (job.on && job.kind !== 'lot') {
     const gh = terrainH(S.x, S.z), gg = tGrad(S.x, S.z), fx_ = Math.sin(S.th), fz_ = Math.cos(S.th);
@@ -4921,7 +4933,7 @@ function updateCarVisual(dt) {
   else if (model.car.scale.x !== 1) model.car.scale.setScalar(1);
   model.body.rotation.z = S.tilt; model.body.rotation.x = S.pitch;
   const vF = S.vx * Math.sin(S.th) + S.vz * Math.cos(S.th);
-  const ofw = job.on && job.kind === 'off' && OFR && OFR.O.on; let spinRate = vF / .5 + (ofw ? OFR.O.spin * 26 : gasIn() && S.drifting ? 12 : 0);
+  const ofw = job.on && job.kind !== 'lot' && OFR && OFR.O.on; let spinRate = vF / .5 + (ofw ? OFR.O.spin * 26 : gasIn() && S.drifting ? 12 : 0);
   model.wheels.forEach(w => {
     if (w.front && ofw) w.pivot.rotation.y = OFR.O.dl; else if (w.front) w.pivot.rotation.y = S.steer * .5 + (S.drifting ? -S.slip * .6 : 0);
     w.spin.rotation.x += spinRate * dt;
@@ -6125,7 +6137,7 @@ function hwCockpit() {
     m.frame = new THREE.Mesh(new THREE.BoxGeometry(m.w + .04, m.h + .04, .03), M(0x111214)); m.frame.position.set(m.x, m.y, m.z - .02); rig.add(m.frame);
     const pg = new THREE.PlaneGeometry(m.w, m.h), uv = pg.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setX(i, 1 - uv.getX(i));
     m.mesh = new THREE.Mesh(pg, new THREE.MeshBasicMaterial({ map: m.rt.texture, fog: false })); m.mesh.position.set(m.x, m.y, m.z); rig.add(m.mesh);
-    m.cam = new THREE.PerspectiveCamera(m.fov, m.w / m.h, .4, 520); m.cam.rotation.order = 'YXZ';
+    m.cam = new THREE.PerspectiveCamera(m.fov, m.w / m.h, .4, 260); m.cam.rotation.order = 'YXZ';
   });
   { const im = new THREE.InstancedMesh(new THREE.SphereGeometry(.011, 6, 4), M(RIVET), rv.length), m4 = new THREE.Matrix4();
     rv.forEach((p, i) => im.setMatrixAt(i, m4.makeTranslation(p.x, p.y, p.z))); im.frustumCulled = false; rig.add(im); }
@@ -6561,14 +6573,11 @@ function hwyRender(dt) {
   if (settings.hwCam !== 'cockpit') { hwChaseView(dt, th); return; }
   if (model && model.car && model.car.visible && HW.chaseOn) { model.car.visible = false; HW.chaseOn = false; }
   // mirrors first (cockpit hidden), then the main view
-  const q = settings.q; HW.cockpit.visible = false;
-  HW.mirrors.forEach((m, i) => {
-    m.mesh.visible = m.frame.visible = m.side === 0 || q > 0; if (!m.mesh.visible) return;
+  HW.mirrors.forEach(m => { m.mesh.visible = m.frame.visible = m.side === 0 || settings.q > 0; });
+  mirDraw((m, i) => {
     const o = hWp(P.s, P.d - .42 + (i === 1 ? -1.0 : i === 2 ? 1.5 : 0));
     m.cam.position.set(o.x, 1.4, o.z); m.cam.rotation.set(0, th + (i === 1 ? -.2 : i === 2 ? .2 : 0), 0);
-    renderer.setRenderTarget(m.rt); renderer.render(scene, m.cam);
   });
-  renderer.setRenderTarget(null); HW.cockpit.visible = true;
   gfxDraw(cam);
 }
 

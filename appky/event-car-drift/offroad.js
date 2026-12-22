@@ -8,7 +8,8 @@ const shiny = [];                                          // čo zrkadlí obloh
 const V = (x, y, z) => new T.Vector3(x, y, z);
 
 /* ---------- 1. šum a textúry zeme ---------- */
-const NS = 256; let nTex = null, nDat = null;
+const NS = 256, SH = OFFROAD.sh || (OFFROAD.sh = {});     // textúry sú spoločné pre všetky mapy
+let nTex = SH.n || null, nDat = null;
 function noiseTex() {                                     // R veľké fľaky, G stredné, B jemné, A praskliny; dlaždica nadväzuje
   if (nTex) return nTex;
   const d = nDat = new Uint8Array(NS * NS * 4), rnd = mulberry(5), lat = p => { const a = new Float32Array(p * p); for (let i = 0; i < a.length; i++) a[i] = rnd(); return (u, v) => { u *= p; v *= p; const x = Math.floor(u), y = Math.floor(v), f = u - x, g = v - y, s = f * f * (3 - 2 * f), t = g * g * (3 - 2 * g), A = (i, j) => a[(j % p) * p + i % p]; return (A(x, y) * (1 - s) + A(x + 1, y) * s) * (1 - t) + (A(x, y + 1) * (1 - s) + A(x + 1, y + 1) * s) * t; }; };
@@ -19,7 +20,7 @@ function noiseTex() {                                     // R veľké fľaky, G
     for (const q of P) { let dx = Math.abs(pu - q[0]), dy = Math.abs(pv - q[1]); if (dx > .5) dx = 1 - dx; if (dy > .5) dy = 1 - dy; const e = Math.sqrt(dx * dx + dy * dy); if (e < m1) { m2 = m1; m1 = e; } else if (e < m2) m2 = e; }
     d[k] = 255 * (a1(u, v) * .5 + a2(u, v) * .3 + a3(u, v) * .2); d[k + 1] = 255 * (b1(u, v) * .6 + b2(u, v) * .4); d[k + 2] = 255 * (c1(u, v) * .5 + c2(u, v) * .5); d[k + 3] = 255 * clamp((m2 - m1) * 14, 0, 1);
   }
-  nTex = new T.DataTexture(d, NS, NS); nTex.wrapS = nTex.wrapT = T.RepeatWrapping; nTex.magFilter = T.LinearFilter; nTex.minFilter = T.LinearMipmapLinearFilter; nTex.generateMipmaps = true; nTex.needsUpdate = true; return nTex;
+  nTex = new T.DataTexture(d, NS, NS); nTex.wrapS = nTex.wrapT = T.RepeatWrapping; nTex.magFilter = T.LinearFilter; nTex.minFilter = T.LinearMipmapLinearFilter; nTex.generateMipmaps = true; nTex.needsUpdate = true; return SH.n = nTex;
 }
 const cv = (n, f) => { const c = document.createElement('canvas'); c.width = c.height = n; f(c.getContext('2d'), n); const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; return t; };
 function stones(g, n, R, cnt, r0, r1, hue, sat, l0, l1) {   // ostré kamienky so svetlou a tmavou stranou
@@ -35,10 +36,11 @@ function speck(g, n, R, cnt, cols, a) { for (let i = 0; i < cnt; i++) { g.global
 function blot(g, n, R, cnt, rad, cols, a) { for (let i = 0; i < cnt; i++) { const x = R() * n, y = R() * n, r = rad * (.4 + R() * .6), c = cols[R() * cols.length | 0]; for (const ox of [-n, 0, n]) for (const oy of [-n, 0, n]) { const X = x + ox, Y = y + oy; if (X < -r || X > n + r || Y < -r || Y > n + r) continue; const q = g.createRadialGradient(X, Y, 0, X, Y, r); q.addColorStop(0, `rgba(${c},${a})`); q.addColorStop(1, `rgba(${c},0)`); g.fillStyle = q; g.fillRect(X - r, Y - r, r * 2, r * 2); } } }
 let tG, tD, tR;
 function groundTex() {
-  if (tG) return; const N = 512;
+  if (SH.g) { [tG, tD, tR] = SH.g; return; } const N = 512;
   tG = cv(N, (g, n) => { GFX.grass(g, n, n); });
   tD = cv(N, (g, n) => { const R = mulberry(11); g.fillStyle = '#7d5f41'; g.fillRect(0, 0, n, n); blot(g, n, R, 70, 90, ['66,46,28', '150,118,82', '92,66,42'], .3); speck(g, n, R, 26000, ['#4a3420', '#a98a63', '#6b4e33', '#8f7150'], .5); stones(g, n, R, 420, 1.6, 9, 30, 14, 34, 62); speck(g, n, R, 5000, ['#3a2817', '#b89a72'], .35); });
   tR = cv(N, (g, n) => { const R = mulberry(23); g.fillStyle = '#6f6860'; g.fillRect(0, 0, n, n); blot(g, n, R, 50, 90, ['60,55,50', '140,130,118', '120,104,86'], .28); speck(g, n, R, 20000, ['#4b4641', '#a39a8e', '#7c736a'], .5); stones(g, n, R, 520, 3, 15, 30, 9, 36, 56); stones(g, n, R, 1800, 1.4, 5, 30, 9, 36, 62); });
+  SH.g = [tG, tD, tR];
 }
 
 /* ---------- 2. zem: výšková sieť delená na kusy, jemná okolo trate a hrubá ďalej ---------- */
@@ -96,7 +98,7 @@ function terrain(g) {
   for (let c = 0; c < CZ; c++) for (let b = 0; b < CX; b++) {
     const fine = isF(b, c), n = fine ? FN : CN, sp = FN / n, M = n + 1, ex = fine ? CN * 4 : 0, NV = M * M + ex, pos = new Float32Array(NV * 3), nor = new Float32Array(NV * 3), w = new Float32Array(NV * 4), x4 = new Float32Array(NV * 4);
     for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) {
-      const gi = b * FN + i * sp, gj = c * FN + j * sp, x = X0 + gi * ST, z = Z0 + gj * ST, k = j * M + i; pos[k * 3] = x; pos[k * 3 + 1] = hv(gi, gj); pos[k * 3 + 2] = z;
+      const gi = b * FN + i * sp, gj = c * FN + j * sp, x = X0 + gi * ST, z = Z0 + gj * ST, k = j * M + i; pos[k * 3] = x; pos[k * 3 + 1] = hv(gi, gj) - (h.sink ? h.sink(x, z) : 0); pos[k * 3 + 2] = z;
       const q = fine ? 1 : sp, nx = hv(gi - q, gj) - hv(gi + q, gj), nz = hv(gi, gj - q) - hv(gi, gj + q), ny = 2 * ST * q, L = Math.hypot(nx, ny, nz); nor[k * 3] = nx / L; nor[k * 3 + 1] = ny / L; nor[k * 3 + 2] = nz / L;
       h.mats(x, z, A); for (let e = 0; e < 4; e++) { w[k * 4 + e] = A[e]; x4[k * 4 + e] = A[e + 4]; }
     }
@@ -220,7 +222,8 @@ const SF = [ // grip, ostrosť, odpor stály, odpor s rýchlosťou, ťah
   { m: .98, b: 9, d: .1, v: .0, e: 1 }, { m: .82, b: 6.2, d: .35, v: .012, e: 1 }, { m: .56, b: 5.4, d: .3, v: .03, e: .9 }, { m: .5, b: 4.4, d: .9, v: .2, e: .85 }, { m: .33, b: 5.4, d: .04, v: .0, e: .8 }, { m: .5, b: 3.8, d: 1.1, v: .17, e: .95 }, { m: .84, b: 6.8, d: .25, v: .012, e: 1 }, { m: .55, b: 4, d: 1.6, v: .22, e: .9 } ];
 const TUNE = { sugga: { a: 6.4, p: 84, top: 17.5, st: .72 }, mini: { a: 6.4, p: 78, top: 18, st: .74 }, truck: { a: 4.8, p: 62, top: 15, st: .62 }, unimog: { a: 6, p: 66, top: 14.5, st: .66 }, jeep: { a: 6.6, p: 88, top: 18, st: .7 }, xbow: { a: 7.4, p: 100, top: 20, st: .62 }, buggy: { a: 7.4, p: 88, top: 18.5, st: .76 }, gt: { a: 7, p: 96, top: 19, st: .6 }, f1: { a: 7.4, p: 104, top: 20, st: .55 }, zubor: { a: 5.2, p: 78, top: 16, st: .64 } };
 const O = { on: false, vy: 0, pit: 0, pR: 0, rol: 0, rR: 0, st: 0, air: 0, cy: 0, lx: 1e9, lz: 0, dirt: 0, slip: 0, spin: 0, thr: 0, land: 0, wh: [0, 1, 2, 3].map(() => ({ x: 0, z: 0, y0: 0, wx: 0, wz: 0, hh: 0, gx: 0, gz: 0, on: false, sid: 1, c: 0, n: 0, sl: 0, sp: 0, wet: 0, dy: 0 })) };
-let mdl = null, wb = 2.9;
+let mdl = null, wb = 2.9, tnK = null, tnV = null;
+function tuneOf(k) { if (tnK === k) return tnV; const t = TUNE[k] || TUNE.sugga, q = h.tune || {}; tnK = k; return tnV = { a: t.a * (q.a || 1), p: t.p * (q.a || 1), top: t.top * (q.top || 1), st: t.st * (q.st || 1) }; }
 function setup() {
   const m = h.model; if (mdl === m) return; mdl = m; const W = m.wheels; if (W.length < 4) { [[.8, 1.45], [-.8, 1.45], [.8, -1.45], [-.8, -1.45]].forEach((q, i) => { O.wh[i].x = q[0]; O.wh[i].z = q[1]; O.wh[i].fr = i < 2; O.wh[i].pv = null; O.wh[i].k = 1; }); wb = 2.9; return; }
   let a = 0, b = 0; for (let i = 0; i < 4; i++) { const p = W[i].pivot.position, w = O.wh[i]; w.x = p.x; w.z = p.z; w.fr = !!W[i].front; w.pv = W[i].pivot; if (w.y0b === undefined || w.pvo !== W[i].pivot) { w.y0b = p.y; w.pvo = W[i].pivot; } if (w.fr) a += p.z / 2; else b += p.z / 2; } wb = Math.max(1.8, a - b); for (const w of O.wh) w.k = clamp(w.fr ? -2 * b / wb : 2 * a / wb, .5, 1.5);
@@ -230,7 +233,7 @@ function reset() { setup(); const f = [Math.sin(S.th), Math.cos(S.th)]; let y = 
   O.pit = Math.atan((fr - re) / wb); O.rol = Math.atan((l - r) / 1.6); O.st = 0; O.air = 0; O.slip = 0; O.thr = 0; O.cy = S.gy; O.lx = S.x; O.lz = S.z; tPrev[0] = tPrev[1] = null; S.air = false; S.vy = 0; }
 function step(dt) {
   if (mdl !== h.model || Math.hypot(S.x - O.lx, S.z - O.lz) > 2.5 || !O.on) { O.on = true; reset(); }
-  const P = h.P, tn = TUNE[h.carKey] || TUNE.sugga, fx = Math.sin(S.th), fz = Math.cos(S.th), lx = fz, lz = -fx;
+  const P = h.P, tn = tuneOf(h.carKey), fx = Math.sin(S.th), fz = Math.cos(S.th), lx = fz, lz = -fx;
   let vF = S.vx * fx + S.vz * fz, vL = S.vx * lx + S.vz * lz; const v = Math.hypot(S.vx, S.vz), wg = h.WX.grip, gm = !!input.gm;
   // plyn, spiatočka, brzda
   O.thr += (input.gas - O.thr) * (1 - Math.exp(-dt * (input.gas > O.thr ? 7 : 12))); S.thr = O.thr;

@@ -251,8 +251,14 @@ def listok(p,q):
     for z in np.linspace(-.42,.42,6): cyl((.18,-.075,z),.030,.03,i,p,rot=(90,0,0))
     for k,wd in enumerate((.44,.34,.44)): box((.54,-.085,.20-.20*k),(wd,.02,.075),w,p,.01)
     hviezda(q)
+def usb(p,q):
+    r=LAK(); c=CHROM(); g=GUMA(); w=BIELA(); i=ink()
+    box((0,0,-.36),(.94,.36,1.34),r,p,.16,8); box((0,0,.38),(.74,.30,.20),g,p,.06,5); box((0,0,.80),(.64,.24,.66),c,p,.03,4)
+    for s in (-1,1): box((s*.15,-.115,.90),(.14,.03,.14),i,p,.008)
+    tor((0,0,-1.10),.15,.045,c,p,rot=(90,0,0)); logoD(p,w,.20,(0,-.185,-.36),flat=.16)
+    nota(sub(q,(.74,-.9,.50),(2,8,-14),.92),w)
 S=lambda f,a: (lambda p,q:(f(p),a(q)))
-ALL={'hacik':(hacik,(2,0,-16),.88),'zubac':(zubac,(4,-6,-22),1.02),'fajka':(fajka,(4,-6,-20),.94),'otaznik':(otaznik,(4,-4,-22),.96),'noviny':(noviny,(4,-7,-22),.96),'ziarovka':(ziarovka,(4,-10,-10),.90),'dokument':(dokument,(4,-6,-22),.96),'retaz':(retaz,(4,0,-18),.92),'listok':(listok,(6,-14,-20),.92),
+ALL={'hacik':(hacik,(2,0,-16),.88),'zubac':(zubac,(4,-6,-22),1.02),'fajka':(fajka,(4,-6,-20),.94),'otaznik':(otaznik,(4,-4,-22),.96),'noviny':(noviny,(4,-7,-22),.96),'ziarovka':(ziarovka,(4,-10,-10),.90),'dokument':(dokument,(4,-6,-22),.96),'retaz':(retaz,(4,0,-18),.92),'listok':(listok,(6,-14,-20),.92),'usb':(usb,(4,-16,-24),.94),
 'robot':(robot,(4,-6,-22),.92),'megafon':(megafon,(-4,-14,26),1.0),'cip':(cip,(16,6,-24),.96),'klapka':(klapka,(4,-6,-20),.90),'bublina':(bublina,(4,4,-10),.93),'lupa':(lupa,(4,2,-12),1.0),'mikrofon':(mikrofon,(4,0,-14),.98),'planeta':(planeta,(0,0,0),.90),
 'kocka':(kocka,(26,0,-36),.92),'medaila':(medaila,(2,4,-20),1.0),'stit':(stit,(2,-6,-18),.92),'kufrik':(kufrik,(8,-4,-24),1.0),'semafor':(semafor,(4,-4,-24),.98),'majak':(majak,(10,0,0),1.0),'domcek':(domcek,(12,0,-30),.94),'bateria':(bateria,(6,0,-14),.96),'banan':(banan,(0,-8,-14),1.0),'kazeta':(kazeta,(6,-8,-20),1.02),'oko':(oko,(2,0,-18),.96),
 'gamepad':(S(objs.gamepad,pixsrdce),objs.ALL['gamepad'][1],1.06),'sluchadla':(S(objs.sluchadla,lambda q:nota(sub(q,(.02,-1.0,-.22),(0,6,-10),.86),BIELA())),(8,0,-28),1.0),'zamok':(S(shop.zamok,kluc),(6,-6,-26),1.04),

@@ -9,7 +9,8 @@ Každý predmet sú dva obrázky: `<meno>_a.webp` je vec, `<meno>_b.webp` malý 
 - Ku článku sa predmet vyberie sám podľa adresy a štítkov, pravidlá sú v `tools/blog/build.py` (zoznam `PREDMETY`).
 - Ručne sa dá určiť v hlavičke článku: `"predmet": "robot"`.
 - Mená: robot, megafon, cip, klapka, bublina, lupa, mikrofon, planeta, kocka, medaila, stit, kufrik, semafor, majak, domcek, bateria, banan, kazeta, oko, gamepad, sluchadla, zamok, telefon, koleso, sprej, stopky, darcek, skate, vysielacka, okno.
-- Znaky častí článku a podstránok: hacik, zubac, fajka, otaznik, noviny, ziarovka, dokument, retaz, listok.
+- Znaky častí článku a podstránok: hacik, zubac, fajka, otaznik, noviny, ziarovka, dokument, retaz, listok, usb.
+- Malé spojené obrázky 192 px pre zoznamy a nadpisy sú v `img/brand/3d/m/`.
 
 Nový predmet: dopíš funkciu do `nove.py` a pridaj ju do `ALL`, potom:
 

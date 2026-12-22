@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LED IT ROLL</title>
+<link rel="canonical" href="https://durica.si/appky/led-it-roll/">
 <meta name="description" content="Napíš. Zapni. Ukáž celej miestnosti. Scrollujúci LED banner na celú obrazovku, ktorý tancuje do hudby.">
 <meta name="theme-color" content="#0b0a10">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -275,7 +276,7 @@ input[type="color"]{width:44px;height:40px;border:1px solid var(--line);backgrou
   </section>
 
   <footer class="foot">
-    <span>LED IT ROLL · hračka od <a href="https://instagram.com/robodurica" target="_blank" rel="noopener">@robodurica</a></span>
+    <span>LED IT ROLL · hračka od <a href="https://instagram.com/duriica" target="_blank" rel="noopener">@duriica</a></span>
     <button class="linkbtn" type="button" id="resetBtn">Obnoviť pôvodné nastavenie</button>
   </footer>
 </div>
@@ -695,7 +696,7 @@ class Banner {
       if (now < this.stampUntil) a = 0.8;
     }
     if (a < 0.02) return;
-    const fs = Math.max(10 * this.dpr, H * 0.03), pad = fs * 0.9, txt = 'LED IT ROLL · by robodurica';
+    const fs = Math.max(10 * this.dpr, H * 0.03), pad = fs * 0.9, txt = 'LED IT ROLL · by duriica';
     x.save(); x.globalAlpha = a; x.shadowBlur = 0;
     x.font = `500 ${fs}px Rubik, sans-serif`; x.textBaseline = 'middle'; x.textAlign = 'left';
     const tw = x.measureText(txt).width, ph = fs * 1.9, pw = tw + fs * 2.2, px = W - pad - pw, py = H - pad - ph;

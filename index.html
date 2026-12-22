@@ -53,7 +53,7 @@
 <main id="main">
 
 <section class="h-hero" id="top" aria-labelledby="h1">
-  <picture class="h-pic" data-hero><source media="(max-aspect-ratio: 1/1)" srcset="img/brand/web_tall.webp" width="900" height="1946"><img src="img/brand/web_wide.webp" width="2000" height="1125" fetchpriority="high" alt="Robert Ďurica stojí pri betónovej stene pod svojím 3D logom duriica, okolo neho skateboard, sprej a slúchadlá" data-en-alt="Robert Ďurica standing by a concrete wall under his 3D duriica logo, with a skateboard, a spray can and headphones around him"></picture>
+  <picture class="h-pic"><source media="(max-aspect-ratio: 1/1)" srcset="img/brand/web_tall.webp" width="900" height="1946"><img src="img/brand/web_wide.webp" width="2000" height="1125" fetchpriority="high" alt="Robert Ďurica stojí pri betónovej stene pod svojím 3D logom duriica, okolo neho skateboard, sprej a slúchadlá" data-en-alt="Robert Ďurica standing by a concrete wall under his 3D duriica logo, with a skateboard, a spray can and headphones around him"></picture>
   <div class="wrap h-in">
     <h1 id="h1">Robert Ďurica</h1>
     <p data-en="I drive event cars, play drum &amp;amp; bass and build apps and games with AI. I write about it here.">Jazdím s event autami, hrám drum &amp; bass a s AI staviam appky a hry. Tu o tom píšem.</p>
@@ -72,12 +72,11 @@
   </div>
 </section>
 
-<!-- HISTORY: scroll turns and re-coats the 3D letter -->
+<!-- HISTORY: scroll only picks the year; the 3D letter re-coats itself on its own clock -->
 <section class="hist" id="kto" aria-labelledby="hi-title">
   <div class="stage" id="stage">
-    <h2 id="hi-title" class="wrap" data-en="My story">Moja história</h2>
-    <div class="st" aria-hidden="true"><img class="on" src="img/brand/D_beton.webp" alt="" loading="lazy"><img src="img/brand/D_lak.webp" alt="" loading="lazy"><img src="img/brand/D_chrom.webp" alt="" loading="lazy"><img src="img/brand/D_sklo.webp" alt="" loading="lazy"><img src="img/brand/D_beton.webp" alt="" loading="lazy"><img src="img/brand/D_lak.webp" alt="" loading="lazy"></div>
-    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="wrap hh"><h2 id="hi-title" data-en="My story">Moja história</h2><a class="yt" href="kto-som/" data-en="The whole story">Celý príbeh</a></div>
+    <div class="d3" aria-hidden="true"><img class="on" data-k="beton" src="img/brand/D_beton.webp" width="508" height="1128" alt="" loading="lazy"><img data-k="lak" src="img/brand/D_lak.webp" width="508" height="1128" alt="" loading="lazy"><img data-k="chrom" src="img/brand/D_chrom.webp" width="508" height="1128" alt="" loading="lazy"><img data-k="sklo" src="img/brand/D_sklo.webp" width="508" height="1128" alt="" loading="lazy"><canvas id="gl"></canvas></div>
     <ol class="wrap hcap">
       <li class="on"><div class="hi hc"><img src="img/club-fk-rapid-t.webp" width="226" height="277" loading="lazy" alt="Logo FK Rapid Bratislava"><img src="img/club-artmedia-t.webp" width="276" height="277" loading="lazy" alt="Logo FC Artmedia Petržalka"><img src="img/club-domino-t.webp" width="243" height="280" loading="lazy" alt="Logo SDM Domino"></div><div class="ht"><h3><span>1995</span> <span data-en="Bratislava">Bratislava</span></h3><p data-en="A kid who never sat still. Football from the age of six, and in between everything on wheels. Two cracked heads and about 150 injuries on scooters, bikes and skates.">Decko, ktoré nikdy neposedelo. Od šiestich futbal a medzi tým všetko, čo má kolesá. Dvakrát rozbitá hlava a asi 150 úrazov na kolobežke, bicykli a korčuliach.</p><dl><div><dt data-en="Football">Futbal</dt><dd data-en="FK Rapid, FC Artmedia and SDM Domino, number 14 on the shirt">FK Rapid, FC Artmedia a SDM Domino, na drese číslo 14</dd></div><div><dt data-en="School">Škola</dt><dd data-en="grammar school, then a BA in mass media communication (2013–2017)">gympel, potom Bc. z masmediálnej komunikácie (2013–2017)</dd></div></dl><a class="yt" href="kto-som/#ch-1995" data-en="More photos and details">Viac fotiek a detailov</a></div></li>
       <li><div class="hi"><img src="img/logo-winfinity.webp" width="400" height="400" loading="lazy" alt="Logo e-športového tímu Winfinity"><img src="img/logo-saes.webp" width="772" height="800" loading="lazy" alt="Návrhy loga Slovak Esports Association"></div><div class="ht"><h3><span>2011</span> <span data-en="First designs">Prvá grafika</span></h3><p data-en="Design came first. As a freelancer I made logos, visuals and print. It later became 142 design, which I still invoice through today.">S dizajnom som začal ako prvým. Na voľnej nohe som robil logá, vizuály a tlačoviny. Neskôr sa z toho stalo 142 design, cez ktoré fakturujem dodnes.</p><dl><div><dt data-en="Clients">Klienti</dt><dd data-en="Hotel Bratislava, Holiday Inn, Summit Motors, Slovkarpatia">Hotel Bratislava, Holiday Inn, Summit Motors, Slovkarpatia</dd></div><div><dt data-en="Esports">Esport</dt><dd data-en="logo and visuals for the Winfinity team">logo a vizuál tímu Winfinity</dd></div><div><dt data-en="2019">2019</dt><dd data-en="online marketing for Mercedes-Benz, KIA, Fiat and Jeep">online marketing pre Mercedes-Benz, KIA, Fiat a Jeep</dd></div></dl><a class="yt" href="kto-som/#ch-2011" data-en="More photos and details">Viac fotiek a detailov</a></div></li>
@@ -90,12 +89,11 @@
   </div>
   <div class="hsteps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 </section>
-<section class="hafter"><div class="wrap"><a class="btn" href="kto-som/" data-en="The whole story with photos">Celý príbeh aj s fotkami</a></div></section>
 
 <!-- PROJECTS -->
 <section class="hs proj" id="projekty" aria-labelledby="pr-title">
   <div class="wrap built">
-    <div class="hh"><h2 id="pr-title" data-en="What I build with AI">Čo staviam s AI</h2><a class="yt" href="appky/" data-robos-open data-en="All apps in robOS">Všetky appky v robOS</a></div>
+    <div class="hh"><h2 id="pr-title" data-en="What I build with AI">Čo staviam s AI</h2><a class="yt" href="appky/" data-robos-open data-en="All apps">Všetky appky</a></div>
     <p class="hl-p" data-en="I’m not a programmer. Tap one and try it right away.">Nie som programátor. Ťukni a hneď si to vyskúšaj.</p>
     <div class="built-row">
         <!--apps:titulka:start-->
@@ -116,7 +114,7 @@
 <section class="hs world" id="svet" aria-labelledby="w-title">
   <div class="wrap">
     <h2 id="w-title" data-en="My world">Môj svet</h2>
-    <ul class="wo"><li data-p="-0.03"><a href="kto-som/#ch-2024"><img src="img/brand/obj_koleso.webp" width="640" height="640" loading="lazy" alt=""><b data-en="Event cars">Event autá</b><small data-en="I drive and build events">Jazdím a staviam eventy</small></a></li><li data-p="-0.09"><a href="kto-som/#dj"><img src="img/brand/obj_sluchadla.webp" width="640" height="640" loading="lazy" alt=""><b data-en="Music">Hudba</b><small data-en="Drum &amp; bass, jungle, rap and techno">Drum &amp; bass, jungle, rap a techno</small></a></li><li data-p="-0.03"><a href="kto-som/#ch-dnes"><img src="img/brand/obj_skate.webp" width="640" height="640" loading="lazy" alt=""><b>GOSko</b><small data-en="The Game of Skate series I co-organise and host">Séria Game of Skate, ktorú spolu robíme a moderujem</small></a></li><li data-p="-0.09"><a href="kto-som/#ch-2020"><img src="img/brand/obj_gamepad.webp" width="640" height="640" loading="lazy" alt=""><b data-en="Esports and games">Esport a hry</b><small data-en="Tournaments, broadcasts and my own games">Turnaje, prenosy a vlastné hry</small></a></li><li data-p="-0.03"><a href="kto-som/#ch-dnes"><img src="img/brand/obj_vysielacka.webp" width="640" height="640" loading="lazy" alt=""><b>Drop Ups</b><small data-en="My pop-up events, even a rave under a bridge">Moje pop-up eventy, aj rave pod mostom</small></a></li><li data-p="-0.09"><a href="https://www.behance.net/durica" target="_blank" rel="noopener"><img src="img/brand/obj_sprej.webp" width="640" height="640" loading="lazy" alt=""><b data-en="Design">Dizajn</b><small data-en="Logos and visuals since 2011">Logá a vizuály od 2011</small></a></li></ul>
+    <ul class="wo"><li><a href="kto-som/#ch-2024"><img src="img/brand/obj_koleso.webp" width="640" height="640" loading="lazy" alt=""><b data-en="Event cars">Event autá</b><small data-en="I drive and build events">Jazdím a staviam eventy</small></a></li><li><a href="kto-som/#dj"><img src="img/brand/obj_sluchadla.webp" width="640" height="640" loading="lazy" alt=""><b data-en="Music">Hudba</b><small data-en="Drum &amp; bass, jungle, rap and techno">Drum &amp; bass, jungle, rap a techno</small></a></li><li><a href="kto-som/#ch-dnes"><img src="img/brand/obj_skate.webp" width="640" height="640" loading="lazy" alt=""><b>GOSko</b><small data-en="The Game of Skate series I also host">Séria Game of Skate, ktorú aj moderujem</small></a></li><li><a href="kto-som/#ch-2020"><img src="img/brand/obj_gamepad.webp" width="640" height="640" loading="lazy" alt=""><b data-en="Esports and games">Esport a hry</b><small data-en="Tournaments, broadcasts and my own games">Turnaje, prenosy a vlastné hry</small></a></li><li><a href="kto-som/#ch-dnes"><img src="img/brand/obj_vysielacka.webp" width="640" height="640" loading="lazy" alt=""><b>Drop Ups</b><small data-en="My pop-up events, even a rave under a bridge">Moje pop-up eventy, aj rave pod mostom</small></a></li><li><a href="https://www.behance.net/durica" target="_blank" rel="noopener"><img src="img/brand/obj_sprej.webp" width="640" height="640" loading="lazy" alt=""><b data-en="Design">Dizajn</b><small data-en="Logos and visuals since 2011">Logá a vizuály od 2011</small></a></li></ul>
   </div>
   <div class="strip" tabindex="0" aria-label="Fotky"><figure><img src="img/gosko-mic.webp" width="1100" height="733" loading="lazy" alt="Moderujem GOSko"><figcaption>Moderujem GOSko</figcaption></figure><figure><img src="img/sugga-roof.webp" width="675" height="900" loading="lazy" alt="Na streche event auta"><figcaption>Na streche event auta</figcaption></figure><figure><img src="img/dj-booth.webp" width="1100" height="733" loading="lazy" alt="Za pultom s Pirym"><figcaption>Za pultom s Pirym</figcaption></figure><figure><img src="img/republeague.webp" width="1100" height="729" loading="lazy" alt="REPUBLEAGUE"><figcaption>REPUBLEAGUE</figcaption></figure><figure><img src="img/ufo.webp" width="1000" height="675" loading="lazy" alt="Na UFE nad Bratislavou"><figcaption>Na UFE nad Bratislavou</figcaption></figure><figure><img src="img/dj-tech.webp" width="675" height="900" loading="lazy" alt="Technika na event"><figcaption>Technika na event</figcaption></figure><figure><img src="img/dcl-control.webp" width="1100" height="825" loading="lazy" alt="Réžia DCL s bráchom"><figcaption>Réžia DCL s bráchom</figcaption></figure><figure><img src="img/namestie.webp" width="675" height="900" loading="lazy" alt="Peace on you"><figcaption>Peace on you</figcaption></figure><figure><img src="img/thinking-laptop.webp" width="1100" height="733" loading="lazy" alt="Odpisujem na evente"><figcaption>Odpisujem na evente</figcaption></figure></div>
 </section>
@@ -158,8 +156,8 @@
         <div><h3 data-en="As a gift">Ako darček</h3>
         <p data-en="A PDF voucher with the name you choose. Valid for 6 months.">Poukaz v PDF na meno, ktoré si vyberieš. Platí 6 mesiacov.</p>
         <div class="gift-go">
-          <div data-pay="poukaz-mobil" data-single data-name="darčekový poukaz na zabezpečenie účtov" data-name-en="a gift voucher for account security" data-price="69 €"><span class="o-go"><a class="btn" href="#kontakt"><span data-en="Account security, €69">Zabezpečenie účtov, 69 €</span></a></span></div>
-          <div data-pay="poukaz-start" data-single data-name="darčekový poukaz na 3 hodinovku s AI" data-name-en="a gift voucher for 3 hours with AI" data-price="149 €"><span class="o-go"><a class="btn" href="#kontakt"><span data-en="3 hours with AI, €149">3 hodinovka s AI, 149 €</span></a></span></div>
+          <div data-pay="poukaz-mobil" data-single data-name="darčekový poukaz na zabezpečenie účtov" data-name-en="a gift voucher for account security" data-price="69 €"><span class="o-go"><a class="btn" href="#kontakt"><span data-en="Accounts €69">Účty 69 €</span></a></span></div>
+          <div data-pay="poukaz-start" data-single data-name="darčekový poukaz na 3 hodinovku s AI" data-name-en="a gift voucher for 3 hours with AI" data-price="149 €"><span class="o-go"><a class="btn" href="#kontakt"><span data-en="3 hours €149">3 hodiny 149 €</span></a></span></div>
         </div></div>
       </div>
       <div class="gift" data-pay="zakazka" data-quote data-name="webovú aplikáciu na mieru" data-name-en="a custom web app" data-price="">
@@ -267,15 +265,6 @@
     function chk() { if (location.hash === "#hovor") { more.open = true; } }
     window.addEventListener("hashchange", chk); chk();
     document.querySelectorAll('a[href="#hovor"]').forEach(function (a) { a.addEventListener("click", function () { more.open = true; }); });
-  })();
-  // tab bar: out of the way while scrolling down, back on scroll up (and never over the footer)
-  (function () {
-    var ly = window.scrollY, html = document.documentElement, acc = 0;
-    window.addEventListener("scroll", function () {
-      var y = window.scrollY, d = y - ly; ly = y;
-      acc = d * acc > 0 ? acc + d : d;
-      if (acc > 60 && y > 200) html.classList.add("tabs-hide"); else if (acc < -20 || y < 200) html.classList.remove("tabs-hide");
-    }, { passive: true });
   })();
   // free 15-min call: pick a day and a time, the request goes out on WhatsApp or e-mail
   (function () {

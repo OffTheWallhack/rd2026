@@ -1,28 +1,46 @@
-/* Titulka: parallax (len transform, jeden rAF) a 3D história. Všetko sa vypne pri „obmedziť pohyb“. */
+/* Titulka, časť Moja história. Scroll len vyberie rok; text, fotky aj 3D písmeno sa potom zmenia samy.
+   Žiadny skript tu neposúva stránku ani obrázky podľa prsta, preto sa nemá čo triasť. Parallax na počítači je čisto v CSS (home.css). */
 const $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAll(q)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const hero = $('[data-hero]'), ps = $$('[data-p]'), sec = $('.hist'), stage = $('#stage'), caps = $$('.hcap li'), sts = $$('.st img'), yrs = $$('.hyrs button');
-const steps = ['beton', 'lak', 'chrom', 'sklo', 'beton', 'lak'], state = { t: 0, draw: null };
-let q = 0, mx = 0, cur = -1;
-function tick() {
-  q = 0; const H = innerHeight, y = scrollY;
-  if (!calm) {
-    if (y < H * 1.2) hero.style.transform = `translate3d(${(mx * -12).toFixed(1)}px,${(y * .22).toFixed(1)}px,0)`;
-    for (const e of ps) { const r = e.parentElement.getBoundingClientRect(); if (r.bottom < -200 || r.top > H + 200) continue; e.style.transform = `translate3d(0,${((r.top + r.height / 2 - H / 2) * e.dataset.p).toFixed(1)}px,0)`; }
-  }
-  const r = sec.getBoundingClientRect();
-  if (r.bottom < -50 || r.top > H + 50) return;
-  const t = state.t = Math.max(0, Math.min(steps.length - 1, -r.top / (r.height - stage.offsetHeight) * (steps.length - 1))), n = Math.round(t);
-  if (n !== cur) { cur = n; caps.forEach((c, i) => c.classList.toggle('on', i === n)); sts.forEach((c, i) => c.classList.toggle('on', i === n)); yrs.forEach((b, i) => i === n ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')); }
-  if (state.draw) state.draw();
+const sec = $('.hist'), stage = $('#stage'), caps = $$('.hcap li'), pics = $$('.d3 img'), yrs = $$('.hyrs button');
+const SEQ = ['beton', 'lak', 'chrom', 'sklo', 'beton', 'lak'], LAST = SEQ.length - 1;
+let cur = 0, raf = 0, three = null;
+
+function show(n) {
+  if (n === cur) return; cur = n;
+  caps.forEach((c, i) => c.classList.toggle('on', i === n));
+  pics.forEach(p => p.classList.toggle('on', p.dataset.k === SEQ[n]));
+  yrs.forEach((b, i) => i === n ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+  if (three) three.go(n);
 }
-const ask = () => { q || (q = requestAnimationFrame(tick)); };
-addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
-if (matchMedia('(hover: hover)').matches) addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; if (scrollY < innerHeight) ask(); }, { passive: true });
-yrs.forEach((b, i) => b.addEventListener('click', () => scrollTo({ top: sec.getBoundingClientRect().top + scrollY + (sec.offsetHeight - stage.offsetHeight) * i / (steps.length - 1), behavior: calm ? 'auto' : 'smooth' })));
-tick();
-// 3D sa sťahuje až keď sa človek blíži k histórii; bez WebGL ostanú obrázky
-new IntersectionObserver((es, o) => {
-  if (!es[0].isIntersecting) return; o.disconnect();
-  import('./d3d.js').then(m => m.start({ canvas: $('#gl'), stage, url: new URL('../img/brand/D.glb', import.meta.url).href, steps, state, calm })).then(() => { stage.classList.add('live'); ask(); }).catch(() => {});
-}, { rootMargin: '900px 0px' }).observe(sec);
+const range = () => sec.offsetHeight - stage.offsetHeight;   // koľko sa scrolluje, kým javisko stojí (na šírku telefónu 0)
+let OFF = 0; const measure = () => { OFF = parseFloat(getComputedStyle(stage).top) || 0; }; measure(); addEventListener('resize', measure);   // výška hornej lišty
+function check() {
+  raf = 0; const r = sec.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight || range() < 99) return;
+  const p = Math.max(0, Math.min(1, (OFF - r.top) / range())) * LAST;
+  if (Math.abs(p - cur) > .62) show(Math.round(p));          // vôľa okolo hranice: rok nepreskakuje tam a späť
+}
+addEventListener('scroll', () => { raf = raf || requestAnimationFrame(check); }, { passive: true });
+yrs.forEach((b, i) => b.addEventListener('click', () => {
+  const r = sec.getBoundingClientRect(), pinned = r.top <= OFF + 1 && r.bottom >= OFF + stage.offsetHeight - 1;
+  show(i); if (range() > 98) scrollTo({ top: scrollY + r.top - OFF + range() * i / LAST, behavior: pinned || calm ? 'instant' : 'smooth' });   // keď časť stojí, skok nie je vidno
+}));
+check();
+
+// Predmety v časti Môj svet a v cenníku raz dopadnú na miesto, keď prídu na obrazovku. Potom sa už nehýbu.
+if (!calm && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .2 });
+  $$('.wo li, .offer, .gift').forEach((el, i) => { const im = el.querySelector('img'); im.style.transitionDelay = el.closest('.wo') ? i * 70 + 'ms' : '0s'; el.classList.add('drop'); io.observe(el); });
+}
+
+// 3D sa stiahne a pripraví po prvom pohybe na stránke, dávno pred históriou. Bez WebGL ostanú obrázky.
+const wakes = ['scroll', 'pointerdown', 'keydown'], idle = window.requestIdleCallback || (f => setTimeout(f, 300));
+function boot() {
+  wakes.forEach(n => removeEventListener(n, boot));
+  idle(() => import('./d3d.js').then(m => m.start({
+    canvas: $('#gl'), url: new URL('../img/brand/D.glb', import.meta.url).href, seq: SEQ, calm,
+    onLost: () => stage.classList.remove('live'), onBack: () => stage.classList.add('live')
+  })).then(t => { three = t; t.go(cur, true); stage.classList.add('live'); window.__d3 = t; }).catch(() => {}), { timeout: 1200 });
+}
+wakes.forEach(n => addEventListener(n, boot, { passive: true }));
+if (scrollY > 0) boot();

@@ -13,7 +13,7 @@ Writes blog/<slug>/index.html for every post, blog/index.html with the list,
 and refreshes the blog entries in sitemap.xml. Run from the repo root:
   python3 tools/blog/build.py
 """
-import glob, html, json, os, re, datetime
+import glob, html, json, os, re, datetime, unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BASE = "https://durica.si/"
@@ -74,7 +74,8 @@ HEAD = """<!doctype html>
 <link rel="apple-touch-icon" href="{rel}img/icons/apple-touch-icon.png?v=3d">
 <link rel="manifest" href="{rel}manifest.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="Robert Ďurica – blog" href="{base}blog/feed.xml">
-<link rel="preload" as="font" type="font/woff2" href="{rel}assets/fonts/archivo-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="{rel}assets/fonts/big-shoulders.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="{rel}assets/fonts/barlow-400.woff2" crossorigin>
 <link rel="stylesheet" href="{rel}assets/common.css">
 <link rel="stylesheet" href="{rel}assets/blog.css?v=3d">
 <link rel="stylesheet" href="{rel}appky/robos.css">
@@ -148,8 +149,8 @@ def build_post(p, newer, older, posts=()):
     cover_fig = (f'<figure class="post-cover"><img src="../../img/blog/{cv["big"]}" width="1600" height="900" alt="{esc(p.get("cover_alt", ""))}"{alt_en} fetchpriority="high"></figure>\n    ' if cv else "")
     nosi = " data-nosi" if p.get("nosi") else ""   # posts about the AI/SI rename keep their wording
     body = f"""  <article class="post"{nosi}>
-    <header class="p-head"><div class="wrap">
-    <img class="p-o" src="../../img/brand/obj_{topic(p)[3]}.webp" width="640" height="640" alt="">
+    <header class="p-head"><span class="p-w" aria-hidden="true"></span><div class="wrap">
+    {ob(p, "../../", False)}
     <p class="label"><a href="../">Blog</a> · <time datetime="{p['date']}"{den(p, 'title_en', en_date(p['date']))}>{sk_date(p['date'])}</time></p>
     <h1{den(p, 'title_en', p.get('title_en', ''))}>{esc(p['title'])}</h1>
     <p class="lead"{den(p, 'lead_en', p.get('lead_en', ''))}>{esc(p['lead'])}</p>
@@ -218,29 +219,54 @@ def build_sitemap(posts):
     s = s.replace("\n</urlset>", add + "\n</urlset>")
     open(p, "w", encoding="utf-8").write(s)
 
-TOPICS = [  # (kľúč, názov, EN, 3D predmet, štítky): prvá zhoda vyhráva; predmety sú v img/brand/obj_*.webp
-    ("svet", "Môj svet", "My world", "koleso", {"príbeh", "nápad", "ADHD", "usage"}),
-    ("hry", "Hry", "Games", "gamepad", {"hry", "gaming", "vibecoding"}),
-    ("tvorba", "Tvorba", "Creating", "sprej", {"hudba", "video", "kreativita", "obrázky", "dizajn"}),
-    ("bezpecnost", "Bezpečnosť", "Safety", "zamok", {"bezpečnosť", "súkromie", "deti", "deepfake"}),
-    ("nastroje", "Návody a nástroje", "Guides and tools", "telefon", {"návod", "návody", "nástroje", "mobil", "vzdelávanie"}),
-    ("novinky", "Novinky", "News", "fixka", set()),
+TOPICS = [  # (kľúč, názov, EN, štítky): prvá zhoda vyhráva
+    ("svet", "Môj svet", "My world", {"príbeh", "nápad", "ADHD", "usage"}),
+    ("hry", "Hry", "Games", {"hry", "gaming", "vibecoding"}),
+    ("tvorba", "Tvorba", "Creating", {"hudba", "video", "kreativita", "obrázky", "dizajn"}),
+    ("bezpecnost", "Bezpečnosť", "Safety", {"bezpečnosť", "súkromie", "deti", "deepfake"}),
+    ("nastroje", "Návody a nástroje", "Guides and tools", {"návod", "návody", "nástroje", "mobil", "vzdelávanie"}),
+    ("novinky", "Novinky", "News", set()),
 ]
 
 def topic(p):
     tags = set(p.get("tags", []))
-    k = next(t for t in TOPICS if not t[4] or t[4] & tags)
-    return k[:3] + ("sluchadla",) if "hudba" in tags else k[:4]
+    return next(t for t in TOPICS if not t[3] or t[3] & tags)[:3]
+
+# 3D predmet pri článku. Prvá zhoda v adrese článku alebo v štítkoch (bez diakritiky) vyhráva; v meta článku sa dá určiť aj ručne: "predmet": "robot".
+# Každý predmet sú dva obrázky v img/brand/3d/: <meno>_a.webp (vec) a <meno>_b.webp (doplnok pred ňou), kreslí ich tools/3d/nove.py.
+PREDMETY = [
+    ("stit", r"empires|strateg"), ("bateria", r"usage|chaos|setreni"), ("megafon", r"reklam|rozhovory"), ("planeta", r"planet|vesmir"), ("banan", r"banan"), ("kazeta", r"youtube|autorsk"), ("mikrofon", r"lyria|pohmkan|podcast|spev"),
+    ("sluchadla", r"sluchad|preklad|tlmoc"), ("klapka", r"muse-video|ai-video|film|klip"), ("sprej", r"canva|dizajn|logo|plagat"), ("lupa", r"obrazok-z-ai|deepfake|detektor|overi"),
+    ("majak", r"prihod|zdravi|zachran|lekar"), ("medaila", r"certif|skusk|kurz"), ("kufrik", r"jobs|kariera|praca|wef|plat"), ("semafor", r"limit|zakon|regul|brzd"),
+    ("okno", r"vyhladavan|prehliadac|rozsireni"), ("domcek", r"rodin|family|domov|byvani"), ("darcek", r"hrack|vianoc|darce"), ("cip", r"cip|agenti-svadba|procesor|server"),
+    ("zamok", r"sifrov|nikdy-nedavat|heslo|historia-bez|ucty|podvod"), ("oko", r"zivy-obraz|kamer|vidi"), ("koleso", r"drift|auto|event-car|jazd"),
+    ("vysielacka", r"event-hub|eventy|festival|rave"), ("stopky", r"30-minut|rychlo|minut"), ("bublina", r"prepis|pariz|spravy"),
+    ("telefon", r"dots|v-mobile|iphone-app|whatsapp"), ("kocka", r"unity|remix|dokaz|matematik|hadank"), ("skate", r"skate|gosko"), ("gamepad", r"hra|hry|gamer|gaming|counter"),
+    ("robot", r"bot|agent|si$|asistent"),
+]
+PREDMET_TEMY = {"svet": "skate", "hry": "gamepad", "tvorba": "sprej", "bezpecnost": "zamok", "nastroje": "telefon", "novinky": "bublina"}
+
+def predmet(p):
+    if p.get("predmet"): return p["predmet"]
+    plain = lambda t: unicodedata.normalize("NFD", t.lower()).encode("ascii", "ignore").decode()
+    for text in (p["slug"], " ".join(plain(t) for t in p.get("tags", []))):
+        for k, rx in PREDMETY:
+            if re.search(rx, text): return k
+    return PREDMET_TEMY[topic(p)[0]]
+
+def ob(p, rel, lazy=True):
+    """3D predmet článku v dvoch vrstvách (štýly .ob v assets/brand.css)."""
+    k = predmet(p); l = ' loading="lazy"' if lazy else ""
+    return ('<span class="ob" aria-hidden="true">' + "".join(f'<img src="{rel}img/brand/3d/{k}_{v}.webp" width="440" height="440"{l} alt="">' for v in "ab") + "</span>")
 
 def post_card(q, rel, href, big=False, h="b"):
-    """Karta článku: obálka, nadpis a 3D predmet podľa témy (štýly .pc v assets/brand.css)."""
+    """Karta článku: obálka, 3D predmet podľa témy a nadpis (štýly .pc v assets/brand.css). V mobile majú obálku len veľké karty."""
     cv, tp = cover(q), topic(q)
     img = f'<img src="{rel}img/blog/{cv["big" if big else "sm"]}" width="800" height="450" loading="lazy" alt="">' if cv else ""
-    return (f'<a class="pc{" big" if big else ""}" data-t="{tp[0]}"{" data-nosi" if q.get("nosi") else ""} href="{href}"><span class="pc-i">{img}</span>'
+    return (f'<a class="pc{" big" if big else ""}" data-t="{tp[0]}"{" data-nosi" if q.get("nosi") else ""} href="{href}"><span class="pc-i">{img}</span>{ob(q, rel)}'
             f'<span class="pc-t"><b{den(q, "title_en", q.get("title_en", ""))}>{esc(q["title"])}</b>'
             + (f'<p{den(q, "lead_en", q.get("lead_en", ""))}>{esc(q["lead"])}</p>' if big else "")
-            + f'<small{den(q, "title_en", en_date(q["date"]))}>{sk_date(q["date"])}</small></span>'
-            f'<img class="pc-o" src="{rel}img/brand/obj_{tp[3]}.webp" width="640" height="640" loading="lazy" alt=""></a>')
+            + f'<small{den(q, "title_en", en_date(q["date"]))}>{sk_date(q["date"])}</small></span></a>')
 
 def latest_teaser(posts):
     """Blog na titulke: najnovší článok veľký, ďalších šesť pod ním a tri návody s "titulka" v meta."""
@@ -249,9 +275,7 @@ def latest_teaser(posts):
     cards = "".join(post_card(q, "", f"blog/{q['slug']}/", n == 0) for n, q in enumerate(posts[:7]))
     guides = ""
     for q in sorted([q for q in posts if q.get("titulka")], key=lambda q: q["titulka"])[:3]:
-        cv = cover(q)
-        img = f'<img src="img/blog/{cv["sm"]}" width="800" height="450" loading="lazy" alt="">' if cv else "<span></span>"
-        guides += f'<li><a href="blog/{q["slug"]}/">{img}<b{den(q, "title_en", q.get("title_en", ""))}>{esc(q["title"])}</b></a></li>'
+        guides += f'<li><a href="blog/{q["slug"]}/">{ob(q, "")}<b{den(q, "title_en", q.get("title_en", ""))}>{esc(q["title"])}</b></a></li>'
     block = ('<!--latest-post--><div class="bl">' + cards + '</div>'
              + (f'<div class="gd"><h3 data-en="New to AI? Start here">S AI začínaš? Začni tu</h3><ul>{guides}</ul></div>' if guides else "") + '<!--/latest-post-->')
     s = re.sub(r"<!--latest-post-->.*?<!--/latest-post-->", lambda m: block, s, flags=re.S)

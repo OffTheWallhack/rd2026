@@ -11,22 +11,22 @@ const labels=['CLAUDE ACADEMY','CLAUDE API','AGENTI + MCP','CLAUDE CODE','EXAM G
 const sw=175,base=760,sh=70;
 for(let i=0;i<7;i++){
   const sx=70+i*185, h=sh*(i+1)*0.78, sy=base-h;
-  x.fillStyle=i===6?'rgba(31,191,98,.22)':'rgba(16,19,27,.96)';rr(sx,sy,sw,h+20,10);x.fill();
-  x.strokeStyle=i===6?'#1FBF62':'rgba(200,210,230,.30)';x.lineWidth=i===6?3:2;x.stroke();
-  x.fillStyle='#1FBF62';x.font='700 30px monospace';x.fillText(String(i+1),sx+16,sy+40);
+  x.fillStyle=i===6?'rgba(230,6,8,.22)':'rgba(16,19,27,.96)';rr(sx,sy,sw,h+20,10);x.fill();
+  x.strokeStyle=i===6?'#E60608':'rgba(200,210,230,.30)';x.lineWidth=i===6?3:2;x.stroke();
+  x.fillStyle='#E60608';x.font='700 30px monospace';x.fillText(String(i+1),sx+16,sy+40);
   x.fillStyle='#F5F5F2';x.font='600 17px monospace';x.fillText(labels[i],sx+14,sy+h+4);
 }
 // badge top right
 const bx=1130,by=80,bw=410,bh=275;
 x.fillStyle='rgba(16,19,27,.97)';rr(bx,by,bw,bh,20);x.fill();x.strokeStyle='rgba(200,210,230,.28)';x.lineWidth=2;x.stroke();
-x.strokeStyle='#1FBF62';x.lineWidth=9;x.lineCap='round';x.beginPath();x.moveTo(bx+34,by+70);x.lineTo(bx+56,by+94);x.lineTo(bx+96,by+46);x.stroke();
+x.strokeStyle='#E60608';x.lineWidth=9;x.lineCap='round';x.beginPath();x.moveTo(bx+34,by+70);x.lineTo(bx+56,by+94);x.lineTo(bx+96,by+46);x.stroke();
 x.fillStyle='#F5F5F2';x.font='700 30px monospace';x.fillText('CERTIFIED',bx+118,by+84);
 x.fillStyle='#9AA3B5';x.font='500 20px monospace';x.fillText('Claude Developer',bx+34,by+136);
 x.fillStyle='#F5F5F2';x.font='700 52px monospace';x.fillText('125 $',bx+34,by+200);
 x.fillStyle='#E5484D';x.font='600 20px monospace';x.fillText('len pre partnerov',bx+34,by+232);
 // free prep label
-x.fillStyle='rgba(31,191,98,.14)';rr(70,90,470,110,16);x.fill();x.strokeStyle='#1FBF62';x.lineWidth=3;x.stroke();
-x.fillStyle='#1FBF62';x.font='700 40px monospace';x.fillText('PRÍPRAVA: ZADARMO',100,160);
+x.fillStyle='rgba(230,6,8,.14)';rr(70,90,470,110,16);x.fill();x.strokeStyle='#E60608';x.lineWidth=3;x.stroke();
+x.fillStyle='#E60608';x.font='700 40px monospace';x.fillText('PRÍPRAVA: ZADARMO',100,160);
 vignette();
 tag('CLAUDE CERTIFIED DEVELOPER · ROADMAP');
 </script></body></html>

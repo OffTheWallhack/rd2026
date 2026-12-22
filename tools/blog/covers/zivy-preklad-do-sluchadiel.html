@@ -28,17 +28,17 @@ x.strokeStyle='#C9CED6';x.lineWidth=30;x.lineCap='round';x.beginPath();x.arc(cx,
 x.fillStyle='#2A3446';x.strokeStyle='rgba(245,245,242,.6)';x.lineWidth=4;
 rr(cx-215,cy-10,90,160,30);x.fill();x.stroke();rr(cx+125,cy-10,90,160,30);x.fill();x.stroke();
 // AI core between
-x.shadowColor='#1FBF62';x.shadowBlur=30;x.strokeStyle='#1FBF62';x.lineWidth=5;rr(cx-80,cy+5,160,130,18);x.stroke();x.shadowBlur=0;
-x.fillStyle='#1FBF62';x.font='700 54px monospace';x.fillText('AI',cx-32,cy+90);
+x.shadowColor='#E60608';x.shadowBlur=30;x.strokeStyle='#E60608';x.lineWidth=5;rr(cx-80,cy+5,160,130,18);x.stroke();x.shadowBlur=0;
+x.fillStyle='#E60608';x.font='700 54px monospace';x.fillText('AI',cx-32,cy+90);
 // arrows
-x.strokeStyle='#1FBF62';x.lineWidth=4;x.beginPath();x.moveTo(cx-60,cy+165);x.lineTo(cx+60,cy+165);x.lineTo(cx+44,cy+152);x.moveTo(cx+60,cy+165);x.lineTo(cx+44,cy+178);x.stroke();
+x.strokeStyle='#E60608';x.lineWidth=4;x.beginPath();x.moveTo(cx-60,cy+165);x.lineTo(cx+60,cy+165);x.lineTo(cx+44,cy+152);x.moveTo(cx+60,cy+165);x.lineTo(cx+44,cy+178);x.stroke();
 x.font='500 22px monospace';x.fillStyle='rgba(245,245,242,.7)';x.fillText('< 2 s',cx-36,cy+210);
 // glitch
 for(let k=0;k<9;k++){const yy=Math.floor(r()*H*.85),hh=4+Math.floor(r()*16),sh=Math.floor((r()-.5)*60);const band=x.getImageData(0,yy,W,hh);x.putImageData(band,sh,yy)}
 // ASCII edges
 x.font='500 15px monospace';const chars='01{}<>#=/\\·';
-for(let yy=20;yy<800;yy+=19)for(let xx=10;xx<W;xx+=12){const fade=Math.max(0,(120-xx)/120)+Math.max(0,(xx-1490)/110);if(r()>fade*.6)continue;x.fillStyle=`rgba(31,191,98,${.06+r()*.2*fade})`;x.fillText(chars[Math.floor(r()*chars.length)],xx,yy)}
+for(let yy=20;yy<800;yy+=19)for(let xx=10;xx<W;xx+=12){const fade=Math.max(0,(120-xx)/120)+Math.max(0,(xx-1490)/110);if(r()>fade*.6)continue;x.fillStyle=`rgba(230,6,8,${.06+r()*.2*fade})`;x.fillText(chars[Math.floor(r()*chars.length)],xx,yy)}
 let vg=x.createRadialGradient(W/2,H/2,300,W/2,H/2,1000);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.5)');x.fillStyle=vg;x.fillRect(0,0,W,H);
-x.fillStyle='rgba(31,191,98,.9)';x.fillRect(0,812,W,3);
-x.fillStyle='#1FBF62';x.fillRect(60,836,14,14);x.fillStyle='#F5F5F2';x.font='500 26px monospace';x.fillText('ŽIVÝ PREKLAD · 70+ jazykov · tlmočník v slúchadlách',90,850);
+x.fillStyle='rgba(230,6,8,.9)';x.fillRect(0,812,W,3);
+x.fillStyle='#E60608';x.fillRect(60,836,14,14);x.fillStyle='#F5F5F2';x.font='500 26px monospace';x.fillText('ŽIVÝ PREKLAD · 70+ jazykov · tlmočník v slúchadlách',90,850);
 </script></body></html>

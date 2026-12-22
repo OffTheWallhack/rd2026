@@ -1,19 +1,30 @@
 /* durica.si – 3D street art brand (december 2026). Načítava sa po common.css a prepisuje jeho farby, písmo a prvky.
-   Pravidlá: Archivo jediné písmo. Asfalt/betón/biela základ, červená len na predmety a tlačidlá, zelená len WhatsApp a „online“. */
-@font-face { font-family: Archivo; src: url(fonts/archivo-latin-ext.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0; }
-@font-face { font-family: Archivo; src: url(fonts/archivo-latin.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212; }
-html:root { --f: Archivo, system-ui, -apple-system, "Segoe UI", sans-serif; --mono: var(--f); --hand: var(--f);
+   PÍSMA: Big Shoulders = nadpisy, tlačidlá a ceny (úzke a vysoké ako logo duriica). Big Shoulders Stencil = len roky. Barlow = všetok ostatný text.
+   VEĽKOSTI: len týchto šesť stupňov (--t1 až --t6). Iné čísla sem nepridávať, inak sa stránka zase rozsype na samé veľké texty.
+   FARBY: asfalt, betón a biela sú základ, červená patrí predmetom a tlačidlám, zelená len WhatsAppu a „online“. */
+@font-face { font-family: "Big Shoulders"; src: url(fonts/big-shoulders.woff2) format("woff2"); font-weight: 500 900; font-display: swap; }
+@font-face { font-family: "Big Shoulders Stencil"; src: url(fonts/big-shoulders-stencil.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: Barlow; src: url(fonts/barlow-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Barlow; src: url(fonts/barlow-600.woff2) format("woff2"); font-weight: 500 600; font-display: swap; }
+@font-face { font-family: Barlow; src: url(fonts/barlow-700.woff2) format("woff2"); font-weight: 700 900; font-display: swap; }
+/* náhrady s rovnakou šírkou: kým sa písmo stiahne, text neposkočí */
+@font-face { font-family: "BS nahrada"; src: local("Arial Bold"), local("Arial-BoldMT"); font-weight: 500 900; size-adjust: 83.4%; ascent-override: 118.2%; descent-override: 25.7%; line-gap-override: 0%; }
+@font-face { font-family: "BA nahrada"; src: local("Arial"), local("ArialMT"); font-weight: 400; size-adjust: 94.1%; ascent-override: 106.2%; descent-override: 21.2%; line-gap-override: 0%; }
+html:root { --fh: "Big Shoulders", "BS nahrada", "Arial Narrow", sans-serif; --fy: "Big Shoulders Stencil", var(--fh); --f: Barlow, "BA nahrada", system-ui, -apple-system, "Segoe UI", sans-serif; --mono: var(--f); --hand: var(--f);
+  --t1: 2.1rem; --t2: 1.52rem; --t3: 1.24rem; --t4: 1.04rem; --t5: .92rem; --t6: .8rem;
   --bg: #F0EEE9; --bg-2: #E4E1DA; --ink: #09090E; --muted: #55535B; --line: #D3CFC6; --pulse: #EC0406; --pulse-ink: #BF0305;
   --night: #09090E; --night-2: #17171C; --night-text: #F4F3F6; --night-muted: #B6B5BB; --r: 0px; --wrap: 77.5rem; background: #09090E; }
+@media (min-width: 48rem) { html:root { --t1: clamp(2.8rem, 4.4vw, 4rem); --t2: 2.3rem; --t3: 1.55rem; --t4: 1.22rem; --t5: 1rem; --t6: .88rem; } }
 .dk, .bar, .foot, .tabbar { --bg: #09090E; --bg-2: #1B1B21; --ink: #FFFFFF; --muted: #B6B5BB; --line: #303038; --pulse-ink: #FF7A76; color: #F4F3F6; }
-html { font-size: 100%; } html body { font-size: 1.0625rem; line-height: 1.55; }
+html { font-size: 100%; } html body { font-size: var(--t5); line-height: 1.5; }
 /* POZOR: na body, main ani inom obale okolo prišpendlených častí (position: sticky) nesmie byť overflow clip ani hidden.
    Safari na iPhone potom počíta ich polohu nepresne a pri scrollovaní trasú o 1 až 3 body (chyba WebKit 247130).
    Čo pretŕča do strany, sa orezáva až v konkrétnej sekcii. */
 html body, html main { overflow: visible; }
 body.dk { background: #09090E; } body:not(.dk) { background: #09090E; } body:not(.dk) main { display: flow-root; background: #F0EEE9; box-shadow: 0 0 0 100vmax #F0EEE9; clip-path: inset(0 -100vmax); }
-h1, h2, h3, html .prose h2, html .prose h3 { font-stretch: 122%; font-weight: 800; letter-spacing: -.02em; text-wrap: balance; }
-html .label { text-transform: none; letter-spacing: 0; font: 650 .95rem var(--f); font-stretch: 112%; }
+h1, h2, h3, html .prose h2, html .prose h3 { font-family: var(--fh); font-weight: 800; letter-spacing: 0; line-height: 1.08; text-wrap: balance; }
+html body :is(h1, h2, h3) { letter-spacing: 0 !important; }
+html .label { text-transform: none; letter-spacing: 0; font: 600 var(--t5) var(--f); }
 :focus-visible { outline-color: currentColor; border-radius: 0; }
 
 /* horná lišta: pevná výška a plná farba. Pri scrollovaní sa nezmenšuje ani nerozmazáva, inak poskočí celá stránka. */
@@ -21,18 +32,18 @@ html .bar { background: #09090E; -webkit-backdrop-filter: none; backdrop-filter:
 html .bar.scrolled { background: #09090E; box-shadow: none; }
 html .bar-in, html .bar.scrolled .bar-in { min-height: 3.25rem; transition: none; }
 html { scroll-padding-top: 4.2rem; }
-html .brand { font-stretch: 118%; font-weight: 750; }
+html .brand { font: 800 1.16rem/1 var(--fh); letter-spacing: .01em; }
 html .brand .dot { width: 1.1rem; height: 2.05rem; border-radius: 0; background: url(../img/brand/duriica-D.svg) center / contain no-repeat; box-shadow: none; animation: none; }
 html .brand .dot::after { display: none; }
 html .dd, html .cust-pop { background: #1B1B21; color: #fff; border: 0; border-radius: 0; box-shadow: 0 24px 50px rgba(0,0,0,.6); }
 html .dd a:hover, html .dd a:focus-visible { background: #303038; } html .dd span { color: #B6B5BB; }
-html .nav-link { font-stretch: 108%; font-weight: 600; } html .sx-btn { color: #fff; border-color: transparent; }
+html .nav-link { font: 700 1.04rem var(--fh); letter-spacing: .01em; } html .sx-btn { color: #fff; border-color: transparent; }
 
 /* tlačidlá: nízke a ploché, obrys len vlasový. Plocha na prst je väčšia ako samotné tlačidlo (::after). */
-html .btn { position: relative; min-height: 2.4rem; padding: .35rem .95rem; font: 650 .92rem/1.2 var(--f); font-stretch: 108%; letter-spacing: 0; border: 1px solid color-mix(in srgb, currentColor 32%, transparent); background: none; box-shadow: none; }
+html .btn { position: relative; min-height: 2.2rem; padding: .28rem .9rem; font: 700 1.02rem/1.15 var(--fh); letter-spacing: .015em; border: 1px solid color-mix(in srgb, currentColor 32%, transparent); background: none; box-shadow: none; }
 html .btn::after { content: ""; position: absolute; inset: -5px 0; }
 html .btn:hover { background: none; color: inherit; }
-html .btn-sm { min-height: 2.15rem; padding-block: 0; font-size: .88rem; }
+html .btn-sm { min-height: 2rem; padding-block: 0; font-size: .98rem; }
 html .btn-dark, html .btn-green:not(.wa):not(.btn-wa):not(#chaosWa):not(#callWa):not(#tyWa), html .btn-red, html .btn-dark:hover, html .btn-green:not(.wa):not(.btn-wa):not(#chaosWa):not(#callWa):not(#tyWa):hover, html .btn-red:hover { background: #EC0406; border-color: transparent; color: #fff; }
 html .btn-green.wa, html .btn-wa, html #chaosWa, html #callWa, html #tyWa, html .btn-green.wa:hover, html .btn-wa:hover, html #chaosWa:hover, html #callWa:hover, html #tyWa:hover { background: #22C55E; border-color: transparent; color: #06210F; }
 @media (hover: hover) {
@@ -42,19 +53,19 @@ html .btn-green.wa, html .btn-wa, html #chaosWa, html #callWa, html #tyWa, html 
 }
 html .bar .btn-dark, html .bar .btn-dark:hover { background: #EC0406; border-color: transparent; color: #fff; }
 html .actions { gap: .55rem; }
-html .chip { border-radius: 0; font: 600 .85rem var(--f); background: var(--bg-2); border: 0; color: var(--ink); padding: .25rem .6rem; }
-html .yt { border-radius: 0; font: 600 .92rem/1.35 var(--f); color: var(--ink); border: 0; border-bottom: 1px solid var(--pulse); padding: 0; } html .yt:hover { background: none; color: var(--pulse-ink); } html .yt { position: relative; } html .yt::after { content: ""; position: absolute; inset: -11px -8px; }
+html .chip { border-radius: 0; font: 600 var(--t6) var(--f); background: var(--bg-2); border: 0; color: var(--ink); padding: .25rem .6rem; }
+html .yt { border-radius: 0; font: 600 var(--t5)/1.35 var(--f); color: var(--ink); border: 0; border-bottom: 1px solid var(--pulse); padding: 0; } html .yt:hover { background: none; color: var(--pulse-ink); } html .yt { position: relative; } html .yt::after { content: ""; position: absolute; inset: -11px -8px; }
 
 /* spodná lišta v mobile: stojí na mieste, plná farba */
 html .tabbar { background: #17171C; -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 0; padding: .1rem .2rem; box-shadow: 0 0 0 1px #303038, 0 10px 24px rgba(0,0,0,.5); }
 html .tabbar a, html .tabbar .ro-tab { border-radius: 0; color: #B6B5BB; font-size: .7rem; font-weight: 600; } html .tabbar svg { width: 20px; height: 20px; }
 html .tabbar a[aria-current="page"] { background: none; color: #fff; box-shadow: inset 0 -2px 0 var(--pulse); }
-html .foot { background: #09090E; border-top: 1px solid #26262C; font: .86rem/1.5 var(--f); color: #B6B5BB; margin-top: 0; padding-block: 1.25rem; } html .foot a { color: inherit; }
+html .foot { background: #09090E; border-top: 1px solid #26262C; font: var(--t6)/1.5 var(--f); color: #B6B5BB; margin-top: 0; padding-block: 1.25rem; } html .foot a { color: inherit; }
 html .aisi-toast { border-radius: 0; background: #1B1B21; box-shadow: 0 18px 40px rgba(0,0,0,.5); }
 html .sx-in, html .sx li[role=option], html .sx-x, html .pt, html .sm-card, html .story-modal img { border-radius: 0 !important; }
-html .sx-top input { font-family: var(--f); } html .sx li[aria-selected=true] > i { background: #EC0406; color: #fff; } html .sx li[aria-selected=true] { background: #09090E; } html .sx-g { letter-spacing: 0; text-transform: none; font-size: .88rem; }
-html .pt { position: relative; background: none; box-shadow: none; border: 1px solid var(--line); color: var(--ink); min-height: 2.25rem; padding-inline: .8rem; font-size: .88rem; } html .pt::after { content: ""; position: absolute; inset: -5px 0; } html .pt:hover { border-color: var(--ink); }
-html .socials { font: 650 1rem var(--f); }
+html .sx-top input { font-family: var(--f); } html .sx li[aria-selected=true] > i { background: #EC0406; color: #fff; } html .sx li[aria-selected=true] { background: #09090E; } html .sx-g { letter-spacing: 0; text-transform: none; font-size: var(--t6); }
+html .pt { position: relative; background: none; box-shadow: none; border: 1px solid var(--line); color: var(--ink); min-height: 2.25rem; padding-inline: .8rem; font-size: var(--t6); } html .pt::after { content: ""; position: absolute; inset: -5px 0; } html .pt:hover { border-color: var(--ink); }
+html .socials { font: 600 var(--t5) var(--f); }
 
 /* papierové podstránky */
 html .dl, html .sluzba, html .sluzby-contact, html .dwin, html.js .desk { border-radius: 0; border: 0; box-shadow: none; }
@@ -62,27 +73,43 @@ html .dl:first-child { box-shadow: none; } html .dls-cta { border-radius: 0; bac
 html .dls-head .label, html .blog-head .label { display: none; }
 html .hl { background: none !important; }
 
-html .dls-head, html .terms, html .doc, html .ty { padding-top: 1.3rem; } html main.blog, html .blog { padding-block: 1.3rem 2rem; } html .dls-head h1, html .terms h1, html .doc h1, html .ty h1, html .blog-head h1 { font-size: 1.85rem; line-height: 1.06; margin: 0 0 .45rem; } html .dls-head .lead, html .blog-head .lead, html .doc .lead { font-size: 1.04rem; line-height: 1.45; } html .blog-head { margin-bottom: 1.1rem; } html.js .desk { margin: 1.1rem 0 .8rem; padding: 1.1rem .8rem; } html .dls-cta { margin: 1rem 0 2rem; padding: 1.1rem; } html .sluzby-grid { margin: 1rem 0; gap: .6rem; } html .sluzba, html .sluzby-contact { padding: 1.1rem; } html .sluzby-contact { margin: 1rem 0 1.5rem; } html .sluzba h2 { font-size: 1.2rem; } html .terms, html .doc, html .ty { padding-bottom: 2.4rem; }
-@media (min-width: 48rem) { html .dls-head, html .terms, html .doc, html .ty, html .blog { padding-top: 2.8rem; } html .dls-head h1, html .terms h1, html .doc h1, html .ty h1, html .blog-head h1 { font-size: clamp(2.3rem, 3.6vw, 3rem); } html.js .desk { padding: 1.8rem; } }
+html .dls-head, html .terms, html .doc, html .ty { padding-top: 1.3rem; } html main.blog, html .blog { padding-block: 1.3rem 2rem; } html .dls-head h1, html .terms h1, html .doc h1, html .ty h1, html .blog-head h1 { font-size: var(--t1); line-height: 1.04; margin: 0 0 .4rem; } html .dls-head .lead, html .blog-head .lead, html .doc .lead { font-size: var(--t5); line-height: 1.45; } html .blog-head { margin-bottom: 1.1rem; } html.js .desk { margin: 1.1rem 0 .8rem; padding: 1.1rem .8rem; } html .dls-cta { margin: 1rem 0 2rem; padding: 1.1rem; } html .sluzby-grid { margin: 1rem 0; gap: .6rem; } html .sluzba, html .sluzby-contact { padding: 1.1rem; } html .sluzby-contact { margin: 1rem 0 1.5rem; } html .sluzba h2 { font-size: var(--t3); } html .terms h2, html .doc h2, html .ty h2 { font-size: var(--t3); } html .terms, html .doc, html .ty { padding-bottom: 2.4rem; }
+@media (min-width: 48rem) { html .dls-head, html .terms, html .doc, html .ty, html .blog { padding-top: 2.8rem; } html .dls-head h1, html .terms h1, html .doc h1, html .ty h1, html .blog-head h1 { font-size: var(--t1); } html.js .desk { padding: 1.8rem; } }
 
-/* karta článku: spoločná pre titulku, blog aj „ďalšie články“. V mobile veľká + kompaktné riadky, na počítači mriežka. */
-.bl, .bl3 { display: grid; grid-template-columns: minmax(0, 1fr); gap: .6rem; }
-.pc { position: relative; display: grid; grid-template-columns: 6.6rem minmax(0, 1fr); text-decoration: none; color: #fff; background: #1B1B21; min-width: 0; } .pc[hidden] { display: none; }
-.pc-i { position: relative; display: block; overflow: hidden; background: #26262C; min-height: 5.1rem; } .pc-i img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
-.pc-t { display: grid; gap: .3rem; padding: .7rem .8rem .7rem 1.1rem; align-content: center; } .pc-t b { font-weight: 700; font-stretch: 110%; font-size: .97rem; line-height: 1.24; letter-spacing: -.005em; text-wrap: pretty; } .pc-t small { font-size: .82rem; color: #B6B5BB; }
-.pc p { margin: 0; color: #C9C8CF; font-size: .95rem; line-height: 1.42; } .pc:not(.big) p { display: none; }
-.pc-o { position: absolute; left: 4.3rem; bottom: -.45rem; width: 3.5rem; height: 3.5rem; filter: drop-shadow(0 6px 6px rgba(0,0,0,.55)); transition: transform .5s cubic-bezier(.2,.8,.2,1); pointer-events: none; }
-.pc.big { grid-template-columns: minmax(0, 1fr); } .pc.big .pc-i { aspect-ratio: 16 / 9; min-height: 0; } .pc.big .pc-t { padding: .85rem 1rem 1rem; gap: .45rem; } .pc.big b { font-size: 1.2rem; font-weight: 800; font-stretch: 116%; line-height: 1.16; letter-spacing: -.01em; } .pc.big p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; } .pc.big .pc-o { left: auto; right: .5rem; bottom: -.75rem; width: 3.5rem; height: 3.5rem; } .pc.big small { padding-right: 5rem; }
-@media (hover: hover) { .pc:hover .pc-i img { transform: scale(1.05); } .pc:hover .pc-o { transform: rotate(-9deg) scale(1.1); } }
+/* 3D predmet v dvoch vrstvách: prvý obrázok je vec, druhý malý doplnok, ktorý visí pred ňou. Tiene sú už v obrázkoch, filtre sem nepatria (spomaľujú scroll). */
+.ob { position: relative; display: block; aspect-ratio: 1; pointer-events: none; } .ob img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; margin: 0; }
+
+/* karta článku: spoločná pre titulku, blog aj „ďalšie články“. V mobile veľká + riadky s predmetom pred betónom, na počítači mriežka s obálkou. */
+.bl, .bl3 { display: grid; grid-template-columns: minmax(0, 1fr); gap: .6rem; } #blog-home, .b-idx, .more-posts { overflow-x: clip; }
+.pc { position: relative; display: grid; grid-template-columns: 7rem minmax(0, 1fr); align-items: stretch; text-decoration: none; color: #fff; background: #1B1B21; min-width: 0; } .pc[hidden] { display: none; }
+.pc-i { grid-area: 1 / 1; position: relative; display: block; overflow: hidden; width: 100%; min-height: 6.3rem; background: #26262C; } .pc-i::before { content: ""; position: absolute; inset: -14% 0; background: linear-gradient(200deg, #09090E00 30%, #09090EB3), radial-gradient(90% 60% at 22% 26%, #EC040638, #EC040600), url(../img/brand/wall.webp) var(--wx, 30%) var(--wy, 42%) / 460% auto; }
+.pc:nth-child(3n + 2) { --wx: 74%; --wy: 20%; } .pc:nth-child(3n) { --wx: 8%; --wy: 66%; } .pc:nth-child(4n) { --wx: 96%; --wy: 50%; }
+.pc-i::after { content: ""; display: none; position: absolute; inset: auto 0 -2px; height: 38%; background: linear-gradient(#1B1B2100, #1B1B21 86%); } .pc.big .pc-i::after { display: block; }
+.pc-i img { display: none; position: absolute; left: 0; top: -7%; width: 100%; height: 114%; max-width: none; object-fit: cover; }
+.pc .ob { grid-area: 1 / 1; z-index: 1; align-self: center; justify-self: center; width: 7.5rem; margin: -.5rem -.25rem; }
+.pc-t { display: grid; gap: .28rem; padding: .7rem .8rem .7rem .95rem; align-content: center; min-width: 0; } .pc-t b { font: 750 var(--t4)/1.13 var(--fh); text-wrap: pretty; } .pc-t small { font-size: var(--t6); color: #B6B5BB; }
+.pc p { margin: 0; color: #C9C8CF; font-size: var(--t5); line-height: 1.42; } .pc:not(.big) p { display: none; }
+.pc.big { grid-template-columns: minmax(0, 1fr); } .pc.big .pc-i { aspect-ratio: 16 / 9; min-height: 0; align-self: start; } .pc.big .pc-i img { display: block; } .pc.big .pc-t { padding: .75rem 1rem .95rem; gap: .35rem; } .pc.big b { font-size: var(--t3); font-weight: 800; line-height: 1.08; } .pc.big b::before { content: ""; float: right; width: 5.8rem; height: 1.5em; } .pc.big p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.pc.big .ob { place-self: end; width: 9.4rem; margin: 0 -.45rem -3rem 0; }
+@media (hover: hover) { .pc .ob { transition: rotate .5s cubic-bezier(.2,.8,.2,1), scale .5s cubic-bezier(.2,.8,.2,1); } .pc:hover .ob { rotate: -5deg; scale: 1.06; } }
 @media (min-width: 44rem) {
   .bl, .bl3 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-  .pc:not(.big):not([hidden]) { display: flex; flex-direction: column; } .pc:not(.big) .pc-i { aspect-ratio: 16 / 9; } .pc:not(.big) .pc-t { padding: .95rem 5rem 1.1rem 1.05rem; align-content: start; flex: 1; min-height: 7rem; } .pc:not(.big) b { font-size: 1.08rem; line-height: 1.2; } .pc:not(.big) .pc-o { left: auto; right: -.1rem; bottom: -.4rem; width: 5.4rem; height: 5.4rem; }
-  .pc.big { grid-column: 1 / -1; grid-template-columns: 1.45fr 1fr; } .pc.big .pc-i { aspect-ratio: auto; min-height: 20rem; } .pc.big .pc-t { padding: 1.5rem 1.6rem 8rem; gap: .7rem; align-content: start; } .pc.big b { font-size: clamp(1.4rem, 2.2vw, 2rem); line-height: 1.08; } .pc.big p { font-size: 1rem; -webkit-line-clamp: 6; } .pc.big .pc-o { width: 10rem; height: 10rem; right: -.6rem; bottom: -1rem; } .pc.big small { padding-right: 0; }
+  .pc:not(.big):not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; } .pc:not(.big) .pc-i { aspect-ratio: 16 / 9; align-self: start; } .pc:not(.big) .pc-i::after, .pc:not(.big) .pc-i img { display: block; } .pc:not(.big) .pc-t { padding: .5rem 6.9rem 1.05rem 1.05rem; align-content: start; min-height: 6.4rem; z-index: 1; } .pc:not(.big) .ob { place-self: end; width: 8rem; margin: 0 -.6rem -4.7rem 0; }
+  .pc.big { grid-column: 1 / -1; grid-template-columns: 1.5fr 1fr; } .pc.big .pc-i { aspect-ratio: auto; min-height: 21rem; align-self: stretch; } .pc.big .pc-t { grid-area: 1 / 2; padding: 1.5rem 1.6rem 1.5rem 5.4rem; gap: .6rem; } .pc.big b { font-size: var(--t2); } .pc.big b::before { display: none; } .pc.big p { -webkit-line-clamp: 6; } .pc.big .ob { width: 17rem; margin: 0 -7rem -1.2rem 0; z-index: 2; }
 }
 @media (min-width: 60rem) { .bl, .bl3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 47.99rem) { html .bar-in { flex-wrap: nowrap; gap: .5rem; } html .brand { font-size: .95rem; gap: .5rem; } html .bar-r { gap: .1rem; } html .bar .btn { min-height: 2rem; padding: 0 .7rem; font-size: .84rem; margin-left: .5rem; } }
+
+/* PARALLAX. Hýbe sa len cez CSS podľa scrollu a len transform, takže ho počíta grafika a nič netrasie. Žiadny skript sem nepridávať.
+   Safari to na iPhone vie plynulo od verzie 26.4 (tá istá priniesla display: grid-lanes, preto tá podmienka). Staršie iPhony vidia scénu bez pohybu. */
+@media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) and ((display: grid-lanes) or (not (-webkit-touch-callout: none))) {
+  .ob { view-timeline: --ob block; } .ob img { animation: ob-vec linear both; animation-timeline: --ob; } .ob img + img { animation-name: ob-dop; }
+  .pc { view-timeline: --pc block; } .pc-i::before { animation: pc-stena linear both; animation-timeline: --pc; } .pc-i img { animation: pc-foto linear both; animation-timeline: --pc; }
+} }
+@keyframes ob-vec { from { transform: translateY(7%); } to { transform: translateY(-7%); } } @keyframes ob-dop { from { transform: translate(-3%, var(--a, 24%)) rotate(-9deg); } to { transform: translate(3%, calc(var(--a, 24%) * -1)) rotate(9deg); } }
+@keyframes pc-stena { from { transform: translateY(-9%); } to { transform: translateY(9%); } } @keyframes pc-foto { from { transform: translateY(-5.5%); } to { transform: translateY(5.5%); } }
+@media (max-width: 47.99rem) { html .bar-in { flex-wrap: nowrap; gap: .5rem; } html .brand { gap: .5rem; } html .bar-r { gap: .1rem; } html .bar .btn { min-height: 2rem; padding: 0 .7rem; margin-left: .5rem; } }
 @media (max-width: 23rem) { html .brand .bn-l { display: none; } }
 html .nl { border: 0; border-radius: 0; box-shadow: none; background: #09090E; color: #fff; } html .nl-txt > span { color: #C9C8CF; } html .nl-f input { border-radius: 0; border: 0; background: #fff; color: #09090E; }
 @media (prefers-reduced-motion: reduce) { .pc *, .btn { transition: none !important; } }
 html .dl-nl { border-radius: 0; box-shadow: none; background: #09090E; } html .dl-nl input { border-radius: 0; background: #fff; color: #09090E; border: 0; }
-@media (max-width: 26rem) { html .brand { font-size: .88rem; gap: .45rem; } html .bar .sx-btn { width: 30px; } html .bar .btn { padding: 0 .6rem; font-size: .82rem; } }
+@media (max-width: 26rem) { html .brand { font-size: 1.12rem; gap: .45rem; } html .bar .sx-btn { width: 30px; } html .bar .btn { padding: 0 .65rem; font-size: .98rem; } html .nav-link { font-size: 1rem; } }

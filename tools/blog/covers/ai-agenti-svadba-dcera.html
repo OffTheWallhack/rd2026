@@ -6,17 +6,17 @@ let seed=1219;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
 let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#10141C');g.addColorStop(.6,'#1C1A24');g.addColorStop(1,'#0B0C0B');x.fillStyle=g;x.fillRect(0,0,W,H);
 // ASCII rain behind
 x.font='500 15px monospace';const ch='01{}<>/=+*#░▒▓';
-for(let yy=20;yy<560;yy+=19)for(let xx=10;xx<W;xx+=12){const d=Math.abs(xx-800)/800;if(r()>d*.42)continue;x.fillStyle=`rgba(31,191,98,${.05+r()*.22*d})`;x.fillText(ch[Math.floor(r()*ch.length)],xx,yy)}
+for(let yy=20;yy<560;yy+=19)for(let xx=10;xx<W;xx+=12){const d=Math.abs(xx-800)/800;if(r()>d*.42)continue;x.fillStyle=`rgba(230,6,8,${.05+r()*.22*d})`;x.fillText(ch[Math.floor(r()*ch.length)],xx,yy)}
 // chip floor in perspective
 const cy=690;
-x.strokeStyle='rgba(31,191,98,.55)';x.lineWidth=4;
+x.strokeStyle='rgba(230,6,8,.55)';x.lineWidth=4;
 for(let i=0;i<15;i++){const t=(i-7)/7;x.beginPath();x.moveTo(800+t*560,cy-95);x.lineTo(800+t*640,cy-150);x.stroke();x.beginPath();x.moveTo(800+t*690,cy+100);x.lineTo(800+t*820,cy+170);x.stroke()}
-x.fillStyle='#17332A';x.beginPath();x.moveTo(230,cy-105);x.lineTo(1370,cy-105);x.lineTo(1510,cy+105);x.lineTo(90,cy+105);x.fill();
-x.strokeStyle='#1FBF62';x.lineWidth=4;x.stroke();
-x.strokeStyle='rgba(31,191,98,.28)';x.lineWidth=2;for(let i=1;i<12;i++){const t=(i-6)/6;x.beginPath();x.moveTo(800+t*570,cy-105);x.lineTo(800+t*710,cy+105);x.stroke()}
+x.fillStyle='#331616';x.beginPath();x.moveTo(230,cy-105);x.lineTo(1370,cy-105);x.lineTo(1510,cy+105);x.lineTo(90,cy+105);x.fill();
+x.strokeStyle='#E60608';x.lineWidth=4;x.stroke();
+x.strokeStyle='rgba(230,6,8,.28)';x.lineWidth=2;for(let i=1;i<12;i++){const t=(i-6)/6;x.beginPath();x.moveTo(800+t*570,cy-105);x.lineTo(800+t*710,cy+105);x.stroke()}
 for(let i=1;i<5;i++){const y=cy-105+i*42,w=570+i*28;x.beginPath();x.moveTo(800-w,y);x.lineTo(800+w,y);x.stroke()}
 // flower arch
-x.strokeStyle='#5C7A66';x.lineWidth=12;x.beginPath();x.moveTo(560,cy-60);x.lineTo(560,330);x.arc(800,330,240,Math.PI,0);x.lineTo(1040,cy-60);x.stroke();
+x.strokeStyle='#7A5A5B';x.lineWidth=12;x.beginPath();x.moveTo(560,cy-60);x.lineTo(560,330);x.arc(800,330,240,Math.PI,0);x.lineTo(1040,cy-60);x.stroke();
 const fl=['#F2A7B5','#E9A84A','#F5F5F2','#8FB8F0','#C79BE8'];
 function flower(a,b,s,col){x.fillStyle=col;for(let i=0;i<5;i++){const t=i*Math.PI*2/5+a;x.beginPath();x.arc(a+Math.cos(t)*s,b+Math.sin(t)*s,s*.72,0,7);x.fill()}x.fillStyle='#14181E';x.beginPath();x.arc(a,b,s*.42,0,7);x.fill()}
 let k=0;for(let y=590;y>340;y-=42){flower(560+(r()-.5)*22,y,11+r()*6,fl[k%5]);flower(1040+(r()-.5)*22,y,11+r()*6,fl[(k+2)%5]);k++}
@@ -30,11 +30,11 @@ function agent(px,py,s,col,face,arm){
  x.fillStyle='rgba(255,255,255,.35)';for(let i=0;i<4;i++)x.fillRect(-26+i*16,-34,8,8);
  x.fillStyle='#E8E2D6';x.beginPath();x.roundRect(-62,-262,124,100,18);x.fill();
  x.fillStyle='#10161A';x.beginPath();x.roundRect(-50,-250,100,76,10);x.fill();
- x.fillStyle='#3BE388';x.font='700 38px monospace';x.textAlign='center';x.fillText(face,0,-199);x.textAlign='left';
+ x.fillStyle='#E65355';x.font='700 38px monospace';x.textAlign='center';x.fillText(face,0,-199);x.textAlign='left';
  x.restore()}
 agent(300,650,.92,'#8FB8F0','^_^',0);agent(1300,650,.92,'#E9A84A','o_o',0);
 agent(455,695,1.05,'#C79BE8','♪_♪',1);agent(1145,695,1.05,'#D9635F','^o^',1);
-agent(655,735,1.2,'#F2A7B5','♥_♥',0);agent(945,735,1.2,'#6CC9A4','♥_♥',0);
+agent(655,735,1.2,'#F2A7B5','♥_♥',0);agent(945,735,1.2,'#C96768','♥_♥',0);
 // daughter
 let gl=x.createRadialGradient(800,650,10,800,650,190);gl.addColorStop(0,'rgba(255,226,150,.75)');gl.addColorStop(1,'rgba(255,226,150,0)');x.fillStyle=gl;x.fillRect(600,450,400,400);
 agent(800,758,.56,'#F6D77A','•‿•',1);
@@ -43,6 +43,6 @@ x.font='500 24px monospace';x.fillStyle='rgba(245,245,242,.75)';
 // confetti
 for(let i=0;i<130;i++){x.save();x.translate(r()*W,r()*560);x.rotate(r()*6);x.fillStyle=fl[i%5];x.globalAlpha=.35+r()*.5;x.fillRect(-5,-3,10,6);x.restore()}
 let vg=x.createRadialGradient(W/2,H/2,400,W/2,H/2,1050);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.5)');x.fillStyle=vg;x.fillRect(0,0,W,H);
-x.fillStyle='#0B0C0B';x.fillRect(0,812,W,88);x.fillStyle='rgba(31,191,98,.9)';x.fillRect(0,812,W,3);
-x.fillStyle='#1FBF62';x.fillRect(60,836,14,14);x.fillStyle='#F5F5F2';x.font='500 26px monospace';x.fillText('EIM1 · úloha: vylepšiť čip · stav: sme na svadbe',90,852);
+x.fillStyle='#0B0C0B';x.fillRect(0,812,W,88);x.fillStyle='rgba(230,6,8,.9)';x.fillRect(0,812,W,3);
+x.fillStyle='#E60608';x.fillRect(60,836,14,14);x.fillStyle='#F5F5F2';x.font='500 26px monospace';x.fillText('EIM1 · úloha: vylepšiť čip · stav: sme na svadbe',90,852);
 </script></body></html>

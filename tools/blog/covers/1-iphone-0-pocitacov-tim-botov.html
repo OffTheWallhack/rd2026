@@ -8,16 +8,16 @@ x.strokeStyle='rgba(255,255,255,.04)';x.lineWidth=1;for(let i=0;i<W;i+=40){x.beg
 function rr(a,b,w,h,rad){x.beginPath();x.moveTo(a+rad,b);x.arcTo(a+w,b,a+w,b+h,rad);x.arcTo(a+w,b+h,a,b+h,rad);x.arcTo(a,b+h,a,b,rad);x.arcTo(a,b,a+w,b,rad);x.closePath()}
 const cx=800,cy=430;
 const N=12,R=330;const nodes=[];for(let i=0;i<N;i++){const a=-Math.PI/2+i*2*Math.PI/N;nodes.push([cx+Math.cos(a)*R*1.45,cy+Math.sin(a)*R])}
-x.lineWidth=2;x.strokeStyle='rgba(31,191,98,.45)';x.setLineDash([8,8]);nodes.forEach(([a,b])=>{x.beginPath();x.moveTo(cx,cy);x.lineTo(a,b);x.stroke()});x.setLineDash([]);
-nodes.forEach(([a,b])=>{x.fillStyle='#15181F';rr(a-38,b-30,76,60,14);x.fill();x.strokeStyle='#1FBF62';x.lineWidth=3;x.stroke();x.fillStyle='#1FBF62';x.beginPath();x.arc(a-13,b-4,6,0,7);x.fill();x.beginPath();x.arc(a+13,b-4,6,0,7);x.fill();x.fillRect(a-14,b+12,28,4)});
+x.lineWidth=2;x.strokeStyle='rgba(230,6,8,.45)';x.setLineDash([8,8]);nodes.forEach(([a,b])=>{x.beginPath();x.moveTo(cx,cy);x.lineTo(a,b);x.stroke()});x.setLineDash([]);
+nodes.forEach(([a,b])=>{x.fillStyle='#15181F';rr(a-38,b-30,76,60,14);x.fill();x.strokeStyle='#E60608';x.lineWidth=3;x.stroke();x.fillStyle='#E60608';x.beginPath();x.arc(a-13,b-4,6,0,7);x.fill();x.beginPath();x.arc(a+13,b-4,6,0,7);x.fill();x.fillRect(a-14,b+12,28,4)});
 const pw=200,ph=380,px=cx-pw/2,py=cy-ph/2;
 x.fillStyle='#15181F';rr(px,py,pw,ph,36);x.fill();x.strokeStyle='#F5F5F2';x.lineWidth=4;x.stroke();
 x.fillStyle='#0D1014';rr(px+14,py+44,pw-28,ph-88,18);x.fill();
-x.fillStyle='#1FBF62';x.font='700 40px monospace';x.textAlign='center';x.fillText('VEDÚCI',cx,cy+10);x.font='500 20px monospace';x.fillStyle='rgba(245,245,242,.7)';x.fillText('1 iPhone · 0 PC',cx,cy+50);x.textAlign='left';
+x.fillStyle='#E60608';x.font='700 40px monospace';x.textAlign='center';x.fillText('VEDÚCI',cx,cy+10);x.font='500 20px monospace';x.fillStyle='rgba(245,245,242,.7)';x.fillText('1 iPhone · 0 PC',cx,cy+50);x.textAlign='left';
 for(let k=0;k<6;k++){const y0=Math.floor(r()*H*.85),hh=4+Math.floor(r()*14),sh=Math.floor((r()-.5)*50);const band=x.getImageData(0,y0,W,hh);x.putImageData(band,sh,y0)}
 x.font='500 15px monospace';const chars='01<>/=+*#░▒▓◉';
-for(let yy=20;yy<800;yy+=19)for(let xx=0;xx<360;xx+=12){const fade=1-xx/360;if(r()>fade*.5)continue;x.fillStyle='rgba(31,191,98,'+(.05+r()*.16*fade)+')';x.fillText(chars[Math.floor(r()*chars.length)],xx,yy)}
-x.fillStyle='rgba(31,191,98,.9)';x.fillRect(0,812,W,3);
+for(let yy=20;yy<800;yy+=19)for(let xx=0;xx<360;xx+=12){const fade=1-xx/360;if(r()>fade*.5)continue;x.fillStyle='rgba(230,6,8,'+(.05+r()*.16*fade)+')';x.fillText(chars[Math.floor(r()*chars.length)],xx,yy)}
+x.fillStyle='rgba(230,6,8,.9)';x.fillRect(0,812,W,3);
 let vg=x.createRadialGradient(W/2,H/2,300,W/2,H/2,1000);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.5)');x.fillStyle=vg;x.fillRect(0,0,W,H);
-x.fillStyle='#1FBF62';x.fillRect(60,836,14,14);x.fillStyle='#F5F5F2';x.font='500 26px monospace';x.fillText('1 ŠÉF + 12 BOTOV · všetko z telefónu',90,850);
+x.fillStyle='#E60608';x.fillRect(60,836,14,14);x.fillStyle='#F5F5F2';x.font='500 26px monospace';x.fillText('1 ŠÉF + 12 BOTOV · všetko z telefónu',90,850);
 <\/script></body></html>

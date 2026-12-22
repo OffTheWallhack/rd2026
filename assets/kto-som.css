@@ -2,20 +2,26 @@
 .m-hero { position: relative; height: calc(100svh - 11rem); min-height: 31rem; max-height: 42rem; overflow: hidden; }
 .m-pic { position: absolute; inset: 0; } .m-pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 72%; }
 .m-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#09090ECC, #09090E66 30%, #09090E00 54%, #09090E00 86%, #09090E); }
-.m-in { position: relative; z-index: 1; padding-top: 1.2rem; } html .m-hero h1 { font-size: 2.3rem; line-height: 1; margin: 0 0 .45rem; color: #fff; } .m-in > p { max-width: 32em; font-size: 1rem; line-height: 1.45; margin: 0 0 .8rem; color: #ECEBF0; }
+.m-in { position: relative; z-index: 1; padding-top: 1.2rem; } html .m-hero h1 { font-size: var(--t1); line-height: 1; margin: 0 0 .35rem; color: #fff; } .m-in > p { max-width: 32em; font-size: var(--t5); line-height: 1.45; margin: 0 0 .8rem; color: #ECEBF0; }
 @media (max-width: 47.99rem) { .m-in .stickers { display: none; } }
-@media (min-width: 48rem) { .m-hero { height: calc(100svh - 6rem); max-height: 56rem; } .m-pic img { object-position: 50% 80%; } .m-hero::after { background: linear-gradient(90deg, #09090ED9, #09090E73 40%, #09090E00 62%), linear-gradient(#09090E00 80%, #09090E); } .m-in { padding-top: clamp(3rem, 11vh, 7rem); } html .m-hero h1 { font-size: clamp(3.2rem, 6.4vw, 5.6rem); } .m-in > p { font-size: 1.1rem; } .m-in .stickers { max-width: 32rem; } }
+@media (min-width: 48rem) { .m-hero { height: calc(100svh - 6rem); max-height: 56rem; } .m-pic img { object-position: 50% 80%; } .m-hero::after { background: linear-gradient(90deg, #09090ED9, #09090E73 40%, #09090E00 62%), linear-gradient(#09090E00 80%, #09090E); } .m-in { padding-top: clamp(3rem, 11vh, 7rem); } .m-in .stickers { max-width: 32rem; } }
 /* kratšie okraje: medzi časťami nemá byť prázdna obrazovka */
 html .k-sec { padding: 1.5rem 0; } html .k-end { padding: 2.2rem 0 1.4rem; } html .ch { padding-bottom: 2.1rem; }
-html .now, html .work { padding: 1.1rem 1rem; gap: 1rem; } html .now-list li { padding: .55rem 0; font-size: 1rem; line-height: 1.45; } html .tiles { gap: .5rem; } html .tiles a { min-height: 0; padding: .8rem .85rem; } html .wall { padding: .3rem 0; }
+html .now, html .work { padding: 1.1rem 1rem; gap: 1rem; } html .now-list li { padding: .5rem 0; font-size: var(--t5); line-height: 1.45; } html .tiles { gap: .5rem; } html .tiles a { min-height: 0; padding: .8rem .85rem; } html .wall { padding: .3rem 0; }
 @media (min-width: 48rem) { html .k-sec { padding: clamp(2.6rem, 5vw, 4.2rem) 0; } html .k-end { padding: 4.5rem 0 3rem; } html .ch { padding-bottom: 3.2rem; } html .now, html .work { padding: 1.8rem; gap: 1.5rem; } }
 .stickers li.ub { border-radius: 0 !important; }
 body::before { display: none !important; }
 html .now, html .tiles a, html .kid-stats li, html .season, html .app, html .work, html .pol, html .now-list .tag { border-radius: 0; }
-html .now { border: 0; background: #1B1B21; box-shadow: none; } html .now-note { display: none; } html .now-list .tag { border: 0; background: #303038; color: #fff; font: 600 .88rem var(--f); padding: .15rem .55rem; } html .now-list a, html .back-link { color: #fff; text-decoration: underline; text-decoration-color: #EC0406; text-decoration-thickness: 2px; text-underline-offset: 5px; }
-html .tiles a { transform: none; border: 0; background: #1B1B21; } html .tiles a:hover { background: #303038; } html .tiles .go { display: none; } html .tiles .y { font: 500 .95rem var(--f); }
-.ch-y { color: #fff !important; -webkit-text-stroke: 0 !important; font-weight: 850; font-stretch: 125%; } html .ch-y small { font: 600 1rem var(--f); }
-html .facts .when { font: 600 .95rem var(--f); color: #C9C8CF; } html .kid-stats b { color: #fff !important; font-weight: 850; font-stretch: 122%; }
+html .now { border: 0; background: #1B1B21; box-shadow: none; } html .now-note { display: none; } html .now-list .tag { border: 0; background: #303038; color: #fff; font: 600 var(--t6) var(--f); padding: .15rem .55rem; } html .now-list a, html .back-link { color: #fff; text-decoration: underline; text-decoration-color: #EC0406; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+html .tiles a { transform: none; border: 0; background: #1B1B21; } html .tiles a:hover { background: #303038; } html .tiles .go { display: none; } html .tiles .y { font: 500 var(--t6) var(--f); }
+.ch-y { color: #fff !important; -webkit-text-stroke: 0 !important; font-family: var(--fy) !important; font-weight: 800; letter-spacing: .01em; } html .ch-y small { font: 600 var(--t5) var(--f); letter-spacing: 0; }
+html .facts .when { font: 600 var(--t6) var(--f); color: #C9C8CF; } html .kid-stats b { color: #fff !important; font-family: var(--fh); font-weight: 850; }
 .story::before { background: #303038 !important; } .ch::before { background: #EC0406 !important; border: 0 !important; border-radius: 0 !important; }
-html .pol figcaption { font-family: var(--f) !important; font-weight: 600; font-size: .92rem !important; } .chip { background: #26262C !important; }
+html .pol figcaption { font-family: var(--f) !important; font-weight: 600; font-size: var(--t6) !important; } .chip { background: #26262C !important; }
 html .season, html .app { border: 0; background: #1B1B21; } html .season .label { color: #B6B5BB; }
+
+/* veľkosti podľa tej istej stupnice ako zvyšok webu (--t1 až --t6 v brand.css) */
+html body h2 { font-size: var(--t2); line-height: 1.06; margin: .2rem 0 .45rem; } html .k-head p { font-size: var(--t5); } html .k-end h2 { font-size: var(--t1); margin: .4rem 0 .5rem; } html .k-end .lead { font-size: var(--t5); margin-bottom: 1rem; } html .back-link { font-size: var(--t5); }
+html .ch-y { font-size: 2rem; } html .ch h3 { font-size: var(--t3); margin-bottom: .35rem; } html .ch-b > p { font-size: var(--t5); line-height: 1.48; margin-bottom: .8rem; } html .ch-b > p.label { font-size: var(--t6); } html .facts .r { font-size: var(--t5); line-height: 1.42; }
+html .tiles b, html .app b, html .season b { font: 750 var(--t4)/1.12 var(--fh); letter-spacing: 0; } html .kid-stats b { font-size: 1.6rem; letter-spacing: 0; } html .kid-stats span, html .app p, html .season p { font-size: var(--t6); } html .dj-txt > p, html .work > div > p:not(.label), html .tl li { font-size: var(--t5); line-height: 1.48; } html .band-row { font: 800 var(--t3) var(--fh); letter-spacing: 0; }
+@media (min-width: 48rem) { html .ch-y { font-size: 3rem; } html .kid-stats b { font-size: 2rem; } }

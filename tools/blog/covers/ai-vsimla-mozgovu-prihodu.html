@@ -23,19 +23,19 @@ msgs.forEach((m,i)=>{const by=cy+100+i*78,bw=430;const bx=cx+cw-30-bw;
 });
 // AI bubble (left), green
 const ay=cy+500,aw=520;
-x.fillStyle='rgba(31,191,98,.14)';rr(cx+30,ay,aw,130,16);x.fill();x.strokeStyle='#1FBF62';x.lineWidth=3;x.stroke();
-x.fillStyle='#1FBF62';x.font='700 18px monospace';x.fillText('AI',cx+54,ay+34);
+x.fillStyle='rgba(230,6,8,.14)';rr(cx+30,ay,aw,130,16);x.fill();x.strokeStyle='#E60608';x.lineWidth=3;x.stroke();
+x.fillStyle='#E60608';x.font='700 18px monospace';x.fillText('AI',cx+54,ay+34);
 x.fillStyle='#F5F5F2';x.font='600 23px monospace';x.fillText('Toto nedáva zmysel.',cx+54,ay+70);
 x.fillText('Volaj hneď záchranku.',cx+54,ay+104);
 // left: pulse line
-x.strokeStyle='#1FBF62';x.lineWidth=5;x.lineJoin='round';x.beginPath();
+x.strokeStyle='#E60608';x.lineWidth=5;x.lineJoin='round';x.beginPath();
 let px=40,py=470;x.moveTo(px,py);
 const pts=[[120,470],[150,470],[170,400],[195,560],[220,470],[300,470],[320,430],[345,510],[370,470],[440,470]];
 pts.forEach(([a,b])=>x.lineTo(a,b));x.stroke();
 x.fillStyle='#9AA3B5';x.font='600 18px monospace';x.fillText('ZMENA',60,380);x.fillText('V REČI',60,404);
 // right: big phone / call
 x.fillStyle='#F5F5F2';x.font='700 150px monospace';x.fillText('155',1230,420);
-x.fillStyle='#1FBF62';x.font='700 64px monospace';x.fillText('112',1290,510);
+x.fillStyle='#E60608';x.font='700 64px monospace';x.fillText('112',1290,510);
 x.fillStyle='#9AA3B5';x.font='500 20px monospace';x.fillText('radšej o jeden',1240,580);x.fillText('telefonát viac',1240,608);
 vignette();
 tag('AI SI VŠIMLA ZMÄTENÚ REČ · rozhodujú minúty');

@@ -17,13 +17,13 @@ bs.forEach(([bx,w,h])=>{
   x.fillStyle='#141522';x.fillRect(bx,base-h,w,h);
   for(let yy=base-h+14;yy<base-10;yy+=18)for(let xx=bx+8;xx<bx+w-10;xx+=14){if(r()<.45){x.fillStyle=r()<.8?'rgba(255,200,110,.85)':'rgba(120,200,255,.8)';x.fillRect(xx,yy,7,9)}}
  }else{
-  x.strokeStyle='rgba(31,191,98,.75)';x.lineWidth=1.5;x.strokeRect(bx+.5,base-h+.5,w,h);
-  x.strokeStyle='rgba(31,191,98,.25)';x.beginPath();
+  x.strokeStyle='rgba(230,6,8,.75)';x.lineWidth=1.5;x.strokeRect(bx+.5,base-h+.5,w,h);
+  x.strokeStyle='rgba(230,6,8,.25)';x.beginPath();
   for(let yy=base-h+30;yy<base;yy+=30){x.moveTo(bx,yy);x.lineTo(bx+w,yy)}
   for(let xx=bx+w/3;xx<bx+w;xx+=w/3){x.moveTo(xx,base-h);x.lineTo(xx,base)}
   x.moveTo(bx,base-h);x.lineTo(bx+w,base);x.stroke();
   // vertices
-  x.fillStyle='#1FBF62';[[bx,base-h],[bx+w,base-h]].forEach(([a,b])=>x.fillRect(a-3,b-3,6,6));
+  x.fillStyle='#E60608';[[bx,base-h],[bx+w,base-h]].forEach(([a,b])=>x.fillRect(a-3,b-3,6,6));
  }
 });
 // construction crane on the boundary
@@ -31,7 +31,7 @@ x.strokeStyle='#E9A84A';x.lineWidth=5;x.beginPath();x.moveTo(860,base);x.lineTo(
 x.lineWidth=2;x.beginPath();for(let yy=180;yy<base;yy+=26){x.moveTo(852,yy);x.lineTo(868,yy+26)}x.moveTo(860,120);x.lineTo(1180,170);x.moveTo(860,120);x.lineTo(760,170);x.moveTo(860,120);x.lineTo(860,170);x.stroke();
 x.beginPath();x.moveTo(1100,170);x.lineTo(1100,300);x.stroke();
 // hanging block
-x.fillStyle='#141522';x.fillRect(1070,300,60,46);x.strokeStyle='rgba(31,191,98,.9)';x.strokeRect(1070,300,60,46);
+x.fillStyle='#141522';x.fillRect(1070,300,60,46);x.strokeStyle='rgba(230,6,8,.9)';x.strokeRect(1070,300,60,46);
 // road with perspective lines
 x.fillStyle='#0B0C0B';x.fillRect(0,base,W,H-base);
 x.strokeStyle='rgba(255,255,255,.12)';x.lineWidth=2;
@@ -42,17 +42,17 @@ for(let i=0;i<14;i++){const yy=base+8+r()*50,len=60+r()*160,xx=r()*W;const lg=x.
 // glitch bands
 for(let k=0;k<8;k++){const y0=Math.floor(r()*H*.8),hh=4+Math.floor(r()*22),sh=Math.floor((r()-.5)*70);const band=x.getImageData(0,y0,W,hh);x.putImageData(band,sh,y0)}
 // loading bar
-x.fillStyle='rgba(11,12,11,.75)';x.fillRect(420,70,760,64);x.strokeStyle='#1FBF62';x.lineWidth=2;x.strokeRect(420,70,760,64);
-x.fillStyle='#1FBF62';x.fillRect(432,82,400,40);
-for(let i=0;i<12;i++){x.fillStyle=`rgba(31,191,98,${.5-i*.04})`;x.fillRect(840+i*14,82,8,40)}
+x.fillStyle='rgba(11,12,11,.75)';x.fillRect(420,70,760,64);x.strokeStyle='#E60608';x.lineWidth=2;x.strokeRect(420,70,760,64);
+x.fillStyle='#E60608';x.fillRect(432,82,400,40);
+for(let i=0;i<12;i++){x.fillStyle=`rgba(230,6,8,${.5-i*.04})`;x.fillRect(840+i*14,82,8,40)}
 x.fillStyle='#F5F5F2';x.font='600 30px monospace';x.fillText('52%  ??',1060,113);
 // ASCII overlay right
 x.font='500 15px monospace';const chars='01{}<>/=+*#░▒▓';
-for(let yy=20;yy<H;yy+=19)for(let xx=W-700;xx<W;xx+=12){const fade=Math.max(0,(xx-(W-700))/700);if(r()>fade*.7)continue;x.fillStyle=`rgba(31,191,98,${.06+r()*.22*fade})`;x.fillText(chars[Math.floor(r()*chars.length)],xx,yy)}
+for(let yy=20;yy<H;yy+=19)for(let xx=W-700;xx<W;xx+=12){const fade=Math.max(0,(xx-(W-700))/700);if(r()>fade*.7)continue;x.fillStyle=`rgba(230,6,8,${.06+r()*.22*fade})`;x.fillText(chars[Math.floor(r()*chars.length)],xx,yy)}
 // green line
-x.fillStyle='rgba(31,191,98,.9)';x.fillRect(0,812,W,3);
+x.fillStyle='rgba(230,6,8,.9)';x.fillRect(0,812,W,3);
 // vignette
 let vg=x.createRadialGradient(W/2,H/2,300,W/2,H/2,1000);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.55)');x.fillStyle=vg;x.fillRect(0,0,W,H);
 // tag
-x.fillStyle='#1FBF62';x.fillRect(60,836,14,14);x.fillStyle='#F5F5F2';x.font='500 26px monospace';x.fillText('AI BUILD · open world za 3–4 mesiace?',90,850);
+x.fillStyle='#E60608';x.fillRect(60,836,14,14);x.fillStyle='#F5F5F2';x.font='500 26px monospace';x.fillText('AI BUILD · open world za 3–4 mesiace?',90,850);
 </script></body></html>

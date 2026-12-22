@@ -1,5 +1,5 @@
 /* Titulka, časť Moja história. Scroll len vyberie rok; text, fotky aj 3D písmeno sa potom zmenia samy.
-   Žiadny skript tu neposúva stránku ani obrázky podľa prsta, preto sa nemá čo triasť. Parallax na počítači je čisto v CSS (home.css). */
+   Žiadny skript tu neposúva stránku ani obrázky podľa prsta, preto sa nemá čo triasť. Parallax pri scrollovaní je čisto v CSS (brand.css, home.css). */
 const $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAll(q)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sec = $('.hist'), stage = $('#stage'), caps = $$('.hcap li'), pics = $$('.d3 img'), yrs = $$('.hyrs button');
@@ -38,8 +38,14 @@ check();
 // Predmety v časti Môj svet a v cenníku raz dopadnú na miesto, keď prídu na obrazovku. Potom sa už nehýbu.
 if (!calm && 'IntersectionObserver' in window) {
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .2 });
-  $$('.wo li, .offer, .gift').forEach((el, i) => { const im = el.querySelector('img'); im.style.transitionDelay = el.closest('.wo') ? i * 70 + 'ms' : '0s'; el.classList.add('drop'); io.observe(el); });
+  $$('.wo li, .offer, .gift').forEach((el, i) => { const im = el.querySelector('.ob, img'); im.style.transitionDelay = el.closest('.wo') ? i * 70 + 'ms' : '0s'; el.classList.add('drop'); io.observe(el); });
 }
+
+// Úvod na počítači: vrstvy sa jemne natočia za myšou. V mobile ich rozchádza len scroll cez CSS (home.css), tu sa nič nepočíta.
+const sc = $('.sc');
+if (sc && !calm && matchMedia('(hover: hover) and (pointer: fine)').matches) $('.h-hero').addEventListener('pointermove', e => {
+  const r = e.currentTarget.getBoundingClientRect(); sc.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 2 - 1).toFixed(3)); sc.style.setProperty('--my', ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3));
+});
 
 // 3D sa stiahne a pripraví po prvom pohybe na stránke, dávno pred históriou. Bez WebGL ostanú obrázky.
 const wakes = ['scroll', 'pointerdown', 'keydown'], idle = window.requestIdleCallback || (f => setTimeout(f, 300));

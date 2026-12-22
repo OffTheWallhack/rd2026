@@ -7,7 +7,7 @@ ascii(.22,620);
 x.fillStyle='#1C2028';rr(150,150,620,96,48);x.fill();x.strokeStyle='#3A4150';x.lineWidth=3;rr(150,150,620,96,48);x.stroke();
 x.strokeStyle='#C9CED8';x.lineWidth=7;x.beginPath();x.arc(212,192,20,0,7);x.stroke();x.beginPath();x.moveTo(227,207);x.lineTo(246,226);x.stroke();
 x.fillStyle='#8A92A3';x.font='500 32px monospace';x.fillText('recept, cesta, preklad…',276,206);
-x.fillStyle='#1FBF62';x.fillRect(700,172,4,44);
+x.fillStyle='#E60608';x.fillRect(700,172,4,44);
 // two cables out of the bar
 function cable(x0,y0,x1,y1,col,dash){x.strokeStyle=col;x.lineWidth=10;x.lineCap='round';x.setLineDash(dash||[]);x.beginPath();x.moveTo(x0,y0);x.bezierCurveTo(x0+250,y0,x1-260,y1,x1,y1);x.stroke();x.setLineDash([]);}
 cable(770,198,1040,330,'#3A4150');
@@ -17,9 +17,9 @@ x.fillStyle='#E9A84A';rr(1040,250,300,200,16);x.fill();x.fillStyle='#C98A34';rr(
 x.fillStyle='rgba(11,12,11,.55)';for(let i=0;i<4;i++){x.fillRect(1080,300+i*34,180-i*30,12);}
 x.fillStyle='#F5F5F2';x.font='700 30px monospace';x.fillText('HISTÓRIA',1080,500);
 // switch on cable 2 (off position)
-x.fillStyle='#0F1318';rr(820,580,160,80,40);x.fill();x.strokeStyle='#1FBF62';x.lineWidth=5;rr(820,580,160,80,40);x.stroke();
-x.fillStyle='#1FBF62';x.beginPath();x.arc(860,620,28,0,7);x.fill();
-x.fillStyle='#1FBF62';x.font='700 28px monospace';x.fillText('OFF',902,631);
+x.fillStyle='#0F1318';rr(820,580,160,80,40);x.fill();x.strokeStyle='#E60608';x.lineWidth=5;rr(820,580,160,80,40);x.stroke();
+x.fillStyle='#E60608';x.beginPath();x.arc(860,620,28,0,7);x.fill();
+x.fillStyle='#E60608';x.font='700 28px monospace';x.fillText('OFF',902,631);
 // gap then dim cable into dotted brain
 x.strokeStyle='rgba(58,65,80,.5)';x.lineWidth=10;x.setLineDash([6,22]);x.beginPath();x.moveTo(1000,620);x.lineTo(1120,640);x.stroke();x.setLineDash([]);
 // dot brain

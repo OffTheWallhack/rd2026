@@ -31,23 +31,23 @@ function cube(px,py,s,col){const [top,left,right]=col;const h=s*.5;
  x.fillStyle=right;x.beginPath();x.moveTo(px+s,py);x.lineTo(px,py+h);x.lineTo(px,py+h+s*1.1);x.lineTo(px+s,py+s*1.1);x.fill();
  // pixel texture
  x.globalAlpha=.18;for(let i=0;i<10;i++){x.fillStyle=r()>.5?'#000':'#fff';let u=r(),v=r();x.fillRect(px-s+u*s*.9,py+v*s*1.1,s/5,s/5)}x.globalAlpha=1}
-const grass=['#6FCF4A','#6B4A2B','#55381F'],dirt=['#9A6B3E','#6B4A2B','#55381F'],stone=['#A9A9A9','#6E6E6E','#555'],gold=['#FFD84A','#C9A227','#A9851A'];
+const grass=['#E63A3C','#6B4A2B','#55381F'],dirt=['#9A6B3E','#6B4A2B','#55381F'],stone=['#A9A9A9','#6E6E6E','#555'],gold=['#FFD84A','#C9A227','#A9851A'];
 // stack on ground left
 [[300,690,60,grass],[420,690,60,grass],[360,630,60,dirt],[540,690,60,stone],[480,630,60,grass],[420,570,60,gold]].forEach(a=>cube(...a));
 // floating debris toward castle
 [[690,470,34,grass],[760,380,26,stone],[640,330,20,dirt],[820,560,22,gold],[560,250,16,grass],[900,300,14,stone]].forEach(a=>cube(...a));
 // pixel trail
-for(let i=0;i<70;i++){const t=r();x.fillStyle=['#6FCF4A','#FFD84A','#A9A9A9'][i%3];x.globalAlpha=.25+r()*.6;const s=4+r()*8;x.fillRect(450+t*520+(r()-.5)*90,620-t*380+(r()-.5)*90,s,s)}x.globalAlpha=1;
+for(let i=0;i<70;i++){const t=r();x.fillStyle=['#E63A3C','#FFD84A','#A9A9A9'][i%3];x.globalAlpha=.25+r()*.6;const s=4+r()*8;x.fillRect(450+t*520+(r()-.5)*90,620-t*380+(r()-.5)*90,s,s)}x.globalAlpha=1;
 // glitch split (RGB shift band)
 const img=x.getImageData(0,0,W,H);
 for(let k=0;k<9;k++){const y0=Math.floor(r()*H),hh=4+Math.floor(r()*26),sh=Math.floor((r()-.5)*80);const band=x.getImageData(0,y0,W,hh);x.putImageData(band,sh,y0)}
 // green scanline accent (site color)
-x.fillStyle='rgba(31,191,98,.9)';x.fillRect(0,812,W,3);
+x.fillStyle='rgba(230,6,8,.9)';x.fillRect(0,812,W,3);
 // ASCII overlay on left third
 x.font='500 15px monospace';const chars='01{}<>/=+*#░▒▓';
-for(let yy=20;yy<H;yy+=19)for(let xx=10;xx<W;xx+=12){const fade=Math.max(0,1-xx/700);if(r()>fade*.75)continue;x.fillStyle=`rgba(31,191,98,${.08+r()*.25*fade})`;x.fillText(chars[Math.floor(r()*chars.length)],xx,yy)}
+for(let yy=20;yy<H;yy+=19)for(let xx=10;xx<W;xx+=12){const fade=Math.max(0,1-xx/700);if(r()>fade*.75)continue;x.fillStyle=`rgba(230,6,8,${.08+r()*.25*fade})`;x.fillText(chars[Math.floor(r()*chars.length)],xx,yy)}
 // vignette
 let vg=x.createRadialGradient(W/2,H/2,300,W/2,H/2,1000);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.55)');x.fillStyle=vg;x.fillRect(0,0,W,H);
 // tag
-x.fillStyle='#1FBF62';x.fillRect(60,836,14,14);x.fillStyle='#F5F5F2';x.font='500 26px monospace';x.fillText('AI REMIX · game A + game B = ?',90,850);
+x.fillStyle='#E60608';x.fillRect(60,836,14,14);x.fillStyle='#F5F5F2';x.font='500 26px monospace';x.fillText('AI REMIX · game A + game B = ?',90,850);
 </script></body></html>

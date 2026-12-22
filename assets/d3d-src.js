@@ -77,7 +77,7 @@ clearcoatNormal=normalize(clearcoatNormal+rp);
     R.render(S, C);
   }
   function tick(now) {
-    raf = 0; const dt = Math.min(.034, (now - before) / 1000 || .016), w = 7.5, k = turnTo ? 18 : 7; before = now;
+    raf = 0; const dt = Math.min(.034, (now - before) / 1000 || .016), w = 6.8, k = turnTo ? 18 : 7; before = now;
     v += (w * w * (goal - pos) - 2 * w * v) * dt; pos += v * dt;                 // tlmená pružina: nikdy neprekmitne
     tv += (k * k * (turnTo - turn) - 2 * k * tv) * dt; turn += tv * dt;
     const still = Math.abs(goal - pos) < .003 && Math.abs(v) < .03 && Math.abs(turnTo - turn) < .002 && Math.abs(tv) < .02;

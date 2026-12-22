@@ -4,14 +4,22 @@ const $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAl
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sec = $('.hist'), stage = $('#stage'), caps = $$('.hcap li'), pics = $$('.d3 img'), yrs = $$('.hyrs button');
 const SEQ = ['beton', 'lak', 'chrom', 'sklo', 'beton', 'lak'], LAST = SEQ.length - 1;
-let cur = 0, raf = 0, three = null;
+const list = $('.hcap'), nav = $('.hyrs');
+let cur = 0, shown = 0, run = null, raf = 0, three = null;   // cur = rok, ktorý chce scroll; shown = rok, ktorý je práve napísaný
 
 function show(n) {
   if (n === cur) return; cur = n;
-  caps.forEach((c, i) => c.classList.toggle('on', i === n));
   pics.forEach(p => p.classList.toggle('on', p.dataset.k === SEQ[n]));
-  yrs.forEach((b, i) => i === n ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+  nav.style.setProperty('--i', n); yrs.forEach((b, i) => i === n ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
   if (three) three.go(n);
+  if (run) run.forEach(a => a.updatePlaybackRate(3.2)); else swap();   // pri rýchlom scrolle sa rozbehnutá výmena dokončí zrýchlene, nikdy sa nepreruší
+}
+function swap() {
+  if (shown === cur) return;
+  const a = caps[shown], b = caps[cur]; list.classList.toggle('back', cur < shown); shown = cur;
+  a.classList.replace('on', 'out'); b.classList.add('on', 'in');
+  run = list.getAnimations ? list.getAnimations({ subtree: true }) : [];
+  Promise.allSettled(run.map(x => x.finished)).then(() => { a.classList.remove('out'); b.classList.remove('in'); run = null; void list.offsetWidth; swap(); });
 }
 const range = () => sec.offsetHeight - stage.offsetHeight;   // koľko sa scrolluje, kým javisko stojí (na šírku telefónu 0)
 let OFF = 0; const measure = () => { OFF = parseFloat(getComputedStyle(stage).top) || 0; }; measure(); addEventListener('resize', measure);   // výška hornej lišty

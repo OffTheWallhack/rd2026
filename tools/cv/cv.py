@@ -1,7 +1,8 @@
-# Builds the CV in two languages as A4 HTML; render.js turns them into the PDFs in the repo root.
-# Run from the repo root:  python3 tools/cv/cv.py && python3 -m http.server 8765 & node tools/cv/render.js
-# Fonts go into tools/cv/f/ (see render.js), photos are desk.jpg, portrait.jpg and sign.png from the 2023 CV.
-import os
+# Životopis v dvoch jazykoch: cv-robert-durica-sk.pdf a cv-robert-durica.pdf. Spustenie: python3 tools/cv/cv.py
+# Fotky sú desk.jpg a portrait.jpg, podpis sign.png je len lokálne (nie je v repozitári), bez neho sa vynechá.
+import os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "downloads"))
+from zaklad import *
 HERE = os.path.dirname(os.path.abspath(__file__))
 T = {
 'en': dict(
@@ -19,7 +20,7 @@ T = {
   ('Motor-Car Group','Online marketing specialist · Graphic designer · Photography','2019 – 2020',['Online marketing, graphics and DTP for Mercedes-Benz, KIA, Fiat and Jeep.']),
   ('142 DESIGN','Founder · Graphic designer','2011 – present',['Graphic design, logos and print for clients such as Summit Motors Slovakia, T.O.P. AUTO Bratislava, Hotel BRATISLAVA, Holiday Inn Bratislava, Slovkarpatia Group, Winfinity Esport Team and Sound Healing Slovakia. Today 142 design s.r.o. also invoices my AI services.']),
  ],
- esp_h='Esport production projects', esp=[('ESL IEM Cologne 2022 (B stream)','CG operator'),('REPUBLEAGUE Season 1, 2, 3','CG designer, CG operator, graphic designer'),('Champion of Champions Tour 2023','CG operator'),('Drone Champions League 2022','CG operator, data operator')],
+ esp_h='Esport production projects', esp=[('ESL IEM Cologne 2022 (B&nbsp;stream)','CG operator'),('REPUBLEAGUE Season 1, 2, 3','CG designer, CG operator, graphic designer'),('Champion of Champions Tour 2023','CG operator'),('Drone Champions League 2022','CG operator, data operator')],
  oth_h='Other production projects', oth=[('REVERS PRODUCTION','production assistant'),('WPT Prime Liechtenstein 2023','CG designer, CG operator, data operator'),('EPT Cyprus 2023','CG and camera'),('Futbalic 2024 – 2025','match production')],
  edu_h='Education', edu=[('Pan-European University of Bratislava','Faculty of Mass Media, Bachelor’s degree','2013 – 2017'),('Gymnasium of Ladislav Novomeský','Bratislava','')],
  sk_h='Skillset', skills=[
@@ -54,7 +55,7 @@ T = {
   ('Motor-Car Group','Online marketing · Grafický dizajnér · Fotografia','2019 – 2020',['Online marketing, grafika a DTP pre Mercedes-Benz, KIA, Fiat a Jeep.']),
   ('142 DESIGN','Zakladateľ · Grafický dizajnér','2011 – dnes',['Grafika, logá a tlačoviny pre klientov ako Summit Motors Slovakia, T.O.P. AUTO Bratislava, Hotel BRATISLAVA, Holiday Inn Bratislava, Slovkarpatia Group, Winfinity Esport Team a Sound Healing Slovakia. Dnes cez 142 design s.r.o. fakturujem aj služby s AI.']),
  ],
- esp_h='Esportové produkcie', esp=[('ESL IEM Cologne 2022 (B stream)','CG operátor'),('REPUBLEAGUE Season 1, 2, 3','CG dizajnér, CG operátor, grafický dizajnér'),('Champion of Champions Tour 2023','CG operátor'),('Drone Champions League 2022','CG operátor, dátový operátor')],
+ esp_h='Esportové produkcie', esp=[('ESL IEM Cologne 2022 (B&nbsp;stream)','CG operátor'),('REPUBLEAGUE Season 1, 2, 3','CG dizajnér, CG operátor, grafický dizajnér'),('Champion of Champions Tour 2023','CG operátor'),('Drone Champions League 2022','CG operátor, dátový operátor')],
  oth_h='Ďalšie produkcie', oth=[('REVERS PRODUCTION','produkčný asistent'),('WPT Prime Liechtenstein 2023','CG dizajnér, CG operátor, dátový operátor'),('EPT Cyprus 2023','CG a kamera'),('Futbalic 2024 – 2025','produkcia zápasov')],
  edu_h='Vzdelanie', edu=[('Paneurópska vysoká škola, Bratislava','Fakulta masmédií, bakalársky titul (Bc.)','2013 – 2017'),('Gymnázium Ladislava Novomeského','Bratislava','')],
  sk_h='Zručnosti', skills=[
@@ -75,103 +76,33 @@ T = {
  date='5. októbra 2026', more_on='Viac aj s fotkami a videami:',
 ),
 }
-CSS='''
-@page { size: A4; margin: 13mm 0 15mm; }
-@page :first { margin-top: 0; }
-* { box-sizing: border-box; }
-html, body { margin: 0; }
-body { font-family: "Space Grotesk", sans-serif; color: #161616; background: #fff; font-size: 8.7pt; line-height: 1.36; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-.doc { width: 210mm; }
-.hero { position: relative; height: 64mm; background: #111 url(desk.jpg) center 30% / cover; }
-.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(17,18,17,0) 35%, rgba(17,18,17,.92) 100%); }
-.hero .name { position: absolute; left: 14mm; bottom: 9mm; z-index: 1; color: #fff; }
-.name h1 { margin: 0; font-size: 40pt; line-height: .9; letter-spacing: -.04em; font-weight: 700; }
-.name h1 span { color: #1FAF6F; }
-.name p { margin: 2.5mm 0 0; font: 500 8pt "JetBrains Mono", monospace; letter-spacing: .04em; color: #D9D9D2; }
-.contact { display: flex; flex-wrap: wrap; gap: 1.5mm 5mm; padding: 4mm 14mm; background: #161616; color: #EDEDE8; font: 500 7.6pt "JetBrains Mono", monospace; }
-.contact b { color: #1FAF6F; font-weight: 500; }
-.cols { display: grid; grid-template-columns: 1fr 60mm; gap: 7mm; padding: 5mm 14mm 0; }
-h2 { font: 500 7.4pt "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: #0F7A4A; margin: 0 0 2.5mm; display: flex; align-items: center; gap: 2mm; }
-h2::before { content: ""; width: 2mm; height: 2mm; border-radius: 50%; background: #1FAF6F; }
-.block { margin-bottom: 4mm; }
-.lead { font-size: 9.8pt; line-height: 1.45; margin: 0 0 2mm; }
-.muted { color: #5C5C55; }
-ul.exp { margin: 0; padding: 0; list-style: none; }
-ul.exp li { padding: .6mm 0 .6mm 4mm; position: relative; }
-ul.exp li::before { content: "→"; position: absolute; left: 0; color: #1FAF6F; }
-.job { break-inside: avoid; padding: 2.2mm 0; border-top: .3mm solid #DCDCD4; }
-.job:first-of-type { border-top: 0; padding-top: 0; }
-.job .t { display: flex; justify-content: space-between; gap: 3mm; align-items: baseline; }
-.job b.n { font-size: 10.4pt; letter-spacing: -.01em; }
-.job .w { font: 500 7.4pt "JetBrains Mono", monospace; color: #0F7A4A; white-space: nowrap; }
-.job .r { font-style: italic; color: #5C5C55; margin: .3mm 0 .8mm; }
-.job ul { margin: 0; padding-left: 4mm; }
-.job li { margin: .4mm 0; }
-.side .item { break-inside: avoid; padding: 1.4mm 0; border-top: .3mm solid #DCDCD4; }
-.side .item:first-of-type { border-top: 0; padding-top: 0; }
-.side .item b { display: block; }
-.portrait { width: 100%; height: 100%; min-height: 46mm; object-fit: cover; object-position: center 20%; border-radius: 1mm; display: block; margin-bottom: 5mm; filter: contrast(1.05); }
-.pol { background: linear-gradient(160deg,#FBF9F3,#E8E3D6); padding: 1.6mm 1.6mm 0; box-shadow: 0 .6mm 1.5mm rgba(0,0,0,.25); }
-.pol img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; filter: grayscale(1) contrast(1.1); }
-.pol span { display: block; text-align: center; font: 700 9.5pt Caveat, cursive; color: #2a2a2a; padding: 1mm 0 1.4mm; }
-.field { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4mm; align-items: stretch; }
-.photos { break-inside: avoid; padding: 2mm 14mm 0; }
-.sec { padding: 2mm 14mm 0; }
-.trio { display: grid; grid-template-columns: 1fr 2fr; gap: 6mm; }
-.trio .block { break-inside: avoid; }
-.field .pol:nth-child(2) { transform: rotate(-2deg); } .field .pol:nth-child(3) { transform: rotate(1.5deg); } .field .pol:nth-child(4) { transform: rotate(-1deg); }
-.skills { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0 6mm; }
-.sk { break-inside: avoid; padding: 1.8mm 0; border-top: .3mm solid #DCDCD4; }
-.sk .t { display: flex; justify-content: space-between; gap: 2mm; align-items: baseline; }
-.sk b { font-size: 10pt; }
-.sk .w { font: 500 7.2pt "JetBrains Mono", monospace; color: #0F7A4A; white-space: nowrap; }
-.sk p { margin: .5mm 0 0; color: #33332F; }
-.two { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7mm; }
-.chips { display: flex; flex-wrap: wrap; gap: 1.5mm; }
-.chip { font: 500 7.6pt "JetBrains Mono", monospace; border: .3mm solid #C9C9C0; border-radius: 10mm; padding: .6mm 2.4mm; background: #fff; }
-.p2top { padding: 12mm 14mm 0; display: grid; grid-template-columns: 1fr 62mm; gap: 8mm; }
-.closing { break-inside: avoid; margin: 4mm 14mm 0; padding: 4mm 0 0; border-top: .3mm solid #DCDCD4; display: grid; grid-template-columns: 1fr 52mm; gap: 8mm; align-items: end; }
-.closing p { margin: 0; font-style: italic; color: #33332F; }
-.sign img { width: 48mm; display: block; margin-left: auto; }
-.sign .d { text-align: right; font: 500 7.4pt "JetBrains Mono", monospace; color: #5C5C55; }
-.foot { position: absolute; left: 14mm; right: 14mm; bottom: 7mm; display: flex; justify-content: space-between; font: 500 7pt "JetBrains Mono", monospace; color: #8A8A82; }
-.ascii { position: absolute; right: -6mm; top: 2mm; font: 500 5.2pt/5.6pt "JetBrains Mono", monospace; color: rgba(31,175,111,.55); white-space: pre; z-index: 1; }
+CSS2 = '''
+.p{padding:0 14mm 14mm}body{font-size:9.4pt;line-height:1.38}h1,h2{text-wrap:balance}
+.hero{position:relative;margin:0 -14mm;height:54mm;background-color:#0B0B10;background-repeat:no-repeat;background-size:100% 100%,100% 100%,auto 124%;background-position:0 0,0 0,right 40%;color:#fff}.hero h1{position:absolute;left:14mm;bottom:14mm;margin:0;color:#fff;font-size:52pt;line-height:.9;max-width:none}.hero .r{position:absolute;left:14mm;bottom:7.4mm;margin:0;font:600 9.4pt/1.2 Barlow}.hero .d{position:absolute;right:14mm;top:9mm;height:13mm}
+.kon{margin:0 -14mm;padding:3.4mm 14mm;background:#E30406;color:#fff;display:flex;justify-content:space-between;font:600 9.2pt/1.2 Barlow}.kon a{color:#fff;text-decoration:none}
+.st{display:grid;grid-template-columns:1fr 56mm;gap:8mm;margin-top:5.5mm}.lead{font-size:11pt;line-height:1.42;color:#09090E;margin:0 0 1.6mm}.sl{color:#55535B}h2{font-size:17.5pt;margin:4mm 0 1.8mm}.st>div>h2:first-child,.vpravo h2:first-child{margin-top:0}
+.job{padding:1.9mm 0 2.1mm;border-top:.3mm solid #DCD8CF;break-inside:avoid}.job .t{display:flex;justify-content:space-between;align-items:baseline;gap:4mm}.job b.n{font-size:11.4pt}.job .w{font:600 8.8pt/1 Barlow;color:#C00305;white-space:nowrap}.job .r{color:#55535B;margin:0 0 .7mm;font-size:9pt}.job li,.ex li{margin:.5mm 0;padding-left:3.8mm}.job li::before,.ex li::before{width:1.5mm;height:1.5mm;top:1.7mm}.job ul,.ex{margin:0}
+.vpravo{background:#F2F0EB;border-radius:4.6mm;padding:4.4mm 4.6mm 4mm;align-self:start}.it{padding:1.15mm 0;border-top:.3mm solid #DCD8CF;line-height:1.3}.it b{display:block}.it span{color:#55535B;font-size:8.8pt}
+.zr{display:grid;grid-template-columns:repeat(3,1fr);gap:2mm}.zr .k{padding:2.4mm 3.2mm 2.6mm;border-radius:3.4mm}.zr .k.t p{color:#DEDDE3}.zr b{font-size:10.8pt;line-height:1.2}.zr small{margin:0 0 .6mm;font-size:8.4pt}.zr p{font-size:8.8pt;line-height:1.32}
+.ch{display:flex;flex-wrap:wrap;gap:1.6mm}.ch span{padding:1.1mm 3mm 1.3mm;border-radius:4mm;background:#17171C;color:#fff;font:600 9pt/1.2 Barlow}.dv{display:grid;grid-template-columns:1fr 1fr;gap:8mm}
+.fo{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm}.fo figure{margin:0}.fo img{width:100%;aspect-ratio:1/.82;object-fit:cover;object-position:50% 22%;border-radius:3.6mm;display:block;filter:grayscale(1) contrast(1.08)}.fo figcaption{font:600 9pt/1.2 Barlow;margin-top:1.4mm}
+.zav{display:grid;grid-template-columns:1fr 46mm;gap:8mm;align-items:end;margin-top:4mm;padding-top:3.4mm;border-top:.3mm solid #DCD8CF}.zav p{font-size:9.9pt;line-height:1.42;margin-bottom:1.4mm}.zav img{width:44mm;display:block;margin:0 0 1mm auto}.zav small{display:block;text-align:right;color:#55535B;font-size:8.6pt}.p2{padding-top:12mm}.jo{grid-template-columns:1fr 1.5fr;gap:7mm}.vpravo h2{font-size:15pt;margin:3.6mm 0 1.4mm}.jo .job{border-top:0;border-bottom:.3mm solid #DCD8CF}
 '''
-WEB='durica.si'
+WEB = 'durica.si'
 def html(L):
-    t=T[L]; en=L=='en'
-    jobs=''.join(f'<div class="job"><div class="t"><b class="n">{n}</b><span class="w">{w}</span></div><div class="r">{r}</div><ul>'+''.join(f'<li>{x}</li>' for x in li)+'</ul></div>' for n,r,w,li in t['jobs'])
-    esp=''.join(f'<div class="item"><b>{a}</b><span class="muted">{b}</span></div>' for a,b in t['esp'])
-    oth=''.join(f'<div class="item"><b>{a}</b><span class="muted">{b}</span></div>' for a,b in t['oth'])
-    edu=''.join(f'<div class="item"><b>{a}</b><span class="muted">{b}</span>{" · <span class=muted>"+c+"</span>" if c else ""}</div>' for a,b,c in t['edu'])
-    skills=''.join(f'<div class="sk"><div class="t"><b>{a}</b><span class="w">{w}</span></div><p>{p}</p></div>' for a,w,p in t['skills'])
-    langs=''.join(f'<span class="chip">{a} · {b}</span>' for a,b in t['langs'])
-    more=''.join(f'<span class="chip">{m}</span>' for m in t['more'])
-    field=''.join(f'<div class="pol"><img src="../../img/{f}.webp"><span>{c}</span></div>' for f,c in t['field'])
-    exp=''.join(f'<li>{x}</li>' for x in t['exp'])
-    return f'''<!doctype html><html lang="{L}"><head><meta charset="utf-8"><title>Robert Ďurica – CV</title><link rel="stylesheet" href="f/f.css"><style>{CSS}</style></head><body><div class="doc">
-  <div class="hero"><div class="name"><h1>ROBERT <span>ĎURICA</span></h1><p>{t['roles']}</p></div></div>
-  <div class="contact"><span><b>@</b> rdurica1995@gmail.com</span><span><b>☎</b> +421 908 109 541</span><span><b>⌂</b> {WEB}</span><span><b>in</b> linkedin.com/in/durica</span><span><b>◎</b> Bratislava · 1995</span></div>
-  <div class="cols">
-    <div>
-      <div class="block"><p class="lead">{t['profile']}</p><p class="muted" style="margin:0">{t['profile2']}</p></div>
-      <div class="block"><h2>{t['work_h']}</h2>{jobs}</div>
-    </div>
-    <div class="side">
-      <div class="block"><h2>{t['exp_h']}</h2><ul class="exp">{exp}</ul></div>
-      <div class="block"><h2>{t['esp_h']}</h2>{esp}</div>
-      <div class="block"><h2>{t['oth_h']}</h2>{oth}</div>
-      <div class="block"><h2>{t['edu_h']}</h2>{edu}</div>
-    </div>
-  </div>
-  <div class="sec"><h2>{t['sk_h']}</h2><div class="skills">{skills}</div></div>
-  <div class="sec side trio">
-    <div class="block"><h2>{t['lang_h']}</h2><div class="chips">{langs}</div></div>
-    <div class="block"><h2>{t['more_h']}</h2><div class="chips">{more}</div></div>
-  </div>
-  <div class="photos"><h2>{t['field_h']}</h2><div class="field"><img class="portrait" src="portrait.jpg" alt="">{field}</div></div>
-  <div class="closing"><div><p>{t['closing']}</p><p class="muted" style="font-style:normal;margin-top:2mm">{t['more_on']} <b style="color:#0F7A4A">{WEB}/kto-som</b></p></div><div class="sign"><img src="sign.png" alt=""><div class="d">Robert Ďurica · {t['date']}</div></div></div>
-</div></body></html>'''
-for L in ('en','sk'):
-    open(os.path.join(HERE, f'cv-{L}.html'),'w',encoding='utf-8').write(html(L))
-print('ok')
+    t = T[L]; it = lambda x: ''.join(f'<div class="it"><b>{a[0]}</b><span>{a[1]}{" · " + a[2] if len(a) > 2 and a[2] else ""}</span></div>' for a in x)
+    job = lambda x: ''.join(f'<div class="job"><div class="t"><b class="n">{n}</b><span class="w">{w}</span></div><p class="r">{r}</p><ul>' + ''.join(f'<li>{i}</li>' for i in li) + '</ul></div>' for n, r, w, li in x)
+    desk = Image.open(os.path.join(HERE, 'desk.jpg')).convert('RGB'); D = subor("img/brand/duriica-D.svg", "image/svg+xml").replace("", ""); podpis = os.path.join(HERE, 'sign.png')
+    foto = ''.join(f'<figure><img src="{obr(f"img/{f}.webp", 520)}" alt=""><figcaption>{c}</figcaption></figure>' for f, c in t['field'])
+    n = t['jobs']; hd = lambda i: f'<div class="ft"><span>Robert Ďurica · {"CV" if L == "en" else "životopis"}</span><a href="https://{WEB}">{WEB}</a><span>{i} / 2</span></div>'
+    return f'''<section class="p"><div class="hero" style="background-image:linear-gradient(90deg,#0B0B10 21%,#0B0B1000 46%),linear-gradient(0deg,#0B0B10E6 4%,#0B0B1000 44%),url({jpg(desk, 86)})"><h1>Robert<br>Ďurica</h1><p class="r">{t['roles']}</p></div>
+<div class="kon"><a href="mailto:rdurica1995@gmail.com">rdurica1995@gmail.com</a><a href="tel:+421908109541">+421 908 109 541</a><a href="https://{WEB}">{WEB}</a><a href="https://www.linkedin.com/in/durica">linkedin.com/in/durica</a><span>Bratislava · 1995</span></div>
+<div class="st"><div><p class="lead">{t['profile']}</p><p class="sl">{t['profile2']}</p><h2>{t['work_h']}</h2>{job(n[:5])}</div>
+<div class="vpravo"><h2>{t['exp_h']}</h2><ul class="ex">{''.join(f'<li>{x}</li>' for x in t['exp'])}</ul><h2>{t['esp_h']}</h2>{it(t['esp'])}<h2>{t['oth_h']}</h2>{it(t['oth'])}</div></div>{hd(1)}</section>
+<section class="p p2"><div class="dv jo">{job(n[5:])}</div><h2>{t['sk_h']}</h2><div class="zr">{''.join(f'<div class="k{" t" if i in (2, 3) else ""}">{f'<small>{w}</small>' if w else ''}<b>{a}</b><p>{p}</p></div>' for i, (a, w, p) in enumerate(t['skills']))}</div>
+<div class="dv"><div><h2>{t['edu_h']}</h2>{it(t['edu'])}</div><div><h2>{t['lang_h']}</h2><div class="ch">{''.join(f'<span>{a} · {b}</span>' for a, b in t['langs'])}</div><h2>{t['more_h']}</h2><div class="ch">{''.join(f'<span>{m}</span>' for m in t['more'])}</div></div></div>
+<h2>{t['field_h']}</h2><div class="fo"><figure><img src="{obr(os.path.join(HERE, "portrait.jpg"))}" alt=""><figcaption>Robert Ďurica</figcaption></figure>{foto}</div>
+<div class="zav"><div><p>{t['closing']}</p><p><b>{t['more_on']}</b> <a style="color:#C00305;font-weight:700;text-decoration:none" href="https://{WEB}/kto-som/">{WEB}/kto-som</a></p></div><div>{f'<img src="{b64(open(podpis, "rb").read(), "image/png")}" alt="">' if os.path.exists(podpis) else ''}<small>Robert Ďurica · {t['date']}</small></div></div>{hd(2)}</section>'''
+if __name__ == '__main__':
+    export(strany(html('sk'), 'Robert Ďurica – životopis', 'sk', CSS2), 'cv-robert-durica-sk.pdf', 'na-stiahnutie/cv.webp', 600)
+    export(strany(html('en'), 'Robert Ďurica – CV', 'en', CSS2), 'cv-robert-durica.pdf')

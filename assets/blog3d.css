@@ -24,3 +24,8 @@ html .more-posts { border: 0; margin: 0 auto; padding-block: 1.6rem 1.8rem; } ht
   .p-w::before { animation: p-stena linear both; animation-timeline: scroll(root block); animation-range: 0 40rem; }
 } }
 @keyframes p-stena { to { transform: translateY(8.5rem); } }
+
+/* zoznam blogu: najnovší článok, pás osobných článkov, mesiace, staršie po ťuknutí */
+.b-idx .bl3 { margin-top: 0; } html .b-m { grid-column: 1 / -1; margin: 1.1rem 0 -.1rem; font: 750 calc(var(--k) * 1.5rem)/1 var(--fh); color: #fff; } .b-m[hidden], .b-idx .pc[hidden] { display: none; } .b-idx:not(.vse):not(.fil) [data-old] { display: none; } .b-viac { margin: 1.4rem 0 0; } .vse .b-viac, .fil .b-viac, .fil .b-ja { display: none; }
+.b-ja { margin: 1.4rem 0 .4rem; } html .b-ja h2 { font-size: calc(var(--k) * 1.5rem); line-height: 1; margin: 0 0 .7rem; color: #fff; } .b-pas { display: flex; gap: .7rem; margin-inline: calc(var(--pad) * -1); padding: 6px var(--pad) 10px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: var(--pad); scrollbar-width: none; } .b-pas > .pc { flex: 0 0 10.6rem; scroll-snap-align: start; }
+@media (min-width: 48rem) { html .b-m, html .b-ja h2 { font-size: 2.1rem; } html .b-m { margin-top: 1.8rem; } .b-ja { margin: 2.4rem 0 .6rem; } .b-pas { gap: 1.2rem; } .b-pas > .pc { flex-basis: 17rem; } }

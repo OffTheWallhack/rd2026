@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="../../appky/robos.css">
 <link rel="stylesheet" href="../../assets/brand.css">
 <link rel="stylesheet" href="../../assets/blog3d.css">
+<link rel="stylesheet" href="../../assets/clanok.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Rodinný hub: jedna obrazovka pre celú rodinu", "description": "Spoločný kalendár, správy a dokumenty na jednom mieste. Dokument stačí odfotiť a poslať jednému kontaktu v telefóne. Starí rodičia si doma len zapnú webovú stránku a vidia všetko.", "datePublished": "2026-10-07", "dateModified": "2026-10-07", "inLanguage": "sk", "url": "https://durica.si/blog/rodinny-hub/", "author": {"@type": "Person", "name": "Robert Ďurica", "url": "https://durica.si/kto-som/"}, "publisher": {"@type": "Person", "name": "Robert Ďurica"}, "image": "https://durica.si/img/blog/rodinny-hub-og.jpg"}</script>
 </head>
 <body class="dk">
@@ -47,60 +48,74 @@
 <main id="main" class="blog">
   <article class="post">
     <header class="p-head"><span class="p-w" aria-hidden="true"></span><div class="wrap">
-    <p class="label"><a href="../">Blog</a> · <time datetime="2026-10-07">7. októbra 2026</time></p>
+    <p class="label"><a href="../">Blog</a> · <span data-en="My world">Môj svet</span> · <time datetime="2026-10-07">7. októbra 2026</time></p>
     <h1>Rodinný hub: jedna obrazovka pre celú rodinu</h1>
     <p class="lead">Spoločný kalendár, správy a dokumenty na jednom mieste. Dokument stačí odfotiť a poslať jednému kontaktu v telefóne. Starí rodičia si doma len zapnú webovú stránku a vidia všetko.</p>
     <p class="tags"><span class="chip">AI</span><span class="chip">rodina</span><span class="chip">nápad</span></p>
     </div></header>
     <div class="p-sheet"><div class="p-col">
     <figure class="post-cover"><span class="pc-i" style="--fl:#383537"><span class="pc-w"><span class="pc-s"><img class="pb" src="../../img/blog/rodinny-hub-b.webp" srcset="../../img/blog/rodinny-hub-bs.webp 520w, ../../img/blog/rodinny-hub-b.webp 1296w" sizes="(min-width: 48rem) 50rem, 100vw" width="1296" height="729" fetchpriority="high" alt=""></span></span><span class="pc-s pc-v"><img class="pf" src="../../img/blog/rodinny-hub-f.webp" srcset="../../img/blog/rodinny-hub-fs.webp 520w, ../../img/blog/rodinny-hub-f.webp 1296w" sizes="(min-width: 48rem) 50rem, 100vw" width="1296" height="729" fetchpriority="high" alt="3D scéna: biely domček s červenou strechou, okolo neho srdiečka a chatová bublina"></span></span></figure>
-    <div class="prose">
-<p>Keď som si postavil <a href="../event-hub-appka-na-vlastnu-robotu/">Event Hub</a>, appku na vlastnú robotu, došlo mi jedno: tento princíp nie je len pre prácu. Jedno miesto, kam sa všetko zbehne, a ktoré ti samo pripomenie, čo treba. Presne toto potrebuje aj väčšina rodín.</p>
+    <ul class="fk"><li><b class="xl">1</b><span>obrazovka pre celú rodinu</span></li><li><b class="l">3 kroky</b><span>odfotíš, pošleš, je v hube</span></li><li><b class="l">pozvánka</b><span>vidí to len ten, koho pozveš</span></li></ul><div class="prose">
+<p>Keď som si postavil <a href="../event-hub-appka-na-vlastnu-robotu/">Event Hub</a>, appku na vlastnú robotu, došlo mi jedno: tento princíp nie je len pre prácu. Jedno miesto, kam sa všetko zbehne, a ktoré ti samo pripomenie, čo treba. Presne toto potrebuje aj väčšina rodín.</p>
 
-<h2>Čo je rodinný hub</h2>
-<p>Jednoduchá webová appka len pre vašu rodinu. Otvoríš odkaz na mobile, na počítači alebo na tablete a vidíš:</p>
+<section class="s">
+<header class="s-h"><h2 id="co-je-rodinny-hub">Čo je rodinný hub</h2><span class="ob" aria-hidden="true"><img src="../../img/brand/3d/domcek_a.webp" width="440" height="440" loading="lazy" alt=""><img src="../../img/brand/3d/domcek_b.webp" width="440" height="440" loading="lazy" alt=""></span></header>
+<p>Jednoduchá webová appka len pre vašu rodinu. Otvoríš odkaz na mobile, na počítači alebo na tablete a vidíš:</p>
 <ul class="feat">
   <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><div><b>Spoločný kalendár</b><span>kto má kedy čo: krúžky, lekári, služobky, oslavy</span></div></li>
-  <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></span><div><b>Dokumenty</b><span>poistky, záruky, návody a papiere, ktoré vždy hľadáš, keď ich treba</span></div></li>
-  <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5L12 4l8 7.5V20h-5.5v-5h-5v5H4z"/></svg></span><div><b>Domácnosť a účty</b><span>kedy sa platí čo, čo treba kúpiť, kto čo vybavuje</span></div></li>
-  <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15z"/><path d="M10 21h4"/></svg></span><div><b>Správy a pripomienky</b><span>na jednom mieste, nie v piatich skupinových chatoch</span></div></li>
+  <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></span><div><b>Dokumenty</b><span>poistky, záruky, návody a papiere, ktoré vždy hľadáš, keď ich treba</span></div></li>
+  <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5L12 4l8 7.5V20h-5.5v-5h-5v5H4z"/></svg></span><div><b>Domácnosť a účty</b><span>kedy sa platí čo, čo treba kúpiť, kto čo vybavuje</span></div></li>
+  <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15z"/><path d="M10 21h4"/></svg></span><div><b>Správy a pripomienky</b><span>na jednom mieste, nie v piatich skupinových chatoch</span></div></li>
 </ul>
 
-<h2>Ako sa tam dostanú veci? Jednoducho.</h2>
+</section>
+<section class="s">
+<h2 id="ako-sa-tam-dostanu-veci-jednoducho">Ako sa tam dostanú veci? Jednoducho.</h2>
 <ol class="flow">
   <li><span class="n">01</span><b>Odfotíš</b><span>dokument, bloček, papier od lekára</span></li>
-  <li><span class="n">02</span><b>Pošleš</b><span>na jeden kontakt, ktorý máš v telefóne</span></li>
-  <li><span class="n">03</span><b>Je v hube</b><span>uložené a roztriedené, všetci to vidia</span></li>
+  <li><span class="n">02</span><b>Pošleš</b><span>na jeden kontakt, ktorý máš v telefóne</span></li>
+  <li><span class="n">03</span><b>Je v hube</b><span>uložené a roztriedené, všetci to vidia</span></li>
 </ol>
 <ul class="feat">
-  <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><div><b>Cez kontakt v telefóne</b><span>odfotíš a pošleš, to je celé</span></div></li>
-  <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg></span><div><b>Cez webovú stránku</b><span>prihlásiš sa v telefóne a odfotíš to aj z hocikoho iného telefónu</span></div></li>
-  <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span><div><b>Aj hlasovka</b><span>niekto ti pošle hlasovku a ty ju vieš preposlať rovno do hubu</span></div></li>
+  <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><div><b>Cez kontakt v telefóne</b><span>odfotíš a pošleš, to je celé</span></div></li>
+  <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg></span><div><b>Cez webovú stránku</b><span>prihlásiš sa v telefóne a odfotíš to aj z hocikoho iného telefónu</span></div></li>
+  <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span><div><b>Aj hlasovka</b><span>niekto ti pošle hlasovku a ty ju vieš preposlať rovno do hubu</span></div></li>
 </ul>
-<p>Funguje to aj na cudzom telefóne. Vezmeš babke alebo kamarátovi telefón, odfotíš alebo nahráš, čo treba, označíš, komu to patrí, a cez webovú stránku to pošleš sebe do hubu.</p>
+<p>Funguje to aj na cudzom telefóne. Vezmeš babke alebo kamarátovi telefón, odfotíš alebo nahráš, čo treba, označíš, komu to patrí, a cez webovú stránku to pošleš sebe do hubu.</p>
 
-<h2>Obrazovka pre starých rodičov</h2>
-<p>Toto je časť, ktorú mám najradšej. Starí rodičia si doma len zapnú webovú stránku na televízore alebo tablete a vidia všetko na jednej obrazovke. Kedy prídu vnúčatá, kto je práve kde, na akej akcii alebo projekte robia ich deti.</p>
-<blockquote><p>Áno, je to displej navyše. Ale pre starších rodičov môže znamenať, že sú v obraze, bez toho, aby sa museli učiť nové appky.</p></blockquote>
+</section>
+<section class="s">
+<header class="s-h"><h2 id="obrazovka-pre-starych-rodicov">Obrazovka pre starých rodičov</h2><span class="ob" aria-hidden="true"><img src="../../img/brand/3d/okno_a.webp" width="440" height="440" loading="lazy" alt=""><img src="../../img/brand/3d/okno_b.webp" width="440" height="440" loading="lazy" alt=""></span></header>
+<p>Toto je časť, ktorú mám najradšej. Starí rodičia si doma len zapnú webovú stránku na televízore alebo tablete a vidia všetko na jednej obrazovke. Kedy prídu vnúčatá, kto je práve kde, na akej akcii alebo projekte robia ich deti.</p>
+<blockquote><p>Áno, je to displej navyše. Ale pre starších rodičov môže znamenať, že sú v obraze, bez toho, aby sa museli učiť nové appky.</p></blockquote>
 <p>Žiadne zložité ovládanie. Len obrazovka, ktorá sa sama aktualizuje.</p>
 
-<h2>Súkromie je základ</h2>
-<p>Rodinné dáta sú tie najcitlivejšie. Preto platí jednoduché pravidlo: <b>vidí to len ten, koho pozveš.</b> Kto je kde, sa ukazuje len so súhlasom daného človeka a dá sa to kedykoľvek vypnúť. A žiadne rodinné dáta nepatria do verejných AI chatov. Viac o tom v článku <a href="../co-ai-nikdy-nedavat/">Čo AI nikdy nedávaj</a>.</p>
+</section>
+<section class="s">
+<header class="s-h"><h2 id="sukromie-je-zaklad">Súkromie je základ</h2><span class="ob" aria-hidden="true"><img src="../../img/brand/3d/zamok_a.webp" width="440" height="440" loading="lazy" alt=""><img src="../../img/brand/3d/zamok_b.webp" width="440" height="440" loading="lazy" alt=""></span></header>
+<p>Rodinné dáta sú tie najcitlivejšie. Preto platí jednoduché pravidlo: <b>vidí to len ten, koho pozveš.</b> Kto je kde, sa ukazuje len so súhlasom daného človeka a dá sa to kedykoľvek vypnúť. A žiadne rodinné dáta nepatria do verejných AI chatov. Viac o tom v článku <a href="../co-ai-nikdy-nedavat/">Čo AI nikdy nedávaj</a>.</p>
 
-<h2>A čo bankové veci?</h2>
-<p>S bankovými a finančnými vecami osobne nerobím. Mám ale v tíme ľudí, ktorí vedia zabezpečiť aj také veci. Ak sa k tomu raz dostaneme, stretneme sa a vyriešime to spolu. Ja nebudem ten, kto to rieši, ale ten človek je pripravený.</p>
+</section>
+<section class="s">
+<h2 id="a-co-bankove-veci">A čo bankové veci?</h2>
+<p>S bankovými a finančnými vecami osobne nerobím. Mám ale v tíme ľudí, ktorí vedia zabezpečiť aj také veci. Ak sa k tomu raz dostaneme, stretneme sa a vyriešime to spolu. Ja nebudem ten, kto to rieši, ale ten človek je pripravený.</p>
 
-<h2>Môj pohľad</h2>
+</section>
+<section class="s s-ja">
+<header class="s-h"><h2 id="moj-pohlad">Môj pohľad</h2><p class="ja-m">Robert Ďurica <span>@duriica</span></p><img class="ja-f" src="../../img/brand/ja.webp" width="373" height="560" loading="lazy" alt=""></header>
 <p>Každá rodina má svoj chaos. Niekde je to kalendár, inde papiere, inde to, že babka nevie, kedy prídete. Rodinný hub nemusí vedieť všetko. Stačí, keď vyrieši tú jednu vec, ktorá vás najviac trápi.</p>
-<p>Ak by ste takú vec chceli, napíš mi. Povieme si, čo by vám pomohlo najviac, a postavím ju na mieru.</p>
+<p>Ak by ste takú vec chceli, napíš mi. Povieme si, čo by vám pomohlo najviac, a postavím ju na mieru.</p></section>
+
     </div>
     
-    <div class="post-cta">
-      <p><b data-en="Want to try something like this yourself?">Chceš si niečo také vyskúšať sám?</b> <span data-en="I’ll show you on your own stuff. The first chat is free.">Ukážem ti to na tvojich vlastných veciach. Prvý rozhovor je zadarmo.</span></p>
-      <a class="btn btn-red" href="../../#cennik" data-en="See prices">Pozri cenník</a>
-    </div>
+    <aside class="post-cta">
+      <span class="ob" aria-hidden="true"><img src="../../img/brand/3d/telefon_a.webp" width="440" height="440" loading="lazy" alt=""><img src="../../img/brand/3d/telefon_b.webp" width="440" height="440" loading="lazy" alt=""></span>
+      <p class="pc-k" data-en="Follow me">Sleduj ma</p>
+      <p data-en="New articles, videos and things I build land on Instagram first.">Nové články, videá a veci, ktoré staviam, dávam ako prvé na Instagram.</p>
+      <p class="cta"><a class="btn btn-red" href="https://www.instagram.com/duriica/" target="_blank" rel="noopener">@duriica</a> <a class="btn" href="../../#cennik" data-en="Want help with AI?">Chceš pomôcť s AI?</a></p>
+    </aside>
     </div></div>
-    <section class="more-posts wrap" aria-labelledby="mp-h"><h2 id="mp-h" data-en="More articles">Ďalšie články</h2><div class="bl3"><a class="pc" data-t="bezpecnost" href="../muse-rozhovory-reklamy/"><span class="pc-i" style="--fl:#292429"><span class="pc-w"><span class="pc-s"><img class="pb" src="../../img/blog/muse-rozhovory-reklamy-b.webp" srcset="../../img/blog/muse-rozhovory-reklamy-bs.webp 520w, ../../img/blog/muse-rozhovory-reklamy-b.webp 1296w" sizes="(min-width: 60rem) 25rem, (min-width: 44rem) 33vw, 36vw" width="1296" height="729" loading="lazy" alt=""></span></span><span class="pc-s pc-v"><img class="pf" src="../../img/blog/muse-rozhovory-reklamy-f.webp" srcset="../../img/blog/muse-rozhovory-reklamy-fs.webp 520w, ../../img/blog/muse-rozhovory-reklamy-f.webp 1296w" sizes="(min-width: 60rem) 25rem, (min-width: 44rem) 33vw, 36vw" width="1296" height="729" loading="lazy" alt=""></span></span><span class="pc-t"><b>Čo povieš AI, uvidíš v reklame? Meta chce použiť rozhovory s Muse na Instagrame</b><small>22. decembra 2026</small></span></a><a class="pc" data-t="svet" href="../1-iphone-0-pocitacov-tim-botov/"><span class="pc-i" style="--fl:#361f24"><span class="pc-w"><span class="pc-s"><img class="pb" src="../../img/blog/1-iphone-0-pocitacov-tim-botov-b.webp" srcset="../../img/blog/1-iphone-0-pocitacov-tim-botov-bs.webp 520w, ../../img/blog/1-iphone-0-pocitacov-tim-botov-b.webp 1296w" sizes="(min-width: 60rem) 25rem, (min-width: 44rem) 33vw, 36vw" width="1296" height="729" loading="lazy" alt=""></span></span><span class="pc-s pc-v"><img class="pf" src="../../img/blog/1-iphone-0-pocitacov-tim-botov-f.webp" srcset="../../img/blog/1-iphone-0-pocitacov-tim-botov-fs.webp 520w, ../../img/blog/1-iphone-0-pocitacov-tim-botov-f.webp 1296w" sizes="(min-width: 60rem) 25rem, (min-width: 44rem) 33vw, 36vw" width="1296" height="729" loading="lazy" alt=""></span></span><span class="pc-t"><b>1 iPhone, 0 počítačov a tím botov: ako mi celý systém beží z telefónu</b><small>21. decembra 2026</small></span></a><a class="pc" data-t="bezpecnost" href="../ai-agenti-svadba-dcera/"><span class="pc-i" style="--fl:#2e272c"><span class="pc-w"><span class="pc-s"><img class="pb" src="../../img/blog/ai-agenti-svadba-dcera-b.webp" srcset="../../img/blog/ai-agenti-svadba-dcera-bs.webp 520w, ../../img/blog/ai-agenti-svadba-dcera-b.webp 1296w" sizes="(min-width: 60rem) 25rem, (min-width: 44rem) 33vw, 36vw" width="1296" height="729" loading="lazy" alt=""></span></span><span class="pc-s pc-v"><img class="pf" src="../../img/blog/ai-agenti-svadba-dcera-f.webp" srcset="../../img/blog/ai-agenti-svadba-dcera-fs.webp 520w, ../../img/blog/ai-agenti-svadba-dcera-f.webp 1296w" sizes="(min-width: 60rem) 25rem, (min-width: 44rem) 33vw, 36vw" width="1296" height="729" loading="lazy" alt=""></span></span><span class="pc-t"><b>AI agenti mali ladiť čip. Prednosť dostala svadba a „dcéra“</b><small>21. decembra 2026</small></span></a><a class="pc" data-t="bezpecnost" href="../ai-hracky-pod-stromcek/"><span class="pc-i" style="--fl:#231c21"><span class="pc-w"><span class="pc-s"><img class="pb" src="../../img/blog/ai-hracky-pod-stromcek-b.webp" srcset="../../img/blog/ai-hracky-pod-stromcek-bs.webp 520w, ../../img/blog/ai-hracky-pod-stromcek-b.webp 1296w" sizes="(min-width: 60rem) 25rem, (min-width: 44rem) 33vw, 36vw" width="1296" height="729" loading="lazy" alt=""></span></span><span class="pc-s pc-v"><img class="pf" src="../../img/blog/ai-hracky-pod-stromcek-f.webp" srcset="../../img/blog/ai-hracky-pod-stromcek-fs.webp 520w, ../../img/blog/ai-hracky-pod-stromcek-f.webp 1296w" sizes="(min-width: 60rem) 25rem, (min-width: 44rem) 33vw, 36vw" width="1296" height="729" loading="lazy" alt=""></span></span><span class="pc-t"><b>AI hračka pod stromček? Obchody ich práve sťahujú z predaja</b><small>21. decembra 2026</small></span></a></div><p class="mp-all"><a class="btn" href="../" data-en="All articles">Všetky články</a></p></section>
+    <section class="more-posts wrap" aria-labelledby="mp-h"><h2 id="mp-h" data-en="More articles">Čítaj ďalej</h2><div class="bl3"><a class="pc" data-t="bezpecnost" href="../ask-family-link-ai-pre-rodicov/"><span class="pc-i" style="--fl:#3a3235"><span class="pc-w"><span class="pc-s"><img class="pb" src="../../img/blog/ask-family-link-ai-pre-rodicov-b.webp" srcset="../../img/blog/ask-family-link-ai-pre-rodicov-bs.webp 520w, ../../img/blog/ask-family-link-ai-pre-rodicov-b.webp 1296w" sizes="(min-width: 60rem) 25rem, (min-width: 44rem) 33vw, 36vw" width="1296" height="729" loading="lazy" alt=""></span></span><span class="pc-s pc-v"><img class="pf" src="../../img/blog/ask-family-link-ai-pre-rodicov-f.webp" srcset="../../img/blog/ask-family-link-ai-pre-rodicov-fs.webp 520w, ../../img/blog/ask-family-link-ai-pre-rodicov-f.webp 1296w" sizes="(min-width: 60rem) 25rem, (min-width: 44rem) 33vw, 36vw" width="1296" height="729" loading="lazy" alt=""></span></span><span class="pc-t"><b>Rodičovská kontrola na povel: Google pridal AI do Family Link</b><small>2. decembra 2026 · 3 min</small></span></a><a class="pc" data-t="svet" href="../1-iphone-0-pocitacov-tim-botov/"><span class="pc-i" style="--fl:#361f24"><span class="pc-w"><span class="pc-s"><img class="pb" src="../../img/blog/1-iphone-0-pocitacov-tim-botov-b.webp" srcset="../../img/blog/1-iphone-0-pocitacov-tim-botov-bs.webp 520w, ../../img/blog/1-iphone-0-pocitacov-tim-botov-b.webp 1296w" sizes="(min-width: 60rem) 25rem, (min-width: 44rem) 33vw, 36vw" width="1296" height="729" loading="lazy" alt=""></span></span><span class="pc-s pc-v"><img class="pf" src="../../img/blog/1-iphone-0-pocitacov-tim-botov-f.webp" srcset="../../img/blog/1-iphone-0-pocitacov-tim-botov-fs.webp 520w, ../../img/blog/1-iphone-0-pocitacov-tim-botov-f.webp 1296w" sizes="(min-width: 60rem) 25rem, (min-width: 44rem) 33vw, 36vw" width="1296" height="729" loading="lazy" alt=""></span></span><span class="pc-t"><b>1 iPhone, 0 počítačov a tím botov: ako mi celý systém beží z telefónu</b><small>21. decembra 2026 · 4 min</small></span></a><a class="pc" data-t="svet" href="../zabi-chaos-zachranis-usage/"><span class="pc-i" style="--fl:#4a1f23"><span class="pc-w"><span class="pc-s"><img class="pb" src="../../img/blog/zabi-chaos-zachranis-usage-b.webp" srcset="../../img/blog/zabi-chaos-zachranis-usage-bs.webp 520w, ../../img/blog/zabi-chaos-zachranis-usage-b.webp 1296w" sizes="(min-width: 60rem) 25rem, (min-width: 44rem) 33vw, 36vw" width="1296" height="729" loading="lazy" alt=""></span></span><span class="pc-s pc-v"><img class="pf" src="../../img/blog/zabi-chaos-zachranis-usage-f.webp" srcset="../../img/blog/zabi-chaos-zachranis-usage-fs.webp 520w, ../../img/blog/zabi-chaos-zachranis-usage-f.webp 1296w" sizes="(min-width: 60rem) 25rem, (min-width: 44rem) 33vw, 36vw" width="1296" height="729" loading="lazy" alt=""></span></span><span class="pc-t"><b data-en="I built a system to save usage. It ate my usage.">Postavil som systém na šetrenie usage. Zožral mi usage.</b><small data-en="October 14, 2026 · 5 min">14. októbra 2026 · 5 min</small></span></a><a class="pc" data-t="svet" href="../ex-gamer/"><span class="pc-i" style="--fl:#301a1f"><span class="pc-w"><span class="pc-s"><img class="pb" src="../../img/blog/ex-gamer-b.webp" srcset="../../img/blog/ex-gamer-bs.webp 520w, ../../img/blog/ex-gamer-b.webp 1296w" sizes="(min-width: 60rem) 25rem, (min-width: 44rem) 33vw, 36vw" width="1296" height="729" loading="lazy" alt=""></span></span><span class="pc-s pc-v"><img class="pf" src="../../img/blog/ex-gamer-f.webp" srcset="../../img/blog/ex-gamer-fs.webp 520w, ../../img/blog/ex-gamer-f.webp 1296w" sizes="(min-width: 60rem) 25rem, (min-width: 44rem) 33vw, 36vw" width="1296" height="729" loading="lazy" alt=""></span></span><span class="pc-t"><b>Counter-Strike: kliatba alebo požehnanie?</b><small>7. októbra 2026 · 4 min</small></span></a></div><p class="mp-all"><a class="btn" href="../" data-en="All articles">Všetky články</a></p></section>
   </article>
 </main>
 <footer class="foot">
@@ -111,6 +126,7 @@
 </footer>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Obrázok"><span class="lb-count"></span><button class="lb-x" type="button" aria-label="Zavrieť">✕</button><button class="lb-p" type="button" aria-label="Predchádzajúci">‹</button><div class="lb-stage"></div><button class="lb-n" type="button" aria-label="Ďalší">›</button><p class="lb-cap"></p></div>
 <script src="../../assets/common.js"></script>
+<script src="../../assets/clanok.js" defer></script>
 <script src="../../appky/robos.js" defer></script>
 <script src="/stats.js" defer></script>
 </body>

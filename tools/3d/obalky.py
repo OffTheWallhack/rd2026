@@ -56,7 +56,11 @@ def hviezdy(n=26):
     r=np.random.RandomState(7); m=NEON(s=5)
     for k in range(n): ball((r.uniform(-3.6,3.6),.35,r.uniform(.5,3.3)),r.uniform(.008,.022),m,None)
 # mood: b concrete, t dark, s light, c red wall ------------------------------------------------------------------------------------------------
-SC={
+SC={'event-hub-appka-na-vlastnu-robotu':('t',lambda:(T('telefon',.05,-1.15,1.42,1.5,(2,-5,-14)),T('dokument',-1.72,-.65,1.42,.92,(4,-8,20)),T('vysielacka',1.80,-.75,1.10,.98,(4,8,-26)),bub(-1.05,-1.75,.52,.62,.42,BIELA(),LAK(),None,1,(0,0,8)))),
+'zabi-chaos-zachranis-usage':('c',lambda:(T('bateria',-1.0,-1.0,1.36,1.42,(6,0,-14)),T('dokument',1.18,-.9,1.34,1.22,(4,-6,-22)))),
+'pariz-tri-ai':('b',lambda:(T('robot',-1.72,-.7,.98,.98,(2,0,22)),T('robot',0,-1.25,.92,.94,(2,0,-4)),T('robot',1.72,-.7,.98,.98,(2,0,-30)),bub(.0,-.75,2.42,1.55,.86,LAK(),BIELA(),None,1,(0,0,-4)))),
+'wef-future-of-jobs-2027':('s',lambda:(stupne(G(.95,-.25,0)),T('kufrik',-1.35,-1.05,1.0,1.18,(8,-4,18)))),
+
 'muse-rozhovory-reklamy':('b',lambda:(bub(-1.35,-.9,1.78,1.75,1.12,LAK(),BIELA(),None,1,(0,0,10)),T('megafon',1.02,-1.15,1.25,1.42),bub(-.05,-1.75,.62,.74,.48,BIELA(),LAK(),None,1,(0,0,-8)))),
 '1-iphone-0-pocitacov-tim-botov':('t',lambda:(T('telefon',0,-1.1,1.42,1.5,(2,-5,-16)),T('robot',-1.92,-.55,.66,.62,(2,0,18)),T('robot',-1.12,-1.75,.50,.48,(2,0,6)),T('robot',1.28,-1.75,.50,.48,(2,0,-22)),T('robot',2.02,-.55,.66,.62,(2,0,-34)))),
 'ai-agenti-svadba-dcera':('b',lambda:(T('robot',-1.12,-.8,1.12,1.08,(2,0,24)),T('robot',1.12,-.8,1.12,1.08,(2,0,-28)),srd(0,-.75,2.45,1.0,(0,0,-4)),T('robot',.02,-1.75,.46,.44,(2,0,-4)))),

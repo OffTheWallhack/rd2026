@@ -57,12 +57,12 @@
     css.textContent =
       "@keyframes rdpulse{0%,100%{opacity:1}50%{opacity:.35}}" +
       "#rd-stats{position:fixed;left:0;right:0;bottom:0;z-index:2147483647;height:12px;" +
-      "font:500 9px/12px system-ui,-apple-system,Segoe UI,sans-serif;letter-spacing:.02em;color:rgba(255,255,255,.82);" +
+      "font:600 9px/12px Barlow,system-ui,-apple-system,Segoe UI,sans-serif;letter-spacing:.02em;color:rgba(255,255,255,.82);" +
       "background:rgba(12,12,12,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);" +
       "padding:0 max(10px,env(safe-area-inset-left,0px));cursor:pointer;user-select:none;-webkit-user-select:none;" +
       "display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;overflow:hidden;-webkit-tap-highlight-color:transparent}" +
-      "#rd-stats:focus-visible{outline:1px solid #3ddc84;outline-offset:-1px}" +
-      "#rd-stats i{width:5px;height:5px;border-radius:50%;background:#3ddc84;flex:none;" +
+      "#rd-stats:focus-visible{outline:1px solid #ff3b3d;outline-offset:-1px}" +
+      "#rd-stats i{width:5px;height:5px;border-radius:50%;background:#ff3b3d;flex:none;" +
       "animation:rdpulse 2s ease-in-out infinite}" +
       "#rd-stats .rd-sep{opacity:.4}" +
       "#rd-stats .rd-odo{display:inline-flex;height:" + H + "em;overflow:hidden;font-weight:600;" +
@@ -71,7 +71,7 @@
       "#rd-stats .rd-d.z{opacity:.35}" +
       "#rd-stats .rd-d b{display:block;font-weight:inherit;transition:transform .16s ease-out}" +
       "#rd-stats .rd-d b span{display:block;height:" + H + "em;line-height:" + H + "em}" +
-      "#rd-stats.rd-bump .rd-odo{color:#ffd93d}" +
+      "#rd-stats.rd-bump .rd-odo{color:#ff6b6d}" +
       "#rd-stats .rd-more{display:none}" +
       "#rd-stats.rd-open .rd-more{display:inline}" +
       "@media (prefers-reduced-motion:reduce){#rd-stats i{animation:none}#rd-stats .rd-d b{transition:none}}";

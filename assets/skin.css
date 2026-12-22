@@ -1,4 +1,4 @@
-/* samostatné nástroje (zabezpecil, pochopil, dizajnoval, linky, poukaz) v značke duriica. Písma a farby sú rovnaké ako v brand.css, triedy si každá stránka necháva svoje. */
+/* samostatné nástroje (zabezpecil, pochopil, dizajnoval, linky, poukaz, exportoval) v značke duriica. Písma a farby sú rovnaké ako v brand.css, triedy si každá stránka necháva svoje. */
 @font-face { font-family: "Big Shoulders"; font-weight: 100 900; font-display: swap; src: url(fonts/big-shoulders.woff2) format("woff2"); }
 @font-face { font-family: Barlow; font-weight: 400 500; font-display: swap; src: url(fonts/barlow-400.woff2) format("woff2"); }
 @font-face { font-family: Barlow; font-weight: 600; font-display: swap; src: url(fonts/barlow-600.woff2) format("woff2"); }

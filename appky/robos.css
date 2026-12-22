@@ -2,7 +2,7 @@
    na /appky/ je celou stránkou (na telefóne a iPade na celú obrazovku). Každá trieda začína ro-, aby sa nebila
    so štýlmi webu. */
 #robos {
-  --ro-amber: #ffb21a; --ro-amber-ink: #1b1200;
+  --ro-amber: #ff4a4c; --ro-amber-ink: #fff;
   --ro-sys: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --ro-round: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
@@ -72,6 +72,9 @@ html.ro-fill .ro-screen { border-radius: 0; }
 /* ---------- inside the phone ---------- */
 .ro-layer { position: absolute; inset: 0; }
 .ro-wall { background: #15121c center / cover no-repeat; background-image: var(--ro-wall); }
+/* pod ikonami je tapeta rozmazaná (malý náhľad), na zamknutej obrazovke ostrá */
+.ro-screen > .ro-wall { background-image: var(--ro-wall-s); inset: -24px; filter: blur(11px) brightness(.78); }
+.ro-screen.ro-light > .ro-wall { filter: blur(11px); }
 .ro-light .ro-status, .ro-light .ro-lock { color: #16141a; }
 
 .ro-status { position: absolute; top: 0; left: 0; right: 0; height: 54px; z-index: 55; display: flex; align-items: center; justify-content: space-between;
@@ -89,8 +92,8 @@ html.ro-fill .ro-status { padding: calc(6px + env(safe-area-inset-top, 0px)) 18p
 .ro-boot.gone { opacity: 0; pointer-events: none; }
 .ro-mark { display: grid; grid-template-columns: repeat(5, 14px); gap: 6px; }
 .ro-mark i { width: 14px; height: 14px; border-radius: 50%; background: rgba(255, 255, 255, .08); }
-.ro-mark i.on { background: rgba(255, 178, 26, .15); transition: background .25s, box-shadow .25s; }
-.ro-boot.run .ro-mark i.on { background: #ffb21a; box-shadow: 0 0 12px rgba(255, 160, 20, .8); }
+.ro-mark i.on { background: rgba(255, 42, 44, .16); transition: background .25s, box-shadow .25s; }
+.ro-boot.run .ro-mark i.on { background: #ff2a2c; box-shadow: 0 0 12px rgba(255, 30, 32, .85); }
 .ro-word { font: 700 30px/1 var(--ro-sys); letter-spacing: -.02em; margin-top: 22px; }
 .ro-word b { color: var(--ro-amber); font-weight: 700; }
 .ro-bar { width: 120px; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .18); overflow: hidden; margin-top: 26px; }
@@ -171,7 +174,7 @@ html.ro-fill .ro-dock { bottom: calc(22px + env(safe-area-inset-bottom, 0px)); }
 html.ro-fill .ro-scroll { padding-top: calc(66px + env(safe-area-inset-top, 0px)); }
 .ro-win h2 { margin: 0; font: 700 34px/1.05 var(--ro-sys); letter-spacing: -.02em; display: flex; align-items: center; gap: 10px; color: #fff; }
 .ro-lead { margin: 8px 0 0; color: #b9b3c7; font-size: 14.5px; line-height: 1.45; }
-.ro-chip { font: 700 10.5px/1 var(--ro-sys); letter-spacing: .08em; padding: 5px 8px; border-radius: 6px; background: rgba(255, 178, 26, .16); color: var(--ro-amber); }
+.ro-chip { font: 700 10.5px/1 var(--ro-sys); letter-spacing: .08em; padding: 5px 8px; border-radius: 6px; background: rgba(255, 60, 62, .18); color: var(--ro-amber); }
 .ro-seg { display: grid; grid-template-columns: 1fr 1fr; background: #1c1925; border-radius: 11px; padding: 3px; margin-top: 18px; }
 .ro-seg button { appearance: none; border: 0; background: none; color: #b9b3c7; border-radius: 9px; padding: 8px; font: 600 13.5px/1 var(--ro-sys); cursor: pointer; }
 .ro-seg button.on { background: #34303f; color: #fff; }
@@ -201,10 +204,10 @@ html.ro-fill .ro-scroll { padding-top: calc(66px + env(safe-area-inset-top, 0px)
 .ro-bgcard { margin-top: 20px; border-radius: 24px; overflow: hidden; background: #1a1722; }
 .ro-bgart { height: 220px; background:
   radial-gradient(70% 90% at 20% 20%, #ff3dd8 0%, rgba(255, 61, 216, 0) 60%),
-  radial-gradient(70% 90% at 90% 80%, #ffb21a 0%, rgba(255, 178, 26, 0) 60%),
+  radial-gradient(70% 90% at 90% 80%, #e30406 0%, rgba(227, 4, 6, 0) 60%),
   repeating-linear-gradient(-35deg, rgba(255, 255, 255, .06) 0 2px, transparent 2px 9px), #2a1450; }
 .ro-bgcard .ro-in { padding: 16px; }
-.ro-cta { display: flex; text-decoration: none; align-items: center; justify-content: center; gap: 8px; margin-top: 14px; min-height: 50px; border-radius: 14px; background: var(--ro-amber); color: var(--ro-amber-ink) !important;
+.ro-cta { display: flex; text-decoration: none; align-items: center; justify-content: center; gap: 8px; margin-top: 14px; min-height: 50px; border-radius: 14px; background: linear-gradient(180deg, #F5181A, #C00305); color: var(--ro-amber-ink) !important;
   font: 700 16px/1 var(--ro-sys); border: 0; width: 100%; cursor: pointer; }
 .ro-cta.alt { background: #2a2633; color: #fff !important; }
 .ro-frame { position: absolute; left: 0; right: 0; top: 52px; border: 0; width: 100%; height: calc(100% - 80px); background: #0b0a10; }

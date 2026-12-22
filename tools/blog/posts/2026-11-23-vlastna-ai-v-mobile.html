@@ -7,8 +7,10 @@
   "lead": "Nainštaloval som si do iPhonu AI, ktorá beží celá v telefóne. Funguje aj v režime lietadlo, nič neposiela na internet a neodmieta odpovedať. Tu je celý návod krok za krokom, čo to dokáže, na akom mobile to pôjde a prečo sa nemusíš báť, že si zničíš telefón.",
   "tags": ["AI", "návod", "mobil", "offline AI"],
   "cover_alt": "Robert ukazuje prstom hore, vedľa neho tri slidy z návodu Vlastná AI v tvojom mobile na tmavočervenom pozadí",
-  "sources": [["Model Qwen3.5-4B Uncensored (HauhauCS) na Hugging Face", "https://huggingface.co/HauhauCS/Qwen3.5-4B-Uncensored-HauhauCS-Aggressive"]]
-} -->
+  "sources": [["Model Qwen3.5-4B Uncensored (HauhauCS) na Hugging Face", "https://huggingface.co/HauhauCS/Qwen3.5-4B-Uncensored-HauhauCS-Aggressive"]],
+ "fakty": [["10 minút", "a beží ti v mobile"], ["3,4 GB", "zaberie model"], ["offline", "ide aj v režime lietadlo"]],
+ "veci": {"Čo to je": "telefon", "Zničí mi to mobil?": "bateria"},
+ "moje": true} -->
 <p>Na X som videl návod, ako si dať do počítača aj mobilu AI, ktorá beží úplne offline. Nič neposiela do cloudu, nikto nečíta, čo jej píšeš, a neodmieta odpovedať. Tak som to skúsil na svojom iPhone. Funguje to a trvalo to asi 10 minút.</p>
 <p>V tomto článku nájdeš všetko, čo som sa pri tom naučil: čo to je, čo to dokáže, pre koho to je, či ti to nezničí mobil a presný postup krok za krokom. Návod je aj v obrázkoch, takže si ho môžeš uložiť alebo poslať kamošovi.</p>
 
@@ -51,11 +53,7 @@
 
 <h2>Na akom mobile to pôjde</h2>
 <p>Rozhoduje hlavne operačná pamäť (RAM). Model, ktorý odporúčam, potrebuje telefón s aspoň 8 GB RAM.</p>
-<ul>
-  <li><b>iPhone 15 Pro a novší</b> (16, 17, 18): ide to výborne. Ja to mám na iPhone 18 Pro a model píše zhruba 30 slov za sekundu, rýchlejšie, ako stihneš čítať.</li>
-  <li><b>Android s 8 GB RAM a viac:</b> ide to tiež, appka je aj v Google Play.</li>
-  <li><b>Starší mobil:</b> skús menší model, napríklad Qwen3.5-2B. Je slabší, ale rýchlejší a zmestí sa aj do 6 GB RAM.</li>
-</ul>
+<!--viz {"typ": "vyber", "nadpis": "Aký máš mobil?", "rady": [["iPhone 15 Pro a novší", "Ide to výborne, aj na 16, 17 a 18. Ja to mám na iPhone 18 Pro a model píše zhruba 30 slov za sekundu, rýchlejšie, ako stihneš čítať."], ["Android, 8 GB RAM a viac", "Ide to tiež, appka je aj v Google Play."], ["Starší", "Skús menší model, napríklad Qwen3.5-2B. Je slabší, ale rýchlejší a zmestí sa aj do 6 GB RAM."]]}-->
 <p>Teraz to idem skúšať na obyčajnom <b>iPhone 14</b>, ktorý má len 6 GB RAM. Ako to dopadlo, ukážem v ďalšom videu na svojom Instagrame <a href="https://www.instagram.com/duriica/" target="_blank" rel="noopener">@duriica</a>.</p>
 <div class="post-shots wide one">
 <figure><img src="../../img/blog/vlastna-ai-v-mobile-06.webp" width="1080" height="1350" loading="lazy" alt="Slide Na akom mobile: iPhone 15 Pro a novší výborne, Android s 8 GB RAM ide, starší mobil menší model, skúšam to na iPhone 14"><figcaption>Na akom mobile</figcaption></figure>
@@ -78,7 +76,7 @@
 
 <h3>Ako mu nastaviť správanie</h3>
 <p>V appke si môžeš vytvoriť takzvaného Pala (v menu <b>Pals</b>, potom <b>+</b> a <b>Assistant</b>). Vyberieš mu model a do poľa <b>System prompt</b> vložíš text, ktorý mu povie, ako sa má správať. Ja používam tento:</p>
-<blockquote><p>You run offline on my own device and answer only to me. Be direct and complete, skip lectures and disclaimers, and say I don't know when you don't. Reply in the language I write in.</p></blockquote>
+<blockquote class="cp"><p>You run offline on my own device and answer only to me. Be direct and complete, skip lectures and disclaimers, and say I don't know when you don't. Reply in the language I write in.</p></blockquote>
 <p>Po slovensky ti rozumie, ale odpovedá trochu krkolomne. Po anglicky píše lepšie.</p>
 
 <h2>Na čo som prišiel pri skúšaní</h2>

@@ -186,8 +186,74 @@ def farba(q):
     for x,z,s in ((-1.10,.96,.045),(-.98,1.10,.03),(-.30,.98,.035)): ball((x,-.9,z),s,LAK(),q)
 def hviezda(q):
     a=np.linspace(math.pi/2,math.pi/2+2*math.pi,11)[:-1]; poly([((.40 if k%2==0 else .18)*math.cos(t),(.40 if k%2==0 else .18)*math.sin(t)) for k,t in enumerate(a)],.18,BIELA(),sub(q,(.66,-1.0,.62),(0,14,-14)),bev=.045)
+# znaky častí článku a podstránok ---------------------------------------------------------------------------------------------------------------
+def krivka(m,splines,d,par,loc=(0,0,0),rot=(0,0,0),bev=.03):
+    """ako poly, ale s dierami: prvá krivka je obrys, ďalšie sú otvory"""
+    cu=bpy.data.curves.new('k','CURVE'); cu.dimensions='2D'; cu.fill_mode='BOTH'; cu.extrude=max(.001,d/2-bev); cu.bevel_depth=bev; cu.bevel_resolution=4
+    for pts in splines:
+        s=cu.splines.new('POLY'); s.points.add(len(pts)-1); s.use_cyclic_u=True
+        for b,(x,z) in zip(s.points,pts): b.co=(x,z,0,1)
+    cu.materials.append(m); o=link(bpy.data.objects.new('k',cu),par); o.location=loc; o.rotation_euler=(math.pi/2+math.radians(rot[0]),math.radians(rot[1]),math.radians(rot[2])); return o
+def kruh(r,n=72,cx=0,cz=0): return [(cx+r*math.cos(a),cz+r*math.sin(a)) for a in np.linspace(0,2*math.pi,n+1)[:-1]]
+def zub(n,R,h,f=.5):
+    o=[]
+    for k in range(n):
+        a=2*math.pi*k/n; w=2*math.pi/n
+        for t,r in ((-.5,R),(-.30,R),(-.17,R+h),(.17,R+h),(.30,R)): o.append((r*math.cos(a+t*w),r*math.sin(a+t*w)))
+    return o
+def rybka(p,m,w):
+    ball((0,0,0),.30,m,p,(1.25,.42,.72)); poly([(.30,0),(.62,.24),(.54,0),(.62,-.24)],.10,m,p,bev=.03); poly([(-.10,.18),(.10,.36),(.18,.16)],.06,m,p,bev=.02)
+    for y in (-.105,): ball((-.20,y,.05),.062,w,p); ball((-.215,y-.045,.05),.030,ink(),p)
+def hacik(p,q):
+    c=CHROM(); r=LAK(); w=BIELA(); R=.40; pts=[(-R,0,.98)]+[(-R,0,z) for z in (.7,.4,.1,-.2)]+[(R*math.cos(a),0,-.36+R*math.sin(a)*1.05) for a in np.linspace(math.pi,2*math.pi,13)]+[(R,0,-.2),(R,0,.02)]
+    tube(pts,.105,c,p); cyl((R,0,.17),.105,.36,c,p,r2=.004,bev=.002); cyl((R-.15,0,-.06),.075,.30,c,p,rot=(0,-150,0),r2=.004,bev=.002); tor((-R,0,1.12),.135,.055,c,p,rot=(90,0,0)); tube([(-R,0,1.2),(-R-.02,0,1.35),(-R+.05,0,1.5)],.018,w,p)
+    lathe([(0,-.20),(.10,-.17),(.19,-.05),(.21,.06),(.205,.062)],w,p,(-R,0,.42)); lathe([(.205,.062),(.21,.06),(.19,.20),(.10,.31),(0,.34)],r,p,(-R,0,.42))
+    rybka(sub(q,(.52,-.9,.52),(0,14,-8),1.0),r,w)
+def zubac(p,q):
+    r=LAK(); c=CHROM(); w=BIELA(); krivka(r,[zub(10,.70,.20),kruh(.34)],.34,p,bev=.05); tor((0,-.10,0),.36,.055,c,p,rot=(90,0,0)); cyl((0,.02,0),.33,.20,ink(),p,rot=(90,0,0)); logoD(p,w,.24,(0,-.12,0),flat=.2)
+    e=sub(q,(.62,-.85,-.55),(0,9,0),.56); krivka(w,[zub(8,.60,.22),kruh(.24)],.34,e,bev=.05); tor((0,-.12,0),.26,.05,c,e,rot=(90,0,0))
+def fajka(p,q):
+    r=LAK(); c=CHROM(); w=BIELA(); l=mat('riad',(.30,.30,.33,1),.6); box((0,.05,0),(1.36,.10,1.78),ink(),p,.09,5); box((0,-.02,-.06),(1.14,.03,1.46),w,p,.03,3); box((0,-.05,.80),(.52,.12,.22),c,p,.06,5); cyl((0,-.05,.94),.11,.10,c,p,rot=(90,0,0))
+    for k in range(4):
+        z=.42-.30*k; krivka(r if k<3 else l,[rrect(.18,.18,.05),rrect(.11,.11,.025)],.04,p,(-.38,-.05,z),bev=.008); box((.10,-.045,z),((.62,.50,.58,.40)[k],.02,.06),l,p,.01)
+    poly([(-.42,.02),(-.24,.20),(-.06,.02),(.40,.52),(.58,.34),(-.06,-.34)],.24,r,sub(q,(.34,-.8,-.30),(0,0,-12),1.12),bev=.06)
+OT=[(-.44,.34),(-.42,.66),(-.10,.94),(.30,.86),(.47,.52),(.34,.20),(.06,.02),(0,-.18),(0,-.34)]
+def otaznik(p,q):
+    r=LAK(); c=CHROM(); tube([(x,0,z) for x,z in OT],.175,r,p); ball((-.44,0,.34),.175,r,p); ball((0,0,-.34),.175,r,p); ball((0,0,-.80),.20,c,p)
+    e=sub(q,(.62,-.9,-.30),(0,16,-10),.50); w=BIELA(); tube([(x,0,z) for x,z in OT],.18,w,e); ball((-.44,0,.34),.18,w,e); ball((0,0,-.34),.18,w,e); ball((0,0,-.82),.21,w,e)
+def noviny(p,q):
+    r=LAK(); w=BIELA(); i=ink(); l=mat('riad',(.30,.30,.33,1),.6)
+    for k in range(3): box((.05*k,.09*k,.03*k),(1.42,.05,1.72),w,p,.02,3,rot=(0,1.6*k,0))
+    box((0,-.035,.66),(1.22,.03,.20),r,p,.02,3); box((-.30,-.035,.20),(.62,.03,.52),i,p,.02,3); logoD(p,w,.17,(-.30,-.055,.20),flat=.2)
+    for k in range(5): box((.34,-.03,.40-.10*k),(.50 if k<4 else .32,.02,.042),l,p,.008)
+    for k in range(5): box((-.30,-.03,-.20-.11*k),(.62 if k<4 else .40,.02,.042),l,p,.008); box((.34,-.03,-.20-.11*k),(.50 if k!=2 else .36,.02,.042),l,p,.008)
+    e=sub(q,(.62,-.9,-.42),(0,14,-10)); poly([(-.13,.56),(.13,.56),(.09,-.12),(-.09,-.12)],.22,r,e,bev=.05); ball((0,0,-.34),.145,r,e)
+def ziarovka(p,q):
+    r=LAK(); c=CHROM(); g=GUMA(); a=np.linspace(math.pi*.5,-math.pi*.27,26); pf=[(.62*math.cos(t),.30+.62*math.sin(t)) for t in a]+[(.40,-.30),(.33,-.44),(.31,-.50)]
+    pf[0]=(0,pf[0][1]); lathe(pf,r,p)
+    for k in range(4): tor((0,0,-.55-.115*k),.27,.065,c,p)
+    lathe([(.24,-.46),(.24,-.98),(.13,-1.08),(0,-1.09)],g,p); tube([(-.20,-.61,.12),(-.12,-.63,.34),(-.04,-.64,.14),(.04,-.64,.34),(.12,-.63,.14),(.20,-.61,.34)],.035,BIELA(),p)
+    poly([(.10,.62),(-.34,-.06),(-.04,-.06),(-.14,-.62),(.34,.10),(.04,.10)],.18,BIELA(),sub(q,(.66,-.9,.42),(0,0,-14),.80),bev=.045)
+def dokument(p,q):
+    r=LAK(); w=BIELA(); i=ink(); l=mat('riad',(.30,.30,.33,1),.6)
+    for k in range(3): box((-.07*k,.10*k,-.05*k),(1.26,.05,1.68),(w,i,r)[k],p,.03,4,rot=(0,-4*k,0))
+    logoD(p,r,.26,(-.36,-.05,.48),flat=.2)
+    for k in range(6): box((-.02 if k else .22,-.035,.46-.19*k if k else .56),(.96 if k not in (0,3,5) else (.42 if k==0 else .66),.02,.055),r if k==0 else l,p,.01) if k else box((.22,-.035,.52),(.46,.02,.07),r,p,.01)
+    e=sub(q,(.56,-.9,-.40),(0,0,-12)); poly([(-.13,.52),(-.13,.02),(-.34,.02),(0,-.42),(.34,.02),(.13,.02),(.13,.52)],.22,r,e,bev=.05)
+def ohnivko(p,m,loc,rot,w=.40,h=.34,t=.135):
+    e=sub(p,loc,rot); pts=[(w*math.cos(a),0,h+w*math.sin(a)) for a in np.linspace(0,math.pi,13)]+[(-w,0,h*k) for k in (.4,-.4)]+[(w*math.cos(a),0,-h+w*math.sin(a)) for a in np.linspace(math.pi,2*math.pi,13)]+[(w,0,h*k) for k in (-.4,.4)]; tube(pts,t,m,e,True)
+def retaz(p,q):
+    ohnivko(p,LAK(),(-.30,0,.36),(0,-42,0)); ohnivko(p,CHROM(),(.30,0,-.30),(74,0,0) if False else (0,-42,78))
+    poly([(-.20,.30),(-.20,-.26),(-.06,-.13),(.03,-.34),(.13,-.30),(.04,-.09),(.22,-.09)],.12,BIELA(),sub(q,(.62,-.9,.40),(0,0,-10),1.35),bev=.03)
+def listok(p,q):
+    r=LAK(); w=BIELA(); i=ink(); W,H,k=.98,.56,.15; o=[(-W,-H),(W,-H)]+[(W-k*math.sin(a),-k*math.cos(a)) for a in np.linspace(0,math.pi,12)]+[(W,H),(-W,H)]+[(-W+k*math.sin(a),k*math.cos(a)) for a in np.linspace(0,math.pi,12)]
+    poly(o,.13,w,p,(.10,.16,.10),(0,-7,0),bev=.03); poly(o,.15,r,p,bev=.035); logoD(p,w,.34,(-.42,-.09,0),flat=.2)
+    for z in np.linspace(-.42,.42,6): cyl((.18,-.075,z),.030,.03,i,p,rot=(90,0,0))
+    for k,wd in enumerate((.44,.34,.44)): box((.54,-.085,.20-.20*k),(wd,.02,.075),w,p,.01)
+    hviezda(q)
 S=lambda f,a: (lambda p,q:(f(p),a(q)))
-ALL={'robot':(robot,(4,-6,-22),.92),'megafon':(megafon,(-4,-14,26),1.0),'cip':(cip,(16,6,-24),.96),'klapka':(klapka,(4,-6,-20),.90),'bublina':(bublina,(4,4,-10),.93),'lupa':(lupa,(4,2,-12),1.0),'mikrofon':(mikrofon,(4,0,-14),.98),'planeta':(planeta,(0,0,0),.90),
+ALL={'hacik':(hacik,(2,0,-16),.88),'zubac':(zubac,(4,-6,-22),1.02),'fajka':(fajka,(4,-6,-20),.94),'otaznik':(otaznik,(4,-4,-22),.96),'noviny':(noviny,(4,-7,-22),.96),'ziarovka':(ziarovka,(4,-10,-10),.90),'dokument':(dokument,(4,-6,-22),.96),'retaz':(retaz,(4,0,-18),.92),'listok':(listok,(6,-14,-20),.92),
+'robot':(robot,(4,-6,-22),.92),'megafon':(megafon,(-4,-14,26),1.0),'cip':(cip,(16,6,-24),.96),'klapka':(klapka,(4,-6,-20),.90),'bublina':(bublina,(4,4,-10),.93),'lupa':(lupa,(4,2,-12),1.0),'mikrofon':(mikrofon,(4,0,-14),.98),'planeta':(planeta,(0,0,0),.90),
 'kocka':(kocka,(26,0,-36),.92),'medaila':(medaila,(2,4,-20),1.0),'stit':(stit,(2,-6,-18),.92),'kufrik':(kufrik,(8,-4,-24),1.0),'semafor':(semafor,(4,-4,-24),.98),'majak':(majak,(10,0,0),1.0),'domcek':(domcek,(12,0,-30),.94),'bateria':(bateria,(6,0,-14),.96),'banan':(banan,(0,-8,-14),1.0),'kazeta':(kazeta,(6,-8,-20),1.02),'oko':(oko,(2,0,-18),.96),
 'gamepad':(S(objs.gamepad,pixsrdce),objs.ALL['gamepad'][1],1.06),'sluchadla':(S(objs.sluchadla,lambda q:nota(sub(q,(.02,-1.0,-.22),(0,6,-10),.86),BIELA())),(8,0,-28),1.0),'zamok':(S(shop.zamok,kluc),(6,-6,-26),1.04),
 'telefon':(S(objs.telefon,lambda q:bubble(sub(q,(.60,-.8,.60),(0,0,-10),.94),.86,.56,.18,BIELA(),LAK(),tail=-1)),(4,-8,-26),.96),'koleso':(S(objs.koleso,lambda q:kuzel(sub(q,(.62,-.95,-.50),(6,0,20),1.05),LAK(),BIELA())),(0,0,-34),.94),'sprej':(S(objs.sprej,farba),(8,-12,14),.98),
@@ -196,7 +262,7 @@ ALL={'robot':(robot,(4,-6,-22),.92),'megafon':(megafon,(-4,-14,26),1.0),'cip':(c
 if __name__=='__main__':
     a=sys.argv; res,n,out=int(a[1]),int(a[2]),a[3]
     for k in a[4:] or ALL:
-        f,rot,s=ALL[k]; reset(res,res,n,True); studio(); sky(); dz={'vysielacka':-.24,'robot':-.10,'klapka':-.12}.get(k,0); P=empty((0,0,dz),rot,s); Q=empty((0,0,dz),tuple(v*.5 for v in rot) if k not in('sprej','skate','darcek','kocka','gamepad') else (0,0,0),s); f(P,Q)
+        f,rot,s=ALL[k]; reset(res,res,n,True); studio(); sky(); dz={'vysielacka':-.24,'robot':-.10,'klapka':-.12,'hacik':-.14,'ziarovka':.06}.get(k,0); P=empty((0,0,dz),rot,s); Q=empty((0,0,dz),tuple(v*.5 for v in rot) if k not in('sprej','skate','darcek','kocka','gamepad') else (0,0,0),s); f(P,Q)
         def fam(e): return [c for c in e.children_recursive if c.type!='EMPTY']
         A,B=fam(P),fam(Q); cam((0,-7.2,.5),(0,0,0),92)
         for t,(on,off) in (('a',(A,B)),('b',(B,A))):

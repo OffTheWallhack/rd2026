@@ -5,6 +5,7 @@ Each post file starts with a JSON header between <!--meta and -->:
   {"title": "...", "date": "2026-10-07", "slug": "...", "lead": "...", "tags": ["AI", "hry"],
    "sources": [["Forbes", "https://..."], ...]}
 followed by the article body as plain HTML (<p>, <h2>, <ul>, <blockquote>).
+Key facts, section looks and picture explainers are described in tools/blog/README.md.
 
 Optional cover: img/blog/<slug>.webp (1600x900), <slug>-sm.webp (800x450) and
 <slug>-og.jpg (1200x630), described by "cover_alt" in the meta.
@@ -20,6 +21,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 BASE = "https://durica.si/"
 MONTHS = ["januára", "februára", "marca", "apríla", "mája", "júna", "júla", "augusta", "septembra", "októbra", "novembra", "decembra"]
 
+MESIACE = ["Január", "Február", "Marec", "Apríl", "Máj", "Jún", "Júl", "August", "September", "Október", "November", "December"]
 MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 
 def sk_date(d):
@@ -82,6 +84,7 @@ HEAD = """<!doctype html>
 <link rel="stylesheet" href="{rel}appky/robos.css">
 <link rel="stylesheet" href="{rel}assets/brand.css">
 <link rel="stylesheet" href="{rel}assets/blog3d.css">
+<link rel="stylesheet" href="{rel}assets/clanok.css">
 {ld}
 </head>
 <body class="dk">
@@ -109,11 +112,171 @@ FOOT = """</main>
   </div>
 </footer>
 """ + LB + """<script src="{rel}assets/common.js"></script>
+<script src="{rel}assets/clanok.js" defer></script>
 <script src="{rel}appky/robos.js" defer></script>
 <script src="/stats.js" defer></script>
 </body>
 </html>
 """
+
+# ---- stavebnica článku: úseky, fakty, obrázkové vysvetlivky (štýly v assets/clanok.css, popis v tools/blog/README.md) ----
+CASTI = [  # (trieda, vzor nadpisu, 3D predmet): prvá zhoda vyhráva
+    ("ja", r"^môj pohľad", ""), ("hacik", r"nikdy$", "zamok"), ("urob", r"vždy$", "fajka"),
+    ("hacik", r"^(háčik|férovo|kde je háčik|na rovinu|čo ešte nefunguje|čo ešte nie je hotové|poistka)", "hacik"),
+    ("urob", r"^(čo môžeš (spraviť|urobiť)|čo si nastaviť|ako ju vyskúšaš|s čím mi môžeš)", "fajka"),
+    ("preco", r"^prečo (by )?ťa", "otaznik"), ("ako", r"^(ako to funguje|ako funguje|ako sa to kontroluje|ako to „vedela“|po ľudsky|čo je „bodka“|čo je ten)", "zubac"), ("spravy", r"^(čo|najprv: čo) sa .*stalo", "noviny"),
+    ("lekcia", r"^(čo si z toho|čo mi to dalo|čo som sa naučil|na čo som prišiel|oficiálne tipy|ďalšie tipy)", "ziarovka"), ("kroky", r"krok za krokom", "fajka"),
+    ("", r"^čo na to ľudia", "bublina"), ("", r"^a čo my v európe", "planeta"), ("", r"^(čo ďalej|čo bude ďalej|čo príde ďalej|čo ešte príde)", "stopky"),
+]
+VOID = {"br", "img", "source", "input", "hr", "meta", "link", "wbr"}
+
+def slug(t):
+    t = unicodedata.normalize("NFD", re.sub(r"<[^>]+>|&\w+;", " ", t).lower()).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")[:60] or "cast"
+
+def useky(body):
+    """Rozdelí článok na úseky podľa nadpisov h2, ktoré nie sú vnútri iného bloku."""
+    cut, depth = [0], 0
+    for m in re.finditer(r"<!--.*?-->|<(/?)([a-zA-Z0-9]+)\b[^>]*?(/?)>", body, re.S):
+        if m[2] is None: continue
+        if m[2] == "h2" and not m[1] and depth == 0: cut.append(m.start())
+        if m[2] in VOID or m[3]: continue
+        depth += -1 if m[1] else 1
+    cut.append(len(body))
+    return [body[a:b] for a, b in zip(cut, cut[1:])]
+
+def vec(k, rel, cls="ob"):
+    return f'<span class="{cls}" aria-hidden="true">' + "".join(f'<img src="{rel}img/brand/3d/{k}_{v}.webp" width="440" height="440" loading="lazy" alt="">' for v in "ab") + "</span>"
+
+def cap1(t): return re.sub(r"^(\s*(?:<[^>]+>\s*)*)(\w)", lambda m: m[1] + m[2].upper(), t, count=1)
+
+def zoznamy(h):
+    """Zoznam, kde každý bod začína tučným heslom, dostane heslo na vlastný riadok. Zoznam s percentami na konci sa zmení na graf."""
+    def ul(m):
+        li = re.findall(r"<li>(.*?)</li>", m[1], re.S)
+        if len(li) < 2 or "<li " in m[1] or "<ul" in m[1]: return m[0]
+        out = []
+        for x in li:
+            y = re.match(r"\s*<b>(.*?)</b>\s*(.*)$", x, re.S) or re.match(r"\s*<strong>(.*?)</strong>\s*(.*)$", x, re.S)
+            if not y or not y[2]: return m[0]
+            t, r = y[1].strip(), y[2].strip()
+            if re.match(r"[–—-]\s", r): r = cap1(r[1:].strip())
+            elif r.startswith(":"): r = cap1(r[1:].strip())
+            elif not re.search(r"[.?!:…“]$", t): return m[0]
+            out.append(f"<li><b>{re.sub(r'[.:]$', '', t)}</b> <span>{cap1(r)}</span></li>")
+        return '<ul class="r">' + "".join(out) + "</ul>"
+    def os_(m):   # <ul data-os="N">: zoznam „kedy: čo“ ako časová os, N-tý bod je červený
+        li = [re.match(r"\s*<(?:b|strong)>(.*?)[.:]?</(?:b|strong)>\s*(.*)$", x, re.S) for x in re.findall(r"<li>(.*?)</li>", m[2], re.S)]
+        return '<figure class="v v-dlha"><ol class="v-os">' + "".join(f'<li{" class=x" if str(i) == m[1] else ""}><b>{x[1]}</b><span>{x[2]}</span></li>' for i, x in enumerate(li)) + "</ol></figure>"
+    def tab(m):   # tabuľka „oblasť, percentá“ ako graf
+        r = [re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", x, re.S) for x in re.findall(r"<tr[^>]*>(.*?)</tr>", re.sub(r"<thead>.*?</thead>", "", m[0], flags=re.S), re.S)]
+        if len(r) < 4 or not all(len(x) == 2 and re.fullmatch(r"(?:<b>)?\d+(?:&nbsp;|\s)*%(?:</b>)?", x[1].strip()) for x in r): return m[0]
+        return ol(re.match(r"<ol>(.*)</ol>", "<ol>" + "".join(f"<li>{x[0]}: <b>{re.sub('<[^>]+>', '', x[1])}</b></li>" for x in r) + "</ol>", re.S))
+    def ol(m):
+        rows = [re.match(r"\s*(.*?):?\s*<(?:b|strong)>([+−–-]?)(\d+)(?:&nbsp;|\s)*%</(?:b|strong)>\s*$", x, re.S) for x in re.findall(r"<li>(.*?)</li>", m[1], re.S)]
+        if len(rows) < 4 or not all(rows): return m[0]
+        mx = max(int(r[3]) for r in rows)
+        return f'<ol class="gr{" minus" if rows[0][2] not in ("", "+") else ""}">' + "".join(f'<li style="--w:{int(r[3]) * 100 // mx}%"><span>{r[1]}</span><b>{r[2]}{r[3]} %</b></li>' for r in rows) + "</ol>"
+    h = re.sub(r"<ul>(.*?)</ul>", ul, h, flags=re.S); h = re.sub(r'<ul data-os="(\d+)">(.*?)</ul>', os_, h, flags=re.S)
+    h = re.sub(r'<div class="cmp-wrap">\s*<table class="cmp">.*?</table>\s*</div>', tab, h, flags=re.S)
+    return re.sub(r"<ol>(.*?)</ol>", ol, h, flags=re.S)
+
+def cislo(h, tag):
+    """„1. Vyber si nástroj (2 minúty)“ → číslo v krúžku a čas v štítku"""
+    def f(m):
+        t = re.sub(r"\s*\((\d+)\s*(?:minúty|minút|min)\)\s*$", r' <i class="min">\1 min</i>', m[3])
+        return f'<{tag}{m[1]} class="num"><i>{m[2]}</i><span>{t}</span></{tag}>'
+    return re.sub(rf"<{tag}([^>]*)>(\d+)\.\s+(.*?)</{tag}>", f, h, flags=re.S)
+
+def usek(u, rel, veci={}):
+    m = re.match(r"<h2([^>]*)>(.*?)</h2>", u, re.S)
+    if not m: return u, None
+    t = m[2].strip(); rest = u[m.end():]; plain = html.unescape(re.sub(r"<[^>]+>", "", t)); sid = slug(t)
+    typ, k = next(((c, o) for c, rx, o in CASTI if re.search(rx, plain.lower())), ("", ""))
+    k = veci.get(plain.replace("\xa0", " "), k)   # "veci" v hlavičke článku: nadpis → predmet, alebo "ja" = červená karta s fotkou
+    if k == "ja": typ = "ja"
+    if typ == "ja":
+        head = (f'<header class="s-h"><h2 id="{sid}"{m[1]}>{t}</h2><p class="ja-m">Robert Ďurica <span>@duriica</span></p>'
+                f'<img class="ja-f" src="{rel}img/brand/ja.webp" width="373" height="560" loading="lazy" alt=""></header>')
+    elif k: head = f'<header class="s-h"><h2 id="{sid}"{m[1]}>{t}</h2>{vec(k, rel)}</header>'
+    else: head = cislo(f'<h2 id="{sid}"{m[1]}>{t}</h2>', "h2")
+    q = re.search(r"\s*(<blockquote>(?:(?!<blockquote).)*?</blockquote>)\s*$", rest, re.S) if typ in ("hacik", "urob", "ja") else None   # citát na konci karty patrí von
+    if q: rest = rest[:q.start()] + "\n"
+    return f'<section class="s{" s-" + typ if typ else ""}">\n{head}{rest}</section>\n' + (q[1] + "\n" if q else ""), (sid, plain)
+
+def pevne(h):
+    """Pevné medzery: jednopísmenové predložky, tisíce a percentá neostanú samé na konci riadka."""
+    def f(m):
+        if m[1]: return m[1]
+        t = re.sub(r"(?<![\w&;])([AIKOSUVZaikosuvz]) (?=\S)", "\\1\u00a0", m[2]); t = re.sub(r"(?<=\d) (?=\d{3}(?!\d))", "\u00a0", t)
+        return re.sub(r"(?<=\d) (?=(?:%|GB|MB|km|kg|m|s|t|€|\$|mil\.|min)(?!\w))", "\u00a0", t)
+    return re.sub(r"(<script.*?</script>|<svg.*?</svg>|<iframe.*?</iframe>|<[^>]+>)|([^<]+)", f, h, flags=re.S)
+
+def telo(p, rel):
+    """Text článku → úseky s vlastným vzhľadom. Vráti (html, [(id, nadpis)])."""
+    b = re.sub(r"<!--viz\s*(\{.*?\})\s*-->", lambda m: viz(json.loads(m[1]), rel), p["body"], flags=re.S)
+    parts = [usek(u, rel, p.get("veci", {})) for u in useky(cislo(zoznamy(b), "h3"))]
+    return pevne("".join(h for h, _ in parts)), [t for _, t in parts if t]
+
+def fakty(p):
+    """Tri čísla alebo slová, ktoré povedia článok za pár sekúnd: "fakty": [["8 hodín", "na jeden prepis"], …]"""
+    f = p.get("fakty")
+    if not f: return ""
+    size = lambda t: "xl" if len(t) <= 4 else "l" if len(t) <= 8 else "m" if len(t) <= 13 else "s"
+    def en(x, i): return f' data-en="{esc(x[i])}"' if len(x) > i and x[i] else ""
+    return '<ul class="fk">' + "".join(f'<li><b class="{size(x[0])}"{en(x, 2)}>{esc(x[0])}</b><span{en(x, 3)}>{esc(x[1])}</span></li>' for x in f) + "</ul>"
+
+def citanie(p):
+    n = len(re.sub(r"<[^>]+>", " ", re.sub(r"<!--.*?-->|<svg.*?</svg>", " ", p["body"], flags=re.S)).split())
+    return max(1, round(n / 210))
+
+def pribuzne(p, posts, n=4):
+    """Ďalšie články: najprv spoločné štítky, potom téma, potom najnovšie."""
+    tags = set(p.get("tags", [])) - {"AI"}; t = topic(p)[0]
+    rest = [q for q in posts if q["slug"] != p["slug"]]
+    return sorted(rest, key=lambda q: (-2 * len(tags & (set(q.get("tags", [])) - {"AI"})) - (topic(q)[0] == t), rest.index(q)))[:n]
+
+def viz(v, rel):
+    """Malé obrázkové vysvetlivky v článku. V texte: <!--viz {"typ": "body", "n": 100, "zle": 2, "popis": "…"}-->"""
+    t = v["typ"]; cap = f'<figcaption>{v["popis"]}</figcaption>' if v.get("popis") else ""; nad = f'<p class="v-t">{v["nadpis"]}</p>' if v.get("nadpis") else ""
+    if t == "body":      # bodky: n kusov, z toho "zle" červených
+        z = v["zle"]; on = {int((i + .5) * v["n"] / z) for i in range(z)}
+        x = f'<div class="v-body" style="--c:{v.get("stlpce", 20)}">' + "".join(f'<i{" class=x" if i in on else ""}></i>' for i in range(v["n"])) + "</div>"
+    elif t == "stlpce":  # vodorovné stĺpce [[názov, hodnota, text]]
+        mx = max(r[1] for r in v["rady"])
+        x = '<ul class="v-st">' + "".join(f'<li{" class=x" if i == v.get("cervena", 0) else ""} style="--w:{r[1] * 100 / mx:.1f}%"><span>{r[0]}</span><b>{r[2]}</b></li>' for i, r in enumerate(v["rady"])) + "</ul>"
+    elif t == "os":      # časová os [[kedy, čo]]
+        x = '<ol class="v-os">' + "".join(f'<li{" class=x" if i == v.get("cervena", -1) else ""}><b>{r[0]}</b><span>{r[1]}</span></li>' for i, r in enumerate(v["rady"])) + "</ol>"
+    elif t == "vypinace":  # skutočné prepínače [[názov, vysvetlenie, zapnuté]]
+        x = '<div class="v-vy">' + "".join(f'<label><span><b>{r[0]}</b>{r[1]}</span><input type="checkbox" role="switch"{" checked" if r[2] else ""}><i aria-hidden="true"></i></label>' for r in v["rady"]) + "</div>"
+    elif t == "kruhy":   # porovnanie veľkosti [[názov, priemer, text]]
+        mx = max(r[1] for r in v["rady"])
+        x = '<ul class="v-kr">' + "".join(f'<li{" class=x" if i == v.get("cervena", 0) else ""}><i style="--d:{r[1] / mx:.3f}"></i><b>{r[0]}</b><span>{r[2]}</span></li>' for i, r in enumerate(v["rady"])) + "</ul>"
+    elif t == "vrstvy":  # obrázok rozobratý na vrstvy
+        x = '<ol class="v-vr">' + "".join(f'<li style="--i:{i}"><span>{r}</span></li>' for i, r in enumerate(v["rady"])) + "</ol>"
+    elif t == "chat":    # rozhovor [["ja"|"ai", text]]
+        x = '<div class="v-ch">' + "".join(f'<p class="{r[0]}">{r[1]}</p>' for r in v["rady"]) + "</div>"
+    elif t == "cena":    # posuvník: počet × cena
+        x = (f'<div class="v-ce" data-c="{v["cena"]}" data-j="{v["jednotka"]}" data-m="{v["mena"]}"><p><output class="a"></output><output class="b"></output></p>'
+             f'<input type="range" min="{v["min"]}" max="{v["max"]}" value="{v["start"]}" aria-label="{v["popisok"]}"></div>')
+    elif t == "hladanie":  # výsledky vyhľadávania so zhrnutím od AI, ktoré sa dá vypnúť
+        x = (f'<label class="v-hl"><input type="checkbox" role="switch"><span class="h-s"><b>{v["otazka"]}</b></span><span class="h-ai"><b>AI zhrnutie</b><i></i><i></i><i></i></span>'
+             + "".join(f'<span class="h-r"><u>{r}</u><i></i></span>' for r in v["rady"]) + f'<span class="h-v"><b>{v["prepinac"]}</b><i class="sw" aria-hidden="true"></i></span></label>')
+    elif t == "minuty":  # plán rozdelený na minúty [[minúty, čo]]
+        sm = sum(r[0] for r in v["rady"]); od = [sum(r[0] for r in v["rady"][:i]) for i in range(len(v["rady"]))]
+        x = '<ol class="v-mi">' + "".join(f'<li style="--s:{o * 100 / sm:.1f}%;--w:{r[0] * 100 / sm:.1f}%"><b>{r[0]} min</b><span>{r[1]}</span></li>' for r, o in zip(v["rady"], od)) + "</ol>"
+    elif t == "vlna":    # zvuková vlna, vyznačený úsek od–do v %
+        import random; rnd = random.Random(7); N = 48
+        x = '<div class="v-vl">' + "".join(f'<i{" class=x" if v["od"] <= i * 100 / N < v["do"] else ""} style="--h:{rnd.uniform(.22, 1):.2f}"></i>' for i in range(N)) + "</div>"
+    elif t == "cesta":   # z čoho vznikne čo: [začiatok, [výsledky]]
+        x = f'<div class="v-cs"><p>{v["z"]}</p><ul>' + "".join(f"<li>{r}</li>" for r in v["do"]) + "</ul></div>"
+    elif t == "vyber":   # vyber si možnosť a uvidíš odpoveď [[možnosť, odpoveď]]
+        k = "vy" + slug(v.get("nadpis", v["rady"][0][0]))[:12]
+        x = '<div class="v-vb">' + "".join(f'<input type="radio" name="{k}" id="{k}{i}"{" checked" if not i else ""}><label for="{k}{i}">{r[0]}</label>' for i, r in enumerate(v["rady"])) + "".join(f"<p>{r[1]}</p>" for r in v["rady"]) + "</div>"
+    elif t == "hra":     # karta s hrou
+        return (f'<a class="v-hra" href="{v["url"]}"><img src="{v["obr"]}" loading="lazy" alt=""><span><b>{v["nadpis"]}</b><small>{v.get("popis", "")}</small></span><i class="btn btn-red">{v.get("tlacidlo", "Hrať")}</i></a>')
+    else: raise SystemExit(f"neznáma vysvetlivka: {t}")
+    return f'<figure class="v v-{t}">{nad}{x}{cap}</figure>'
 
 def esc(s): return html.escape(s, quote=True)
 
@@ -142,30 +305,38 @@ def build_post(p, newer, older, posts=()):
         head = head.replace('<html lang="sk">', f'<html lang="sk" data-title-en="{esc(p["title_en"])} | Robert Ďurica">', 1)
     src = ""
     if p.get("sources"):
-        src = '<aside class="sources"><p class="label">Zdroje</p><ul>' + "".join(
-            f'<li><a href="{esc(u)}" target="_blank" rel="noopener">{esc(n)}</a></li>' for n, u in p["sources"]) + "</ul></aside>"
-    others = [q for q in posts if q["slug"] != p["slug"]][:4]
-    nav = ('<section class="more-posts wrap" aria-labelledby="mp-h"><h2 id="mp-h" data-en="More articles">Ďalšie články</h2><div class="bl3">'
+        n = len(p["sources"])
+        src = f'<details class="sources"><summary><b data-en="Sources">Zdroje</b> <i>{n}</i></summary><ul>' + "".join(
+            f'<li><a href="{esc(u)}" target="_blank" rel="noopener">{esc(n)}</a></li>' for n, u in p["sources"]) + "</ul></details>"
+    prose, heads = telo(p, "../../")
+    toc = ""
+    if len(heads) >= 7:
+        toc = '<details class="obsah"><summary><b data-en="Contents">Obsah</b> <i>' + str(len(heads)) + '</i></summary><ol>' + "".join(f'<li><a href="#{i}">{esc(t)}</a></li>' for i, t in heads) + "</ol></details>"
+    others = pribuzne(p, posts)
+    nav = ('<section class="more-posts wrap" aria-labelledby="mp-h"><h2 id="mp-h" data-en="More articles">Čítaj ďalej</h2><div class="bl3">'
            + "".join(post_card(q, "../../", f"../{q['slug']}/") for q in others) + '</div><p class="mp-all"><a class="btn" href="../" data-en="All articles">Všetky články</a></p></section>') if others else ""
     alt_en = f' data-en-alt="{esc(p["cover_alt_en"])}"' if p.get("cover_alt_en") else ""
     cover_fig = f'<figure class="post-cover">{pic(p, "../../", "(min-width: 48rem) 50rem, 100vw", True, False, esc(p.get("cover_alt", "")), alt_en)}</figure>\n    ' if cv else ""
     nosi = " data-nosi" if p.get("nosi") else ""   # posts about the AI/SI rename keep their wording
     body = f"""  <article class="post"{nosi}>
     <header class="p-head"><span class="p-w" aria-hidden="true"></span><div class="wrap">
-    <p class="label"><a href="../">Blog</a> · <time datetime="{p['date']}"{den(p, 'title_en', en_date(p['date']))}>{sk_date(p['date'])}</time></p>
+    <p class="label"><a href="../">Blog</a> · <span data-en="{topic(p)[2]}">{topic(p)[1]}</span> · <time datetime="{p['date']}"{den(p, 'title_en', en_date(p['date']))}>{sk_date(p['date'])}</time><span class="rt" data-en=" · {citanie(p)} min read"> · {citanie(p)} min čítania</span></p>
     <h1{den(p, 'title_en', p.get('title_en', ''))}>{esc(p['title'])}</h1>
     <p class="lead"{den(p, 'lead_en', p.get('lead_en', ''))}>{esc(p['lead'])}</p>
     <p class="tags">{tags_html(p)}</p>
+    <div class="post-tools"></div>
     </div></header>
     <div class="p-sheet"><div class="p-col">
-    {cover_fig}<div class="prose">
-{p['body']}
+    {cover_fig}{fakty(p)}{toc}<div class="prose">
+{prose}
     </div>
     {src}
-    <div class="post-cta">
-      <p><b data-en="Want to try something like this yourself?">Chceš si niečo také vyskúšať sám?</b> <span data-en="I’ll show you on your own stuff. The first chat is free.">Ukážem ti to na tvojich vlastných veciach. Prvý rozhovor je zadarmo.</span></p>
-      <a class="btn btn-red" href="../../#cennik" data-en="See prices">Pozri cenník</a>
-    </div>
+    <aside class="post-cta">
+      {vec("telefon", "../../")}
+      <p class="pc-k" data-en="Follow me">Sleduj ma</p>
+      <p data-en="New articles, videos and things I build land on Instagram first.">Nové články, videá a veci, ktoré staviam, dávam ako prvé na Instagram.</p>
+      <p class="cta"><a class="btn btn-red" href="https://www.instagram.com/duriica/" target="_blank" rel="noopener">@duriica</a> <a class="btn" href="../../#cennik" data-en="Want help with AI?">Chceš pomôcť s AI?</a></p>
+    </aside>
     </div></div>
     {nav}
   </article>
@@ -185,20 +356,38 @@ def build_index(posts):
     used = {topic(p)[0] for p in posts}
     chips = '<button type="button" data-f="" aria-pressed="true" data-en="All">Všetko</button>' + "".join(
         f'<button type="button" data-f="{k[0]}" aria-pressed="false" data-en="{k[2]}">{k[1]}</button>' for k in TOPICS if k[0] in used)
-    cards = "".join(post_card(p, "../", f"{p['slug']}/", n == 0) for n, p in enumerate(posts))
-    body = f"""  <div class="wrap b-idx">
+    # veľká karta s najnovším článkom, pás osobných článkov, potom všetko po mesiacoch; staršie sa ukážu po ťuknutí
+    ja = [p for p in posts[4:] if p.get("moje")][:9]   # "moje": true v hlavičke článku
+    pas = "".join(post_card(p, "../", f"{p['slug']}/") for p in ja)
+    cards, mes, NOVE = "", "", 14
+    for n, p in enumerate(posts[1:]):
+        y, m = p["date"].split("-")[:2]
+        if (y, m) != mes:
+            mes = (y, m); cards += f'<h2 class="b-m"{" data-old" if n >= NOVE else ""} data-en="{MONTHS_EN[int(m) - 1]}">{MESIACE[int(m) - 1]}</h2>'
+        c = post_card(p, "../", f"{p['slug']}/")
+        cards += c.replace("<a ", "<a data-old ", 1) if n >= NOVE else c
+    old = max(0, len(posts) - 1 - NOVE)
+    body = f"""  <div class="wrap b-idx" id="bidx">
   <h1>Blog</h1>
   <p class="lead" data-en="AI news that caught my eye and pieces of my life. I pick the topics myself.">Novinky z AI, ktoré ma zaujali, aj kúsky z môjho života. Témy vyberám ja sám.</p>
   <div class="b-f" role="group" aria-label="Témy">{chips}</div>
+  <div class="b-top">{post_card(posts[0], "../", f"{posts[0]['slug']}/", True)}</div>
+  <section class="b-ja" aria-labelledby="bja"><h2 id="bja" data-en="From my world">Z môjho sveta</h2><div class="b-pas">{pas}</div></section>
   <div class="bl3" id="posts">{cards}</div>
+  <p class="b-viac"><button class="btn" type="button" id="bold" data-en="Older articles ({old})">Staršie články ({old})</button></p>
   </div>
   <script>
-  document.querySelector(".b-f").addEventListener("click", function (e) {{
-    var b = e.target.closest("button"); if (!b) return; var f = b.dataset.f;
-    this.querySelectorAll("button").forEach(function (x) {{ x.setAttribute("aria-pressed", x === b); }});
-    var first = true;
-    document.querySelectorAll("#posts .pc").forEach(function (c) {{ var on = !f || c.dataset.t === f; c.hidden = !on; }});
-  }});
+  (function () {{
+    var box = document.getElementById("bidx"), all = [].slice.call(document.querySelectorAll("#posts > *")), top = document.querySelector(".b-top .pc");
+    function months() {{ var h = null, n = 0; all.concat([null]).forEach(function (c) {{ if (!c || c.matches(".b-m")) {{ if (h) h.hidden = !n; h = c; n = 0; }} else if (!c.hidden) n++; }}); }}
+    document.querySelector(".b-f").addEventListener("click", function (e) {{
+      var b = e.target.closest("button"); if (!b) return; var f = b.dataset.f;
+      this.querySelectorAll("button").forEach(function (x) {{ x.setAttribute("aria-pressed", x === b); }});
+      box.classList.toggle("fil", !!f); top.hidden = !!f && top.dataset.t !== f;
+      all.forEach(function (c) {{ if (c.matches(".pc")) c.hidden = !!f && c.dataset.t !== f; }}); months();
+    }});
+    document.getElementById("bold").addEventListener("click", function () {{ box.classList.add("vse"); }});
+  }})();
   </script>
 """
     open(os.path.join(ROOT, "blog", "index.html"), "w", encoding="utf-8").write(head + body + FOOT.format(rel="../"))
@@ -281,7 +470,7 @@ def post_card(q, rel, href, big=False, h="b"):
             + pic(q, rel, "(min-width: 44rem) 74rem, 130vw" if big else "(min-width: 60rem) 25rem, (min-width: 44rem) 33vw, 36vw", big)
             + f'<span class="pc-t"><b{den(q, "title_en", q.get("title_en", ""))}>{esc(q["title"])}</b>'
             + (f'<p{den(q, "lead_en", q.get("lead_en", ""))}>{esc(q["lead"])}</p>' if big else "")
-            + f'<small{den(q, "title_en", en_date(q["date"]))}>{sk_date(q["date"])}</small></span></a>')
+            + f'<small{den(q, "title_en", en_date(q["date"]) + f" · {citanie(q)} min")}>{sk_date(q["date"])} · {citanie(q)} min</small></span></a>')
 
 def latest_teaser(posts):
     """Blog na titulke: najnovší článok veľký, ďalších šesť pod ním a tri návody s "titulka" v meta."""

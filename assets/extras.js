@@ -178,9 +178,9 @@
     var post = doc.querySelector('article.post'), prose = post && post.querySelector('.prose'); if (!prose) return;
     var label = post.querySelector('.label'), tags = post.querySelector('.tags');
     var words = (prose.textContent || '').trim().split(/\s+/).length, mins = Math.max(1, Math.round(words / 200));
-    if (label) { var rt = doc.createElement('span'); rt.className = 'rt'; label.appendChild(rt); RD.onLang(function () { rt.textContent = ' · ' + mins + T(' min čítania', ' min read'); }); }
+    if (label && !label.querySelector('.rt')) { var rt = doc.createElement('span'); rt.className = 'rt'; label.appendChild(rt); RD.onLang(function () { rt.textContent = ' · ' + mins + T(' min čítania', ' min read'); }); }
 
-    var bar = doc.createElement('div'); bar.className = 'post-tools';
+    var bar = post.querySelector('.post-tools') || doc.createElement('div'); bar.className = 'post-tools';
     var url = (doc.querySelector('link[rel=canonical]') || {}).href || location.href, title = (post.querySelector('h1') || {}).textContent || doc.title;
     function btn(cls, icon) { var b = doc.createElement('button'); b.type = 'button'; b.className = 'pt ' + cls; b.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icon + '</svg><span></span>'; bar.appendChild(b); return b; }
     var bShare = btn('pt-share', '<path d="M12 15V4m-3.5 3.5L12 4l3.5 3.5"/><path d="M5 12v7h14v-7"/>');

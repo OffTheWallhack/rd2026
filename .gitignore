@@ -2,3 +2,5 @@ tools/cv/f/
 tools/cv/*.html
 _icons/
 tools/cv/sign.png
+
+__pycache__/

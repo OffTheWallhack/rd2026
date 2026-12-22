@@ -14,17 +14,11 @@
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/big-shoulders.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/barlow-400.woff2" crossorigin>
 <link rel="stylesheet" href="../assets/common.css">
-<style>
-.ty { max-width: 36rem; padding-top: clamp(3rem, 10vw, 6rem); padding-bottom: clamp(3rem, 10vw, 6rem); }
-.ty img { width: 4.5rem; height: 4.5rem; border-radius: 50%; object-fit: cover; margin-bottom: 1.25rem; }
-.ty h1 { font-size: clamp(2rem, 6vw, 2.8rem); line-height: 1.08; letter-spacing: -.02em; margin: 0 0 .75rem; }
-.ty p { font-size: 1.1rem; color: var(--muted); margin: 0 0 1.5rem; }
-.ty .what { color: var(--ink); font-weight: 600; }
-.ty small { display: block; margin-top: 1.5rem; color: var(--muted); }
-</style>
 <link rel="stylesheet" href="../assets/brand.css">
+<link rel="stylesheet" href="../assets/blog3d.css">
+<link rel="stylesheet" href="../assets/strana.css">
 </head>
-<body>
+<body class="dk">
 <header class="bar">
   <div class="wrap bar-in">
     <a class="brand" href="../"><span class="dot" aria-hidden="true"></span><span class="bn-l">Robert Ďurica</span></a>
@@ -34,15 +28,22 @@
   </div>
 </header>
 
-<main id="main" class="wrap ty">
-  <img src="../img/avatar.webp" width="320" height="320" alt="Robert Ďurica">
-  <h1 data-en="Payment received. Thank you!">Platba prešla. Ďakujem!</h1>
-  <p><span class="what" id="what"></span> <span id="next"></span></p>
-  <div class="actions">
-    <a class="btn btn-green" id="tyWa" href="#" target="_blank" rel="noopener" data-en="Message me on WhatsApp">Napíš mi na WhatsApp</a>
-    <a class="btn" href="mailto:r@durica.si">r@durica.si</a>
-  </div>
-  <small data-en="The receipt from Stripe is in your e-mail. If you need an invoice for a company, just write me the company details.">Potvrdenie od Stripe máš v maili. Ak potrebuješ faktúru na firmu, napíš mi jej údaje.</small>
+<main id="main" class="blog">
+  <header class="hl"><span class="p-w" aria-hidden="true"></span><div class="wrap">
+    <h1 data-en="Payment received. Thank you!">Platba prešla. Ďakujem!</h1>
+    <p class="lead"><span class="what" id="what"></span> <span id="next"></span></p>
+    <p class="cta"><a class="btn wa" id="tyWa" href="#" target="_blank" rel="noopener" data-en="Message me on WhatsApp">Napíš mi na WhatsApp</a> <a class="btn" href="mailto:r@durica.si">r@durica.si</a></p>
+    <span class="ob" aria-hidden="true"><img src="../img/brand/3d/medaila_a.webp" width="440" height="440" alt=""><img src="../img/brand/3d/medaila_b.webp" width="440" height="440" alt=""></span>
+  </div></header>
+  <div class="p-sheet"><div class="wrap">
+    <h2 data-en="What happens next">Čo bude ďalej</h2>
+    <ol class="kr">
+      <li data-en="<b>Message me.</b> The button above opens WhatsApp with the text ready."><b>Napíš mi.</b> Tlačidlo hore otvorí WhatsApp aj s pripraveným textom.</li>
+      <li data-en="<b>I’ll reply</b> and we’ll sort out the details."><b>Ozvem sa</b> a dohodneme detaily.</li>
+      <li data-en="<b>Receipt:</b> it’s in your e-mail from Stripe. If you need an invoice for a company, just write me the company details."><b>Potvrdenie</b> od Stripe máš v maili. Ak potrebuješ faktúru na firmu, napíš mi jej údaje.</li>
+    </ol>
+    <div class="kt t ma mt3"><span class="ob" aria-hidden="true"><img src="../img/brand/3d/dokument_a.webp" width="440" height="440" loading="lazy" alt=""><img src="../img/brand/3d/dokument_b.webp" width="440" height="440" loading="lazy" alt=""></span><h2 data-en="While you wait">Kým sa ozvem</h2><p data-en="Flip through my AI handbook. It’s free.">Prelistuj si moju AI príručku. Je zadarmo.</p><p><a class="btn btn-red" href="../na-stiahnutie/" data-en="Free downloads">Na stiahnutie</a></p></div>
+  </div></div>
 </main>
 
 <footer class="foot">

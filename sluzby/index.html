@@ -26,23 +26,12 @@
 <link rel="stylesheet" href="../assets/common.css">
 <link rel="stylesheet" href="../assets/blog.css?v=3d">
 <link rel="stylesheet" href="../appky/robos.css">
-<style>
-.sluzby-grid { display: grid; gap: 1.25rem; margin: 2rem 0; }
-@media (min-width: 48rem) { .sluzby-grid { grid-template-columns: 1fr 1fr; } }
-.sluzba { border: 1px solid var(--line, #ddd); border-radius: 16px; padding: 1.5rem; background: var(--card, #fff); display: flex; flex-direction: column; gap: .6rem; }
-.sluzba h2 { margin: 0; font-size: 1.45rem; line-height: 1.15; }
-.sluzba p { margin: 0; }
-.sluzba .s-for { color: var(--muted, #666); }
-.sluzba .s-price { font: 700 1.3rem var(--f, inherit); margin-top: auto; padding-top: .5rem; }
-.sluzba .s-price small { display: block; font: 400 .9rem var(--f, inherit); color: var(--muted, #666); }
-.sluzby-contact { border-radius: 16px; padding: 1.5rem; border: 1px solid var(--line, #ddd); margin: 2rem 0 3rem; }
-.sluzby-contact h2 { margin-top: 0; }
-.sluzby-contact .go { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
-</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"OfferCatalog","name":"Služby pre firmy – Robert Ďurica","url":"https://durica.si/sluzby/","inLanguage":"sk","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"AI portál na doklady pre účtovníkov"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Event Hub pre eventové tímy"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Praktický AI workshop pre firmy"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Hudba na mieru pre eventy, streamy a značky"}}]}</script>
 <link rel="stylesheet" href="../assets/brand.css">
+<link rel="stylesheet" href="../assets/blog3d.css">
+<link rel="stylesheet" href="../assets/strana.css">
 </head>
-<body>
+<body class="dk">
 <a class="skip" href="#main">Preskočiť na obsah</a>
 <div class="progress" aria-hidden="true"></div>
 <header class="bar">
@@ -55,55 +44,53 @@
     </div>
   </div>
 </header>
-<main id="main" class="wrap blog">
-  <header class="blog-head">
-    <p class="label"><span class="dot" aria-hidden="true"></span> Služby pre firmy</p>
-    <h1>Štyri veci, ktoré viem spraviť pre vás.</h1>
+<main id="main" class="blog">
+  <header class="hl"><span class="p-w" aria-hidden="true"></span><div class="wrap">
+    <h1>Štyri veci, ktoré viem spraviť pre vás</h1>
     <p class="lead">Staviam si vlastné appky a nástroje s AI. Niektoré z nich sa hodia aj iným. Tu je, čo to je, pre koho a od koľko.</p>
-  </header>
-
-  <div class="sluzby-grid">
-    <article class="sluzba" id="doklady">
-      <p class="label">Účtovníctvo</p>
-      <h2>AI portál na doklady pre účtovníkov</h2>
-      <p>Klient odfotí bloček alebo faktúru a nahrá ju do portálu. AI z nej prečíta údaje a pripraví ich na export do Pohody. Účtovníčka už neprepisuje ručne.</p>
-      <p class="s-for"><b>Pre koho:</b> účtovné kancelárie a samostatné účtovníčky, ktoré používajú Pohodu.</p>
-      <p class="s-price">od 39 € / mesiac <small>za kanceláriu, nastavenie podľa dohody</small></p>
-    </article>
-
-    <article class="sluzba" id="eventhub">
-      <p class="label">Eventy</p>
-      <h2>Event Hub pre eventové tímy</h2>
-      <p>Eventy, autá, šoféri, bločky a výplaty na jednom mieste, v mobile aj v počítači. Postavil som si ho pre vlastnú prácu na eventoch a viem ho prispôsobiť vášmu tímu.</p>
-      <p class="s-for"><b>Pre koho:</b> eventové a produkčné agentúry, tímy so šoférmi a technikou.</p>
-      <p class="s-price">od 490 € nastavenie <small>+ od 49 € / mesiac prevádzka a úpravy</small></p>
-    </article>
-
-    <article class="sluzba" id="ai-workshop">
-      <p class="label">Školenia</p>
-      <h2>Praktický AI workshop pre firmy</h2>
-      <p>Pol dňa s vaším tímom. Ukážem na vašich reálnych úlohách, ako používať AI na texty, maily, tabuľky a obsah. Každý si niečo vyskúša sám.</p>
-      <p class="s-for"><b>Pre koho:</b> firmy, coworkingy a tímy, ktoré chcú s AI začať v praxi, bez teórie.</p>
-      <p class="s-price">od 490 € <small>pol dňa (cca 4 hodiny), do 15 ľudí, u vás alebo online</small></p>
-    </article>
-
-    <article class="sluzba" id="hudba">
-      <p class="label">Hudba</p>
-      <h2>Hudba na mieru pre eventy, streamy a značky</h2>
-      <p>Jingly, intrá a hudba do pozadia podľa vášho zadania. Pošlete mi, aký má byť vibe, a dostanete hotové skladby na použitie.</p>
-      <p class="s-for"><b>Pre koho:</b> organizátori eventov, streameri, esport tímy a značky.</p>
-      <p class="s-price">od 79 € <small>za jingle alebo intro, väčšie balíky podľa dohody</small></p>
-    </article>
-  </div>
-
-  <section class="sluzby-contact" id="kontakt">
-    <h2>Zaujalo vás niečo?</h2>
-    <p>Napíšte mi, o ktorú službu ide. Ozvem sa a dohodneme si krátky hovor. Prvý rozhovor je zadarmo.</p>
-    <div class="go">
-      <a class="btn btn-dark" href="mailto:r@durica.si?subject=Slu%C5%BEby%20pre%20firmy">Napísať na r@durica.si</a>
-      <a class="btn wa" href="#">Napíš mi na WhatsApp</a>
-    </div>
-  </section>
+    <span class="ob" aria-hidden="true"><img src="../img/brand/3d/kufrik_a.webp" width="440" height="440" alt=""><img src="../img/brand/3d/kufrik_b.webp" width="440" height="440" alt=""></span>
+  </div></header>
+  <div class="p-sheet"><div class="wrap">
+    <div class="sl"><article class="kt ma " id="doklady">
+        <span class="ob" aria-hidden="true"><img src="../img/brand/3d/dokument_a.webp" width="440" height="440" loading="lazy" alt=""><img src="../img/brand/3d/dokument_b.webp" width="440" height="440" loading="lazy" alt=""></span>
+        <p class="tema">Účtovníctvo</p>
+        <h2>AI portál na doklady pre účtovníkov</h2>
+        <p>Klient odfotí bloček alebo faktúru a nahrá ju do portálu. AI z nej prečíta údaje a pripraví ich na export do Pohody. Účtovníčka už neprepisuje ručne.</p>
+        <p class="pre"><b>Pre koho:</b> účtovné kancelárie a samostatné účtovníčky, ktoré používajú Pohodu.</p>
+        <p class="cena"><b>od 39 € / mesiac</b> <span>za kanceláriu, nastavenie podľa dohody</span></p>
+        <p><a class="btn btn-red" data-sluzba="AI portál na doklady pre účtovníkov" href="mailto:r@durica.si?subject=Slu%C5%BEby%20pre%20firmy">Mám záujem</a></p>
+      </article><article class="kt ma t" id="eventhub">
+        <span class="ob" aria-hidden="true"><img src="../img/brand/3d/vysielacka_a.webp" width="440" height="440" loading="lazy" alt=""><img src="../img/brand/3d/vysielacka_b.webp" width="440" height="440" loading="lazy" alt=""></span>
+        <p class="tema">Eventy</p>
+        <h2>Event Hub pre eventové tímy</h2>
+        <p>Eventy, autá, šoféri, bločky a výplaty na jednom mieste, v mobile aj v počítači. Postavil som si ho pre vlastnú prácu na eventoch a viem ho prispôsobiť vášmu tímu.</p>
+        <p class="pre"><b>Pre koho:</b> eventové a produkčné agentúry, tímy so šoférmi a technikou.</p>
+        <p class="cena"><b>od 490 € nastavenie</b> <span>+ od 49 € / mesiac prevádzka a úpravy</span></p>
+        <p><a class="btn btn-red" data-sluzba="Event Hub pre eventové tímy" href="mailto:r@durica.si?subject=Slu%C5%BEby%20pre%20firmy">Mám záujem</a></p>
+      </article><article class="kt ma " id="ai-workshop">
+        <span class="ob" aria-hidden="true"><img src="../img/brand/3d/ziarovka_a.webp" width="440" height="440" loading="lazy" alt=""><img src="../img/brand/3d/ziarovka_b.webp" width="440" height="440" loading="lazy" alt=""></span>
+        <p class="tema">Školenia</p>
+        <h2>Praktický AI workshop pre firmy</h2>
+        <p>Pol dňa s vaším tímom. Ukážem na vašich reálnych úlohách, ako používať AI na texty, maily, tabuľky a obsah. Každý si niečo vyskúša sám.</p>
+        <p class="pre"><b>Pre koho:</b> firmy, coworkingy a tímy, ktoré chcú s AI začať v praxi, bez teórie.</p>
+        <p class="cena"><b>od 490 €</b> <span>pol dňa (cca 4 hodiny), do 15 ľudí, u vás alebo online</span></p>
+        <p><a class="btn btn-red" data-sluzba="Praktický AI workshop pre firmy" href="mailto:r@durica.si?subject=Slu%C5%BEby%20pre%20firmy">Mám záujem</a></p>
+      </article><article class="kt ma " id="hudba">
+        <span class="ob" aria-hidden="true"><img src="../img/brand/3d/sluchadla_a.webp" width="440" height="440" loading="lazy" alt=""><img src="../img/brand/3d/sluchadla_b.webp" width="440" height="440" loading="lazy" alt=""></span>
+        <p class="tema">Hudba</p>
+        <h2>Hudba na mieru pre eventy, streamy a značky</h2>
+        <p>Jingly, intrá a hudba do pozadia podľa vášho zadania. Pošlete mi, aký má byť vibe, a dostanete hotové skladby na použitie.</p>
+        <p class="pre"><b>Pre koho:</b> organizátori eventov, streameri, esport tímy a značky.</p>
+        <p class="cena"><b>od 79 €</b> <span>za jingle alebo intro, väčšie balíky podľa dohody</span></p>
+        <p><a class="btn btn-red" data-sluzba="Hudba na mieru pre eventy, streamy a značky" href="mailto:r@durica.si?subject=Slu%C5%BEby%20pre%20firmy">Mám záujem</a></p>
+      </article></div>
+    <section class="kt c ma" id="kontakt">
+      <span class="ob" aria-hidden="true"><img src="../img/brand/3d/telefon_a.webp" width="440" height="440" loading="lazy" alt=""><img src="../img/brand/3d/telefon_b.webp" width="440" height="440" loading="lazy" alt=""></span>
+      <h2>Zaujalo vás niečo?</h2>
+      <p>Napíšte mi, o ktorú službu ide. Ozvem sa a dohodneme si krátky hovor. Prvý rozhovor je zadarmo.</p>
+      <p class="cta"><a class="btn wa" href="#">Napísať na WhatsApp</a> <a class="btn" href="mailto:r@durica.si?subject=Slu%C5%BEby%20pre%20firmy">r@durica.si</a></p>
+    </section>
+  </div></div>
 </main>
 <footer class="foot">
   <div class="wrap">
@@ -112,6 +99,7 @@
   </div>
 </footer>
 <script src="../assets/common.js"></script>
+<script>document.querySelectorAll("[data-sluzba]").forEach(function (a) { a.href = "https://wa.me/421908109541?text=" + encodeURIComponent("Ahoj Robo, zaujíma ma: " + a.dataset.sluzba + ". "); a.target = "_blank"; a.rel = "noopener"; });</script>
 <script src="../appky/robos.js" defer></script>
 <script src="/stats.js" defer></script>
 </body>

@@ -6563,7 +6563,7 @@ const DH_WORLDS = {
     jumps: [[430, 3, 30, 14, 60], [890, 3.6, 30, 14, 60], [1350, 2.8, 30, 14, 60], [1730, 4, 32, 15, 60], [2160, 3.2, 30, 14, 60], [2490, 2.6, 30, 14, 60]],
     kick: [[260, 4.5, 22, 8, 36], [650, 5, 22, 8, 36], [1120, 5.4, 24, 8, 36], [1540, 5, 22, 8, 36], [1960, 5.6, 24, 8, 36], [2330, 4.4, 22, 8, 36]],
     waves: [4.2, 34], bend: [[220, 600, .7], [45, 170, 2.1]], wk: .00024, wall: 470, crag: 5, nz: [11, 4.2, 1.1, .15], surf: 'grass', tex: 'grass',
-    pal: { lit: 0x9bc95a, shade: 0x46733a, rock: 0x8a8270, rockAt: .5, alt: 0xc2bb5c },
+    pal: { lit: 0x8fa85a, shade: 0x4c6a3a, rock: 0x8a8270, rockAt: .5, alt: 0xb5a95a },
     sky: { top: 0x3f7fd6, bot: 0xd2e5f2, fog: 0xc9dcea, near: 420, far: 1450, hemi: .78, sun: 2.5, sunCol: 0xfff4e0, exp: .95, dir: [-40, 60, -20] },
     trees: { kind: 'spruce', in: 175, out: 260, dens: .45, top: { kind: 'dwarf', until: 620, in: 95 } }, lift: null, poles: ['#e8322f', '#f4f4f4'], gate: 72 },
   lomnica: { id: 'lomnica', name: 'SKALNATÉ PLESO', area: 'Vysoké Tatry · podvečer', km: '2,0 km', tag: 'strmé · skaly · kabínky', ac: '#ffb36b',
@@ -6671,7 +6671,7 @@ const dhMats = {};
 function dhChunk(ci, cj, lod) {
   const key = ci + ',' + cj + ',' + lod; let m = DH.chunks.get(key); if (m) return m;
   const N = lod ? 8 : 48, st = DH_CH / N, x0 = ci * DH_CH, z0 = cj * DH_CH, V = N + 1, skirt = 4 * V;
-  const pos = new Float32Array((V * V + skirt) * 3), nor = new Float32Array((V * V + skirt) * 3), col = new Float32Array((V * V + skirt) * 3), uv = new Float32Array((V * V + skirt) * 2);
+  const pos = new Float32Array((V * V + skirt) * 3), nor = new Float32Array((V * V + skirt) * 3), col = new Float32Array((V * V + skirt) * 3), uv = new Float32Array((V * V + skirt) * 2), aC = new Float32Array((V * V + skirt) * 3);
   const nv = new THREE.Vector3(), c = new THREE.Color(), W = DH.w, Pc = DH.pal, s = W.seed, sun = DH.sun; let k = 0;
   const put = (x, y, z, n) => {
     pos[k * 3] = x; pos[k * 3 + 1] = y; pos[k * 3 + 2] = z; nor[k * 3] = n.x; nor[k * 3 + 1] = n.y; nor[k * 3 + 2] = n.z;
@@ -6680,11 +6680,10 @@ function dhChunk(ci, cj, lod) {
     if (W.pal.rockN) rk = Math.max(rk, clamp((dhNoise(x / 42, z / 42, s + 6) - W.pal.rockN) * 4, 0, 1) * clamp((Math.abs(x - dhCX(z)) - 30) / 40, 0, 1));
     c.copy(Pc.shade).lerp(Pc.lit, clamp(.25 + .55 * lit + .2 * sh, 0, 1));
     if (Pc.alt) c.lerp(Pc.alt, clamp(dhNoise(x / 70, z / 70, s + 5) * .9, 0, .5));
-    c.lerp(Pc.rock, rk);
     if (W.sand) { const sk = dhSandK(x, z); if (sk > 0) c.lerp(Pc.sand, sk * .92); }
     if (W.iceZ) { const ik = dhIceK(x, z); if (ik > 0) c.lerp(Pc.ice, ik * (.75 + .25 * sh)); }
     if (DH.lake) { const lk = dhLakeK(x, z); if (lk > 0) c.lerp(Pc.ice, lk); }
-    col[k * 3] = c.r; col[k * 3 + 1] = c.g; col[k * 3 + 2] = c.b; uv[k * 2] = x / 7; uv[k * 2 + 1] = z / 7; k++;
+    col[k * 3] = c.r; col[k * 3 + 1] = c.g; col[k * 3 + 2] = c.b; uv[k * 2] = x / 7; uv[k * 2 + 1] = z / 7; aC[k * 3] = x - dhCX(z); aC[k * 3 + 1] = rk; aC[k * 3 + 2] = DH.lake ? dhLakeK(x, z) : W.iceZ ? dhIceK(x, z) : W.sand ? -dhSandK(x, z) : 0; k++;
   };
   for (let j = 0; j < V; j++) for (let i = 0; i < V; i++) { const x = x0 + i * st, z = z0 + j * st; put(x, dhH(x, z), z, dhNormal(x, z, nv)); }
   const idx = [];
@@ -6698,7 +6697,7 @@ function dhChunk(ci, cj, lod) {
   });
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
-  g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setIndex(idx);
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setAttribute('aC', new THREE.BufferAttribute(aC, 3)); g.setIndex(idx);
   g.computeBoundingSphere();
   m = new THREE.Mesh(g, DH.mat); m.receiveShadow = !lod; m.matrixAutoUpdate = false; m.updateMatrix(); m.visible = false; DH.g.add(m);
   DH.chunks.set(key, m); return m;
@@ -6743,7 +6742,7 @@ function dhGrassTex() {
   }, [1, 1]);
 }
 function dhTextTex(txt, bg, fg, w, h) {
-  return canvasTex(w || 512, h || 128, (g, W, H) => { g.fillStyle = bg; g.fillRect(0, 0, W, H); g.fillStyle = fg; g.font = '900 ' + Math.round(H * .62) + 'px "Chakra Petch",system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, W / 2, H / 2 + H * .04); });
+  return canvasTex(w || 512, h || 128, (g, W, H) => { g.fillStyle = bg; g.fillRect(0, 0, W, H); g.fillStyle = fg; let fs = Math.round(H * .62); const ft = () => { g.font = '900 ' + fs + 'px "Chakra Petch",system-ui,sans-serif'; }; ft(); while (g.measureText(txt).width > W * .95 && fs > 12) { fs -= 2; ft(); } g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, W / 2, H / 2 + H * .04); });
 }
 function dhFlagTex() {
   return canvasTex(192, 128, (g, w, h) => {
@@ -6759,6 +6758,31 @@ function dhFlagTex() {
 // stripes for poles: two colours in bands
 const dhStripeTex = (a, b, n) => canvasTex(8, 64, (g, w, h) => { for (let i = 0; i < n; i++) { g.fillStyle = i % 2 ? b : a; g.fillRect(0, i * h / n, w, h / n); } });
 
+// the slope itself: a groomed piste with ridges and ski tracks, wind-blown snow beside it, layered rock on the steep parts; in summer a meadow with a dirt track and flowers
+DH.rockU = { value: new THREE.Color(0x777777) };
+function dhGround(tex) {
+  const snow = tex !== 'grass', m = new THREE.MeshStandardMaterial({ vertexColors: true, map: snow ? dhSnowTex() : dhGrassTex(), side: THREE.DoubleSide, roughness: 1, envMapIntensity: .55 }); m.defines.GFX_CLEAN = '';
+  m.onBeforeCompile = sh => { sh.uniforms.uRk = DH.rockU;
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 aC; varying vec3 vC3;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvC3 = aC;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vC3; uniform vec3 uRk; float hB = 0., rO = .95, fn_ = 0.;').replace('#include <map_fragment>', '').replace('#include <color_fragment>', `#include <color_fragment>
+    { vec2 p = vGW.xz; float ds = length(vGW - cameraPosition), dx = vC3.x, ice = max(vC3.z, 0.), snd = max(-vC3.z, 0.); fn_ = 1. - smoothstep(10., 62., ds); float a = gN(p * .045), b = gN(p * .37 + 5.), c = fn_ > .01 ? gN(p * 3.3) : .5, d = fn_ > .01 ? gN(p * 13.) : .5;
+      vec3 tx = mix(texture2D(map, vMapUv).rgb, vec3(.93), smoothstep(8., 40., ds)); vec3 base = diffuseColor.rgb;
+      ${snow ? `float pi_ = (1. - smoothstep(38., 47., abs(dx) + (b - .5) * 9.)) * (1. - ice); float rid = sin(dx * 24. + sin(p.y * .05) * 2.), fr_ = 1. - smoothstep(7., 30., ds);
+      base *= mix(vec3(.9, .94, 1.02), vec3(1.05, 1.04, 1.02), smoothstep(.25, .75, a * .6 + b * .4)) * mix(1., .955, pi_) * mix(vec3(1.), tx, .35);
+      base *= 1. - pi_ * fr_ * .045 * (rid * .5 + .5); hB += pi_ * rid * .0065 * fr_;
+      { float q = dx + sin(p.y * .021 + 1.) * 9. + sin(p.y * .06) * 2.5, t = abs(fract(q / 11.) - .5) * 11., e = smoothstep(.16, .05, abs(t - .22)); base *= 1. - e * pi_ * .1 * (1. - smoothstep(20., 90., ds)); hB -= e * pi_ * .02 * fn_; }
+      hB += (1. - pi_) * (sin(p.y * 1.7 + b * 9. + p.x * .5) * .03 + c * .05) * fn_ * (1. - ice); rO = mix(.86, .7, pi_);
+      base += step(.9965, gH(floor(p * 17.))) * fn_ * .5 * (1. - ice);
+      if (ice > .01) { float cr = smoothstep(.035, .0, abs(gN(p * .16) - .5)) + smoothstep(.02, .0, abs(gN(p * .43 + 9.) - .5)) * .5; base = mix(base, mix(vec3(.2, .42, .55), vec3(.62, .78, .87), clamp(a * .7 + cr * .6 + b * .3, 0., 1.)), ice * .85); rO = mix(rO, .14 + cr * .3, ice); }`
+      : `float tr = abs(dx + sin(p.y * .017) * 7. + sin(p.y * .043 + 1.) * 2.), rut = smoothstep(.62, .3, abs(tr - .95) + (c - .5) * .5) * (1. - snd), mid = smoothstep(2.6, 1.7, tr + (b - .5) * 1.4);
+      base *= tx * mix(.78, 1.2, a * .5 + b * .5) * (.84 + c * .32); base = mix(base, base * vec3(1.25, 1.12, .7), smoothstep(.55, .8, b) * .5); vec3 dirt = vec3(.2, .13, .07) * (.7 + c * .6);
+      base = mix(base, dirt, max(rut * .85, mid * .28)); hB += (c * .6 + d * .4) * .055 * fn_ - rut * .05 * fn_; if (snd > .01) { base = mix(base, base * (.86 + .2 * sin(p.y * 2.4 + b * 8.) * .5 + c * .14), snd); }
+      { vec2 f = floor(p * 5.5); float r = gH(f), k = step(.975, r) * smoothstep(.42, .6, gN(p * .11 + 3.)) * (1. - mid) * (1. - snd) * (1. - smoothstep(8., 40., ds)); vec2 o = fract(p * 5.5) - .5; k *= smoothstep(.34, .22, length(o)); float w = gH(f + 7.); base = mix(base, w < .4 ? vec3(.85, .8, .2) : w < .7 ? vec3(.85, .84, .8) : vec3(.45, .2, .6), k); }`}
+      float rk = smoothstep(.34, .62, vC3.y + (b - .5) * .7 + (c - .5) * .25); if (rk > .01) { float st = gN(vec2(vGW.y * .55 + b * 2.4, a * 4.)), cr = gN(p * 1.2 + vGW.y); vec3 rc = uRk * mix(.55, 1.25, st * .65 + cr * .35) * (.82 + d * .36); base = mix(base, rc, rk); hB = mix(hB, (st * .5 + cr * .35 + d * .15) * .16 * fn_, rk); rO = mix(rO, .95, rk); }
+      diffuseColor.rgb = base; }`)
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = rO;').replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nif (fn_ > .01) normal = gBump(-vViewPosition, normal, hB);'); };
+  return m;
+}
 /* ---------- plants and rocks: placed on a jittered grid on both sides of the run, kept in bands along it ---------- */
 function dhVeg(W) {
   const g = new THREE.Group(), T = W.trees, cell = settings.q === 0 ? 30 : 22, lists = {};
@@ -6789,15 +6813,21 @@ function dhVeg(W) {
       push('rock', { x, y: dhH(x, zz), z: zz, s: s2, r: s2 * .9, h: s2 * 1.25 });
     }
   }
+  const snowW = W.tex !== 'grass';
+  if (settings.q > 0) for (let z = 40; z < W.L + 60; z += 9) for (let i = 0; i < 2; i++) {   // small stones and tufts along the edges of the run: they give the speed something to be measured by (no collisions)
+    const k = z * 7 + i, s = dhHash(k, 1, 31) < .5 ? -1 : 1, d = s * (13 + dhHash(k, 2, 31) * dhHash(k, 3, 31) * 80), zz = z + dhHash(k, 4, 31) * 9, x = dhCX(zz) + d; if (DH.lake && dhLakeK(x, zz) > 0) continue; const q = .16 + dhHash(k, 5, 31) * .3 + (Math.abs(d) > 46 ? .35 : 0);
+    push('peb', { x, y: dhH(x, zz), z: zz, s: q, r: 0, h: 0 });
+  }
   const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), Sv = new THREE.Vector3(), Pv = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0), C = new THREE.Color();
   const shapes = {
     pineSnow: () => { const a = new THREE.ConeGeometry(2.4, 5.6, 7, 1, true), b = new THREE.ConeGeometry(1.6, 4, 7, 1, true); a.translate(0, 3.8, 0); b.translate(0, 6.9, 0); return [[a, 0x24402f], [b, 0xdfe8ef]]; },
     spruce: () => { const a = new THREE.ConeGeometry(2.5, 6, 7, 1, true), b = new THREE.ConeGeometry(1.7, 4.4, 7, 1, true), t = new THREE.CylinderGeometry(.22, .3, 1.6, 5); a.translate(0, 4, 0); b.translate(0, 7.4, 0); t.translate(0, .8, 0); return [[a, 0x1f3b26], [b, 0x2a4d2f], [t, 0x4a3426]]; },
     dwarf: () => { const a = new THREE.IcosahedronGeometry(1.4, 0); a.scale(1.3, .62, 1.1); a.translate(0, .55, 0); return [[a, 0x2e4a2a]]; },
     leaf: () => { const a = new THREE.IcosahedronGeometry(2.6, 0), t = new THREE.CylinderGeometry(.25, .35, 4.2, 5); a.scale(1, .9, 1); a.translate(0, 6, 0); t.translate(0, 2.1, 0); return [[a, null], [t, 0x4b3826]]; },
-    rock: () => { const a = new THREE.IcosahedronGeometry(1, 0); a.translate(0, .25, 0); return [[a, 0x77706a]]; }
+    rock: () => [[PROPS.rock(1, snowW, '#' + new THREE.Color(W.pal.rock).getHexString()), 0, PROPS.material()]],
+    peb: () => [[PROPS.rock(3, false, '#' + new THREE.Color(W.pal.rock).getHexString()), 0, PROPS.material()]]
   };
-  if (settings.q > 0) { shapes.pineSnow = () => [[GFX.treeGeo('dhSnow'), 0xffffff, GFX.treeMat('snow')]]; shapes.spruce = () => [[GFX.treeGeo('dhSpruce'), 0xffffff, GFX.treeMat('pine')]]; shapes.leaf = () => [[GFX.treeGeo('dhLeaf'), null, GFX.treeMat('leaf')]]; }
+  if (settings.q > 0) { shapes.pineSnow = () => [[GFX.treeGeo('dhSnow'), 0xffffff, GFX.treeMat('snow')]]; shapes.spruce = () => [[GFX.treeGeo('dhSpruce'), 0xffffff, GFX.treeMat('pine')]]; shapes.leaf = () => [[GFX.treeGeo('dhLeaf'), null, GFX.treeMat('leaf')]]; shapes.dwarf = () => [[GFX.treeGeo('dhDwarf'), 0xffffff, GFX.treeMat('pine')]]; }
   const leafCols = settings.q > 0 ? [0xe4f0c0, 0xf2efae, 0xffe08a, 0xffb45c, 0xd9ecb4, 0xff9a5a] : [0x4f7a2e, 0x6b8a2c, 0x8a8a2a, 0xb07a2a, 0x5d7f3a, 0xa35a24];
   DH.treeBands = []; const bands = new Map();
   for (const kind in lists) for (const t of lists[kind]) { const b = Math.floor(t.z / DH_CH); let o = bands.get(b); if (!o) bands.set(b, o = {}); (o[kind] || (o[kind] = [])).push(t); }
@@ -6811,7 +6841,7 @@ function dhVeg(W) {
         const m = new THREE.InstancedMesh(geo, mat, L2.length);
         L2.forEach((t, i) => {
           Q.setFromAxisAngle(Y, t.x * 13.1 % 6.28);
-          if (kind === 'rock') { Q.setFromEuler(new THREE.Euler(t.x % 1.3, t.z % 6.28, t.x * .7 % 1.1)); Sv.set(t.s * 1.2, t.s * .85, t.s); }
+          if (kind === 'rock' || kind === 'peb') { Q.setFromEuler(new THREE.Euler(t.x % 1.3, t.z % 6.28, t.x * .7 % 1.1)); Sv.set(t.s * 1.2, t.s * .85, t.s); }
           else Sv.set(t.s, t.s * (.9 + (t.z * 7.7 % 1 + 1) % 1 * .35), t.s);
           M.compose(Pv.set(t.x, t.y - (kind === 'rock' ? t.s * .25 : .3), t.z), Q, Sv); m.setMatrixAt(i, M);
           if (col === null) m.setColorAt(i, C.setHex(leafCols[(dhHash(t.x | 0, t.z | 0, 21) * leafCols.length) | 0]));
@@ -6821,7 +6851,12 @@ function dhVeg(W) {
     }
     DH.treeBands.push({ z: (b + .5) * DH_CH, m: meshes });
   });
-  DH.trees = new Map(); for (const kind in lists) lists[kind].forEach(dhObs);
+  // a soft shadow lying on the slope under every tree and boulder, stretched away from the sun
+  if (!dhVeg.sm) dhVeg.sm = new THREE.MeshBasicMaterial({ color: 0x1a2238, transparent: true, opacity: .42, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -6, map: canvasTex(64, 64, c => { const q = c.createRadialGradient(32, 32, 4, 32, 32, 32); q.addColorStop(0, 'rgba(255,255,255,1)'); q.addColorStop(.55, 'rgba(255,255,255,.62)'); q.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = q; c.fillRect(0, 0, 64, 64); }) });
+  { const pg = new THREE.PlaneGeometry(1, 1); pg.rotateX(-Math.PI / 2); const nn = new THREE.Vector3(), ay = Math.atan2(-DH.sun.x, -DH.sun.z), sl = clamp(.5 / Math.max(.25, DH.sun.y), .5, 1.7), q2 = new THREE.Quaternion(), hx = Math.sin(ay), hz = Math.cos(ay), byB = new Map();
+    for (const kind in lists) if (kind !== 'peb') for (const t of lists[kind]) { const b = Math.floor(t.z / DH_CH); (byB.get(b) || byB.set(b, []).get(b)).push([t, kind]); }
+    DH.treeBands.forEach(B => { const L2 = byB.get(Math.round(B.z / DH_CH - .5)); if (!L2) return; const m = new THREE.InstancedMesh(pg, dhVeg.sm, L2.length); L2.forEach(([t, kind], i) => { const wd = (kind === 'rock' ? 2.7 : kind === 'dwarf' ? 4.2 : kind === 'leaf' ? 6 : 4.8) * t.s, ln = wd + (kind === 'rock' ? .8 : kind === 'dwarf' ? 1 : 6) * t.s * sl, o = (ln - wd) * .5, x = t.x + hx * o, z = t.z + hz * o; dhNormal(x, z, nn); Q.setFromUnitVectors(Y, nn).multiply(q2.setFromAxisAngle(Y, ay)); M.compose(Pv.set(x, dhH(x, z) + .06, z), Q, Sv.set(wd, 1, ln)); m.setMatrixAt(i, M); }); m.renderOrder = 1; m.computeBoundingSphere(); g.add(m); B.m.push(m); }); }
+  DH.trees = new Map(); for (const kind in lists) if (kind !== 'peb') lists[kind].forEach(dhObs);
   return g;
 }
 /* ---------- lifts: chairlift (Chopok) or the red cabins to Skalnaté pleso ---------- */
@@ -6918,13 +6953,10 @@ function dhDeco(W, g) {
     // the radar gate on the long straight
     { const z = W.radar, cx = dhCX(z), y = dhH(cx, z); [-30, 30].forEach(o => { const p2 = new THREE.Mesh(new THREE.BoxGeometry(1, 10, 1), dhLam(0x30353b)); p2.position.set(cx + o, dhH(cx + o, z) + 5, z); g.add(p2); dhObs({ x: cx + o, y: dhH(cx + o, z), z, r: .8, h: 10 }); });
       const b = new THREE.Mesh(new THREE.PlaneGeometry(61, 2.4), new THREE.MeshBasicMaterial({ map: dhTextTex('RADAR · RÝCHLOSTNÁ SKÚŠKA', '#30353b', '#ffd23d', 1536, 90), side: THREE.DoubleSide })); b.position.set(cx, y + 10, z); b.rotation.y = Math.PI; g.add(b); }
-    // the finish arena: stands full of people on both sides, then the town
-    const crowd = canvasTex(256, 64, (c2, w2, h2) => { c2.fillStyle = '#2b2f36'; c2.fillRect(0, 0, w2, h2); for (let i = 0; i < 900; i++) { c2.fillStyle = ['#e8322f', '#2462e0', '#ffd23d', '#f4f4f4', '#1e9e4c', '#ff8a3d'][i % 6]; c2.fillRect(Math.random() * w2, Math.random() * h2, 3, 4); } }, [6, 1]);
-    const crM = new THREE.MeshLambertMaterial({ map: crowd }), fz = W.L;
-    [-1, 1].forEach(sd => { for (let k = 0; k < 5; k++) { const x = dhCX(fz) + sd * (34 + k * 3), y = dhMinAround(x, fz, 8); const b = new THREE.Mesh(new THREE.BoxGeometry(3, 1.8 + k * 1.6, 90), crM); b.position.set(x, y + (1.8 + k * 1.6) / 2, fz - 10); g.add(b); } dhObs({ x: dhCX(fz) + sd * 40, y: 0, z: fz - 10, r: 8, h: 99 }); });
-    const houseM = [dhLam(0xe8e0d0), dhLam(0xd9c9a8), dhLam(0xc8d3dd)], roofM = dhLam(0x8a3b2a);
-    for (let i = 0; i < 26; i++) { const z = fz + 140 + (i % 13) * 34, x = dhCX(z) + (i < 13 ? -1 : 1) * (40 + dhHash(i, 2, 5) * 60), y = dhMinAround(x, z, 6), hh = 7 + dhHash(i, 3, 5) * 9;
-      const b = new THREE.Mesh(new THREE.BoxGeometry(12, hh, 10), houseM[i % 3]); b.position.set(x, y + hh / 2, z); g.add(b); const rg = new THREE.CylinderGeometry(.01, 8.6, 4, 4, 1); rg.rotateY(Math.PI / 4); const r2 = new THREE.Mesh(rg, roofM); r2.scale.set(1, 1, .82); r2.position.set(x, y + hh + 2, z); g.add(r2); dhObs({ x, y, z, r: 7, h: hh + 4 }); }
+    // the town under the finish
+    const fz = W.L, TP = new PROPS.World(64, 4242), TC = ['#d6cbb0', '#c9b48c', '#d8d3c6', '#b9a08a', '#c2c7b2', '#cbb8a4'];
+    for (let i = 0; i < 26; i++) { const z = fz + 140 + (i % 13) * 34, sd = i < 13 ? -1 : 1, x = dhCX(z) + sd * (40 + dhHash(i, 2, 5) * 60), y = dhMinAround(x, z, 6) - .3, hh = 6 + Math.floor(dhHash(i, 3, 5) * 3) * 2.95; TP.house(x, y, z, -sd * Math.PI / 2 + (dhHash(i, 4, 5) - .5) * .4, 10 + dhHash(i, 5, 5) * 3, 8, hh, TC[i % 6], { back: 1, awn: 0, shop: i % 4 === 0 }); dhObs({ x, y, z, r: 7, h: hh + 4 }); }
+    TP.done(g, { lim: 90 });
     { const z = fz + 330, x = dhCX(z) + 10, y = dhMinAround(x, z, 6); const t2 = new THREE.Mesh(new THREE.BoxGeometry(7, 26, 7), dhLam(0xefe8da)); t2.position.set(x, y + 13, z); g.add(t2); const sp = new THREE.Mesh(new THREE.ConeGeometry(4.6, 14, 4), dhLam(0x3d5a3c)); sp.position.set(x, y + 33, z); sp.rotation.y = Math.PI / 4; g.add(sp); }
   }
 }
@@ -6935,15 +6967,17 @@ function dhBuild(id, disc) {
   DH.jl = W.jumps.concat(disc === 'air' ? W.kick : []);
   DH.cx0 = 0; DH.cx0 = dhCX(0); DH.prof = dhProfile(W); DH.lake = null;
   if (W.lake) { const lz = W.L + W.lake.dz, lx = dhCX(lz) + W.lake.dx; let m = 1e9; for (let a = 0; a < 6.28; a += .4) for (const k of [0, .4, .8, 1]) m = Math.min(m, dhH(lx + Math.cos(a) * W.lake.r * k, lz + Math.sin(a) * W.lake.r * k)); DH.lake = { x: lx, z: lz, r: W.lake.r, y: m - .3 }; }
-  if (DH.g) { DH.g.parent && DH.g.parent.remove(DH.g); DH.chunks.forEach(m => m.geometry.dispose()); DH.chunks.clear(); DH.shown = new Set(); DH.cc = ''; }
+  if (DH.g) { DH.g.parent && DH.g.parent.remove(DH.g); GFX.unlod(DH.g); DH.g.traverse(o => { if (o.geometry && !o.isInstancedMesh) o.geometry.dispose(); }); DH.chunks.forEach(m => m.geometry.dispose()); DH.chunks.clear(); DH.shown = new Set(); DH.cc = ''; }
   DH.g = new THREE.Group(); DH.g.visible = false; scene.add(DH.g); DH.built = key;
   DH.pal = {}; for (const k in W.pal) if (typeof W.pal[k] === 'number' && k !== 'rockAt' && k !== 'rockN') DH.pal[k] = new THREE.Color(W.pal[k]);
   if (!DH.pal.ice) DH.pal.ice = new THREE.Color(0xa9cde3); if (!DH.pal.sand) DH.pal.sand = new THREE.Color(0xe0bd80);
   DH.sun.set(W.sky.dir[0], W.sky.dir[1], W.sky.dir[2]).normalize();
-  DH.mat = dhMats[W.tex] || (dhMats[W.tex] = new THREE.MeshLambertMaterial({ vertexColors: true, map: W.tex === 'grass' ? dhGrassTex() : dhSnowTex(), side: THREE.DoubleSide }));
+  DH.mat = dhMats[W.tex] || (dhMats[W.tex] = dhGround(W.tex)); DH.rockU.value.copy(DH.pal.rock);
   DH.g.add(dhVeg(W));
   if (W.lift) dhLift(W, DH.g);
   dhDeco(W, DH.g);
+  VENUE.slope(DH.g, { cx: dhCX, H: dhH, L: W.L, snow: W.tex !== 'grass', id, obs: dhObs });
+  if (W.tex === 'grass' && settings.q > 0) { const tl = []; for (let z = 20; z < W.L + 40; z += 1.6) for (let i = 0; i < 2; i++) { const k = z * 10 | 0, d = (dhHash(k, i, 41) - .5) * 2, x = dhCX(z) + Math.sign(d) * (3.4 + Math.abs(d) ** 1.6 * 62); tl.push([x, dhH(x, z), z + dhHash(k, i, 42) * 1.6, .28 + dhHash(k, i, 43) * .5, dhHash(k, i, 44) < .5 ? 0xffffd8 : 0xf0f5b8]); } VENUE.tufts(DH.g, tl, 52, 66); }
   // piste poles along both edges of the run
   { const pg2 = new THREE.CylinderGeometry(.11, .11, 2.6, 5); pg2.translate(0, 1.3, 0); const pts = [];
     for (let z = 60; z < W.L - 40; z += 36) for (const side of [-1, 1]) { const x = dhCX(z) + side * (58 + 8 * Math.sin(z / 140)); if (DH.lake && dhLakeK(x, z) > 0) continue; pts.push([x, dhH(x, z), z]); }

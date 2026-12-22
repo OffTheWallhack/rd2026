@@ -196,7 +196,15 @@ class World {
 }
 /* jedna vec ako samostatná skupina (pohyblivé veci: vozík, kužeľ, sud) */
 function single(f) { const w = new World(1e6); f(w); const g = new T.Group(); w.blobs.length = 0; w.done(g, { lim: 1e9 }); for (const m of g.children) m.matrixAutoUpdate = true; return g; }
+/* osekaný balvan: guľa zrezaná rovinami; s = zasnežený vrch */
+const rkC = {};
+function rock(v, snow, col) {
+  const key = v + (snow ? 's' : '') + (col || ''); if (rkC[key]) return rkC[key]; let sd = 900 + v * 137; const R = () => (sd = (sd * 16807) % 2147483647) / 2147483647, V3 = (x, y, z) => new T.Vector3(x, y, z), pl = []; for (let i = 0; i < 12; i++) pl.push([V3(R() * 2 - 1, R() * 1.6 - .5, R() * 2 - 1).normalize(), .5 + R() * .34]);
+  const g = new T.IcosahedronGeometry(1, 2), p = g.attributes.position, a = V3(); for (let i = 0; i < p.count; i++) { a.fromBufferAttribute(p, i); for (let k = 0; k < 2; k++) for (const [n, d] of pl) { const e = a.dot(n) - d; if (e > 0) a.addScaledVector(n, -e * .96); } a.multiplyScalar(1.3); p.setXYZ(i, a.x, a.y, a.z); } g.computeVertexNormals();
+  const c = [], b = C(col || '#77706a'), n = g.attributes.normal; for (let i = 0; i < p.count; i += 3) { const ny = n.getY(i), k = .72 + R() * .34 + (ny > .4 ? .14 : ny < -.2 ? -.2 : 0); let q = [b[0] * k, b[1] * k, b[2] * k]; if (snow && ny > .42) q = mix(q, [.8, .86, .95], clamp((ny - .42) * 3.6, 0, 1)); for (let j = 0; j < 3; j++) c.push(q[0], q[1], q[2]); }
+  g.setAttribute('color', new T.Float32BufferAttribute(c, 3)); const m = new Float32Array(p.count * 3); for (let i = 0; i < p.count; i++) m[i * 3] = .93; g.setAttribute('aM', new T.BufferAttribute(m, 3)); return rkC[key] = g;
+}
 /* to isté ako jedna geometria (doprava na diaľnici) */
 function geo(f) { const w = new World(1e6); w.near = function (q) { q(this); return this; }; w.far = function () { return this; }; f(w); const g = new T.Group(); w.blobs.length = 0; w.done(g); return g.children[0].geometry; }
-return { World, single, geo, material, M, C, mul, mix };
+return { World, single, geo, rock, material, M, C, mul, mix };
 })();

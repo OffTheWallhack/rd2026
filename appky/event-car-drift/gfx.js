@@ -117,7 +117,7 @@ function treeMat(kind) { return M[kind] || (M[kind] = (() => { const t = new T.C
 /* rozmery zodpovedajú pôvodným stromom, aby sedeli nárazy */
 const TREE = { pine: () => firTree(7, 1.9, 1.1, 10, 5), snow: () => firTree(7, 1.9, 1.1, 10, 5), neon: () => firTree(7, 1.9, 1.1, 10, 5), leaf: () => leafTree(4, 2.15, .95, 0, 52),
   hedge: () => boxBush(.72, 1.75, .66, 46, .3), hedgeFar: () => boxBush(.72, 1.75, .66, 14, .52),
-  race: () => firTree(8.6, 2.3, 1.4, 13, 7), dhSnow: () => firTree(9.4, 2.5, 1, 6, 4), dhSpruce: () => firTree(10.4, 2.6, 1, 6, 4), dhLeaf: () => leafTree(4.6, 2.7, .95, 0, 28), road: () => leafTree(2.05, 1.05, 1.15, 0, 62),
+  dhDwarf: () => boxBush(1.7, 1.25, 1.5, 34, .62), race: () => firTree(8.6, 2.3, 1.4, 13, 7), dhSnow: () => firTree(9.4, 2.5, 1, 6, 4), dhSpruce: () => firTree(10.4, 2.6, 1, 6, 4), dhLeaf: () => leafTree(4.6, 2.7, .95, 0, 28), road: () => leafTree(2.05, 1.05, 1.15, 0, 62),
   pineFar: () => firTree(7, 1.9, 1.1, 5, 4), snowFar: () => firTree(7, 1.9, 1.1, 5, 4), leafFar: () => leafTree(4, 2.15, .95, .62, 15) };
 const treeGeo = k => G[k] || (G[k] = TREE[k]());
 const grassTex = () => cv(128, 128, g => { for (let i = 0; i < 38; i++) { const x = R(14, 114), h = R(46, 124), b = R(-26, 26); g.strokeStyle = `hsl(${R(66, 100)} ${R(32, 54)}% ${R(20, 46)}%)`; g.lineWidth = R(2, 4.6); g.lineCap = 'round'; g.beginPath(); g.moveTo(64 + (x - 64) * .55, 128); g.quadraticCurveTo(x, 128 - h * .5, x + b, 128 - h); g.stroke(); } });

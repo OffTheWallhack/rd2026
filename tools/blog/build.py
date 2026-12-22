@@ -8,6 +8,7 @@ followed by the article body as plain HTML (<p>, <h2>, <ul>, <blockquote>).
 
 Optional cover: img/blog/<slug>.webp (1600x900), <slug>-sm.webp (800x450) and
 <slug>-og.jpg (1200x630), described by "cover_alt" in the meta.
+When <slug>-b.webp and <slug>-f.webp exist too, the article shows a 3D scene in two layers instead (tools/3d/README.md).
 
 Writes blog/<slug>/index.html for every post, blog/index.html with the list,
 and refreshes the blog entries in sitemap.xml. Run from the repo root:
@@ -120,7 +121,8 @@ def cover(p):
     """Returns the cover file names relative to img/blog/, or None."""
     base = p.get("cover", p["slug"])   # optional "cover" in the meta: image base name when it differs from the slug
     if os.path.exists(os.path.join(ROOT, "img", "blog", base + ".webp")):
-        return {"big": base + ".webp", "sm": base + "-sm.webp", "og": base + "-og.jpg"}
+        d3 = os.path.exists(os.path.join(ROOT, "img", "blog", base + "-b.webp"))   # 3D scéna z dvoch vrstiev (tools/3d/obalky.py)
+        return {"big": base + ".webp", "sm": base + "-sm.webp", "og": base + "-og.jpg", "d3": base if d3 else None}
 
 def tags_html(p):
     return "".join(f'<span class="chip">{esc(t)}</span>' for t in p.get("tags", []))
@@ -142,15 +144,14 @@ def build_post(p, newer, older, posts=()):
     if p.get("sources"):
         src = '<aside class="sources"><p class="label">Zdroje</p><ul>' + "".join(
             f'<li><a href="{esc(u)}" target="_blank" rel="noopener">{esc(n)}</a></li>' for n, u in p["sources"]) + "</ul></aside>"
-    others = [q for q in posts if q["slug"] != p["slug"]][:3]
+    others = [q for q in posts if q["slug"] != p["slug"]][:4]
     nav = ('<section class="more-posts wrap" aria-labelledby="mp-h"><h2 id="mp-h" data-en="More articles">Ďalšie články</h2><div class="bl3">'
            + "".join(post_card(q, "../../", f"../{q['slug']}/") for q in others) + '</div><p class="mp-all"><a class="btn" href="../" data-en="All articles">Všetky články</a></p></section>') if others else ""
     alt_en = f' data-en-alt="{esc(p["cover_alt_en"])}"' if p.get("cover_alt_en") else ""
-    cover_fig = (f'<figure class="post-cover"><img src="../../img/blog/{cv["big"]}" width="1600" height="900" alt="{esc(p.get("cover_alt", ""))}"{alt_en} fetchpriority="high"></figure>\n    ' if cv else "")
+    cover_fig = f'<figure class="post-cover">{pic(p, "../../", "(min-width: 48rem) 50rem, 100vw", True, False, esc(p.get("cover_alt", "")), alt_en)}</figure>\n    ' if cv else ""
     nosi = " data-nosi" if p.get("nosi") else ""   # posts about the AI/SI rename keep their wording
     body = f"""  <article class="post"{nosi}>
     <header class="p-head"><span class="p-w" aria-hidden="true"></span><div class="wrap">
-    {ob(p, "../../", False)}
     <p class="label"><a href="../">Blog</a> · <time datetime="{p['date']}"{den(p, 'title_en', en_date(p['date']))}>{sk_date(p['date'])}</time></p>
     <h1{den(p, 'title_en', p.get('title_en', ''))}>{esc(p['title'])}</h1>
     <p class="lead"{den(p, 'lead_en', p.get('lead_en', ''))}>{esc(p['lead'])}</p>
@@ -259,12 +260,26 @@ def ob(p, rel, lazy=True):
     k = predmet(p); l = ' loading="lazy"' if lazy else ""
     return ('<span class="ob" aria-hidden="true">' + "".join(f'<img src="{rel}img/brand/3d/{k}_{v}.webp" width="440" height="440"{l} alt="">' for v in "ab") + "</span>")
 
+EMPTY_ALT = 'alt=""'
+FLOOR = json.load(open(os.path.join(ROOT, "tools", "3d", "obalky.json")))   # farba podlahy v každej 3D scéne
+
+def pic(q, rel, sizes, big=False, lazy=True, alt="", alt_en=""):
+    """Obrázok článku (štýly .pc-i v assets/brand.css). 3D scéna sú dve vrstvy, veci smú vyčnievať z rámu. Fotka dostane dopredu 3D predmet."""
+    cv = cover(q); l = ' loading="lazy"' if lazy else ' fetchpriority="high"'
+    if not cv: return ""
+    has_alt = f'alt="{alt}"{alt_en}'
+    if cv["d3"]:
+        one = lambda v, cls, a: (f'<img class="{cls}" src="{rel}img/blog/{cv["d3"]}-{v}.webp" srcset="{rel}img/blog/{cv["d3"]}-{v}s.webp 520w, {rel}img/blog/{cv["d3"]}-{v}.webp 1296w" sizes="{sizes}" width="1296" height="729"{l} {a}>')
+        return (f'<span class="pc-i" style="--fl:{FLOOR.get(cv["d3"], "#101014")}"><span class="pc-w"><span class="pc-s">{one("b", "pb", EMPTY_ALT)}</span></span>'
+                f'<span class="pc-s pc-v">{one("f", "pf", has_alt)}</span></span>')
+    return f'<span class="pc-i"><span class="pc-w"><img class="ph" src="{rel}img/blog/{cv["big" if big else "sm"]}" width="800" height="450"{l} alt="{alt}"{alt_en}></span>{ob(q, rel, lazy)}</span>'
+
 def post_card(q, rel, href, big=False, h="b"):
-    """Karta článku: obálka, 3D predmet podľa témy a nadpis (štýly .pc v assets/brand.css). V mobile majú obálku len veľké karty."""
-    cv, tp = cover(q), topic(q)
-    img = f'<img src="{rel}img/blog/{cv["big" if big else "sm"]}" width="800" height="450" loading="lazy" alt="">' if cv else ""
-    return (f'<a class="pc{" big" if big else ""}" data-t="{tp[0]}"{" data-nosi" if q.get("nosi") else ""} href="{href}"><span class="pc-i">{img}</span>{ob(q, rel)}'
-            f'<span class="pc-t"><b{den(q, "title_en", q.get("title_en", ""))}>{esc(q["title"])}</b>'
+    """Karta článku: obrázok a pod ním názov; veľká karta má názov v sklenom paneli cez obrázok (štýly .pc v assets/brand.css)."""
+    tp = topic(q)
+    return (f'<a class="pc{" big" if big else ""}" data-t="{tp[0]}"{" data-nosi" if q.get("nosi") else ""} href="{href}">'
+            + pic(q, rel, "(min-width: 44rem) 74rem, 130vw" if big else "(min-width: 60rem) 25rem, (min-width: 44rem) 33vw, 36vw", big)
+            + f'<span class="pc-t"><b{den(q, "title_en", q.get("title_en", ""))}>{esc(q["title"])}</b>'
             + (f'<p{den(q, "lead_en", q.get("lead_en", ""))}>{esc(q["lead"])}</p>' if big else "")
             + f'<small{den(q, "title_en", en_date(q["date"]))}>{sk_date(q["date"])}</small></span></a>')
 

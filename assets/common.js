@@ -199,6 +199,27 @@
   }
   window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
+  // glass bars match what is under them: light over the light parts, darker over the red one ([data-pod] in brand.css).
+  // Positions are measured only when the page changes size, scrolling just compares numbers.
+  (function () {
+    var secs = document.querySelectorAll(".shop, .p-sheet, .free, body:not(.dk) main, body:not(.dk) :is(.dl-nl, .dls-cta), .p-sheet .post-cta"), bars = [], zones = [];
+    if (!secs.length) return;
+    function paint() {
+      bars.forEach(function (b) {
+        var y = window.scrollY + b[1], z = "t";
+        zones.forEach(function (q) { if (y >= q[0] && y < q[1]) z = q[2]; });
+        if (b[0].dataset.pod !== z) b[0].dataset.pod = z;
+      });
+    }
+    function measure() {
+      zones = [].map.call(secs, function (s) { var r = s.getBoundingClientRect(); return [r.top + window.scrollY, r.bottom + window.scrollY, s.matches(".free") ? "c" : s.matches(".dl-nl, .dls-cta, .post-cta") ? "t" : "s"]; });
+      bars = [bar, document.querySelector(".tabbar")].filter(function (b) { return b && b.offsetHeight; }).map(function (b) { var r = b.getBoundingClientRect(); return [b, r.top + r.height / 2]; });
+      paint();
+    }
+    window.addEventListener("scroll", paint, { passive: true }); window.addEventListener("resize", measure);
+    if (window.ResizeObserver) new ResizeObserver(measure).observe(document.body); else measure();
+  })();
+
   // lightbox: tap a thumbnail to see it full screen, swipe or use arrows
   (function () {
     var lb = document.getElementById("lb"); if (!lb) return;

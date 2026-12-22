@@ -17,6 +17,20 @@ python3 nove.py 440 26 r/ meno        # vykreslí r/meno_a.png a r/meno_b.png
 python3 post3d.py r/ ../../img/brand/3d meno   # pridá tieň a uloží webp
 ```
 
+## Obrázky článkov (`img/blog/`)
+
+Každý kreslený článok má malú 3D scénu z dvoch vrstiev: stena s podlahou (`<adresa>-b.webp`) a veci pred ňou (`<adresa>-f.webp`). Veci smú vyčnievať z rámu a pri scrollovaní sa hýbu inak než stena. Články s fotkou alebo záberom z hry majú svoj obrázok a pred ním 3D predmet.
+
+Scény sú v zozname `SC` v `obalky.py`. Nálady: `b` betón, `t` tma s červeným svetlom, `s` svetlé štúdio, `c` červená stena.
+
+```
+python3 obalky.py 1120 22 r/c/ novy-clanok=robot+mikrofon:t   # rýchla scéna: hlavná vec + doplnok : nálada
+python3 obalky.py 1120 22 r/c/ adresa-clanku                  # scéna zo zoznamu SC (asi minúta na obrázok)
+python3 obalky_web.py r/c/                                    # uloží všetky veľkosti do img/blog/
+```
+
+Farbu podlahy si `obalky_web.py` zapíše do `obalky.json`, na titulke ňou pokračuje pozadie pod nadpisom. Potom stačí spustiť `python3 tools/blog/build.py`.
+
 ## Úvod na titulke (`img/brand/hero/`)
 
 Šesť vrstiev tej istej scény, zvlášť pre mobil (`tall`) a počítač (`wide`). Vrstvy kresli po jednej, celá scéna si berie asi 5 GB pamäte:
@@ -26,5 +40,9 @@ for v in stena zem logo robo zadne veci; do KEEP=0 python3 layers.py tall 1 36 r
 python3 crop.py tall     # orezanie vrstiev do webp
 python3 heroc.py         # polohy vrstiev zapíše do assets/home.css, značky pre index.html uloží do r/hero.html
 ```
+
+## Písmeno D (`img/brand/D.glb`, `assets/d3d.js`)
+
+Materiály (betón, lak, chróm, sklo) sú v `assets/d3d-src.js`, na začiatku súboru je príkaz na zostavenie. Steny modelu musia mať líce von, inak prehliadač kreslí vnútro a písmeno vyzerá priehľadné.
 
 `logo3d.npz` sú písmená loga duriica prevedené do 3D (zjednodušená sieť), `tex/` sú textúry steny a betónu, `robo.webp` je vystrihnutá fotka.

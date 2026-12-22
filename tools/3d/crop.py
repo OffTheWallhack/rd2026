@@ -5,7 +5,7 @@ import numpy as np
 mode=sys.argv[1]; H=os.path.dirname(os.path.abspath(__file__)); os.chdir(H); out=H+'/../../img/brand/hero/'; os.makedirs(out,exist_ok=True); res={}
 for k in ('stena','logo','zem','zadne','robo','veci'):
     im=Image.open(f'r/l_{mode}_{k}.png').convert('RGBA'); W,H=im.size; a=np.asarray(im)[...,3]
-    if k=='stena': box=(0,int(H*(.19 if mode=='tall' else 0)),W,H)
+    if k=='stena': box=(0,int(H*(.05 if mode=='tall' else 0)),W,H)
     else:
         ys,xs=np.where(a>6); box=(max(0,xs.min()-2),max(0,ys.min()-2),min(W,xs.max()+3),min(H,ys.max()+3))
     c=im.crop(box)

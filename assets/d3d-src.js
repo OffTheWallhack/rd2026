@@ -25,29 +25,37 @@ export async function start({ canvas: cv, url, seq, calm, onLost, onBack }) {
 float hh(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float vn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(hh(i),hh(i+vec3(1,0,0)),f.x),mix(hh(i+vec3(0,1,0)),hh(i+vec3(1,1,0)),f.x),f.y),mix(mix(hh(i+vec3(0,0,1)),hh(i+vec3(1,0,1)),f.x),mix(hh(i+vec3(0,1,1)),hh(i+vec3(1,1,1)),f.x),f.y),f.z);}
 float fb(vec3 p){return .5*vn(p)+.25*vn(p*2.1)+.15*vn(p*4.3)+.1*vn(p*9.);}
-float pore(vec3 p){vec3 i=floor(p),f=fract(p)-.5;float r=hh(i+3.);vec3 o=(vec3(hh(i+7.),hh(i+13.),hh(i+19.))-.5)*.35;return r>.5?smoothstep(.34*r,.2*r,length(f-o)):0.;}`;
+float pore(vec3 p,float c){p+=.55*vec3(vn(p*1.9),vn(p*1.9+5.),vn(p*1.9+11.));vec3 i=floor(p),f=fract(p)-.5;float r=hh(i+3.);vec3 o=(vec3(hh(i+7.),hh(i+13.),hh(i+19.))-.5)*.4;return r>c?smoothstep(.36*r,.14*r,length(f-o)):0.;}`;
   // každý materiál vidno len v pásme uLo..uHi; hrana je zvlnená ako stekajúca farba
-  const paint = (m, u, extra) => {
+  const paint = (m, u, extra, glass) => {
     m.onBeforeCompile = s => {
       Object.assign(s.uniforms, u);
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vq;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvq=position;');
       s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vq;uniform float uLo,uHi;' + (extra ? NOISE : ''))
         .replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\nfloat ey=vq.y+.07*sin(vq.x*8.+1.)+.035*sin(vq.x*19.+vq.z*9.);if(ey<uLo||ey>=uHi)discard;');
-      if (extra === 'beton') s.fragmentShader = s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\nfloat n1=fb(vq*4.+9.),n2=vn(vq*70.+30.),po=max(pore(vq*9.+40.),pore(vq*19.+60.))*.6;diffuseColor.rgb*=(.62+.6*n1)*(.88+.22*n2)*(1.-po);');
+      if (extra === 'beton') s.fragmentShader = s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\nfloat n1=fb(vq*4.+9.),n2=vn(vq*70.+30.),n3=vn(vec3(vq.x*13.,vq.y*1.5,vq.z*13.)+3.),po=max(max(pore(vq*13.+40.,.95),pore(vq*27.+60.,.94)),pore(vq*50.+20.,.93)*.8);diffuseColor.rgb*=(.62+.58*n1)*(.9+.16*n2)*(.88+.2*n3)*(1.-.62*po);')
+        // bubliny v betóne sú naozaj priehlbiny: podľa nich sa nakloní povrch
+        .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nfloat hg=.0009*n2+.005*n1-.02*po;vec3 px=dFdx(-vViewPosition),py=dFdy(-vViewPosition),r1=cross(py,normal),r2=cross(normal,px);float dt=dot(px,r1);normal=normalize(abs(dt)*normal-sign(dt)*(dFdx(hg)*r1+dFdy(hg)*r2));');
       else if (extra) s.fragmentShader = s.fragmentShader.replace('#include <clearcoat_normal_fragment_maps>', `#include <clearcoat_normal_fragment_maps>
 vec3 w1=vq*3.1+1.4*sin(vq.yzx*2.3+vec3(.4,1.7,2.9));vec3 rp=(sin(w1.yxz*1.7+vec3(.3,1.1,2.))+.4*sin(w1.zxy*3.7+vec3(2.,.5,1.)))*vec3(1.,1.,.2)*${extra};normal=normalize(normal+rp);
 #ifdef USE_CLEARCOAT
 clearcoatNormal=normalize(clearcoatNormal+rp);
 #endif`);
+      // sklo: svetlo, ktoré sa láme vnútri. Lúč vojde prednou stenou, ohne sa a zafarbí podľa hrúbky skla
+      if (glass) s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', `vec3 vd=normalize(vViewPosition),ng=normalize(normal);float fr=pow(1.-saturate(dot(ng,vd)),2.2);
+vec3 r1g=refract(-vd,ng,.625),r2g=reflect(r1g,normalize(ng*.55+vec3(.5*sin(vq.y*5.+vq.x*3.),.6*cos(vq.y*3.4-vq.x*4.),.3)));
+vec3 i1=textureCubeUV(envMap,envMapRotation*inverseTransformDirection(r1g,viewMatrix),.12).rgb,i2=textureCubeUV(envMap,envMapRotation*inverseTransformDirection(r2g,viewMatrix),.05).rgb;
+float th=.55+.45*vn(vq*2.6+4.);outgoingLight+=(pow(min(i1,vec3(3.)),vec3(1.7))*.9+pow(min(i2,vec3(3.4)),vec3(1.5))*.4)*pow(vec3(1.,.03,.026),vec3(.5+th*.75))*(1.-.8*fr)+vec3(.9,.10,.09)*fr*.16;
+#include <opaque_fragment>`);
     };
-    m.customProgramCacheKey = () => 'd' + extra; return m;
+    m.customProgramCacheKey = () => 'd' + extra + (glass ? 'g' : ''); return m;
   };
   const P = o => new T.MeshPhysicalMaterial(o);
   const KIND = {
     lak: [P({ color: '#ec0406', roughness: .34, clearcoat: 1, clearcoatRoughness: .03, envMapIntensity: .62 }), '.16', '#ffffff'],
     chrom: [P({ color: '#eeeef2', metalness: 1, roughness: .06 }), '.13', '#ff0a0a'],
-    beton: [P({ color: '#a9a9ac', roughness: .95, envMapIntensity: .8 }), 'beton', '#ff0a0a'],
-    sklo: [P({ color: '#a00205', roughness: .04, clearcoat: 1, clearcoatRoughness: 0, ior: 1.8, metalness: .35, envMapIntensity: 1.7, emissive: '#3a0001', emissiveIntensity: .6 }), '.15', '#ffffff']
+    beton: [P({ color: '#b4b4b6', roughness: .95, envMapIntensity: .85 }), 'beton', '#ff0a0a'],
+    sklo: [P({ color: '#1c0001', roughness: .03, clearcoat: 1, clearcoatRoughness: 0, ior: 1.6, envMapIntensity: 1.15 }), '.10', '#ffffff', 1]
   };
 
   const gltf = await new GLTFLoader().loadAsync(url), geo = {}; gltf.scene.updateMatrixWorld(true);
@@ -60,8 +68,8 @@ clearcoatNormal=normalize(clearcoatNormal+rp);
   });
   const look = {};
   for (const k of new Set(seq)) {
-    const [m, extra, line] = KIND[k], u = { uLo: { value: -9 }, uHi: { value: 9 } }, a = new T.Group();
-    a.add(new T.Mesh(geo.body, paint(m, u, extra)), new T.Mesh(geo.line, paint(new T.MeshBasicMaterial({ color: line }), u, '')));
+    const [m, extra, line, glass] = KIND[k], u = { uLo: { value: -9 }, uHi: { value: 9 } }, a = new T.Group();
+    a.add(new T.Mesh(geo.body, paint(m, u, extra, glass)), new T.Mesh(geo.line, paint(new T.MeshBasicMaterial({ color: line }), u, '')));
     G.add(a); look[k] = { a, u };
   }
 

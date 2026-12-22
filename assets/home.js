@@ -1,7 +1,7 @@
 /* Titulka: parallax (len transform, jeden rAF) a 3D história. Všetko sa vypne pri „obmedziť pohyb“. */
 const $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAll(q)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const hero = $('[data-hero]'), ps = $$('[data-p]'), sec = $('.hist'), stage = $('#stage'), caps = $$('.hcap li'), sts = $$('.st img'), fill = $('.hbar i');
+const hero = $('[data-hero]'), ps = $$('[data-p]'), sec = $('.hist'), stage = $('#stage'), caps = $$('.hcap li'), sts = $$('.st img'), yrs = $$('.hyrs button');
 const steps = ['beton', 'lak', 'chrom', 'sklo', 'beton', 'lak'], state = { t: 0, draw: null };
 let q = 0, mx = 0, cur = -1;
 function tick() {
@@ -13,13 +13,13 @@ function tick() {
   const r = sec.getBoundingClientRect();
   if (r.bottom < -50 || r.top > H + 50) return;
   const t = state.t = Math.max(0, Math.min(steps.length - 1, -r.top / (r.height - stage.offsetHeight) * (steps.length - 1))), n = Math.round(t);
-  fill.style.transform = `scaleX(${(t / (steps.length - 1)).toFixed(3)})`;
-  if (n !== cur) { cur = n; caps.forEach((c, i) => c.classList.toggle('on', i === n)); sts.forEach((c, i) => c.classList.toggle('on', i === n)); }
+  if (n !== cur) { cur = n; caps.forEach((c, i) => c.classList.toggle('on', i === n)); sts.forEach((c, i) => c.classList.toggle('on', i === n)); yrs.forEach((b, i) => i === n ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')); }
   if (state.draw) state.draw();
 }
 const ask = () => { q || (q = requestAnimationFrame(tick)); };
 addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
 if (matchMedia('(hover: hover)').matches) addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; if (scrollY < innerHeight) ask(); }, { passive: true });
+yrs.forEach((b, i) => b.addEventListener('click', () => scrollTo({ top: sec.getBoundingClientRect().top + scrollY + (sec.offsetHeight - stage.offsetHeight) * i / (steps.length - 1), behavior: calm ? 'auto' : 'smooth' })));
 tick();
 // 3D sa sťahuje až keď sa človek blíži k histórii; bez WebGL ostanú obrázky
 new IntersectionObserver((es, o) => {

@@ -32,7 +32,7 @@ clearcoatNormal=normalize(clearcoatNormal+rp);
   const hi = B.map(() => new T.Plane(new T.Vector3(0, -1, 0), 9)), lo = B.map(() => new T.Plane(new T.Vector3(0, 1, 0), 9)), all = [];
   let dx = 0, vx = 0, dn = null, q = 0, inView = false;
   const ask = () => { q || (q = requestAnimationFrame(draw)); };
-  function size() { const w = st.clientWidth, h = st.clientHeight; if (!w) return; R.setSize(w, h, false); C.aspect = w / h; const wide = w >= 900; C.position.set(0, .15, wide ? 5.6 : 10.4); C.lookAt(0, 0, 0); C.setViewOffset(w, h, wide ? -w * .16 : 0, wide ? 0 : h * .118, w, h); C.updateProjectionMatrix(); ask(); }
+  function size() { const w = st.clientWidth, h = st.clientHeight; if (!w) return; R.setSize(w, h, false); C.aspect = w / h; const wide = w >= 900; C.position.set(0, .15, wide ? 5.6 : 15.6); C.lookAt(0, 0, 0); C.setViewOffset(w, h, wide ? -w * .19 : w * .24, wide ? 0 : h * .206, w, h); C.updateProjectionMatrix(); ask(); }
   function draw(now) {
     q = 0; const t = state.t, i = Math.min(last - 1, Math.floor(t)), f = Math.max(0, Math.min(1, (t - i - .22) / .56)), y = 1.2 - 2.4 * f;
     all.forEach((a, j) => { a.visible = j === i ? f < 1 : j === i + 1 && f > 0; hi[j].constant = j === i && f > 0 ? y : 9; lo[j].constant = j === i + 1 && f < 1 ? -y : 9; });

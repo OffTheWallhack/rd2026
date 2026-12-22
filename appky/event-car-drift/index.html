@@ -1123,7 +1123,7 @@ body.dh #hud .speed,body.dh #hud .score,body.dh #combo,body.dh #timer{display:no
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
 <script src="gfx.js?v=2"></script>
-<script src="offroad.js?v=1"></script>
+<script src="offroad.js?v=2"></script>
 <script>
 (() => {
 'use strict';
@@ -3169,10 +3169,10 @@ function offHraw(x, z) {
   for (let i = 0; i < OF.m.length; i++) { const m = OF.m[i], dx = x - m.x, dz = z - m.z, q = dx * dx + dz * dz; if (q < m.r2 * 9) h += m.h * Math.exp(-q / m.r2); }
   for (let i = 0; i < OF.r.length; i++) {
     const r = OF.r[i], dx = x - r.x, dz = z - r.z, u = dx * r.s + dz * r.c;
-    if (u < -.1 || u > r.len + 1) continue;
+    const end = r.len + (r.fl ? r.fl + r.dn : 1); if (u < -.1 || u > end) continue;
     const v = dx * r.c - dz * r.s, lat = 1 - smooth(r.wid / 2 - 1.2, r.wid / 2, Math.abs(v));
     if (lat <= 0) continue;
-    h += r.h * Math.pow(clamp(u / r.len, 0, 1), 1.25) * (u <= r.len ? 1 : 1 - smooth(r.len, r.len + .7, u)) * lat;
+    h += r.h * Math.pow(clamp(u / r.len, 0, 1), r.p || 1.25) * (u <= r.len ? 1 : r.fl ? lerp(1, .7, smooth(r.len, r.len + 1, u)) * (1 - smooth(r.len + r.fl, end, u)) : 1 - smooth(r.len, r.len + .7, u)) * lat;   // a table jump has a flat top, so a slow car rolls over it
   }
   return h;
 }
@@ -3313,7 +3313,7 @@ function buildOffWorld() {
   const rock = (x, z, r, hs, c, nocol, yo) => { const y = H(x, z) + (yo || 0) + r * hs * .42; W.ROCKS.push({ x, y, z, sx: r, sy: r * hs, sz: r * (.85 + R() * .3), ry: R() * 6.28, rx: (R() - .5) * .3, rz: (R() - .5) * .3, c, ice: hs > 2 }); if (!nocol) addCircObs(x, z, r * .85, y + r * hs); };
   const dome = (x, y, z, r, h, c) => W.DOME.push({ x, y, z, r, h, c });
   const mound = (x, z, r, h) => OF.m.push({ x, z, r2: r * r, h });
-  const ramp = (x, z, th, len, wid, h) => OF.r.push({ x, z, s: Math.sin(th), c: Math.cos(th), len, wid, h });
+  const ramp = (x, z, th, len, wid, h, p, fl, dn) => OF.r.push({ x, z, s: Math.sin(th), c: Math.cos(th), len, wid, h, p, fl, dn });
   const landRamp = (q0, dist, lat, wid, len, h) => { const f = [Math.sin(q0.th), Math.cos(q0.th)], l = [Math.cos(q0.th), -Math.sin(q0.th)]; ramp(q0.x + f[0] * dist + l[0] * lat, q0.z + f[1] * dist + l[1] * lat, q0.th + Math.PI, len, wid, h); };
   const holeC = (x, z, r, ty, fm) => HOLES.push({ k: 'c', x, z, r, ty, fm: fm || 3.2 });
   const holeR = (x, z, hx, hz, th, ty, fm) => HOLES.push({ k: 'r', x, z, hx, hz, c: Math.cos(th), s: -Math.sin(th), ty, fm: fm || 3.2 });
@@ -3333,7 +3333,7 @@ function buildOffWorld() {
   const side = (a, off) => ({ x: a.x + Math.cos(a.th) * off, z: a.z - Math.sin(a.th) * off });
   // ---------- features first (terrain shape + holes), then objects standing on the final terrain ----------
   // A meadow: mounds, a kicker
-  { const q = rp(3.88, 3); ramp(q.x, q.z, q.th, 7, 9, 1.2); }
+  { const q0 = rp(3.88, 0), q = rp(3.88, .3); ramp(q.x, q.z, q0.th, 7.5, 12, 1.9, 1.75, 4.5, 8); }
   // B swamp: stream with a bridge, a lake on the road, a log bridge
   { const u = 7.1, hw = rp(u).hw; crossHole(u, 2.1, hw + 1.5, 7.5, 'water'); crossHole(u, -hw - 1.5, -2.1, 7.5, 'water'); }
   { const q = rp(8.38); holeC(q.x, q.z, 4.4, 'water'); }
@@ -3341,14 +3341,14 @@ function buildOffWorld() {
   [[6.35, 10, 5], [6.8, -9.5, 4.2], [10.3, 10, 4.6], [10.6, -10.5, 4.6], [6.0, -9, 3.8]].forEach(([u, o, r]) => { const q = rp(u, o); holeC(q.x, q.z, r, 'water'); });
   // C canyon: crack field, big jump with a bridge on the left
   [[13.1, -9.5, -1.1], [13.4, 1.1, 9.5], [13.7, -9.5, -1.1]].forEach(([u, a, b]) => crossHole(u, a, b, 3.2, 'crack'));
-  { const q0 = rp(14.45, 0), q = rp(14.45, -2); ramp(q.x, q.z, q0.th, 7, 6.4, 1.8); landRamp(q0, 16.3, -2, 6.4, 6.5, .55); holeFwd(q0, 8.5, -hw8 - 1.5, 2.0, 2.6, 'crack', .6); holeFwd(q0, 8.5, 5.2, hw8 + 1.5, 2.6, 'crack', .6); }
+  { const q0 = rp(14.45, 0), q = rp(14.45, -2); ramp(q.x, q.z, q0.th, 7, 6.4, 2, 1.7); landRamp(q0, 17.6, -2, 6.4, 7.4, .8); holeFwd(q0, 8.5, -hw8 - 1.5, 2.0, 2.6, 'crack', .6); holeFwd(q0, 8.5, 5.2, hw8 + 1.5, 2.6, 'crack', .6); }
   // D ice: cracks across half of the lake, round holes, snow mounds
   [[17.85, 1], [18.3, -1], [18.75, 1], [19.2, -1], [19.65, 1], [20.1, -1], [20.55, 1]].forEach(([u, sg]) => { const q = rp(u, sg * 8); holeR(q.x, q.z, 7, 1.3, q.th + (R() - .5) * .35, 'crack'); });
   for (let i = 0; i < 13; i++) { const u = 17.3 + R() * 4.2, o = (R() < .5 ? -1 : 1) * (11 + R() * 11), q = rp(u, o); if (!nearGate(q.x, q.z, 9)) holeC(q.x, q.z, 1.8 + R() * 1.4, 'crack'); }
   // E snow: drifts and a small kicker
-  { const q = rp(24.45, -4); ramp(q.x, q.z, q.th, 6, 6, 1.2); }
+  { const q0 = rp(24.4, 0), q = rp(24.4, -2.5); ramp(q.x, q.z, q0.th, 6.5, 7, 1.7, 1.75, 4, 7.5); }
   // F wild summit: last jump with a bridge on the right
-  { const q0 = rp(27.35, 0), q = rp(27.35, 1.5), hw = q0.hw; ramp(q.x, q.z, q0.th, 7, 7, 1.8); landRamp(q0, 16.3, 1.5, 7, 6.5, .55); holeFwd(q0, 8.5, -hw - 1.5, -5.2, 2.6, 'crack', .6); holeFwd(q0, 8.5, -2.0, hw + 1.5, 2.6, 'crack', .6); }
+  { const q0 = rp(27.35, 0), q = rp(27.35, 1.5), hw = q0.hw; ramp(q.x, q.z, q0.th, 7, 7, 2, 1.7); landRamp(q0, 17.6, 1.5, 7, 7.4, .8); holeFwd(q0, 8.5, -hw - 1.5, -5.2, 2.6, 'crack', .6); holeFwd(q0, 8.5, -2.0, hw + 1.5, 2.6, 'crack', .6); }
   // flatten level for every hole = the terrain at its centre (without any flattening)
   HOLES.forEach(h => { h.hc = offHraw(h.x, h.z); });
   oLX = 1e9;
@@ -3385,7 +3385,7 @@ function buildOffWorld() {
   [[2.2, 1], [2.55, -1], [2.9, 1]].forEach(([u, sg]) => { const q = rp(u, sg * 4.9); log(q.x, q.z, q.th + sg * .12, 8, .52); const q2 = rp(u + .035, sg * 6.6); log(q2.x, q2.z, q2.th - sg * .25, 5, .34); });
   [[.6, 0], [.635, 0], [.67, 0], [10.3, 0], [10.34, 0]].forEach(([u, o], i) => { const q = rp(u, o); log(q.x, q.z, q.th + (i % 2 ? .06 : -.05), 7.5, .15, true); });   // corduroy: thin logs to drive over
   for (let i = 0; i < 26; i++) { const u = .5 + R() * 4.6, hw = rp(u).hw, o = (R() * 2 - 1) * (hw - 2.5), q = rp(u, o); if (nearGate(q.x, q.z, 7.5) || Math.abs(o) < 3.4 || OMUD.some(m => Math.hypot(m.x - q.x, m.z - q.z) < m.r + 1.5)) continue; if ((u > 3.7 && u < 4.2) || (u > 1.95 && u < 3.15)) continue; rock(q.x, q.z, .8 + R() * .9, .8 + R() * .5, ['#8a8780', '#77777c', '#9a948a'][Math.floor(R() * 3)]); }
-  [[4.38, 2.9], [4.62, -2.9], [4.86, 2.9]].forEach(([u, o]) => { const q = rp(u, o); rock(q.x, q.z, 1.4, .9, '#7d7a75'); });
+  [[4.76, -5.4], [4.9, 3.4]].forEach(([u, o]) => { const q = rp(u, o); rock(q.x, q.z, 1.4, .9, '#7d7a75'); });
   // B swamp: bridge, log bridge, deck, stumps, giant duck
   const deck = (u, w, len) => { const q = rp(u), f = [Math.sin(q.th), Math.cos(q.th)], l = [Math.cos(q.th), -Math.sin(q.th)];
     box(q.x, q.z, w, len, .07, '#8a6a45', -q.th, 0, true); ODECK.push({ x: q.x, z: q.z, s: Math.sin(q.th), c: Math.cos(q.th), w, l: len });
@@ -3508,6 +3508,18 @@ function offReady() {
   if (OFR) return OFR;
   OFR = OFFROAD({ S, input, lerp, clamp, smooth, oTI, offH, oZone, scene, WX, mats: offMats, sid: offSid, sound, get model() { return model; }, get P() { return P; }, get carKey() { return carKey; } });
   OFR.init(); return OFR;
+}
+/* style: long slides and clean jumps are announced and add to the mission score */
+const STY = { d: 0, o: 0, a: 0, x: 0, z: 0, pts: 0, bd: 0, bj: 0 };
+function styReset() { STY.d = STY.o = STY.a = STY.pts = STY.bd = STY.bj = 0; }
+function offStyle(dt) {
+  if (job.fall > 0 || jobFX.dmg > .6) { STY.d = STY.a = 0; return; }
+  const sl = Math.abs(S.slip), dec = (v, n) => v.toFixed(n).replace('.', ',');
+  const give = (txt, p) => { STY.pts += p; popText(txt + (job.level && !job.level.mission ? '' : '  +' + p)); sound.bank(); };
+  if (!S.air && sl > .28 && sl < 1.7 && S.speed > 5.5) { STY.d += dt; STY.o = 0; }
+  else if (STY.d > 0 && !S.air && (STY.o += dt) > .4) { if (STY.d > .9 && sl < 1.7) { STY.bd = Math.max(STY.bd, STY.d); give('ŠMYK ' + dec(STY.d, 1) + ' s', Math.round(STY.d * 8) * 10); } STY.d = 0; }
+  if (S.air) { if (!STY.a) { STY.x = S.x; STY.z = S.z; } STY.a += dt; }
+  else if (STY.a > 0) { const L = Math.hypot(S.x - STY.x, S.z - STY.z); if (STY.a > .36 && L > 4 && L < 60) { STY.bj = Math.max(STY.bj, L); give('SKOK ' + Math.round(L) + ' m', Math.round(L) * 10); } STY.a = 0; }
 }
 function offPhysics(dt) {
   let dmg = 0, big = 0, scr = 0; const O = OFR.O, n = Math.max(1, Math.ceil(dt / .0065));
@@ -3721,6 +3733,7 @@ function updMarker(dt, okNow) {
   mkRing.scale.set(T.r * k, 1, T.r * k);
   const c = okNow ? 0x39e075 : 0xffb21a;
   mkRing.material.color.setHex(c); mkPark.userData.m.color.setHex(c); mkBeam.material.color.setHex(c);
+  { const d = Math.hypot(camera.position.x - T.x, camera.position.z - T.z); mkBeam.material.opacity = job.kind === 'off' ? .05 + .2 * smooth(16, 60, d) : .3; }   // off-road the beam thins out close up, so the ground stays readable
   MK.position.y = terrainH(T.x, T.z) + .08;
 }
 
@@ -3828,7 +3841,7 @@ function jobRespawn(roll) {
   if (!job.on || !game.running || (game.paused && !roll)) return;
   const T = TASKS[job.i], f = T.from ? (typeof T.from === 'function' ? T.from() : T.from) : job.level.start;
   Object.assign(S, CAR_RESET); S.x = f[0]; S.z = f[1]; S.th = f[2]; job.fall = 0; S.air = false; S.vy = 0; S.gy = job.kind === 'lot' ? 0 : terrainH(S.x, S.z); fadeEl.style.opacity = 0;
-  job.resets++; if (roll) { job.rolls++; jobDamage(25); popText('PREVRÁTIL SI SA  +25 % škoda', true); } else { jobDamage(3); popText('SPÄŤ NA STANICU  +3 % škoda', true); } shake = 0;
+  STY.d = STY.a = 0; job.resets++; if (roll) { job.rolls++; jobDamage(25); popText('PREVRÁTIL SI SA  +25 % škoda', true); } else { jobDamage(3); popText('SPÄŤ NA STANICU  +3 % škoda', true); } shake = 0;
   updateCamera(0, true);
 }
 // the unloaded gear (two speakers and a case) stands on the left of the van
@@ -3906,6 +3919,7 @@ function jobFrame(dt) {
   if (job.kind === 'off') offUpdate(dt); else dvUpdate();
   { const tp = settings.cam === 'top' || revCam; for (let i = 0; i < HIDE_TOP.length; i++) if (HIDE_TOP[i].visible === tp) HIDE_TOP[i].visible = !tp; }
   const sub = job.kind === 'off' ? 1 : 4; for (let i = 0; i < sub; i++) { jobPhysics(dt / sub); if (jobFX.dmg > 0) { job.pop += jobFX.dmg; jobDamage(jobFX.dmg); } }
+  if (job.kind === 'off') offStyle(dt);
   if (jobFX.big > 2.2) { shake = Math.min(1, shake + jobFX.big / 16); }
   if (jobFX.scrape > 0 && !reduced) { const n = Math.random() < .5 ? 1 : 0; if (n) puff(jobFX.sx, jobFX.sz, S.vx * .1, S.vz * .1, .5); }
   if (job.pop >= 1.4) { popText('NÁRAZ  −' + Math.round(job.pop) + ' %', true); job.pop = 0; }
@@ -3957,7 +3971,7 @@ function jobStart() {
   JP = carKey === 'sugga' ? JP_SUGGA : carKey === 'mini' ? JP_MINI : JP_FOR[carKey] || JP_ZUBOR; JENV.spd = JP.spd; SURFX = JP.tr ? SURF.map(q => { const k = q.ice ? JP.tr * .22 : JP.tr; return { name: q.name, grip: q.grip + (1 - q.grip) * k, acc: q.acc + (1 - q.acc) * k * .7, drag: q.drag * (1 - k * .5) }; }) : SURF;
   Object.assign(job, { i: 0, dmg: 0, t: 0, hold: 0, over: false, resets: 0, rolls: 0, cone: 0, pop: 0, beepT: 0, slowPop: 0, best: store.get(pre + 'Best', 0), bestT: store.get(pre + 'BestT', 0) });
   Object.assign(S, CAR_RESET, { x: st[0], z: st[1], th: st[2], gy: lot ? 0 : terrainH(st[0], st[1]), tp: 0, tr: 0, vy: 0, air: false });
-  job.fall = 0; fadeEl.style.opacity = 0; clearMarks(); clearCargo(); if (off && OFR) { OFR.show(true); OFR.clear(); OFR.O.on = false; }
+  job.fall = 0; fadeEl.style.opacity = 0; clearMarks(); clearCargo(); if (off && OFR) { OFR.show(true); OFR.clear(); OFR.O.on = false; styReset(); }
   if (lot) { resetCar(); Object.assign(S, { x: st[0], z: st[1], th: st[2] }); lvCones(L ? L.cones : null); setAmbient(false); coneHits = 0; lotCone0 = 0; }
   else lvCones(null);
   jEl.jDmgV.textContent = '0 %'; jEl.jDmgBar.style.transform = 'scaleX(0)'; jEl.jDmgBar.parentNode.classList.remove('hot');
@@ -3989,7 +4003,7 @@ function setAmbient(on) {
 }
 const GRADES = [[9000, 'S'], [7500, 'A'], [5500, 'B'], [3500, 'C'], [0, 'D']];
 const JOB_PAR = 480;
-function jobScore() { return Math.round(Math.max(0, 10000 - job.dmg * 70 - Math.max(0, job.t - (job.kind === 'off' ? 210 : JOB_PAR)) * 6 - job.resets * 150)); }
+function jobScore() { return Math.round(Math.max(0, 10000 - job.dmg * 70 - Math.max(0, job.t - (job.kind === 'off' ? 210 : JOB_PAR)) * 6 - job.resets * 150) + (job.kind === 'off' ? Math.min(3000, STY.pts) : 0)); }
 
 function endJob(ok) {
   if (job.over) return; job.over = true;
@@ -4014,7 +4028,7 @@ function endJob(ok) {
   $('#endL2').textContent = 'ŠKODA'; $('#endCombo').textContent = Math.round(job.dmg) + ' %';
   $('#endL3').textContent = 'REKORD'; $('#endCones').textContent = job.best ? fmt(job.best) : '–';
   $('#endBadge').hidden = !newBest; $('#nextBtn').hidden = !(ok && L && lvNext(L));
-  $('#endNote').textContent = ok ? (job.dmg < 5 ? 'Čistá práca. Ani škrabanec.' : 'Auto je na mieste. Skús to ešte bez nárazov.') : 'Auto to nezvládlo. Pomalšie a plynulejšie, cúvaj opatrne.';
+  $('#endNote').textContent = ok ? (job.dmg < 5 ? 'Čistá práca. Ani škrabanec.' : 'Auto je na mieste. Skús to ešte bez nárazov.') + (offk && (STY.bd || STY.bj) ? ' Štýl +' + fmt(Math.min(3000, STY.pts)) + (STY.bd ? ', najdlhší šmyk ' + STY.bd.toFixed(1).replace('.', ',') + ' s' : '') + (STY.bj ? ', najdlhší skok ' + Math.round(STY.bj) + ' m' : '') + '.' : '') : 'Auto to nezvládlo. Pomalšie a plynulejšie, cúvaj opatrne.';
   shareTxt = ok ? (offk ? 'Prešiel som divočinu so Suggou v Event Car Game: OFFROAD. Hodnotenie ' : 'Dovezl som auto v Event Car Game: DOVOZ. Hodnotenie ') + gr + ', ' + fmt(sc) + ' bodov, škoda ' + Math.round(job.dmg) + ' %. Dokážeš to lepšie?' : null;
   endEl.hidden = false; $('#hud').hidden = true; jEl.jobHud.hidden = true; MK.visible = false; document.body.classList.remove('playing');
   countUp($('#endScore'), sc, 900); sound.quiet(); checkBadges();
@@ -7733,7 +7747,7 @@ function applyModeCam() {
   else if (game.mode === 'hwy' || game.mode === 'chase') { k = HW_MODE_CAM[game.mode]; settings.hwCam = k; }
   else { k = game.mode === 'job' ? JOB_CAM[job.kind] || 'chase' : MODE_CAM[game.mode] || 'chase'; settings.cam = k; }
   const nm = game.mode === 'dh' ? DH_CAM_NAME[k] : (game.mode === 'hwy' || game.mode === 'chase') ? HW_CAM_NAME[k] : camLabel(k);
-  setTimeout(() => { if (game.running) toast('KAMERA · ' + nm + ' · C = ZMENA'); }, 900);
+  setTimeout(() => { if (game.running) toast('KAMERA · ' + nm + (isTouch ? '' : ' · C = ZMENA')); }, 900);
   camHint(k);
 }
 const DH_CAMS = ['chase', 'near', 'high', 'hood', 'pov', 'free'], DH_CAM_NAME = { chase: 'ZA AUTOM', near: 'BLÍZKO', high: 'VYSOKO', hood: 'KAPOTA', pov: 'Z KOKPITU', free: 'VOĽNÁ' };

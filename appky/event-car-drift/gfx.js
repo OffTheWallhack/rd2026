@@ -124,7 +124,8 @@ const grassTex = () => cv(128, 128, g => { for (let i = 0; i < 38; i++) { const 
 /* blízko pekný strom, ďalej jednoduchý; pri najnižšej kvalite iba jednoduchý */
 const LOD = []; /* far môže chýbať (drobnosti sa ďalej nekreslia), lim = vlastná vzdialenosť, vždy = platí aj pri najnižšej kvalite */
 function lod(near, far, lim, always) { let b = near.boundingSphere; if (near.isInstancedMesh) { near.computeBoundingSphere(); b = near.boundingSphere; } else { near.geometry.boundingSphere || near.geometry.computeBoundingSphere(); b = near.geometry.boundingSphere; } LOD.push({ near, far, c: b.center.clone(), r: b.radius, lim, a: always }); }
-function lodTick(cam, q) { const p = cam.position, lim = q > 1 ? 58 : 46; for (const l of LOD) { if (l.near.parent && !l.near.parent.visible) continue; const n = (q > 0 || l.a) && Math.hypot(p.x - l.c.x, p.z - l.c.z) - l.r * .5 < (l.lim || lim); l.near.visible = n; if (l.far) l.far.visible = !n; } }
+function lodTick(cam, q) { const p = cam.position, lim = q > 1 ? 58 : 46; for (const l of LOD) { const pa = l.near.parent; if (pa && (!pa.visible || pa.parent && !pa.parent.visible)) continue; const n = (q > 0 || l.a) && Math.hypot(p.x - l.c.x, p.z - l.c.z) - l.r * .5 < (l.lim || lim); l.near.visible = n; if (l.far) l.far.visible = !n; } }
+const unlod = g => { for (let i = LOD.length - 1; i >= 0; i--) if (LOD[i].near.parent === g) LOD.splice(i, 1); };
 /* zoznam [x, y, z, veľkosť, farba] -> trsy trávy */
 function tufts(list, cell) { if (!M.tuft) { const t = new T.CanvasTexture(grassTex()); t.colorSpace = T.SRGBColorSpace; M.tuft = new T.MeshLambertMaterial({ map: t, alphaTest: .4, alphaToCoverage: true, side: T.DoubleSide, vertexColors: true }); M.tuft.defines = M.tuft.defines || {}; M.tuft.defines.GFX_CLEAN = ''; M.tuft.userData.keep = true; M.tuft.onBeforeCompile = treeMat('leaf').onBeforeCompile; const L = []; for (let i = 0; i < 3; i++) { const a = i * Math.PI / 3, D = V(Math.cos(a) * .5, 0, Math.sin(a) * .5), P = [D.clone().negate(), D.clone(), D.clone().setY(1), D.clone().negate().setY(1)]; L.push({ p: P.map(v => v.toArray()), n: P.map(() => [0, 1, .1]), u: [[0, 0], [1, 0], [1, 1], [0, 1]], c: [.85, .85, 1.7, 1.7] }); } G.tuft = quads(L); }
   const out = new T.Group(), m = new Map(), C = cell || 40; list.forEach(p => { const k = Math.floor(p[0] / C) + ',' + Math.floor(p[2] / C); (m.get(k) || m.set(k, []).get(k)).push(p); }); const M4 = new T.Matrix4(), Q = new T.Quaternion(), Y = V(0, 1, 0), c = new T.Color();
@@ -205,5 +206,5 @@ function paint(m) { const p = new T.MeshPhysicalMaterial({ map: m.map, roughness
 /* pripraví shadery skôr, než sa začne jazdiť */
 function warm(group, camera) { try { const q = Qf(); if (q > 0 && ok) { size(); ren.setRenderTarget(rt); } ren.compile(group, camera, sc); ren.setRenderTarget(null); } catch (e) {} }
 const lum = () => sun ? Math.min(1, Math.pow((sun.intensity + hemi.intensity) * .52, 1.5)) : 1;
-window.GFX = { lum, warm, lod, asphalt, grass, init, render, sky, treeGeo, treeMat, tufts, paint, U };
+window.GFX = { lum, warm, lod, unlod, asphalt, grass, init, render, sky, treeGeo, treeMat, tufts, paint, U };
 })();

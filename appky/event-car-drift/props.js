@@ -63,7 +63,7 @@ class World {
   blob(w, d, a) { this.blobs.push([this.x, this.y, this.z, w * this.s, d * this.s, this.ry, a || .5]); return this; }
 
   /* ---------- hotové veci; každá má prvé štyri hodnoty x, y, z, natočenie (predok smeruje na +z) ---------- */
-  car(x, y, z, ry, type, col) {
+  car(x, y, z, ry, type, col, lit) {
     const D = [ // dĺžka, šírka, výška, pás okien, kapota, sklo dole vzadu/vpredu, strecha vzadu/vpredu, kufor
       { L: 4.05, W: 1.78, H: 1.47, b: .92, hd: .86, r0: -1.98, f0: .98, r1: -1.5, f1: .22, tr: .92 }, { L: 4.62, W: 1.82, H: 1.43, b: .9, hd: .84, r0: -1.62, f0: 1.02, r1: -.95, f1: .3, tr: .92 },
       { L: 4.5, W: 1.88, H: 1.7, b: 1.06, hd: 1.02, r0: -2.16, f0: 1.02, r1: -1.75, f1: .35, tr: 1.06 }, { L: 5.0, W: 1.94, H: 1.98, b: 1.12, hd: 1.04, r0: -2.46, f0: 1.72, r1: -2.34, f1: 1.0, tr: 1.12, van: 1 }, { L: 4.66, W: 1.82, H: 1.48, b: .92, hd: .86, r0: -2.24, f0: 1.02, r1: -1.8, f1: .28, tr: .92 } ][type % 5];
@@ -83,11 +83,13 @@ class World {
     // kolesá s blatníkmi
     const wz = [hl - .82, -hl + .8], wr = .32; for (const s of [-1, 1]) for (const zz of wz) { const X = s * (hw + .004), n = 8, a = []; for (let i = 0; i <= n; i++) { const t = i / n * Math.PI; a.push([X, wr + Math.sin(t) * .4, zz - s * Math.cos(t) * .4]); } for (let i = 0; i < n; i++) this.tri([X, wr, zz], a[i], a[i + 1], [.018, .018, .02], M.rub); this.quad([X, sil, zz + s * .4], [X, sil, zz - s * .4], [X, wr, zz - s * .4], [X, wr, zz + s * .4], [.018, .018, .02], M.rub); this.cyl(s * (hw - .09), wr, zz, wr, wr, .21, 12, [.03, .03, .033], M.rub, { ax: 'x' }); this.cyl(s * (hw - .08), wr, zz, .2, .2, .215, 8, type % 2 ? [.42, .43, .45] : [.2, .2, .22], M.steel, { ax: 'x' }); }
     // svetlá, značky, drobnosti
-    for (const s of [-1, 1]) { this.box(s * hw * .66, D.hd * .62, hl - .1, .34, .15, .12, [.8, .84, .88], M.glass); this.box(s * hw * .74, D.tr * .7, -hl + .06, .26, .17, .14, [.42, .02, .02], [.25, 0, 0]); }
+    for (const s of [-1, 1]) { this.box(s * hw * .66, D.hd * .62, hl - .1, .34, .15, .12, lit ? [1, .95, .84] : [.8, .84, .88], lit ? M.lamp : M.glass); this.box(s * hw * .74, D.tr * .7, -hl + .06, .26, .17, .14, [.42, .02, .02], [.25, 0, lit ? 1.6 : 0]); }
     this.box(0, .42, hl - .015, .5, .11, .03, [.75, .75, .72], M.plast); this.box(0, D.tr * .55, -hl + .005, .5, .11, .03, [.75, .75, .72], M.plast); this.box(0, D.hd * .55, hl - .03, hw * .8, .1, .05, [.03, .03, .035], M.plast);
     this.near(() => { for (const s of [-1, 1]) { this.box(s * (hw + .06), D.b - .03, D.f0 - .34, .2, .14, .1, c, P); for (const k of [.5, .06]) { const zz = lerp(D.r0, D.f0, k) + .05; this.box(s * (hw * .985), sil + .1, zz, .03, D.b - sil - .16, .015, mul(c, .35), M.plast); } this.box(s * (hw + .005), D.b - .14, lerp(D.r0, D.f0, .5) - .1, .02, .03, .18, [.3, .3, .32], M.steel); } });
     return this;
   }
+  // kamión: ťahač a náves, dokopy 12 m, predok na +z
+  truck(x, y, z, ry, cab, trl) { this.at(x, y, z, ry).blob(3.3, 13.4, .75); const dk = [.03, .03, .035], P = M.paint; this.box(0, .95, -1.6, 2.5, 2.85, 8.7, trl, P).box(0, .7, -1.6, 2.2, .28, 8.6, dk, M.iron).box(0, 1.3, -1.6, 2.53, .4, 8.5, mul(cab, .9), P).box(0, .5, 1.2, 1, .5, 8.4, dk, M.iron); this.box(0, .55, 4.55, 2.46, 2.55, 2.2, cab, P, { t: .96, tz: .92 }).box(0, 1.85, 4.62, 2.38, .85, 2.16, [.05, .07, .09], M.glass, { t: .97, tz: .94 }).box(0, 3.05, 4.1, 2.2, .7, 1.4, cab, P, { tz: .4 }).box(0, .4, 4.9, 2.46, .5, 1.7, mul(cab, .5), M.plast); for (const s of [-1, 1]) { for (const z of [4.6, 2.2, -3.2, -4.5]) this.cyl(s * 1.05, .5, z, .5, .5, .34, 11, dk, M.rub, { ax: 'x' }).cyl(s * 1.07, .5, z, .27, .27, .35, 8, [.42, .42, .44], M.steel, { ax: 'x' }); this.box(s * .88, .72, 5.72, .38, .2, .08, [1, .95, .84], M.lamp).box(s * .95, .85, -5.98, .34, .16, .06, [.45, .02, .02], [.25, 0, 1.6]); } return this; }
   container(x, y, z, ry, col, L, top) {
     L = L || 6.06; const W = 2.44, H = 2.6, a = L / 2, b = W / 2, m = [.55, .25, 0], c = C(col), d = mul(col, .72); this.at(x, y, z, ry); if (!top) this.blob(W + .7, L + .7, .7);
     const n = Math.round(L * 3.2); this.corr(b - .04, a, b - .04, -a, .14, H - .26, n, c, m); this.corr(-b + .04, -a, -b + .04, a, .14, H - .26, n, c, m); this.corr(b, -a + .04, -b, -a + .04, .14, H - .26, 8, c, m);
@@ -176,7 +178,7 @@ class World {
   stand(x, y, z, ry, w, n, o) { this.at(x, y, z, ry).blob(w + 1, n * .85 + 1.5, .5); const D = .85, H = .42, g = [.3, .31, .33], ao = this.ao; this.ao = 0; for (let k = 0; k < n; k++) { this.box(0, 0, -k * D, w, .5 + k * H, D, mul(g, k % 2 ? .9 : 1), M.conc, { nb: 1 }); this.box(0, .5 + k * H, -k * D - .1, w - .3, .06, .4, [.5, .06, .06], M.plast); } this.box(0, 0, -n * D + .3, w + .2, .5 + n * H + 1, .12, [.2, .21, .23], M.iron); const C1 = [[.75, .08, .07], [.85, .62, .06], [.08, .2, .62], [.8, .8, .78], [.07, .07, .08], [.1, .45, .2], [.45, .12, .5], [.9, .35, .05]], SK = [[.72, .48, .36], [.55, .36, .26], [.82, .6, .47], [.3, .18, .12]], cnt = Math.floor((w - .4) / .56);
     const P = []; for (let k = 0; k < n; k++) for (let i = 0; i < cnt; i++) { if (this.rnd() < .16) continue; P.push([-w / 2 + .45 + i * .56 + this.R(-.08, .08), .56 + k * H, -k * D - .1 + this.R(-.05, .05), this.pick(C1), this.pick(SK), this.rnd()]); }
     this.near(() => { for (const p of P) { this.box(p[0], p[1], p[2] + .14, .36, .16, .42, [.05, .06, .1], M.cloth); this.box(p[0], p[1] + .14, p[2], .4, .5, .24, p[3], M.cloth, { t: .86 }); this.lathe(p[0], p[1] + .64, p[2], [[.05, 0], [.1, .06], [.11, .15], [.07, .25], [0, .27]], 6, p[4], M.plast); if (p[5] < .3) for (const s of [-1, 1]) this.box(p[0] + s * .22, p[1] + .5, p[2] + .02, .09, .5, .09, p[3], M.cloth, { rz: -s * .3 }); } });
-    this.far(() => { for (const p of P) { this.box(p[0], p[1], p[2], .4, .62, .3, p[3], M.cloth, { t: .8, nb: 1 }); this.box(p[0], p[1] + .64, p[2], .2, .24, .2, p[4], M.plast, { nb: 1 }); } });
+    this.far(() => { const F = (x, y, w, h, z, c) => this.quad([x - w, y, z], [x + w, y, z], [x + w * .85, y + h, z], [x - w * .85, y + h, z], c, M.cloth, [0, .35, .94]); for (const p of P) { F(p[0], p[1], .21, .64, p[2] + .16, p[3]); F(p[0], p[1] + .64, .1, .24, p[2] + .1, p[4]); } });
     if (o && o.roof) { const h = .5 + n * H + 3; for (let i = 0; i <= Math.round(w / 6); i++) this.box(-w / 2 + i * w / Math.round(w / 6), 0, -n * D + .2, .22, h, .22, g, M.steel); this.box(0, h - .1, -n * D / 2 + .4, w + .8, .14, n * D + 1.2, [.62, .63, .65], [.5, .3, 0], { rx: -.1 }); } this.ao = ao; return this; }
   // zvodidlo pozdĺž bodov [x, z, y]
   guard(P, side, col) { const g = col || [.5, .52, .54], m = [.42, .55, 0]; for (let i = 0; i < P.length - 1; i++) { const a = P[i], b = P[i + 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]), ry = Math.atan2(b[0] - a[0], b[1] - a[1]); this.at(a[0], a[2] || 0, a[1], ry); const s = side, dy = (b[2] || 0) - (a[2] || 0), Y = [.42, .5, .58, .66, .74], X = [.02, .09, .03, .09, .02]; for (let k = 0; k < 4; k++) for (const f of [1, -1]) { const q = [[s * X[k], Y[k], 0], [s * X[k], Y[k] + dy, L], [s * X[k + 1], Y[k + 1] + dy, L], [s * X[k + 1], Y[k + 1], 0]]; (f * s > 0) ? this.quad(q[1], q[0], q[3], q[2], mul(g, k % 2 ? 1 : .82), m) : this.quad(q[0], q[1], q[2], q[3], mul(g, .6), m); } this.box(-s * .06, 0, 0, .1, .72, .06, mul(g, .75), m); this.near(() => { this.box(s * .1, .55, 0, .02, .07, .09, [1, .5, .05], M.lit); }); } return this; }
@@ -194,5 +196,7 @@ class World {
 }
 /* jedna vec ako samostatná skupina (pohyblivé veci: vozík, kužeľ, sud) */
 function single(f) { const w = new World(1e6); f(w); const g = new T.Group(); w.blobs.length = 0; w.done(g, { lim: 1e9 }); for (const m of g.children) m.matrixAutoUpdate = true; return g; }
-return { World, single, material, M, C, mul, mix };
+/* to isté ako jedna geometria (doprava na diaľnici) */
+function geo(f) { const w = new World(1e6); w.near = function (q) { q(this); return this; }; w.far = function () { return this; }; f(w); const g = new T.Group(); w.blobs.length = 0; w.done(g); return g.children[0].geometry; }
+return { World, single, geo, material, M, C, mul, mix };
 })();

@@ -52,6 +52,38 @@
   ],
   "apps": [
     {
+      "id": "skenoval",
+      "name": "si/skenoval",
+      "short": "si/skenoval",
+      "group": "nastroje",
+      "url": "skenoval/",
+      "icon": "skenoval/ikony/icon-192.png",
+      "desc": {
+        "sk": "Skener dokumentov v mobile: nájde okraje, vyčistí papier a spraví PDF alebo JPEG.",
+        "en": "Phone document scanner: finds the edges, cleans the page and makes a PDF or JPEG."
+      },
+      "visibility": "public",
+      "embed": true,
+      "away": false,
+      "allow": "fullscreen; camera; web-share; clipboard-write",
+      "win": [
+        480,
+        820
+      ],
+      "sitemap": {
+        "priority": 0.6
+      },
+      "status": "new",
+      "linky": {
+        "section": "nove",
+        "order": -1,
+        "banner": "t-skenoval.webp",
+        "title": "si/skenoval",
+        "line": "z papiera čisté PDF, priamo v mobile",
+        "gc": "skenoval"
+      }
+    },
+    {
       "id": "zine",
       "name": "Zine.sk",
       "short": "zine.sk",

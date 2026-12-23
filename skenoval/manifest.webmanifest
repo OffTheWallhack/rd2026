@@ -1,0 +1,17 @@
+{
+  "name": "si/skenoval",
+  "short_name": "si/skenoval",
+  "description": "Skener dokumentov v mobile: PDF aj JPEG, zadarmo a bez nahrávania na server.",
+  "lang": "sk",
+  "id": "/skenoval/",
+  "start_url": "/skenoval/",
+  "scope": "/skenoval/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#17171C",
+  "theme_color": "#17171C",
+  "icons": [
+    { "src": "ikony/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "ikony/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

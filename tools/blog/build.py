@@ -499,11 +499,8 @@ def latest_teaser(posts):
     p = os.path.join(ROOT, "index.html"); s = open(p, encoding="utf-8").read()
     if not posts or "<!--latest-post-->" not in s: return
     cards = post_card(posts[0], "", f"blog/{posts[0]['slug']}/", True) + '<div class="clrs">' + "".join(post_row(q, "", f"blog/{q['slug']}/", posts[0]["date"][:4]) for q in posts[1:6]) + "</div>"
-    guides = ""
-    for q in sorted([q for q in posts if q.get("titulka")], key=lambda q: q["titulka"])[:3]:
-        guides += f'<li><a href="blog/{q["slug"]}/">{ob(q, "")}<b{den(q, "title_en", q.get("title_en", ""))}>{esc(q["title"])}</b></a></li>'
-    block = ('<!--latest-post--><div class="bl">' + cards + '</div>'
-             + (f'<div class="gd"><h3 data-en="New to AI? Start here">S AI začínaš? Začni tu</h3><ul>{guides}</ul></div>' if guides else "") + '<!--/latest-post-->')
+    # návody pre začiatočníkov majú na titulke vlastnú sekciu (#zacinas v index.html)
+    block = '<!--latest-post--><div class="bl">' + cards + '</div><!--/latest-post-->'
     s = re.sub(r"<!--latest-post-->.*?<!--/latest-post-->", lambda m: block, s, flags=re.S)
     open(p, "w", encoding="utf-8").write(s)
 

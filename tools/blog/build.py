@@ -314,7 +314,7 @@ def build_post(p, newer, older, posts=()):
         toc = '<details class="obsah"><summary><b data-en="Contents">Obsah</b> <i>' + str(len(heads)) + '</i></summary><ol>' + "".join(f'<li><a href="#{i}">{esc(t)}</a></li>' for i, t in heads) + "</ol></details>"
     others = pribuzne(p, posts)
     nav = ('<section class="more-posts wrap" aria-labelledby="mp-h"><h2 id="mp-h" data-en="More articles">Čítaj ďalej</h2><div class="bl3">'
-           + "".join(post_card(q, "../../", f"../{q['slug']}/") for q in others) + '</div><p class="mp-all"><a class="btn" href="../" data-en="All articles">Všetky články</a></p></section>') if others else ""
+           + "".join(post_row(q, "../../", f"../{q['slug']}/", posts[0]["date"][:4]) for q in others) + '</div><p class="mp-all"><a class="btn" href="../" data-en="All articles">Všetky články</a></p></section>') if others else ""
     alt_en = f' data-en-alt="{esc(p["cover_alt_en"])}"' if p.get("cover_alt_en") else ""
     cover_fig = f'<figure class="post-cover">{pic(p, "../../", "(min-width: 48rem) 50rem, 100vw", True, False, esc(p.get("cover_alt", "")), alt_en)}</figure>\n    ' if cv else ""
     nosi = " data-nosi" if p.get("nosi") else ""   # posts about the AI/SI rename keep their wording
@@ -359,34 +359,43 @@ def build_index(posts):
     # veľká karta s najnovším článkom, pás osobných článkov, potom všetko po mesiacoch; staršie sa ukážu po ťuknutí
     ja = [p for p in posts[4:] if p.get("moje")][:9]   # "moje": true v hlavičke článku
     pas = "".join(post_card(p, "../", f"{p['slug']}/") for p in ja)
-    cards, mes, NOVE = "", "", 14
-    for n, p in enumerate(posts[1:]):
-        y, m = p["date"].split("-")[:2]
-        if (y, m) != mes:
-            mes = (y, m); cards += f'<h2 class="b-m"{" data-old" if n >= NOVE else ""} data-en="{MONTHS_EN[int(m) - 1]}">{MESIACE[int(m) - 1]}</h2>'
-        c = post_card(p, "../", f"{p['slug']}/")
-        cards += c.replace("<a ", "<a data-old ", 1) if n >= NOVE else c
-    old = max(0, len(posts) - 1 - NOVE)
+    # po piatich: jeden článok s obrázkom, štyri ako riadky; staršie sa pridávajú po desiatich ťuknutím
+    rok, rest, KUS, NOVE = posts[0]["date"][:4], posts[1:], 5, 15
+    cards = ""
+    for n in range(0, len(rest), KUS):
+        g = rest[n:n + KUS]
+        cards += (f'<div class="bz"{" data-old" if n >= NOVE else ""}>' + "".join(
+            post_row(p, "../", f"{p['slug']}/", rok).replace('class="clr', 'class="clr clr1' if k == 0 else 'class="clr', 1).replace("<span class=\"clr-t\">", (pic(p, "../", "(min-width: 60rem) 34rem, 92vw") if k == 0 else "") + '<span class="clr-t">', 1)
+            for k, p in enumerate(g)) + "</div>")
+    old = max(0, len(rest) - NOVE)
     body = f"""  <div class="wrap b-idx" id="bidx">
   <h1>Blog</h1>
   <p class="lead" data-en="AI news that caught my eye and pieces of my life. I pick the topics myself.">Novinky z AI, ktoré ma zaujali, aj kúsky z môjho života. Témy vyberám ja sám.</p>
   <div class="b-f" role="group" aria-label="Témy">{chips}</div>
   <div class="b-top">{post_card(posts[0], "../", f"{posts[0]['slug']}/", True)}</div>
   <section class="b-ja" aria-labelledby="bja"><h2 id="bja" data-en="From my world">Z môjho sveta</h2><div class="b-pas">{pas}</div></section>
-  <div class="bl3" id="posts">{cards}</div>
-  <p class="b-viac"><button class="btn" type="button" id="bold" data-en="Older articles ({old})">Staršie články ({old})</button></p>
   </div>
+  <section class="b-pap" id="bpap" aria-labelledby="bvs"><div class="wrap">
+  <h2 id="bvs" data-en="All articles">Všetky články</h2>
+  <div id="posts">{cards}</div>
+  <p class="b-viac"><button class="btn btn-red" type="button" id="bold" data-en="Show 10 more">Ukáž ďalších 10</button> <span class="b-kolko" id="bkol" aria-live="polite"></span></p>
+  </div></section>
   <script>
   (function () {{
-    var box = document.getElementById("bidx"), all = [].slice.call(document.querySelectorAll("#posts > *")), top = document.querySelector(".b-top .pc");
-    function months() {{ var h = null, n = 0; all.concat([null]).forEach(function (c) {{ if (!c || c.matches(".b-m")) {{ if (h) h.hidden = !n; h = c; n = 0; }} else if (!c.hidden) n++; }}); }}
+    var box = document.getElementById("bidx"), pap = document.getElementById("bpap"), rows = [].slice.call(pap.querySelectorAll(".clr")), bz = [].slice.call(pap.querySelectorAll(".bz")), kol = document.getElementById("bkol"), h = document.getElementById("bvs"), h0 = [h.textContent, h.dataset.en];
+    function kolko() {{ var n = pap.querySelectorAll(".bz:not([data-old]) .clr").length + 1, en = document.documentElement.lang === "en"; kol.textContent = en ? n + " of {len(posts)}" : n + " z {len(posts)}"; }}
     document.querySelector(".b-f").addEventListener("click", function (e) {{
       var b = e.target.closest("button"); if (!b) return; var f = b.dataset.f;
       this.querySelectorAll("button").forEach(function (x) {{ x.setAttribute("aria-pressed", x === b); }});
-      box.classList.toggle("fil", !!f); top.hidden = !!f && top.dataset.t !== f;
-      all.forEach(function (c) {{ if (c.matches(".pc")) c.hidden = !!f && c.dataset.t !== f; }}); months();
+      box.classList.toggle("fil", !!f); pap.classList.toggle("fil", !!f);
+      rows.forEach(function (r) {{ r.hidden = !!f && r.dataset.t !== f; }});
+      h.textContent = f ? b.textContent : (document.documentElement.lang === "en" ? h0[1] : h0[0]);
     }});
-    document.getElementById("bold").addEventListener("click", function () {{ box.classList.add("vse"); }});
+    document.getElementById("bold").addEventListener("click", function () {{
+      var o = bz.filter(function (x) {{ return x.hasAttribute("data-old"); }}).slice(0, 2); o.forEach(function (x) {{ x.removeAttribute("data-old"); }});
+      if (o[0]) o[0].querySelector(".clr").focus({{ preventScroll: true }});
+      if (!pap.querySelector(".bz[data-old]")) this.hidden = true; kolko();
+    }}); kolko();
   }})();
   </script>
 """
@@ -472,11 +481,24 @@ def post_card(q, rel, href, big=False, h="b"):
             + (f'<p{den(q, "lead_en", q.get("lead_en", ""))}>{esc(q["lead"])}</p>' if big else "")
             + f'<small{den(q, "title_en", en_date(q["date"]) + f" · {citanie(q)} min")}>{sk_date(q["date"])} · {citanie(q)} min</small></span></a>')
 
+def kratko(q):
+    """Jedna veta do zoznamu: "kratko" v meta článku, inak prvá veta z "lead"."""
+    return q.get("kratko") or re.split(r"(?<=[.?!])\s", q["lead"])[0]
+
+def post_row(q, rel, href, rok="", h="b"):
+    """Riadok zoznamu na čítanie: téma a dátum, názov, jedna veta o čom to je. Obrázok len keď je to skutočná fotka alebo záber (štýly .clr v assets/brand.css)."""
+    tp = topic(q); cv = cover(q); d = sk_date(q["date"]).replace(f" {rok}", "") if rok else sk_date(q["date"])
+    img = f'<img src="{rel}img/blog/{cv["sm"]}" width="800" height="450" loading="lazy" alt="">' if cv and not cv["d3"] else ""
+    return (f'<a class="clr{" f" if img else ""}" data-t="{tp[0]}"{" data-nosi" if q.get("nosi") else ""} href="{href}"><span class="clr-t">'
+            f'<small><i data-en="{tp[2]}">{tp[1]}</i> <span{den(q, "title_en", en_date(q["date"]) + f" · {citanie(q)} min")}>{d} · {citanie(q)} min</span></small>'
+            f'<b{den(q, "title_en", q.get("title_en", ""))}>{esc(q["title"])}</b>'
+            f'<span class="clr-p"{den(q, "kratko_en", q.get("kratko_en", ""))}>{esc(kratko(q))}</span></span>{img}</a>')
+
 def latest_teaser(posts):
-    """Blog na titulke: najnovší článok veľký, ďalších šesť pod ním a tri návody s "titulka" v meta."""
+    """Blog na titulke: najnovší článok veľký, ďalších päť ako riadky na čítanie a tri návody s "titulka" v meta."""
     p = os.path.join(ROOT, "index.html"); s = open(p, encoding="utf-8").read()
     if not posts or "<!--latest-post-->" not in s: return
-    cards = "".join(post_card(q, "", f"blog/{q['slug']}/", n == 0) for n, q in enumerate(posts[:7]))
+    cards = post_card(posts[0], "", f"blog/{posts[0]['slug']}/", True) + '<div class="clrs">' + "".join(post_row(q, "", f"blog/{q['slug']}/", posts[0]["date"][:4]) for q in posts[1:6]) + "</div>"
     guides = ""
     for q in sorted([q for q in posts if q.get("titulka")], key=lambda q: q["titulka"])[:3]:
         guides += f'<li><a href="blog/{q["slug"]}/">{ob(q, "")}<b{den(q, "title_en", q.get("title_en", ""))}>{esc(q["title"])}</b></a></li>'

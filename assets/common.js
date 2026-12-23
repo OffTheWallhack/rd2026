@@ -202,7 +202,7 @@
   // glass bars match what is under them: light over the light parts, darker over the red one ([data-pod] in brand.css).
   // Positions are measured only when the page changes size, scrolling just compares numbers.
   (function () {
-    var secs = document.querySelectorAll(".shop, .p-sheet, .free, body:not(.dk) main, body:not(.dk) :is(.dl-nl, .dls-cta), .p-sheet :is(.post-cta, .kt.t, .kt.c)"), bars = [], zones = [];
+    var secs = document.querySelectorAll(".shop, .p-sheet, .b-pap, .free, body:not(.dk) main, body:not(.dk) :is(.dl-nl, .dls-cta), .p-sheet :is(.post-cta, .kt.t, .kt.c)"), bars = [], zones = [];
     if (!secs.length) return;
     function paint() {
       bars.forEach(function (b) {

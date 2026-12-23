@@ -254,7 +254,7 @@
   }
   function setInert(on) { if (PAGE) return; if (on) phone.setAttribute('inert', ''); else phone.removeAttribute('inert'); }
   function openPhone() {
-    isOpen = true; phone.classList.remove('peek'); phone.classList.add('open'); setInert(false);
+    isOpen = true; phone.classList.remove('peek', 'spi'); phone.classList.add('open'); setInert(false);
     if (!PAGE) { scrim.classList.add('on'); xBtn.classList.add('on'); document.documentElement.classList.add('ro-lockscroll'); }
     place(); if (!booted) boot();
   }
@@ -266,6 +266,7 @@
     setTimeout(function () { if (!isOpen) lockScreen(); }, 600);
   }
   setInert(true);
+  if (!PAGE) phone.classList.add('spi');   // kým ho nikto neotvorí, nekreslí sa a nesťahuje obrázky
   scrim.addEventListener('click', closePhone);
   $('.ro-hide').addEventListener('click', function (e) { e.stopPropagation(); closePhone(); });
   $('.ro-webback').addEventListener('click', function (e) { e.stopPropagation(); closePhone(); });

@@ -30,6 +30,7 @@
 .ro-s1 { left: -3px; top: 150px; height: 34px; } .ro-s2 { left: -3px; top: 206px; height: 62px; }
 .ro-s3 { left: -3px; top: 280px; height: 62px; } .ro-s4 { right: -3px; top: 230px; height: 96px; }
 .ro-phone.peek .ro-screen > * { pointer-events: none; }
+.ro-phone.spi .ro-screen { content-visibility: hidden; }
 .ro-hide { position: absolute; left: -58px; top: 10px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #1b1a20; color: #fff;
   display: grid; place-items: center; cursor: pointer; opacity: 0; transition: opacity .3s; box-shadow: 0 8px 20px rgba(0, 0, 0, .3); }
 .ro-phone.open .ro-hide { opacity: 1; }

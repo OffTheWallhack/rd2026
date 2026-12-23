@@ -63,3 +63,7 @@ Vkladajú sa komentárom medzi odseky. Údaje musia sedieť s textom článku.
 ```
 
 Štýly sú v `assets/clanok.css`, farby a písma v `assets/brand.css`. Obrázok článku (3D scéna) popisuje `tools/3d/README.md`.
+
+## Zoznam článkov
+
+Každý článok má v hlavičke kľúč `"kratko"`: jedna krátka ľudská veta, čo sa v ňom dozvieš (voliteľne `"kratko_en"`). Zobrazí sa v riadku zoznamu pod názvom. Riadky robí `post_row` v `build.py`, štýly `.clr` sú v `assets/brand.css`, blog v `assets/blog3d.css`. Na blogu idú po piatich, prvý v pätici má obrázok. Videá v článkoch vkladaj s `preload="none"` a s obrázkom `poster`.

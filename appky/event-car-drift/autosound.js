@@ -21,19 +21,19 @@ const SP = {
     eq: [['ls', 110, .7, 6.94], ['pk', 320, 1, -4.07], ['pk', 1500, .8, 6.76], ['hs', 4200, .7, -4.47]] },
   // inline four with a small turbo (Mini, X-Bow, buggy)
   i4: { n: 4, bank: [0, 0, 0, 0], hd: [.5, .42, .46, .56], pipe: 2.68, idle: 860, red: 7000, comp: 4.4, jit: .121, refl: .749, steep: 3.85, mufF: 1381, mufL: .95, leak: .284,
-    snap: 7686, rad: .629, er: .477, mn: .0203, un: .0804, fn: .394, fnF: 4946, knock: .143, kb: .00967, modes: [[2800, .0014, 1], [4400, .001, .8], [6300, .0008, .5]], intake: .413, inF: [240, 620], turbo: .0419, tF: 8200, whine: .02, wF: 84, pop: .5, gain: 1.15,
+    snap: 7686, rad: .629, er: .477, mn: .0203, un: .0804, fn: .394, fnF: 4946, knock: .143, kb: .00967, modes: [[2800, .0014, 1], [4400, .001, .8], [6300, .0008, .5]], intake: .413, inF: [240, 620], turbo: .0419, tF: 8200, whine: .02, wF: 84, pop: .5, gain: .84,
     eq: [['ls', 120, .7, -.0533], ['pk', 300, 1, 2.67], ['pk', 1300, .8, 6.33], ['hs', 4000, .7, -5.97]] },
   // 1.6 V6 turbo hybrid
-  v6: { n: 6, bank: [0, 1, 0, 1, 0, 1], hd: [.34, .42, .37, .46, .3, .39], pipe: 1.3, idle: 4200, red: 12500, comp: 5.4, jit: .05, refl: .38, steep: 2, mufF: 3000, mufL: .8, leak: .9,
-    snap: 2600, rad: 3.1, er: .5, mn: .1, un: .4, fn: .2, fnF: 4200, knock: .02, kb: .01, modes: [[3300, .001, 1], [5200, .0008, .8], [7100, .0006, .5]], intake: .2, inF: [420, 1100], turbo: .06, tF: 9500, whine: .05, wF: 96, pop: .6, gain: .8,
-    eq: [['ls', 200, .7, -3], ['pk', 700, 1, 2], ['pk', 2400, .8, 2], ['hs', 6000, .7, -4]] },
+  v6: { n: 6, bank: [0, 1, 0, 1, 0, 1], hd: [.34, .42, .37, .46, .3, .39], pipe: 1.52, idle: 4200, red: 12500, comp: 5.4, jit: .0869, refl: .152, steep: .823, mufF: 1636, mufL: 1.52, leak: 2.31,
+    snap: 4364, rad: .62, er: .1, mn: .0276, un: 1.6, fn: .395, fnF: 3638, knock: .00226, kb: .000622, modes: [[3300, .001, 1], [5200, .0008, .8], [7100, .0006, .5]], intake: .47, inF: [420, 1100], turbo: .0662, tF: 9500, whine: .05, wF: 96, pop: .6, gain: .52,
+    eq: [['ls', 200, .7, -5.71], ['pk', 700, 1, 4.43], ['pk', 2400, .8, 7], ['hs', 6000, .7, -6.52]] },
   // old Mercedes six-cylinder turbo diesel: knock first, a soft exhaust behind it
   diesel: { n: 6, bank: [0, 0, 0, 0, 0, 0], hd: [.5, .42, .36, .4, .46, .56], pipe: 3.94, idle: 640, red: 3900, comp: 3.1, diesel: 1, jit: .175, refl: .308, steep: .92, mufF: 630, mufL: .0472, leak: .0626,
-    snap: 4588, rad: 12, er: .593, mn: .192, fn: .0254, fnF: 2725, knock: .478, kb: .911, kbF: 3597, un: .0329, ms: .693, mt: 2.5, modes: [[520, .0035, .7], [860, .0026, .9], [1270, .0021, 1], [1730, .0017, .9], [2350, .0013, .7], [3200, .001, .45]], intake: .602, inF: [120, 330], turbo: .032, tF: 5200, whine: .02, wF: 58, pop: 0, gain: 1.05,
+    snap: 4588, rad: 12, er: .593, mn: .192, fn: .0254, fnF: 2725, knock: .478, kb: .911, kbF: 3597, un: .0329, ms: .693, mt: 2.5, modes: [[520, .0035, .7], [860, .0026, .9], [1270, .0021, 1], [1730, .0017, .9], [2350, .0013, .7], [3200, .001, .45]], intake: .602, inF: [120, 330], turbo: .032, tF: 5200, whine: .02, wF: 58, pop: 0, gain: .8,
     eq: [['ls', 90, .7, -1.61], ['pk', 260, 1, .328], ['pk', 1000, .8, 6.64], ['hs', 3600, .7, -4.88]] }
 };
 // Zubor: the same 5.7 HEMI under almost six metres of armoured van: a longer exhaust, more bass, slower to breathe
-SP.zubor = Object.assign({}, SP.v8, { hd: [.6, .8, .54, .98, .68, .78, 1.08, .64], pipe: 2.33, jit: .342, mufF: 1091, whine: .012,
+SP.zubor = Object.assign({}, SP.v8, { hd: [.6, .8, .54, .98, .68, .78, 1.08, .64], pipe: 2.33, idle: 770, jit: .342, mufF: 1091, whine: .012,
   refl: .688, steep: .917, mufL: .574, leak: .22, fn: .396, fnF: 4145, snap: 4779, rad: .656, er: .523, mn: .135, knock: .0715, kb: .0506, intake: .2, eq: [['ls', 90, .7, 3.54], ['pk', 190, 1, 2.35], ['pk', 950, .8, 2.6], ['hs', 3000, .7, -7.6]] });
 
 function biquad(t, f, q, g, sr) {
@@ -140,17 +140,17 @@ class Engine {
    low / mid = rolling noise (gain, filter), gr = grains: how many per metre, how loud, from which pitch to which, how long they ring */
 const RS = [
   { low: .5, lf: 150, mid: .34, mf: 880, mq: .5, gr: 0, ga: 0, g0: 900, g1: 2400, gd: .002 },
-  { low: .8, lf: 120, mid: .3, mf: 520, mq: .4, gr: 26, ga: .5, g0: 260, g1: 1500, gd: .004 },
-  { low: .3, lf: 160, mid: .22, mf: 1300, mq: .5, gr: 40, ga: .6, g0: 500, g1: 2600, gd: .003 },
-  { low: .6, lf: 110, mid: .3, mf: 700, mq: .4, gr: 34, ga: .9, g0: 260, g1: 1500, gd: .005 },
+  { low: .8, lf: 120, mid: .3, mf: 520, mq: .4, gr: 26, ga: .36, g0: 260, g1: 1500, gd: .004 },
+  { low: .3, lf: 160, mid: .22, mf: 1300, mq: .5, gr: 40, ga: .5, g0: 500, g1: 2600, gd: .003 },
+  { low: .6, lf: 110, mid: .3, mf: 700, mq: .4, gr: 34, ga: .42, g0: 260, g1: 1500, gd: .005 },
   { low: .2, lf: 170, mid: .2, mf: 2100, mq: .5, gr: 6, ga: .4, g0: 1500, g1: 4800, gd: .003 },
-  { low: .7, lf: 120, mid: .5, mf: 420, mq: .6, gr: 14, ga: .9, g0: 180, g1: 800, gd: .009 },
-  { low: .7, lf: 130, mid: .24, mf: 1200, mq: .4, gr: 48, ga: 1.1, g0: 700, g1: 4600, gd: .0016 },
+  { low: .7, lf: 120, mid: .5, mf: 420, mq: .6, gr: 14, ga: .34, g0: 180, g1: 800, gd: .009 },
+  { low: .7, lf: 130, mid: .24, mf: 1200, mq: .4, gr: 48, ga: .6, g0: 700, g1: 4600, gd: .0016 },
   { low: .5, lf: 200, mid: 1, mf: 1000, mq: .35, gr: 18, ga: .5, g0: 500, g1: 2400, gd: .006 },
   { low: .7, lf: 170, mid: .3, mf: 760, mq: .5, gr: 3, ga: .2, g0: 300, g1: 1200, gd: .003 }
 ];
 // the voice of a sliding tyre: notes of three tyres, how unsteady they are, how bright, how much hiss, body resonances
-const SQ = { f: [790, 951, 1218], jd: .11, jr: 38, js: 130, br: .95, nz: 1.1, ar: 55, ad: .75, b: [1000, .9, .9, 1750, 1.3, .65, 3100, 1.6, .4], sc: .45, g: .34 };
+const SQ = { f: [600, 897, 1260], jd: .167, jr: 4.65, js: 20.6, br: .888, nz: .051, ar: 26.5, ad: .442, b: [704, 3.81, .367, 1200, .501, .11, 5990, 4, .0502], sc: .22, g: 1.05 };
 class Road {
   constructor(sr, seed) {
     this.sr = sr; this.rnd = rng(seed || 9241); this.v = 0; this.sq = 0; this.sk = 0; this.air = 0; this.wind = 0; this.scr = 0; this.vol = 0; this.sf = -1; this.q = RS[0]; this.z = new Float64Array(6); this.ph = new Float64Array(4); this.fj = new Float64Array(4); this.am = 1; this.amT = 1; this.gust = 1; this.gT = 0; this.cob = 0; this.ce = 0;
@@ -168,11 +168,11 @@ class Road {
       this.v += (t.v - this.v) * k; this.sq += (t.sq - this.sq) * k * (t.sq > this.sq ? 1.2 : .7); this.sk += (t.sk - this.sk) * k; this.air += (t.air - this.air) * k; this.wind += (t.wind - this.wind) * k; this.scr += (t.scr - this.scr) * k * 2; this.vol += (t.vol - this.vol) * k;
       const v = this.v, gnd = 1 - this.air, a = rnd() * 2 - 1, b = rnd() * 2 - 1, rv = Math.pow(Math.min(v / 26, 2), 1.15);
       // ---- rolling
-      const lo = bq(this.la, (a + b) * .5) * q.low * 1.5; let l = (bq(this.ma, a) * q.mid + lo) * rv * gnd, r = (bq(this.mb, b) * q.mid + lo) * rv * gnd;
+      const lo = bq(this.la, (a + b) * .5) * q.low * 1.5; const hs = q.mid * (q.gr ? 1 + Math.min(1.4, v / 22) : 1); let l = (bq(this.ma, a) * hs + lo) * rv * gnd, r = (bq(this.mb, b) * hs + lo) * rv * gnd;
       if (this.sf === 8 && v > .3) { this.cob += v / .15 / sr; if (this.cob >= 1) { this.cob -= 1; this.ce = .5 + rnd() * .5; } this.ce *= 1 - 95 / sr; const c = this.ce * (a * .35 + .5) * Math.min(1, v / 5) * .22 * gnd; z[0] += (c - z[0]) * .07; l += z[0]; r += z[0]; }
       // ---- grains: stones, snow crystals, clods
       if (q.gr) {
-        const rate = q.gr * (v * (1 + this.sk * 1.5) + this.sk * 7) * gnd; if (rnd() < rate / sr) { const g = gv[this.gi = (this.gi + 1) & 7], f = q.g0 * Math.pow(q.g1 / q.g0, rnd()), rr = Math.exp(-PI * f / (1.1 + rnd()) / sr), am = rnd(); g[0] = 2 * rr * Math.cos(2 * PI * f / sr); g[1] = -rr * rr; g[2] = am * am * am * q.ga * (.4 + Math.min(1, v / 14) * .6 + this.sk * .7); g[6] = Math.exp(-1 / (q.gd * (.5 + rnd()) * sr)); g[3] *= .3; g[4] *= .3; g[5] = rnd(); g[1] = -rr * rr; }
+        const rate = Math.min(420, q.gr * (v * (1 + this.sk * 1.5) + this.sk * 7)) * gnd; if (rnd() < rate / sr) { const g = gv[this.gi = (this.gi + 1) & 7], f = q.g0 * Math.pow(q.g1 / q.g0, rnd()), rr = Math.exp(-PI * f / (1.1 + rnd()) / sr), am = rnd(); g[0] = 2 * rr * Math.cos(2 * PI * f / sr); g[1] = -rr * rr; g[2] = am * am * am * q.ga / (1 + v * v / 380) * (.4 + Math.min(1, v / 14) * .6 + this.sk * .7); g[6] = Math.exp(-1 / (q.gd * (.5 + rnd()) * sr)); g[3] *= .3; g[4] *= .3; g[5] = rnd(); g[1] = -rr * rr; }
         for (let j = 0; j < 8; j++) { const g = gv[j], e = g[2]; if (e < .0004 && g[3] < .0004 && g[3] > -.0004) continue; const y = g[0] * g[3] + g[1] * g[4] + (rnd() * 2 - 1) * e * (1 + g[1]) * 1.6; g[2] = e * g[6]; g[4] = g[3]; g[3] = y; l += y * (.35 + .65 * g[5]); r += y * (1 - .65 * g[5]); }
       }
       if (this.sk > .01) { const s = bq(this.sc, a) * this.sk * (hard ? .5 : .8) * Math.min(1, .3 + v / 10) * gnd; l += s; r += s * .9; }
@@ -190,7 +190,7 @@ class Road {
       // ---- wind
       if (this.wind > .003) { if (rnd() < 3 / sr) this.gT = .75 + rnd() * .5; this.gust += (this.gT - this.gust) * 4 / sr; const w = this.wind * this.gust * 1.5; l += bq(this.w1, a) * w; r += bq(this.w2, b) * w; }
       if (ins < 1) { z[5] += (l - z[5]) * .12; const m = z[5] * 1.1 + l * .12; l = m; r = m; }
-      L[i] = l * this.vol; R[i] = r * this.vol;
+      l *= this.vol; r *= this.vol; L[i] = l > .4 || l < -.4 ? Math.sign(l) * (.4 + .5 * Math.tanh((Math.abs(l) - .4) * 1.6)) : l; R[i] = r > .4 || r < -.4 ? Math.sign(r) * (.4 + .5 * Math.tanh((Math.abs(r) - .4) * 1.6)) : r;
     }
   }
 }
@@ -203,7 +203,7 @@ const GB = {
 };
 class Drive {
   constructor() { this.k = ''; this.set('v8'); }
-  set(k) { if (k === this.k) return; this.k = k; this.S = SP[k] || SP.v8; this.B = GB[k] || GB.v8; this.g = 0; this.rpm = this.S.idle; this.sh = 0; this.hold = 0; this.lim = 0; this.flap = 0; this.load = 0; this.ld = 0; this.shifts = 0; }
+  set(k) { if (k === this.k) return; this.k = k; this.S = SP[k] || SP.v8; this.B = GB[k] || GB.v8; this.g = 0; this.rpm = this.S.idle; this.sh = 0; this.hold = 0; this.lim = 0; this.flap = 0; this.load = 0; this.ts = 0; this.shifts = 0; }
   crank(sec) { this.cr = sec || .8; this.fl = 0; }
   /* o: v signed speed, thr 0..1, spin extra m/s of the driven wheels, air 0/1, neutral 0/1, gears (own list), rn + cut (revs already known, highway) */
   step(dt, o) {
@@ -214,23 +214,23 @@ class Drive {
       const rt = S.idle + R * clamp(o.rn, 0, 1.03); this.rpm += (rt - this.rpm) * (1 - Math.exp(-dt / (rt > this.rpm ? .06 : .085))); if (o.cut) { cut = 1; load = 0; } if (this.cp !== o.cut) { this.cp = o.cut; if (o.cut) this.shifts++; }
     } else {
       const wh = Math.abs(o.v) + (o.spin || 0), kmh = wh * 3.6; if (this.g > G.length - 1) this.g = G.length - 1;
-      const at = g => S.idle * .55 + kmh / G[g] * (S.red - S.idle * .55), up = S.idle + R * (.36 + .58 * thr), dn = S.idle + R * (.07 + .27 * thr); this.hold -= dt;
+      const at = g => S.idle * .55 + kmh / G[g] * (S.red - S.idle * .55), ts = this.ts += (thr - this.ts) * Math.min(1, dt * (thr > this.ts ? 2.6 : .7)), up = S.idle + R * (.36 + .58 * ts), dn = S.idle + R * (.06 + .2 * ts); this.hold -= dt;
       if (this.sh > 0) {                                                                                 // the shift: throttle shut, revs fall (or blip up) to the next gear
         this.sh -= dt; cut = 1; load = 0; const rt = clamp(at(this.g), S.idle, S.red); if (this.dir < 0) { cut = 0; load = .35; } this.rpm += (rt - this.rpm) * (1 - Math.exp(-dt / (B.sh * .32)));
       } else {
         const ne = o.neutral || o.air > .5;
-        if (ne) { const rt = o.neutral ? S.idle + R * thr * 1.05 : thr > .1 ? S.red * 1.02 : S.idle + R * .3; this.rpm += clamp(rt - this.rpm, -R * 1.15 * dt, R * (S.diesel ? 1.6 : 2.7) * dt * Math.max(.25, thr)); }
+        if (ne) { const rt = o.neutral ? S.idle + R * thr * 1.05 : thr > .1 ? S.red * 1.02 : S.idle + R * .3; this.rpm += this.lim > 0 ? -R * 1.1 * dt : clamp(rt - this.rpm, -R * 1.15 * dt, R * (S.diesel ? 1.6 : 2.7) * dt * Math.max(.25, thr)); }
         else {
           const sl = S.idle + R * B.st * thr * (this.g === 0 ? 1 : .55), rt = Math.max(at(this.g), sl); this.rpm += (rt - this.rpm) * (1 - Math.exp(-dt / (rt > this.rpm ? .09 : .13)));
           if (this.hold <= 0 && o.v > 0) {
-            if (at(this.g) > up && this.g < G.length - 1) { this.g++; this.sh = B.sh; this.dir = 1; this.hold = .75; this.shifts++; }
-            else if (this.g > 0 && at(this.g) < dn && at(this.g - 1) < up * .96) { this.g--; this.sh = B.sh * .7; this.dir = -1; this.hold = .55; this.shifts++; }
+            if (at(this.g) > up && this.g < G.length - 1) { this.g++; this.sh = B.sh; this.dir = 1; this.hold = 1; this.shifts++; }
+            else if (this.g > 0 && at(this.g) < dn && at(this.g - 1) < up * .96) { this.g--; this.sh = B.sh * .7; this.dir = -1; this.hold = .9; this.shifts++; }
           } else if (o.v <= 0) this.g = 0;
         }
       }
     }
     if (this.rpm < S.idle) this.rpm += (S.idle - this.rpm) * Math.min(1, dt * 9);
-    if (this.rpm > S.red) { this.lim = .055; this.rpm = Math.min(this.rpm, S.red * 1.03); } if (this.lim > 0) { this.lim -= dt; cut = 1; if (o.air > .5 || o.neutral) this.rpm -= R * 1.3 * dt; }
+    this.lim -= dt; if (this.rpm >= S.red && this.lim < -.05) this.lim = .07; this.rpm = Math.min(this.rpm, S.red * 1.02); if (this.lim > 0) cut = 1;       // the limiter cuts and lets go, cuts and lets go
     const rn = clamp((this.rpm - S.idle) / R, 0, 1); this.load = load;
     this.flap = load > .55 || rn > .6 ? 1 : load < .2 && rn < .42 ? 0 : this.flap;                          // exhaust flaps open when it works hard
     return { rpm: this.rpm, load, cut, flap: this.flap, rn };
@@ -238,17 +238,19 @@ class Drive {
 }
 
 /* One-shot sounds, computed once into buffers */
+const CR = { nh: 4, gap: .022, m0: 130, m1: 5500, md: .035, mt: .03, mg: .12, f1: 380, f2: 1600, n1: 2, n2: 3, dn: 13, chop: 45, low: 1.3, dr: 120, dd: 2, dg: .15 };
 const SHOT = {
   // bodywork against something solid: a thump, sheet metal ringing, a few crumples close together, bits falling
-  crash(sr, r, k) {
-    const n = Math.round(sr * 1.15), o = new Float32Array(n), hits = [0, .018 + r() * .02, .05 + r() * .04, .1 + r() * .06], md = []; for (let i = 0; i < 16; i++) md.push([150 * Math.pow(24, i / 15) * (.88 + r() * .24), .03 + r() * .11 * (1 - i / 22), (.25 + r() * .75) / (1 + i * .16)]);
-    const bp = biquad('bp', 900, .45, 0, sr), hp = biquad('hp', 1800, .7, 0, sr); let g = 0, gf = 0, gp = 0;
+crash(sr, r) {
+    const Q = CR, n = Math.round(sr * 1.25), o = new Float32Array(n), nh = Q.nh, hits = [0], md = []; for (let i = 1; i < nh; i++) hits.push(hits[i - 1] + Q.gap * (.4 + r() * 1.2)); for (let i = 0; i < 26; i++) md.push([Q.m0 * Math.pow(Q.m1 / Q.m0, i / 25) * (.85 + r() * .3), Q.md * (.4 + r() * 1.2) * Math.pow(1 - i / 40, 2), (.2 + r() * .8) / (1 + i * Q.mt), r() * 6]);
+    const b1 = biquad('bp', Q.f1, .5, 0, sr), b2 = biquad('bp', Q.f2, .6, 0, sr), hp = biquad('hp', 2200, .7, 0, sr), gl = [0, 1, 2, 3].map(() => [0, 0, 0, 0]); let ch = 1, gi = 0;
     for (let i = 0; i < n; i++) {
-      const t = i / sr; let e = 0; hits.forEach((h, j) => { if (t >= h) e += Math.exp(-(t - h) * (38 + j * 16)) / (1 + j * .55); });
-      let y = Math.sin(2 * PI * (44 * t + 30 * .05 * (1 - Math.exp(-t / .05)))) * Math.exp(-t * 15) * 1.15, w = r() * 2 - 1; y += bq(bp, w) * e * 2.3;
-      for (const [f, d, a] of md) { let m = 0; for (let j = 0; j < 3; j++) if (t >= hits[j]) m += Math.exp(-(t - hits[j]) / d) * Math.sin(2 * PI * f * (1 + j * .013) * (t - hits[j])) * [1, .5, .35][j]; y += m * a * .15; }
-      if (t > .09 && r() < 70 * Math.exp(-t * 4) / sr) { g = (.2 + r() * .6) * Math.exp(-t * 1.6); gf = 1700 + r() * 4200; gp = 0; } g *= 1 - 130 / sr; gp += gf / sr; y += (Math.sin(2 * PI * gp) * .5 + bq(hp, w) * .8) * g * .4;
-      o[i] = Math.tanh(y * 1.1) * .8 * Math.min(1, i / 40);
+      const t = i / sr, w = r() * 2 - 1; let e = 0, m = 0; for (let j = 0; j < nh; j++) { const u = t - hits[j]; if (u >= 0) e += Math.exp(-u * Q.dn) / (1 + j * .4); } if (r() < Q.chop / sr) ch = .15 + r() * 1.3;                 // sheet metal folds in jerks
+      let y = Math.sin(2 * PI * (44 * t + 1.6 * (1 - Math.exp(-t / .05)))) * Math.exp(-t * 15) * Q.low + (bq(b1, w) * Q.n1 + bq(b2, w) * Q.n2) * e * ch;
+      if (t < .5) { for (let q = 0; q < 26; q++) { const d = md[q]; let k = 0; for (let j = 0; j < 3 && j < nh; j++) { const u = t - hits[j]; if (u > 0) k += Math.exp(-u / d[1]) * Math.sin(2 * PI * d[0] * (1 + j * .017) * u + d[3]) / (1 + j * .7); } m += k * d[2]; } y += m * Q.mg * (.6 + .4 * ch); }
+      if (t > .06 && r() < Q.dr * Math.exp(-t * Q.dd) / sr) { const g = gl[gi = (gi + 1) & 3]; g[0] = (.2 + r() * .8) * Math.exp(-t * 1.3); g[1] = 2200 + r() * 5200; g[2] = 0; g[3] = 60 + r() * 200; }
+      const hw = bq(hp, w); for (const g of gl) if (g[0] > .001) { g[2] += g[1] / sr; y += (Math.sin(2 * PI * g[2]) * .5 + hw * .7) * g[0] * Q.dg; g[0] *= 1 - g[3] / sr; }
+      o[i] = Math.tanh(y * 1.1) * .85 * Math.min(1, i / 40, (n - i) / 3000);
     } return o;
   },
   // wheels back on the ground: springs bottom out, the load in the back jumps
@@ -280,7 +282,7 @@ const SHOT = {
 function room(sr, L, R, r) { const n = L.length; for (let i = 0; i < n; i++) { const t = i / sr, e = Math.exp(-t * 11) * .16 * Math.min(1, t * 60); L[i] = (r() * 2 - 1) * e; R[i] = (r() * 2 - 1) * e; } for (const [d, g, p] of [[.011, .5, .2], [.017, .42, .85], [.026, .36, .3], [.037, .3, .75], [.052, .22, .4], [.071, .16, .6]]) { const i = Math.round(d * sr); L[i] += g * (1 - p); R[i + 7] += g * p; } let a = 0, b = 0; for (let i = 0; i < n; i++) { const k = .62 - .3 * Math.min(1, i / n * 2); a += (L[i] - a) * k; b += (R[i] - b) * k; L[i] = a; R[i] = b; } }
 
 const KE = ['rpm', 'load', 'flap', 'cut', 'v', 'rev', 'vol', 'inside'], KR = ['v', 'sq', 'sk', 'surf', 'air', 'wind', 'scr', 'tf', 'vol', 'inside'];
-const AS = { SP, GB, RS, SQ, KE, KR, Engine, Road, Drive, SHOT, room, biquad, bq, rng, clamp };
+const AS = { CR, SP, GB, RS, SQ, KE, KR, Engine, Road, Drive, SHOT, room, biquad, bq, rng, clamp };
 if (typeof registerProcessor === 'function') {
   const def = (name, Core, keys) => registerProcessor(name, class extends AudioWorkletProcessor {
     static get parameterDescriptors() { return keys.map(k => ({ name: k, defaultValue: k === 'rpm' ? 700 : k === 'tf' ? 1 : 0, minValue: -20000, maxValue: 20000, automationRate: 'k-rate' })); }

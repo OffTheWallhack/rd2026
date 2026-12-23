@@ -4193,6 +4193,8 @@ const sound = (() => {
       if (ctx.audioWorklet && window.AudioWorkletNode) ctx.audioWorklet.addModule('autosound.js?v=1').then(() => up(true)).catch(() => up(false)); else up(false);
       // the one-shots are computed in small steps so nothing stutters
       const todo = [['starter'], ['gear'], ['cone'], ['thump'], ['crash'], ['crash'], ['pass'], ['air'], ['thump'], ['cone']]; const next = () => { const q = todo.shift(); if (!q) return; const k = q[0], x = A.SHOT[k](sr, rnd), b = ctx.createBuffer(1, x.length, sr); b.getChannelData(0).set(x); (shots[k] || (shots[k] = [])).push(b); setTimeout(next, 30); }; setTimeout(next, 20);
+      // the starter motor is a real recording (only the cranking, the firing engine is computed)
+      fetch('sfx/v8-start.wav').then(q => q.ok ? q.arrayBuffer() : Promise.reject()).then(q => ctx.decodeAudioData(q)).then(q => { const m = Math.min(q.length, Math.round(q.sampleRate * .64)), b = ctx.createBuffer(1, m, q.sampleRate), o = b.getChannelData(0), i0 = q.getChannelData(0); for (let i = 0; i < m; i++) o[i] = i0[i] * Math.min(1, (m - i) / 900) * 2.2; shots.starter = [b]; }).catch(() => {});
     } catch (e) { ctx = null; }
     if (ctx) music.attach(ctx);
   }
@@ -4217,7 +4219,7 @@ const sound = (() => {
   }
   function quiet() { last = null; if (sir) sir.g.gain.setTargetAtTime(0, ctx.currentTime, .08); if (!ctx || !eng) return; eng.set('vol', 0); road.set('vol', 0); }
   // the driver turns the key: starter, first firings, a short flare, idle
-  function start() { drv.crank(.75); nShift = drv.shifts; if (ctx) setTimeout(() => { if (drv.cr > .3) shot('starter', .5, type === 'diesel' ? .86 : 1); }, 60); }
+  function start() { drv.crank(type === 'diesel' ? .8 : .68); nShift = drv.shifts; if (ctx) setTimeout(() => { if (drv.cr > .3) shot('starter', .8, type === 'diesel' ? .84 : 1); }, 50); }
   function crash(k) { const n = performance.now(); if (n - crashT < 70) return; crashT = n; k = clamp(k, 0, 1); shot(k < .3 ? 'thump' : 'crash', .25 + k * .85, 1.16 - k * .26, k < .3 ? 1500 : 1100 + k * k * 9000); }
   function land(k) { const n = performance.now(); if (n - landT < 90) return; landT = n; k = clamp(k, 0, 1); shot('thump', .2 + k * .9, 1.1 - k * .2, 500 + k * 5000); }
   // police: an electronic wail, louder the closer it is, a bit lower once it falls behind

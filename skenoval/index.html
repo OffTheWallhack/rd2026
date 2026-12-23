@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<title>si/skenoval · Skener dokumentov v mobile</title>
+<meta name="description" content="Naskenuj zmluvu, bloček alebo preukaz mobilom. Nájde okraje, vyrovná ich, odstráni tiene a spraví PDF alebo JPEG. Zadarmo a nič neodchádza z telefónu.">
+<meta name="theme-color" content="#17171C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="si/skenoval">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://durica.si/skenoval/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikony/icon-192.png">
+<link rel="apple-touch-icon" href="ikony/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="durica.si">
+<meta property="og:title" content="si/skenoval">
+<meta property="og:description" content="Skener dokumentov v mobile: PDF aj JPEG, zadarmo a bez nahrávania na server.">
+<meta property="og:url" content="https://durica.si/skenoval/">
+<meta property="og:image" content="https://durica.si/skenoval/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="stylesheet" href="../assets/skin.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="home">
+  <header class="sk-h"><a class="sk-back" href="/"><img src="../img/brand/duriica-D.svg" alt="">durica.si</a>
+    <div class="wrap"><span class="hero3d" aria-hidden="true"><img src="../img/brand/3d/dokument_a.webp" width="440" height="440" alt=""><i></i></span>
+      <h1>si/skenoval</h1><p>Odfoť papier, dostaneš čisté PDF. Skeny ostávajú v tvojom telefóne.</p></div>
+  </header>
+  <main><div class="wrap">
+    <section class="card">
+      <h2 id="hType">Čo skenuješ?</h2>
+      <div class="seg" role="group" aria-labelledby="hType" data-types>
+        <button data-t="doc">Dokument</button><button data-t="rec">Bloček</button><button data-t="card">Preukaz</button>
+      </div>
+      <p class="note" id="typeNote"></p>
+      <button class="primary big" id="bScan"><svg><use href="#i-cam"/></svg>Skenovať</button>
+      <button class="soft big" id="bPick"><svg><use href="#i-img"/></svg>Vybrať z fotiek</button>
+    </section>
+    <section class="card" id="histCard"><h2>Tvoje skeny</h2><ul id="hist"></ul><p class="note" id="histEmpty">Zatiaľ nič. Prvý sken sa sem uloží sám.</p></section>
+    <section class="card tip" id="tip" hidden><h2>Daj si ho na plochu</h2><p>V Safari ťukni na Zdieľať a potom na Pridať na plochu. Safari inak môže skeny po 7 dňoch bez návštevy zmazať. Sprav to pred prvým skenom, appka na ploche má vlastnú históriu.</p><button class="soft" id="tipOk">Rozumiem</button></section>
+  </div></main>
+</div>
+
+<section id="cam" class="view" hidden aria-label="Fotoaparát">
+  <div class="top"><button class="ib" id="cClose" aria-label="Zavrieť"><svg><use href="#i-x"/></svg></button><span class="sp"></span><button class="pill" id="cAuto" aria-pressed="true">Auto</button><button class="ib" id="cTorch" hidden aria-label="Svetlo" aria-pressed="false"><svg><use href="#i-bolt"/></svg></button></div>
+  <div class="stage" id="stage"><video id="vid" playsinline muted autoplay></video><svg id="ov" aria-hidden="true"><polygon id="poly"/></svg><div id="flash"></div><p id="hint" role="status"></p>
+    <div id="camErr" hidden><b>Fotoaparát sa nedá otvoriť</b><p id="camErrT"></p><button class="primary" id="cNative">Odfotiť cez appku Fotoaparát</button></div></div>
+  <div class="seg dark" data-types role="group" aria-label="Typ dokumentu"><button data-t="doc">Dokument</button><button data-t="rec">Bloček</button><button data-t="card">Preukaz</button></div>
+  <div class="shoot"><button class="ib" id="cPick" aria-label="Vybrať z fotiek"><svg><use href="#i-img"/></svg></button><button id="cShot" aria-label="Odfotiť"></button><button id="cDone" disabled><span id="cCount">0</span>Hotovo</button></div>
+</section>
+
+<section id="doc" class="view" hidden aria-label="Sken">
+  <div class="top"><button class="ib" id="dBack" aria-label="Späť na zoznam"><svg><use href="#i-back"/></svg></button><input id="dName" aria-label="Názov skenu" maxlength="80" autocomplete="off" enterkeyhint="done"><button class="primary" id="dExport">Uložiť</button></div>
+  <div id="pages"></div>
+  <button id="warn" hidden>Okrajmi si nie som istý. Skontroluj rohy</button>
+  <div id="strip"></div>
+  <div class="tools"><button id="tCrop"><svg><use href="#i-crop"/></svg>Rohy</button><button id="tFilter"><svg><use href="#i-mag"/></svg>Vzhľad</button><button id="tRot"><svg><use href="#i-rot"/></svg>Otočiť</button><button id="tSign"><svg><use href="#i-pen"/></svg>Podpis</button><button id="tText"><svg><use href="#i-txt"/></svg>Text</button><button id="tMore"><svg><use href="#i-more"/></svg>Viac</button></div>
+</section>
+
+<section id="crop" class="view" hidden aria-label="Úprava rohov">
+  <div class="top"><button class="pill" id="kX">Zrušiť</button><span class="sp"></span><button class="primary" id="kOk">Hotovo</button></div>
+  <div class="fit" id="kFit"><div id="kBox"><img id="kImg" alt="Pôvodná fotka"><svg id="kSvg"><path id="kDim" fill-rule="evenodd"/><polygon id="kPoly"/></svg></div><canvas id="loupe" width="260" height="260" hidden></canvas></div>
+  <div class="row2"><button class="pill" id="kAuto">Nájsť samo</button><button class="pill" id="kAll">Celá fotka</button></div>
+</section>
+
+<section id="sign" class="view" hidden aria-label="Podpis">
+  <div class="top"><button class="pill" id="sX">Zrušiť</button><span class="sp"></span><button class="primary" id="sOk">Hotovo</button></div>
+  <div class="fit" id="sFit"><div id="sBox"><img id="sImg" alt="Strana skenu"></div></div>
+  <p class="cnote">Potiahni podpis na miesto. Je to obrázok, nie elektronický podpis s certifikátom.</p>
+  <div class="row2"><button class="pill" id="sAdd">Vložiť podpis</button><button class="pill" id="sNew">Nový podpis</button><button class="pill" id="sDel" disabled>Zmazať</button></div>
+</section>
+
+<dialog id="pad"><h2>Podpíš sa prstom</h2><canvas id="padC"></canvas><div class="seg" id="padCol" role="group" aria-label="Farba pera"><button data-c="#1D3FA8">Modré</button><button data-c="#111116">Čierne</button></div><div class="btns"><button class="soft" id="padClr">Znova</button><button class="primary" id="padOk">Použiť</button></div></dialog>
+<dialog id="sheet"><div id="sheetIn"></div></dialog>
+
+<div id="toast" role="status"></div>
+<input type="file" id="file" accept="image/*" multiple hidden>
+<input type="file" id="native" accept="image/*" capture="environment" hidden>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3.2l1.6-2.5h6.4L16.8 8H20v11H4z"/><circle cx="12" cy="13" r="3.4"/></symbol>
+<symbol id="i-img" viewBox="0 0 24 24"><rect x="4" y="4.5" width="16" height="15" rx="2.5"/><path d="m4.5 16.5 4.5-4.5 4 4 2.5-2.5 4 3.5"/><circle cx="15" cy="9" r="1.3"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 6 13.500h5L10.5 21 18 10.500h-5z"/></symbol>
+<symbol id="i-crop" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+<symbol id="i-mag" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16"/><path d="M12 8h5.500M12 12h8M12 16h5.5"/></symbol>
+<symbol id="i-rot" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.3-5.200M19.5 3.500v4h-4"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="m5 19 1-4L16 5l3 3L9 18zM13 20h7"/></symbol>
+<symbol id="i-txt" viewBox="0 0 24 24"><path d="M5 7V5h14v2M12 5v14M9 19h6"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="3"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+</defs></svg>
+<script src="pdf.js"></script>
+<script src="app.js"></script>
+<script data-goatcounter="https://durica.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="/stats.js" defer></script>
+<script src="/cta.js" defer data-app="si/skenoval"></script>
+</body>
+</html>

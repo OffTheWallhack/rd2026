@@ -2,9 +2,9 @@
 .m-hero { position: relative; margin-top: calc(-1 * var(--bh)); height: calc(100svh - 7.7rem); min-height: 32rem; max-height: 45rem; overflow: hidden; }
 .m-pic { position: absolute; inset: 0; } .m-pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 72%; }
 .m-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#09090ECC, #09090E66 30%, #09090E00 54%, #09090E00 86%, #09090E); }
-.m-in { position: relative; z-index: 1; padding-top: calc(var(--bh) + 1rem); } html .m-hero h1 { font-size: var(--t1); line-height: 1; margin: 0 0 .35rem; color: #fff; } .m-in > p { max-width: 32em; font-size: var(--t5); line-height: 1.45; margin: 0 0 .8rem; color: #ECEBF0; }
+.m-in { position: relative; z-index: 1; padding-top: calc(var(--hp) + 1rem); } html .m-hero h1 { font-size: var(--t1); line-height: 1; margin: 0 0 .35rem; color: #fff; } .m-in > p { max-width: 32em; font-size: var(--t5); line-height: 1.45; margin: 0 0 .8rem; color: #ECEBF0; }
 @media (max-width: 47.99rem) { .m-in .stickers { display: none; } }
-@media (min-width: 48rem) { .m-hero { height: calc(100svh - 2.7rem); max-height: 59rem; } .m-pic img { object-position: 50% 80%; } .m-hero::after { background: linear-gradient(90deg, #09090ED9, #09090E73 40%, #09090E00 62%), linear-gradient(#09090E00 80%, #09090E); } .m-in { padding-top: calc(var(--bh) + clamp(2.4rem, 10vh, 6.4rem)); } .m-in .stickers { max-width: 32rem; } }
+@media (min-width: 48rem) { .m-hero { height: calc(100svh - 2.7rem); max-height: 59rem; } .m-pic { top: 2.6rem; background: #26262b; } .m-hero { background: #2b2b30; } .m-pic img { object-position: 50% 74%; } .m-hero::after { background: linear-gradient(90deg, #09090ED9, #09090E73 40%, #09090E00 62%), linear-gradient(#09090E00 80%, #09090E); } .m-in { padding-top: calc(var(--hp) + clamp(2.4rem, 10vh, 6.4rem)); } .m-in .stickers { max-width: 32rem; } }
 /* kratšie okraje: medzi časťami nemá byť prázdna obrazovka */
 html .k-sec { padding: 1.5rem 0; } html .k-end { padding: 2.2rem 0 1.4rem; } html .ch { padding-bottom: 2.1rem; }
 html .now, html .work { padding: 1.1rem 1rem; gap: 1rem; } html .now-list li { padding: .5rem 0; font-size: var(--t5); line-height: 1.45; } html .tiles { gap: .5rem; } html .tiles a { min-height: 0; padding: .8rem .85rem; } html .wall { padding: .3rem 0; }

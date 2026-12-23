@@ -9,11 +9,11 @@
 
 /* úvod: šesť vrstiev tej istej scény (stena, logo, podlaha, veci vzadu, Robert, veci vpredu). Polohy vrstiev sú z tools/3d, v percentách scény. */
 .h-hero { container-type: size; position: relative; margin-top: calc(-1 * var(--bh)); height: calc(100svh - 8.9rem); min-height: 31rem; max-height: 46rem; overflow: hidden; background: linear-gradient(#26262B 60%, #09090E 90%); }
-.sc { position: absolute; left: 50%; top: 0; width: max(100cqw, calc(100cqh * 1000 / 1700)); aspect-ratio: 1000 / 2160; transform: translate(-50%, calc(-16.2% + max(0px, (100cqh - 38.5rem) * .45))); }
+.sc { position: absolute; left: 50%; top: 0; width: max(100cqw, calc(100cqh * 1000 / 1700)); aspect-ratio: 1000 / 2160; transform: translate(-50%, calc(-16.2% + max(0px, (100cqh - 38.5rem) * .45) + .1rem)); }
 .sc picture { display: contents; } .sc img { position: absolute; left: var(--l); top: var(--o); width: var(--w); height: auto; max-width: none; }
 /*VRSTVY*/
-.v-stena { --l: 0.00%; --o: 5.00%; --w: 100.00%; --v: 0.22; --v0: 0; --s0: 1.05; --d: -8; } .v-logo { --l: 6.30%; --o: 23.61%; --w: 87.80%; --v: 0.12; --v0: -34; --s0: 0.95; --d: 10; } .v-zem { --l: 0.00%; --o: 65.09%; --w: 100.00%; --v: 0; --v0: 16; --s0: 1; --d: 5; } .v-zadne { --l: 6.60%; --o: 46.06%; --w: 85.20%; --v: 0.05; --v0: 26; --s0: 1; --d: 3; } .v-robo { --l: 43.10%; --o: 37.41%; --w: 21.60%; --v: 0; --v0: 40; --s0: 1.04; --d: 6; } .v-veci { --l: 16.40%; --o: 57.50%; --w: 79.30%; --v: 0; --v0: 78; --s0: 1.06; --d: 10; } .sc img { transform-origin: 50% 100%; }
-@media (min-aspect-ratio: 1/1) { .v-stena { --l: 0.00%; --o: 0.00%; --w: 100.00%; --v: 0.16; } .v-logo { --l: 10.30%; --o: 33.60%; --w: 55.05%; --v: 0.05; } .v-zem { --l: 0.00%; --o: 77.42%; --w: 100.00%; } .v-zadne { --l: 62.75%; --o: 37.51%; --w: 36.65%; --v: 0.02; } .v-robo { --l: 74.60%; --o: 27.29%; --w: 9.55%; } .v-veci { --l: 56.25%; --o: 67.02%; --w: 36.70%; } }
+.v-stena { --l: 0.00%; --o: 5.00%; --w: 100.00%; --v: 0.22; --v0: 0; --s0: 1.05; --d: -8; } .v-logo { --l: 6.30%; --o: 23.61%; --w: 87.80%; --v: 0.12; --v0: -34; --s0: 0.95; --d: 10; } .v-zem { --l: 0.00%; --o: 65.09%; --w: 100.00%; --v: 0; --v0: 16; --s0: 1; --d: 5; } .v-zadne { --l: 6.60%; --o: 52.22%; --w: 80.00%; --v: 0.05; --v0: 26; --s0: 1; --d: 3; } .v-robo { --l: 43.10%; --o: 37.41%; --w: 21.60%; --v: 0; --v0: 40; --s0: 1.04; --d: 6; } .v-veci { --l: 16.40%; --o: 57.50%; --w: 79.30%; --v: 0; --v0: 78; --s0: 1.06; --d: 10; } .sc img { transform-origin: 50% 100%; }
+@media (min-aspect-ratio: 1/1) { .v-stena { --l: 0.00%; --o: 0.00%; --w: 100.00%; --v: 0.16; } .v-logo { --l: 10.30%; --o: 33.60%; --w: 55.05%; --v: 0.05; } .v-zem { --l: 0.00%; --o: 77.42%; --w: 100.00%; } .v-zadne { --l: 63.45%; --o: 50.40%; --w: 35.95%; --v: 0.02; } .v-robo { --l: 74.60%; --o: 27.29%; --w: 9.55%; } .v-veci { --l: 56.25%; --o: 67.02%; --w: 36.70%; } }
 /*KONIEC VRSTIEV*/
 .h-hero::after { content: ""; position: absolute; inset: 0 -1px -3px; background: linear-gradient(#09090E00 62%, #09090E73 78%, #09090EA6 90%, #09090E); }
 @media (max-width: 47.99rem) and (max-height: 44rem) { .h-hero::after { background: linear-gradient(#09090E00 48%, #09090EC4 72%, #09090E); } }   /* nízky telefón: meno stojí cez predmety */
@@ -23,9 +23,9 @@
 @media (min-aspect-ratio: 1/1) { .sc { --sw: max(100cqw, 181.4cqh); --sh: calc(var(--sw) * .5625); --lt: 4.2rem; width: var(--sw); aspect-ratio: 2000 / 1125; top: max(calc(var(--lt) - .338 * var(--sh)), calc(100cqh - var(--sh))); transform: translate(-50%, 0); } }
 /* počítač: meno, veta a tlačidlá v jednom riadku hore, pod nimi celá scéna. --lt = kde začína logo, aby sa nikdy nestretlo s textom. */
 @media (min-width: 48rem) and (min-aspect-ratio: 1/1) {
-  .h-hero { height: min(calc(100svh - 4.4rem), 62vw); min-height: 32rem; max-height: none; } .sc { --lt: 11.4rem; }
+  .h-hero { height: min(calc(100svh - 4.4rem), 62vw); min-height: 34rem; max-height: none; } .sc { --lt: 13.2rem; }
   .h-hero::after { background: linear-gradient(#09090EB3, #09090E8C 7rem, #09090E00 17rem), linear-gradient(#09090E00 86%, #09090E); }
-  .h-in { top: calc(var(--bh) + clamp(1rem, 3.2vh, 2.2rem)); bottom: auto; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0 clamp(1.4rem, 3vw, 3rem); } .h-in p { margin: 0; max-width: 27em; }
+  .h-in { top: calc(var(--hp) + clamp(1rem, 3.2vh, 2.2rem)); bottom: auto; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0 clamp(1.4rem, 3vw, 3rem); } .h-in p { margin: 0; max-width: 27em; }
 }
 @media (min-width: 48rem) and (max-aspect-ratio: 1/1) { .h-hero { max-height: 60rem; } }
 
@@ -38,7 +38,7 @@
 /* história: javisko stojí, scroll len vyberá rok. Výmenu roka riadi home.js (triedy in/out), pohyb je nižšie pri „výmena roka“.
    Javisko je mriežka: nadpis, obraz (zvyšok miesta), text (výška podľa najdlhšieho roka), roky. Text preto nikdy nemôže pretiecť cez roky, nech je telefón akýkoľvek. */
 .hist { position: relative; } .hsteps i { display: block; height: 46svh; }
-.stage { --dole: calc(4.25rem + max(.7rem, calc(env(safe-area-inset-bottom, 0px) - .65rem))); position: sticky; top: 0; height: 100svh; min-height: 34rem; overflow: hidden; display: grid; grid-template: [h] auto [v] minmax(0, 1fr) [t] auto [y] auto / minmax(0, 1fr); padding: calc(var(--bh) + env(safe-area-inset-top, 0px)) 0 var(--dole); background: #0d0d12 url(../img/brand/wall.webp) 50% 100% / cover; }
+.stage { --dole: calc(4.25rem + max(.7rem, calc(env(safe-area-inset-bottom, 0px) - .65rem))); position: sticky; top: 0; height: 100svh; min-height: 34rem; overflow: hidden; display: grid; grid-template: [h] auto [v] minmax(0, 1fr) [t] auto [y] auto / minmax(0, 1fr); padding: calc(var(--hp) + env(safe-area-inset-top, 0px)) 0 var(--dole); background: #0d0d12 url(../img/brand/wall.webp) 50% 100% / cover; }
 .stage::before { content: ""; position: absolute; inset: 0; background: linear-gradient(#09090E, #09090E59 16%, #09090E4D 38%, #09090ED9 58%, #09090EF2 80%, #09090ECC); }
 .stage .hh { position: relative; z-index: 3; grid-row: h; width: 100%; padding-top: .5rem; margin-bottom: 0; } .stage h2 { font-size: var(--t2); }
 .d3 { grid-row: v; grid-column: 1; position: relative; z-index: 1; width: 47%; margin: .2rem 0 .5rem 3%; min-height: 0; } .d3 canvas, .d3 img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
@@ -137,5 +137,33 @@ html .faq { border: 0; border-radius: 1.5rem; padding: .15rem 1rem; background: 
     .m-pic img { animation: m-par linear both; animation-timeline: scroll(root block); animation-range: 0 48rem; }
   }
 }
+
+/* dym: d1 červený medzi Robertom a vecami za ním, d2 sivý medzi ním a vecami vpredu. Každý je ten istý obrázok dvakrát proti sebe, preto sa prevaľuje. .puf je obláčik zo spreja (home.js dole v index.html). */
+.h-hero { cursor: pointer; -webkit-tap-highlight-color: #0000; } .h-in { cursor: auto; }
+.dym { position: absolute; pointer-events: none; left: -14%; width: 128%; top: 45%; } .d2 { top: 56.5%; opacity: .5; }
+.h-hero .sc .dym img { position: absolute; left: 0; top: 0; width: 100%; height: auto; translate: none; animation: none; opacity: .56; } .h-hero .sc .dym img + img { scale: -1 1; opacity: .42; }
+@media (min-aspect-ratio: 1/1) { .dym { left: 44%; width: 66%; top: 46%; } .d2 { left: 40%; width: 70%; top: 58%; } }
+.puf { position: absolute; width: 34%; aspect-ratio: 1; margin: -17% 0 0 -17%; background: url(../img/brand/hero/dym3.webp) center / contain no-repeat; pointer-events: none; opacity: 0; } @media (min-aspect-ratio: 1/1) { .puf { width: 15%; margin: -7.5% 0 0 -7.5%; } }
+@media (prefers-reduced-motion: no-preference) {
+  .h-hero .sc .dym img { animation: dym 15s ease-in-out infinite alternate; } .h-hero .sc .dym img + img { animation: dym2 19s ease-in-out infinite alternate; } .h-hero.off .sc .dym img { animation-play-state: paused; }
+  .puf { animation: puf 2.4s cubic-bezier(.1,.7,.3,1) both; }
+}
+@keyframes dym { from { transform: translate(-7%, 3%) scale(1, .94); } to { transform: translate(7%, -3%) scale(1.06, 1.08); } } @keyframes dym2 { from { transform: translate(-8%, -2%) scale(1.05, 1.06); } to { transform: translate(8%, 4%) scale(1, .92); } }
+@keyframes puf { from { opacity: 0; transform: translate(0, 0) rotate(var(--r)) scale(.2); } 10% { opacity: 1; } 45% { opacity: .85; } to { opacity: 0; transform: translate(var(--x), var(--y)) rotate(calc(var(--r) + 40deg)) scale(1.25); } }
+
+/* odkaz na Instagram: fotka v krúžku ako story */
+.ig { display: inline-flex; align-items: center; gap: .65rem; padding: .32rem .4rem .32rem .34rem; border-radius: 999px; color: #fff; text-decoration: none; text-shadow: none; background: var(--gt); -webkit-backdrop-filter: var(--gx); backdrop-filter: var(--gx); box-shadow: var(--gr), var(--gi), var(--gs); transition: transform .15s; } .ig:active { transform: scale(.97); }
+.ig-r { position: relative; width: 2.7rem; height: 2.7rem; flex: none; border-radius: 50%; padding: 4px; isolation: isolate; } .ig-r::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 50%; background: conic-gradient(from 20deg, #EC0406, #FF8A3C, #FF3D7A, #EC0406); -webkit-mask: radial-gradient(closest-side, #0000 calc(100% - 2.6px), #000 calc(100% - 2px)); mask: radial-gradient(closest-side, #0000 calc(100% - 2.6px), #000 calc(100% - 2px)); } .ig-r img { width: 100%; height: 100%; border-radius: 50%; object-fit: contain; padding: .32rem; background: #F0EEE9; }
+.ig b { display: block; font: 700 var(--t4)/1.15 var(--f); } .ig small { display: block; font-size: var(--t6); line-height: 1.25; color: #DDDCE2; } .ig i { font: 700 var(--t6)/1 var(--f); background: #fff; color: #09090E; border-radius: 999px; padding: .62rem .85rem; margin-left: .25rem; }
+@media (prefers-reduced-motion: no-preference) { .ig-r::before { animation: tocka 7s linear infinite; } } @keyframes tocka { to { transform: rotate(1turn); } }
+
+/* Začínaš s AI? */
+.za .hl-p { margin: .2rem 0 .8rem; } @media (min-width: 48rem) { .za .hl-p { margin: .3rem 0 1.4rem; } }
+.za-g { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; } .za-c { display: flex; flex-direction: column; gap: .5rem; padding: .8rem .9rem 1rem; border-radius: 1.35rem; background: linear-gradient(165deg, #26262d, #15151a); box-shadow: inset 0 0 0 .5px #ffffff2b, inset 0 1px .5px #ffffff40; color: #fff; text-decoration: none; transition: transform .15s; } .za-c:active { transform: scale(.98); }
+.za-c .ob { position: relative; width: 5.2rem; aspect-ratio: 1; margin: -.3rem 0 0 -.4rem; } .za-c .ob img { position: absolute; inset: 0; width: 100%; height: 100%; } .za-c b { display: block; font: 700 var(--t4)/1.22 var(--f); text-wrap: pretty; } .za-c small { display: block; margin-top: .25rem; font-size: var(--t5); line-height: 1.38; color: #C4C3CA; text-wrap: pretty; }
+.za-1 { grid-column: 1 / -1; flex-direction: row; align-items: center; background: linear-gradient(150deg, #C90406, #6E0205); } .za-1 .ob { flex: none; width: 6.4rem; margin: -.5rem 0 -.5rem -.4rem; } .za-1 b { font-size: calc(var(--k) * 1.2rem); } .za-1 small { color: #FFE3E1; }
+.za-w { display: flex; align-items: center; gap: .9rem; margin-top: .6rem; padding: .95rem 1rem; border-radius: 1.35rem; background: #F0EEE9; color: #09090E; text-decoration: none; } .za-w b { font: 700 var(--t4)/1.22 var(--f); } .za-w small { display: block; margin-top: .2rem; font-size: var(--t5); line-height: 1.4; color: #45434B; } .za-w .za-n { font: 800 2.9rem/.85 var(--fd, var(--f)); color: #D10305; }
+@media (min-width: 60rem) { .za-g { grid-template-columns: 1.5fr repeat(4, minmax(0, 1fr)); gap: .9rem; } .za-1 { grid-column: auto; flex-direction: column; align-items: flex-start; } .za-w { margin-top: .9rem; padding: 1.2rem 1.4rem; } }
+@media (hover: hover) { .za-c:hover b, .za-w:hover span b { text-decoration: underline; text-underline-offset: .18em; } }
 @media (hover: hover) and (pointer: fine) { .sc img { translate: calc(var(--mx, 0) * var(--d) * 1px) calc(var(--my, 0) * var(--d) * .5px); transition: translate .7s cubic-bezier(.2,.8,.2,1); } }
 @keyframes h-par { to { transform: translateY(calc(var(--v) * 48rem)); } } @keyframes h-in { from { translate: 0 calc(var(--v0) * 1px); scale: var(--s0, 1); } } @keyframes m-par { to { transform: translateY(9rem); } }

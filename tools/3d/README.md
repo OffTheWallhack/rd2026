@@ -43,13 +43,7 @@ python3 crop.py tall     # orezanie vrstiev do webp
 python3 heroc.py         # polohy vrstiev zapíše do assets/home.css, značky pre index.html uloží do r/hero.html
 ```
 
-Dym (`dym1` červený, `dym2` sivý, `dym3` obláčik po ťuknutí) je simulácia v `dym/`:
-
-```
-cd dym; gcc -O3 -ffast-math dym.c -o dym -lm
-for s in 11 12 13 14 15 16 17 18; do ./dym $s $((s%2)) $((300+s*12)) s$s.raw; done
-python3 sh.py; python3 out.py
-```
+Dym na titulke nie je obrázok, kreslí ho naživo `assets/dym.js`.
 
 ## Písmeno D (`img/brand/D.glb`, `assets/d3d.js`)
 

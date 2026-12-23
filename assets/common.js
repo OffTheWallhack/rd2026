@@ -58,6 +58,11 @@
       tabs.appendChild(t);
     });
     barIn.insertBefore(nav, barR);
+    // thin strip under the menu: secure your accounts (space for it is reserved in CSS, --hp)
+    var tb = document.createElement("div"); tb.className = "tbn";
+    tb.innerHTML = "<div class='wrap'><div><img src='" + ROOT + "img/brand/3d/m/zamok.webp' width='192' height='192' alt=''><a href='" + ROOT + "zabezpecil/'><b data-en='Secure your accounts:'>Zabezpeč si účty:</b> <u data-en='free checklist'>checklist zadarmo</u></a>" +
+      "<span class='t2'><span data-en='or'>alebo</span> <a href='" + (onHome ? "" : ROOT) + "#ucty'><u data-en='I’ll do it for you for €69'>to spravím za teba za 69 €</u></a></span></div></div>";
+    var hd = barIn.closest("header"); hd.parentNode.insertBefore(tb, hd.nextSibling);
     document.body.appendChild(tabs);
     html.classList.add("has-tabbar");
     // language: two flags straight in the header (the active one is faded, the other one lights up)

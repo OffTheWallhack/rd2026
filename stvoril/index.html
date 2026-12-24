@@ -64,7 +64,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 .tools{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;padding:2px}
 .tools::-webkit-scrollbar{display:none}
 .tool{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--panel-solid);border:1px solid var(--line);border-radius:6px;padding:6px 8px 5px;min-width:54px;cursor:pointer;font-size:12px}
-.tool i{width:22px;height:14px;display:block;image-rendering:pixelated;border-radius:2px}
+.tool i{width:28px;height:18px;display:block;image-rendering:pixelated;border-radius:2px}
 .tool.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 .tool kbd{display:none}
 @media (hover:hover) and (pointer:fine){ .tool kbd{display:block;position:absolute;font:10px var(--body);color:var(--muted);transform:translate(20px,-6px)} .tool{position:relative} }
@@ -120,7 +120,40 @@ body.kino .minimap{display:none}
   .menu{max-height:calc(100% - 190px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
   .paused{bottom:calc(env(safe-area-inset-bottom,0px) + 143px)}
 }
-@media (prefers-reduced-motion:reduce){.grav svg,.toast{transition:none}}
+/* objavy: malá tichá správa bokom, nie cez stred */
+.note{position:fixed;z-index:6;right:calc(env(safe-area-inset-right,0px) + 12px);top:calc(env(safe-area-inset-top,0px) + 54px);max-width:min(260px,46vw);font-size:12px;line-height:1.35;color:var(--ink);background:rgba(14,15,30,.72);border-left:2px solid var(--accent);border-radius:4px;padding:6px 10px;pointer-events:none;transition:opacity .35s,transform .35s}
+.note b{display:block;font-weight:400;color:var(--accent);font-size:12px}
+.note.hide{opacity:0;transform:translateX(12px)}
+body.kino .note{top:calc(env(safe-area-inset-top,0px) + 54px)}
+.tool i canvas,.tool i svg{width:100%;height:100%;display:block;image-rendering:pixelated}
+.quick{display:none}
+/* telefón a tablet: dva riadky (kategórie, prvky), menej tlačidiel naraz */
+body.phone .grav,body.phone #modeBtn,body.phone .brand small{display:none}
+body.phone.gravoff .grav{display:inline-flex}
+body.phone .tilt{width:44px;padding:0}body.phone .tilt span{display:none}body.phone .tilt svg{display:block}
+body.phone .top .btn{height:40px;min-width:44px}
+body.phone .bar{flex-wrap:wrap;gap:4px 8px;padding-top:12px;padding-bottom:max(8px,env(safe-area-inset-bottom,0px))}
+body.phone .bartop{flex:1 1 100%;min-width:0;display:flex;align-items:center;gap:8px}
+body.phone .cats{display:flex;position:static;flex:1;min-width:0;gap:2px;overflow-x:auto;scrollbar-width:none}
+body.phone .cats::-webkit-scrollbar{display:none}
+body.phone .cats button{flex:0 0 auto;background:none;border:0;border-bottom:2px solid transparent;height:36px;padding:0 11px;font-size:14px;color:var(--ink);opacity:.72;text-shadow:0 1px 3px #000}
+body.phone .cats button.on{opacity:1;color:var(--accent);border-bottom-color:var(--accent)}
+body.phone .bartop .mb{flex:0 0 auto;background:var(--panel-solid);border:1px solid var(--line);border-radius:6px;height:34px;min-width:44px;padding:0 10px;font-size:13px}
+body.phone .bartop .mb.on{border-color:var(--accent);color:var(--accent)}
+body.phone .tools{flex:1 1 0;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 22px),transparent);padding-right:22px}
+body.phone .tool{min-width:62px;padding:5px 6px 4px;gap:3px;font-size:12px}
+body.phone .tool i{width:40px;height:26px;border-radius:3px;overflow:hidden}
+body.phone .size{display:none}
+body.phone .quick{display:flex;gap:6px;flex:0 0 auto}
+body.phone .quick button{width:46px;height:54px;background:var(--panel-solid);border:1px solid var(--line);border-radius:6px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px}
+body.phone .quick button.on{border-color:var(--accent);color:var(--accent)}
+body.phone .quick .dot{display:flex;width:26px;height:26px;align-items:center;justify-content:center}
+body.phone .quick .dot::before{content:"";display:block;width:var(--d,10px);height:var(--d,10px);background:var(--accent);border-radius:50%}
+body.phone .mini button{height:54px;min-width:46px;font-size:18px}
+body.phone .paused{bottom:calc(env(safe-area-inset-bottom,0px) + 118px)}
+body.phone .menu{max-height:calc(100% - 64px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));z-index:9}
+body.phone .menu .btn{height:42px}
+@media (prefers-reduced-motion:reduce){.note{transition:none}.grav svg,.toast{transition:none}}
 .rot{display:none;position:fixed;inset:0;z-index:50;background:rgba(6,8,16,.97);color:var(--ink);flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px}
 .rot svg{width:96px;height:96px;animation:rotph 2.6s ease-in-out infinite}
 .rot b{font-size:20px;letter-spacing:.02em}
@@ -130,7 +163,7 @@ body.kino .minimap{display:none}
 @media (pointer:coarse) and (orientation:portrait){.rot{display:flex}}
 @media (pointer:coarse) and (orientation:landscape) and (max-height:500px){
   .menu{max-height:calc(100% - 130px)}
-  .cats,.hud{display:none}
+  .hud{display:none}
 }
 </style>
 </head>
@@ -170,6 +203,7 @@ body.kino .minimap{display:none}
     <button class="btn" id="swampBtn">Močiar</button>
     <button class="btn" id="emptyBtn">Prázdny</button>
   </div>
+  <div class="row" id="modeRow" hidden><button class="btn" id="modeBtn2">Pixely: Retro</button></div>
   <div class="row" id="fsRow" hidden><button class="btn" id="fsBtn">Celá obrazovka</button></div>
   <div class="row"><button class="btn" id="fileSaveBtn">Uložiť do súboru</button><button class="btn" id="fileLoadBtn">Načítať zo súboru</button></div>
   <input type="file" id="fileIn" accept=".json,application/json" hidden>
@@ -205,6 +239,7 @@ body.kino .minimap{display:none}
 <button class="kinoExit" id="kinoExit" hidden>Ukončiť kino</button>
 <button class="rec" id="recLbl" hidden>REC 15</button>
 <div class="toast hide" id="toast" role="status"></div>
+<div class="note hide" id="note" role="status"></div>
 <div class="rot" id="rot" role="alert"><svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="3"><rect x="30" y="10" width="36" height="76" rx="6"/><path d="M44 78h8" stroke-linecap="round"/></svg><b>Otoč telefón na šírku</b><span>Terárko je široké, na šírku v ňom uvidíš oveľa viac. Ak máš zamknuté otáčanie, odomkni ho.</span><button id="rotFs" type="button">Na celú obrazovku</button></div>
 <canvas class="minimap" id="minimap" aria-label="Mapa sveta" hidden></canvas>
 
@@ -215,6 +250,10 @@ body.kino .minimap{display:none}
   <div class="tools" id="tools"></div>
   <div class="size" aria-label="Veľkosť štetca">
     <button id="szMinus" aria-label="Menší štetec">−</button><output id="szOut">3</output><button id="szPlus" aria-label="Väčší štetec">+</button>
+  </div>
+  <div class="quick">
+    <button id="brushBtn" aria-label="Veľkosť štetca"><span class="dot"></span><span id="brushLbl">3</span></button>
+    <button id="eraseBtn" aria-label="Guma"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15L14 5l6 6-9 9H8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 10l6 6" stroke="currentColor" stroke-width="1.8"/></svg>Guma</button>
   </div>
   <div class="mini">
     <button id="planBtn" title="Plán pre robotov (P)" aria-label="Plán pre robotov">Plán</button>
@@ -1428,7 +1467,7 @@ function maxS(){return (mode==='retro'?36:18)}
 function clampCam(){cam.s=Math.max(minS(),Math.min(maxS(),cam.s));
   const vwc=vw/cam.s,vhc=vh/cam.s;
   cam.x=vwc>=W?(W-vwc)/2:Math.max(0,Math.min(W-vwc,cam.x));
-  cam.y=vhc>=H?(H-vhc)/2:Math.max(-60/cam.s,Math.min(H-vhc+90/cam.s,cam.y))}
+  cam.y=vhc>=H?(H-vhc)/2:Math.max(-60/cam.s,Math.min(H-vhc+(PHONE?122:90)/cam.s,cam.y))}
 function initCam(){if(desk()){cam.s=minS();cam.x=0;cam.y=(H-vh/cam.s)*.35;clampCam();return}
   cam.s=Math.max(vh/140,vw/W)*(mode==='detail'?.5:1);let sx=-1;for(let i=0;i<W*H;i++)if(type[i]===E.SOURCE){sx=i%W;break}
   if(sx>=0&&(worldKind==='cave'||worldKind==='winter'||worldKind==='volcano'||worldKind==='forest')){cam.x=sx+(mode==='detail'?20:10)-vw/2/cam.s;cam.y=-50/cam.s;clampCam();return}
@@ -1478,9 +1517,35 @@ const CATS=[['all','Všetko'],['mat','Materiály'],['nat','Príroda'],['elem','�
 const TIPS={meteor:'klikni na oblohu, spadne a urobí kráter',firework:'klikni, raketa vyletí a vybuchne',bird:'lietajú, sadajú na stromy a sejú semienka',frog:'skáču pri vode a lovia svetlušky',
   [E.MOSS]:'rastie na vlhkom kameni',[E.CRYS]:'svietia a pomaly rastú v tme',[E.GAS]:'stúpa hore a od ohňa sa vznieti',bolt:'blesk do miesta, kam klikneš'};
 const toolsEl=document.getElementById('tools');
+const PHONE=touchDev();if(PHONE)document.body.classList.add('phone');
+// ikony prvkov: malé dlaždice z rovnakých farieb a vzorov, aké sú vo svete
+function matIcon(id,colHex){const w=20,h=13,cv=document.createElement('canvas');cv.width=w;cv.height=h;const x2=cv.getContext('2d'),im=x2.createImageData(w,h),b=new Uint32Array(im.data.buffer),gp=pal(colHex,.36),cl=(v)=>Math.max(0,Math.min(15,v|0));
+  const heap=(x)=>Math.round(5.2-4.4*Math.sin((x+.5)/w*Math.PI)),strata=(x,y)=>cl(3+hsh(Math.floor((y+Math.sin(x*.4)*1.6)/3),3)*9+hsh(x,y)*3);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const r=hsh(x+id*7,y+id*3);let c=gp[cl(4+r*7+(y<2?4:0)-(y>h-3?3:0))];
+    if([E.SAND,E.SALT,E.POWDER,E.SEED,E.SNOW,E.MUD].includes(id)){const t=heap(x);c=y<t?0:gp[cl((y===t?13:4)+r*6)];if(id===E.SAND&&c)c=P.sandT[cl((y===t?12:4)+r*5)]}
+    else if(id===E.DIRT)c=y<1||(y===1&&r>.4)?P.grass[cl(r*15)]:r>.95?P.pebble[10]:P.dirtT[cl(4+r*8)];
+    else if(id===E.STONE)c=y===0?P.stoneLit[cl(r*15)]:P.stoneT[strata(x,y)];
+    else if(id===E.ORE)c=hsh((x/2|0)+9,(y/2|0)+4)>.74?P.ore[cl(r*15)]:P.stoneT[strata(x,y)];
+    else if(id===E.WATER)c=y===0?((x%7)<3?P.foam:P.crest):WPAL[Math.min(31,y*2)*8+cl(r*3+(((x+y)%9)<2?3:0))];
+    else if(id===E.LAVA)c=y===0?P.lavaTop[cl(r*15)]:P.lavaT[cl((NT[((y*3)&63)*64+((x*3)&63)]-60)*.09)];
+    else if(id===E.FIRE){const d=Math.abs(x-w/2+.5),t=h*(1-Math.pow(1-d/(w/2.4),1.2)*(.75+.25*Math.sin(x*1.9)));c=d<w/2.4&&y>=t?P.fire[cl(15-(h-y)*.9-d*.5+r*2)]:0}
+    else if(id===E.WOOD)c=P.wood[cl(((x*3+(y>>2))%5)*2+r*5)];
+    else if(id===E.BRICK)c=(y%4===3||(x+((y>>2)&1)*4)%8===7)?P.mortar[8]:P.brick[cl(r*15)];
+    else if(id===E.ICE||id===E.GLASS){const q=(x+y)%11;c=q<2?pack(240,250,255):gp[cl(6+r*3)]}
+    else if(id===E.CRYS){const q=((x+2)/4)|0,t=[7,2,5,0,4,8][q%6];c=y<t||(x+2)%4===3?0:P.crys[q%3][cl(4+(x+2)%4*4)]}
+    else if(id===E.TORCH){const d=Math.abs(x-10);c=y>6&&d<1.5?P.wood[8]:y<=7&&d<3.2-Math.abs(y-4.5)*.6?P.fire[cl(14-d*3)]:0}
+    else if(id===E.MUSH){const m=x<11?5:15,r2=x<11?4:3,t=x<11?2:6,d=Math.abs(x-m);c=y>=t&&y<t+3&&d<=r2-(y===t?2:0)?P.mushCap[x<11?0:1][cl(5+r*9)]:y>=t+3&&d<1?P.mushStem[8]:y===h-1?P.dirt[5]:0}
+    else if(id===E.ALGAE)c=(x%4===1||x%7===3)&&y>hsh(x,2)*7?(r>.5?P.algaeHi[8]:P.algae[6]):WPAL[(8+y)*8+2];
+    else if([E.CLOUD,E.STEAM,E.GAS].includes(id)){const q=Math.hypot((x-6)/5,(y-8)/4)<1||Math.hypot((x-12)/5.4,(y-6)/5.4)<1||Math.hypot((x-15)/4,(y-9)/3.4)<1;c=q&&(id===E.CLOUD||r>.18)?gp[cl(13-y+r*3)]:0}
+    else if(id===E.BUBBLE){let q=0;for(const [a,e,k] of [[6,8,3.4],[13,5,2.8],[16,10,1.8]]){const d=Math.hypot(x-a,y-e);if(Math.abs(d-k)<.55)q=1;else if(d<k)q=2}c=q===1?pack(225,242,255):q===2?WPAL[12]:WPAL[(6+y)*8+2]}
+    else if([E.OIL,E.ACID,E.LN2].includes(id))c=y===0?gp[15]:gp[cl(10-y*.6+r*3)];
+    else if(id===E.SPONGE)c=hsh((x/2|0)+3,(y/2|0))>.75?P.spongePore[8]:gp[cl(5+r*7)];
+    b[y*w+x]=c}
+  x2.putImageData(im,0,0);return cv}
 TOOLS.forEach((t,k)=>{const b=document.createElement('button');b.className='tool';b.dataset.k=k;
   const sw=document.createElement('i');
-  if(t.c){sw.style.background=t.id==='erase'?'repeating-linear-gradient(45deg,#3a3b55 0 3px,#1c1d2e 3px 6px)':`linear-gradient(90deg,${t.c} 0 33%,${shade(t.c,.85)} 33% 66%,${shade(t.c,1.1)} 66%)`}
+  if(typeof t.id==='number'&&t.c)sw.append(matIcon(t.id,t.c));
+  else if(t.c){sw.style.background=t.id==='erase'?'repeating-linear-gradient(45deg,#3a3b55 0 3px,#1c1d2e 3px 6px)':`linear-gradient(90deg,${t.c} 0 33%,${shade(t.c,.85)} 33% 66%,${shade(t.c,1.1)} 66%)`}
   else if(t.svg){sw.innerHTML=t.svg}
   else{sw.innerHTML='<svg width="22" height="14" viewBox="0 0 22 14"><path d="M11 1l3 3h-2v2h2V4l3 3-3 3V8h-2v2h2l-3 3-3-3h2V8H8v2L5 7l3-3v2h2V4H8z" fill="#ece6d2"/></svg>'}
   b.append(sw,document.createTextNode(t.n));const kb=document.createElement('kbd');kb.textContent=KEYS[k];b.append(kb);
@@ -1489,14 +1554,19 @@ TOOLS.forEach((t,k)=>{const b=document.createElement('button');b.className='tool
 function shade(h,f){const [r,g,b]=hex(h);return `rgb(${Math.min(255,r*f)|0},${Math.min(255,g*f)|0},${Math.min(255,b*f)|0})`}
 let catSel='all';const catsEl=document.getElementById('cats');
 function setCat(c){catSel=c;[...catsEl.children].forEach(b=>b.classList.toggle('on',b.dataset.c===c));[...toolsEl.children].forEach(b=>{b.hidden=!(c==='all'||b.dataset.cat===c)})}
-for(const [c,n] of CATS){const b=document.createElement('button');b.textContent=n;b.dataset.c=c;b.onclick=()=>setCat(c);catsEl.append(b)}
-setCat('all');
+for(const [c,n] of CATS){const b=document.createElement('button');b.textContent=n;b.dataset.c=c;b.onclick=()=>{setCat(c);toolsEl.scrollLeft=0;if(PHONE)b.scrollIntoView({inline:'nearest',block:'nearest'})};catsEl.append(b)}
+setCat(PHONE?'mat':'all');
 function selectToolById(id){const k=TOOLS.findIndex(t=>t.id===id);if(k>=0)selectTool(k)}
-function selectTool(k){if(TOOLS[k].id==='paste'&&!clip){toast('Najprv označ oblasť nástrojom Výber (C)');k=TOOLS.findIndex(t=>t.id==='select')}
-  tool=TOOLS[k].id;if(toolsEl.children[k].hidden)setCat('all');[...toolsEl.children].forEach((b,j)=>b.classList.toggle('sel',j===k));cvs.classList.toggle('pan',tool==='hand')}
+let prevTool=0;
+function selectTool(k,keep){if(TOOLS[k].id==='paste'&&!clip){toast('Najprv označ oblasť nástrojom Výber (C)');k=TOOLS.findIndex(t=>t.id==='select')}
+  tool=TOOLS[k].id;if(TOOLS[k].id!=='erase')prevTool=k;if(toolsEl.children[k].hidden&&!keep)setCat(PHONE?toolsEl.children[k].dataset.cat:'all');document.getElementById('eraseBtn').classList.toggle('on',tool==='erase');[...toolsEl.children].forEach((b,j)=>b.classList.toggle('sel',j===k));cvs.classList.toggle('pan',tool==='hand')}
 selectTool(0);
 const szOut=document.getElementById('szOut');
-function setBrush(v){brush=Math.max(1,Math.min(9,v));szOut.textContent=brush}
+const brushBtn=document.getElementById('brushBtn'),brushLbl=document.getElementById('brushLbl');
+function setBrush(v){brush=Math.max(1,Math.min(9,v));szOut.textContent=brush;brushLbl.textContent=brush;brushBtn.style.setProperty('--d',(3+brush*2.5)+'px')}
+setBrush(brush);
+brushBtn.onclick=()=>{const L=[1,2,3,5,7,9];setBrush(L.find(v=>v>brush)||1)};
+document.getElementById('eraseBtn').onclick=()=>{if(tool==='erase')selectTool(prevTool,true);else selectTool(TOOLS.findIndex(t=>t.id==='erase'),true)};
 document.getElementById('szMinus').onclick=()=>setBrush(brush-1);
 document.getElementById('szPlus').onclick=()=>setBrush(brush+1);
 const brushR=()=>tool===E.SOURCE||tool===E.HOLE||tool==='bolt'?0:(mode==='detail'?brush*2:brush)-1;
@@ -1757,7 +1827,7 @@ document.getElementById('recBtn').onclick=startRec;
 recLbl.onclick=()=>{if(recorder&&recorder.state!=='inactive')recorder.stop()};
 // ---------- gravitácia, naklápanie, zatrasenie ----------
 const gravSvg=document.querySelector('#gravBtn svg');
-function setGrav(k){const og=g;g=(k+8)&7;if(g!==og)wakeAll();gravSvg.style.transform=`rotate(${(g-2)*45}deg)`}
+function setGrav(k){const og=g;g=(k+8)&7;if(g!==og)wakeAll();document.body.classList.toggle('gravoff',g!==2);gravSvg.style.transform=`rotate(${(g-2)*45}deg)`}
 document.getElementById('gravBtn').onclick=()=>{if(!tiltOn)setGrav(2)};
 document.getElementById('rotL').onclick=()=>setGrav(g+1);
 document.getElementById('rotR').onclick=()=>setGrav(g-1);
@@ -1867,7 +1937,12 @@ const FOUND=[['rainbow','Dúha po daždi'],['gas','Plyn sa vznieti'],['meteor','
   ['mud','Zem + voda = bahno'],['kiln','Bahno pri ohni stvrdne na tehlu'],['mush','V tme a vlhku vyrastú svietiace huby'],['snail','Slimák zje trávu a zanechá vlhkú stopu'],['snailmud','Slimák rozmočil zem na bahno'],['snailmush','Slimák zjedol hubu']];
 let found={};
 try{found=JSON.parse(localStorage.getItem('stvoril.found')||'{}')||{}}catch(_){found={}}
-function discover(k){if(found[k])return;found[k]=1;const f=FOUND.find(x=>x[0]===k);if(f)toast('Objav: '+f[1]);
+// objavy idú po jednom, bokom a len krátko; všetky ostávajú v menu
+const noteEl=document.getElementById('note');let noteQ=[],noteBusy=false;
+function note(m){if(noteQ.length<3)noteQ.push(m);if(!noteBusy)noteNext()}
+function noteNext(){const m=noteQ.shift();if(!m){noteBusy=false;return}noteBusy=true;noteEl.textContent='';const b=document.createElement('b');b.textContent='Objav';noteEl.append(b,document.createTextNode(m));noteEl.classList.remove('hide');
+  setTimeout(()=>{noteEl.classList.add('hide');setTimeout(noteNext,900)},2600)}
+function discover(k){if(found[k])return;found[k]=1;const f=FOUND.find(x=>x[0]===k);if(f)note(f[1]);
   try{localStorage.setItem('stvoril.found',JSON.stringify(found))}catch(_){}}
 function renderFound(){const el=document.getElementById('found');el.textContent='';
   for(const [k,n] of FOUND){const s=document.createElement('span');s.textContent=found[k]?n:'???';if(found[k])s.className='got';el.append(s)}}
@@ -2718,6 +2793,12 @@ for(const [id,v] of [['sizeSmall','small'],['sizeAuto','auto'],['sizeHuge','huge
 document.getElementById('fsBtn').onclick=()=>{closeMenu();if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>toast('Celá obrazovka tu nejde'))};
 menuBtn.addEventListener('click',()=>{renderSize();updateLifeStats()});
 setInterval(()=>{if(!menu.hidden)updateLifeStats()},2000);
+
+// ---------- rozloženie na telefóne ----------
+const modeBtn2=document.getElementById('modeBtn2');
+if(PHONE){const row=document.createElement('div');row.className='bartop';const pb=document.getElementById('planBtn'),sb=document.getElementById('speedBtn');pb.className='mb';sb.className='mb';row.append(catsEl,pb,sb);document.querySelector('.bar').prepend(row);
+  document.getElementById('modeRow').hidden=false;modeBtn2.onclick=()=>{modeBtn.onclick();closeMenu()};
+  menuBtn.addEventListener('click',()=>{modeBtn2.textContent=mode==='detail'?'Pixely: Detail (prepnúť na Retro)':'Pixely: Retro (prepnúť na Detail)'})}
 
 // ---------- štart ----------
 renderLife();renderSeason();renderMapBtn();

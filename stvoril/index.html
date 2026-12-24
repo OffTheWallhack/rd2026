@@ -321,7 +321,7 @@ function buildTex(){texW=W*4096+H;const s=sc(),n=W*H;STX=new Uint8Array(n);DTX=n
     else if(Math.abs(vn(X/5+80,Y/15)-.5)<.03&&vn(X/14,Y/14+50)>.55)d=100;
     DTX[i]=d}}
 // voda: farba podľa hĺbky pod hladinou (32 stupňov) a jasu (8 stupňov)
-const WPAL=new Uint32Array(256);{const c=['#4c97ea','#2f6fd0','#2257b4','#1b4796','#163a7e'].map(hex);
+const WPAL=new Uint32Array(256);{const c=['#4c97ea','#2f6fd0','#2257b4','#1f4fa6','#1c458f'].map(hex);
   for(let d=0;d<32;d++){const t=d/31*(c.length-1),a=Math.min(c.length-2,t|0),f=t-a;for(let k=0;k<8;k++){const m=.93+k*.035+(k>4?(k-4)*.03:0);WPAL[d*8+k]=pack(Math.min(255,(c[a][0]+(c[a+1][0]-c[a][0])*f)*m+(k>4?(k-4)*5:0))|0,Math.min(255,(c[a][1]+(c[a+1][1]-c[a][1])*f)*m+(k>4?(k-4)*6:0))|0,Math.min(255,(c[a][2]+(c[a+1][2]-c[a][2])*f)*m)|0)}}}
 P.foam=pack(206,230,255);P.crest=pack(122,180,246);
 let RAY=new Float32Array(0),rayF=-1;
@@ -1118,8 +1118,16 @@ function buildLight(){
   dctx.putImageData(dimg,0,0);lctx.putImageData(limg,0,0)}
 const GH={[E.BRICK]:pack(190,100,84),[E.WOOD]:pack(150,108,66),[E.STONE]:pack(150,160,182),[E.GLASS]:pack(170,226,244),[E.DIRT]:pack(160,112,70),[E.TORCH]:pack(255,206,96),[E.OBSID]:pack(120,90,170)};
 let sndFall=0,sndFire=0,sndSizzle=0,sndPop=0;const holesR=[];let bolts=[],flash=0,lightAge=-1;
+// vietor: vlna, ktorá prechádza svetom a nakláňa trávu a lístie
+let GUST=new Float32Array(0),gustF=-1;
+function buildGust(k){gustF=k;if(GUST.length!==W)GUST=new Float32Array(W);const s=sc();for(let x=0;x<W;x++){const X=x/s;GUST[x]=Math.sin(X*.085-k*.34*windDir)*.75+Math.sin(X*.21-k*.21*windDir+2)*.45}}
+function leafCol(j,sv,top){const v=cvar[j]&15;
+  if(sv<0||sv===1)return top?P.leafHi[v]:P.leaf[v];
+  if(sv===0)return top?P.leafSprHi[v]:P.leafSpr[v];
+  if(sv===2){const q=(cvar[j]>>4)%3;return (q===0?P.leafAutO:q===1?P.leafAutR:P.leafAutY)[v]}
+  return (cvar[j]&3)?P.leafWinFrost[v]:P.leafWinDark[v]}
 // ako často sa musí prekresliť časť, v ktorej je daný prvok (v snímkach)
-const ANIM=new Uint8Array(64);ANIM[E.FIRE]=ANIM[E.EMBER]=ANIM[E.TORCH]=2;ANIM[E.WATER]=6;ANIM[E.LAVA]=ANIM[E.SOURCE]=ANIM[E.CLONER]=ANIM[E.HOLE]=4;ANIM[E.LN2]=ANIM[E.MUSH]=ANIM[E.CRYS]=8;ANIM[E.ALGAE]=16;
+const ANIM=new Uint8Array(64);ANIM[E.FIRE]=ANIM[E.EMBER]=ANIM[E.TORCH]=2;ANIM[E.WATER]=6;ANIM[E.LEAF]=8;ANIM[E.LAVA]=ANIM[E.SOURCE]=ANIM[E.CLONER]=ANIM[E.HOLE]=4;ANIM[E.LN2]=ANIM[E.MUSH]=ANIM[E.CRYS]=8;ANIM[E.ALGAE]=16;
 const SOL=new Uint8Array(64);for(let t=1;t<KIND.length;t++)if((KIND[t]===4||KIND[t]===1)&&![E.LEAF,E.FLOWER,E.TORCH,E.MUSH,E.CRYS,E.GLASS,E.ALGAE,E.SOURCE,E.HOLE,E.SEED,E.TIP].includes(t))SOL[t]=1;SOL[E.WOOD]=0;
 let base=new Uint32Array(0),lastSv=-9;
 // je za prázdnou bunkou obloha, alebo tma jaskyne? 16 = čistá obloha, 0 = tma, medzi tým plynulý prechod
@@ -1136,12 +1144,15 @@ function paintChunk(c0,sv,gP,tP,fl){
   for(let y=Y0;y<Y1;y++){const row=y*W;for(let x=X0;x<X1;x++){const i=row+x;const t=type[i];const v=cvar[i]&15;let c;
     switch(t){
       case 0:{const q=skyAt(x,y);c=q>=16?0:q<=0?BG[y*4+Math.min(3,STX[i]>>2)]:((BG[y*4+Math.min(3,STX[i]>>2)]&0xffffff)|(((16-q)*15.9)<<24))>>>0;
-        if(y+1<H){const b=i+W;if(type[b]===E.DIRT&&(data[b]&GRASS)&&(cvar[b]&3)===0)c=tP[cvar[b]>>4]}
+        if(y+1<H){const b=i+W;if(type[b]===E.DIRT&&(data[b]&GRASS)&&(cvar[b]&3)===0)c=tP[cvar[b]>>4];
+          else if(y+2<H&&x>1&&x<W-2){const gu=GUST[x],sh=gu>.45?-1:gu<-.45?1:0,b2=b+W+sh;
+            if(type[b]===0&&type[b2]===E.DIRT&&(data[b2]&GRASS)&&type[b2-W]===0&&(cvar[b2]&15)<3)c=gP[cvar[b2]>>4];
+            else{const l=i-(gu>.5?1:gu<-.5?-1:0);if(l!==i&&type[l]===E.LEAF&&(cvar[l]&3)===1){c=leafCol(l,sv,false);if(an>8)an=8}}}}
         break}
       case E.SAND:{const e=y>0&&type[i-W]===0;c=P.sandT[Math.max(0,Math.min(15,(e?12:5+((STX[i]+DTX[i]&7)>>1))+(v>>2)-1))];break}
       case E.DIRT:{const d=data[i];
         const air=(y>0&&type[i-W]===0);
-        if((d&GRASS)&&air){c=gP[v];break}
+        if((d&GRASS)&&air){c=gP[v];if(an>8)an=8;break}
         const edge=(x>0&&type[i-1]===0)||(x<W-1&&type[i+1]===0)||(y<H-1&&type[i+W]===0)||air;
         const q=DTX[i];if(edge)c=(d&WET)?P.wetEdge[v]:P.dirtEdge[v];else if(q>=200)c=P.pebble[q-200];else{const k=q===100?1:Math.max(0,Math.min(15,q+(v>>2)-2));c=(d&WET)?P.wetT[k]:P.dirtT[k]}break}
       case E.WATER:{const d=data[i];
@@ -1150,8 +1161,8 @@ function paintChunk(c0,sv,gP,tP,fl){
         const dp=u2?Math.min(254,WD[i-W]+1):up===0||KIND[up]===3?0:Math.min(254,(WD[i-W]|0)+1);WD[i]=dp;
         const lk=(y>>LS)*LW+(x>>LS),q=dp/S2;
         if(dp===0&&up===0){const w=((x/S2+wf*.45)|0)%13;c=w<2?P.foam:w<6?P.crest:P.wsurf[v]}
-        else{const lit=SKL[lk]>.3;let k=(v>>2)&1;if(lit&&q<46)k+=RAY[(x+y*.55)|0]*(1-q/46)+(q<2?1:0);
-          c=WPAL[Math.min(31,(q*.62)|0)*8+Math.min(7,(k+1)|0)]}
+        else{const lit=SKL[lk]>.3;let k=(v>>2)&1;if(lit&&q<80)k+=RAY[(x+y*.55)|0]*(1-q/80)+(q<2?1:0);
+          c=WPAL[Math.min(31,(q*.4)|0)*8+Math.min(7,(k+1)|0)]}
         if(q<12&&SKYV[lk]>=12)c=((c&0xffffff)|((196+q*4.9|0)<<24))>>>0;
         break}
       case E.LAVA:{const top=y>0&&type[i-W]!==E.LAVA,X=(x/S2)|0,Y=(y/S2)|0,q=(NT[((Y&63)<<6)|((X+(fl>>1))&63)]+NT[(((Y+(fl>>3)+23)&63)<<6)|((X-(fl>>2)+17)&63)])>>1;c=top?P.lavaTop[(v+fl)&15]:P.lavaT[Math.max(0,Math.min(15,((q-70)*.13)|0))];break}
@@ -1162,12 +1173,7 @@ function paintChunk(c0,sv,gP,tP,fl){
       case E.SOURCE:c=P.source[(v+(frame>>2))&15];break;
       case E.SEED:c=P.seed[v];break;
       case E.WOOD:case E.TIP:{const edge=(x>0&&type[i-1]===0)||(x<W-1&&type[i+1]===0);c=edge?P.woodEdge[v]:P.wood[v];break}
-      case E.LEAF:{const top=y>0&&type[i-W]===0&&(cvar[i]&1);
-        if(sv<0||sv===1)c=top?P.leafHi[v]:P.leaf[v];
-        else if(sv===0)c=top?P.leafSprHi[v]:P.leafSpr[v];
-        else if(sv===2){const q=(cvar[i]>>4)%3;c=(q===0?P.leafAutO:q===1?P.leafAutR:P.leafAutY)[v]}
-        else c=(cvar[i]&3)?P.leafWinFrost[v]:P.leafWinDark[v];
-        break}
+      case E.LEAF:c=leafCol(i,sv,(y>0&&type[i-W]===0&&(cvar[i]&1))||(GUST[x]>.75&&(cvar[i]&7)<3));break;
       case E.FIRE:{fireN++;const l=data[i];c=P.fire[Math.max(0,Math.min(15,(l>>1)+((cvar[i]+frame)&3)-1))];break}
       case E.EMBER:fireN++;c=P.ember[(v+(frame>>1))&15];break;
       case E.SMOKE:c=P.smoke[v];break;
@@ -1210,7 +1216,7 @@ function render(){
   if(base.length!==W*H){base=new Uint32Array(W*H);dirty.fill(1)}
   LC.fill(0);LD.fill(0);
   if(texW!==W*4096+H){buildTex();dirty.fill(1)}
-  const wv=(frame/6)|0;if(rayF!==wv||RAY.length!==W+H+8)buildRays(wv);
+  const wv=(frame/6)|0;if(rayF!==wv||RAY.length!==W+H+8)buildRays(wv);const gk=frame>>3;if(gustF!==gk||GUST.length!==W)buildGust(gk);
   const fl=frame>>3,sv=seasonOn?seasonIdx:-1;if(sv!==lastSv){lastSv=sv;dirty.fill(1)}
   const gP=sv===2?P.grassAut:sv===3?P.grassWin:P.grass,tP=sv===2?P.tuftAut:sv===3?P.tuftWin:P.tuft;
   if(skyTop.length!==W||(skyStale&&frame%10===0)){
@@ -1239,7 +1245,7 @@ function render(){
   ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#07070e';ctx.fillRect(0,0,cvs.width,cvs.height);
   ctx.imageSmoothingEnabled=false;
   ctx.setTransform(dpr*cam.s,0,0,dpr*cam.s,-cam.x*cam.s*dpr,-cam.y*cam.s*dpr);
-  skyCache();ctx.drawImage(skyCv,0,0);
+  if(Math.abs(hzY-hzS)>3)hzS+=(hzY-hzS)*.02;skyCache();ctx.drawImage(skyCv,0,0);drawHills(ctx,cam.x);
   ctx.drawImage(off,0,0);
   ctx.save();ctx.globalCompositeOperation='lighter';ctx.imageSmoothingEnabled=true;ctx.drawImage(lcv,0,0,LW<<LS,LH<<LS);ctx.restore();
   for(let k=0;k<holesR.length;k+=2){const hx=holesR[k]+.5,hy=holesR[k+1]+.5,r0=7*sc();
@@ -1263,7 +1269,7 @@ function render(){
 // ---------- obloha ----------
 const BLK=new Uint8Array(64).fill(1);
 for(const t of [0,E.STEAM,E.SMOKE,E.FIRE,E.EMBER,E.ASH,E.BUBBLE,E.CLOUD,E.FLOWER,E.LEAF,E.WOOD,E.TIP,E.SEED,E.SNOW,E.TORCH,E.MUSH,E.CACTUS,E.GAS])BLK[t]=0;
-let skyTop=new Int16Array(0);
+let skyTop=new Int16Array(0),hzY=100,hzS=100,hzKind=null;
 function calcSky(){
   if(skyTop.length!==W)skyTop=new Int16Array(W);
   const y0=2*sc();
@@ -1273,6 +1279,7 @@ function calcSky(){
       if(t===E.WATER&&(data[i]&FALL))continue;
       if(BLK[type[i+W]]&&BLK[type[i+2*W]]&&BLK[type[i+3*W]]&&(BLK[type[i-1]]||BLK[type[i+1]]))break}
     skyTop[x]=y}
+  const srt=Array.from(skyTop).sort((a,b)=>a-b);hzY=srt[W>>1];if(hzKind!==type){hzKind=type;hzS=hzY}
   // otvorenosť: obloha tečie zhora dole a pod previsy, pod nimi postupne prechádza do tmy
   const full=1<<(2*LS),w=LW,n=LW*LH,cave=worldKind==='cave'||worldKind==='winter'||worldKind==='volcano'||worldKind==='forest';
   const side=worldKind==='islands'?.99:cave?.88:.92,down=cave?.975:.999;
@@ -1299,6 +1306,55 @@ function calcSky(){
 const skyCv=document.createElement('canvas'),skyCtx=skyCv.getContext('2d');let skyAge=-99,skyKey='';
 function skyCache(){const key=W+'x'+H+worldKind;if(key!==skyKey||Math.abs(frame-skyAge)>=(Q===2?3:6)){
   if(skyCv.width!==W||skyCv.height!==H){skyCv.width=W;skyCv.height=H}skyKey=key;skyAge=frame;skyCtx.clearRect(0,0,W,H);drawSky(skyCtx,W,H)}}
+// mraky: zhluk kruhov, zospodu tieň, zhora svetlo; každý sa vypočíta raz
+const CLR=[];
+function cloudRuns(n,w){const o=CLR[n];if(o&&o.w===w)return o.r;const h=Math.round(w*.34),cir=[],nn=4+(hsh(n,50)*4|0);
+  for(let k=0;k<nn;k++){const t=(k+.5)/nn,R=h*(.2+.42*Math.sin(t*Math.PI)*(.45+hsh(n,k)*.9));cir.push([w*(.1+.8*t),h-R*.55,R])}
+  const inC=(x,y)=>{if(y>h-1)return false;for(const q of cir)if((x-q[0])**2+(y-q[1])**2<q[2]*q[2])return true;return false};
+  const r=[[],[],[]];for(let y=-2;y<h;y++){let st=0,cur=-1;for(let x=0;x<=w;x++){let k=-1;if(x<w&&inC(x,y))k=!inC(x,y-Math.max(1,h*.12))||!inC(x-1,y-2)?2:y>h*.72?0:1;
+    if(k!==cur){if(cur>=0)r[cur].push([st,y,x-st]);cur=k;st=x}}}
+  CLR[n]={w,r};return r}
+// vzdialené kopce v troch vrstvách; pri posúvaní sveta sa hýbu pomalšie ako popredie
+let skyTint={dk:1,tw:0,bot:[174,220,255],na:0};const hillCv=[0,1,2].map(()=>document.createElement('canvas'));let hillKey='';
+const HILL={
+  land:[[.62,.27,58,'#7f93b8',1],[.4,.17,60,'#5f8a72',0],[.2,.1,34,'#4a7d4c',2]],
+  forest:[[.62,.2,50,'#7f93b8',1],[.4,.14,44,'#4f8068',2],[.2,.1,26,'#3d7046',2]],
+  desert:[[.62,.17,50,'#b9958c',3],[.4,.1,70,'#d0a878',0],[.2,.07,54,'#e0b878',0]],
+  swamp:[[.62,.12,60,'#6f8f8c',0],[.4,.12,22,'#4c7468',2],[.2,.08,16,'#3b6150',2]],
+  beach:[[.62,.1,70,'#7fa3c4',1],[.4,.05,40,'#5f9a8a',4],[.2,.02,30,'#4f93b8',0]],
+  winter:[[.62,.26,40,'#8ea0c0',5],[.4,.15,48,'#a9bcd2',5],[.2,.08,34,'#c4d4e4',0]],
+  volcano:[[.62,.26,60,'#6d5f74',6],[.4,.13,40,'#5a4a54',1],[.2,.07,28,'#4a3d44',0]]};
+HILL.cave=HILL.land;HILL.empty=HILL.land;
+let hillFor=null,hillHz=0,hillGeo='',hillP=[],hillTodo=0;
+function hillsShape(L,hz){const s=sc(),k0=Math.min(1,hz*.72/(H*L[0][1]));hillP=L.map((l,n)=>{
+  const [par,amp,fr,,kind]=l,w=Math.ceil(W*(1+par))+4,A=H*amp*k0,base=hz+(4-(2-n)*2)*s,yy=new Int16Array(w+2);
+  for(let x=0;x<w+2;x++){const X=x/s,o=n*37+11;let h=vn(X/fr+o,o)*.72+vn(X/(fr*.37)+o,o+3)*.28;
+    if(kind===1||kind===5||kind===6)h=.18+Math.pow(1-Math.abs(2*h-1),1.35)*.62+vn(X/7+o,o+5)*.16+vn(X/2.6,o)*.05;
+    if(kind===2)h=h*.6+.3+(vn(X/3.4,o+9)*.5+((X|0)%5<2?.12:0))*(5/(amp*H/s));
+    if(kind===3){const m=Math.min(1,Math.max(0,(h-.5)/.035));h=h*.5+m*(.34+.1*(vn(X/20,o)>.5))}
+    if(kind===4)h=Math.max(0,h-.52)*2.2;
+    if(kind===6){const q=Math.abs(X-w/s*.6);h=Math.max(h*.5,q<5?.93:1.02-q/(w/s*.17))}
+    yy[x]=Math.round(base-Math.max(0,h)*A)}
+  const body=new Path2D(),lit=new Path2D(),snow=new Path2D(),cap=base-A*(kind===5?.5:.68);
+  for(let x=0;x<w;x++){body.rect(x,yy[x],1,H-yy[x]);if(kind===2||yy[x]<=yy[x+1])lit.rect(x,yy[x],1,(kind===2?1:2)*s);
+    if(kind===1||kind===5){const y1=Math.round(cap+(vn(x/s/2.5,n+70)*9-5)*s+(yy[x]-cap)*.25);if(yy[x]<y1)snow.rect(x,yy[x],1,y1-yy[x])}}
+  return {w,A,base,kind,body,lit,snow}})}
+// tvar kopcov sa počíta raz, farba sa po jednej vrstve prispôsobuje dennej dobe
+function hillsBuild(){
+  if(hillFor!==type||Math.abs(hzS-hillHz)>9){hillFor=type;hillHz=Math.round(hzS)}
+  const L=HILL[worldKind],T=skyTint,hz=hillHz,geo=[worldKind,W,H,hz].join(),key=[geo,(T.dk*20)|0,(T.tw*10)|0,seasonOn?seasonIdx:-1].join();
+  const fresh=geo!==hillGeo;if(fresh){hillGeo=geo;hillsShape(L,hz)}
+  if(key!==hillKey){hillKey=key;hillTodo=3}
+  const s=sc(),far=T.bot.map(v=>v*(.92+.06*T.dk)),dim=v=>[v[0]*(.13+.87*T.dk),v[1]*(.15+.85*T.dk),v[2]*(.28+.72*T.dk)];
+  while(hillTodo>0){const n=--hillTodo,cv=hillCv[n],q=hillP[n],kind=q.kind;if(cv.width!==q.w||cv.height!==H){cv.width=q.w;cv.height=H}const c=cv.getContext('2d');
+    let col=hex(L[n][3]);if(seasonOn&&seasonIdx===2&&n)col=mix3(col,[196,120,50],.45);if(seasonOn&&seasonIdx===3)col=mix3(col,[214,226,240],.6);
+    const haze=[.62,.42,.22][n];col=mix3(dim(col),far,haze);col=mix3(col,[255,150,96],T.tw*.2);
+    const g2=c.createLinearGradient(0,q.base-q.A*.7,0,q.base+6*s);g2.addColorStop(0,rgb3(col));g2.addColorStop(1,rgb3(mix3(col,far,.7)));
+    c.clearRect(0,0,q.w,H);c.fillStyle=g2;c.fill(q.body);c.fillStyle=rgb3(mix3(col,[255,255,255],.12*T.dk+.02));c.fill(q.lit);
+    if(kind===1||kind===5){c.fillStyle=rgb3(mix3(dim([232,240,250]),far,.45));c.fill(q.snow)}
+    if(kind===6){const px=Math.round(q.w*.6),py=q.base-Math.round(q.A*.93),r=22*s,g3=c.createRadialGradient(px,py,1,px,py,r);g3.addColorStop(0,'rgba(255,130,40,.75)');g3.addColorStop(1,'rgba(255,90,20,0)');c.fillStyle=g3;c.fillRect(px-r,py-r,2*r,2*r)}
+    if(!fresh)break}}
+function drawHills(c,cx){if(!HILL[worldKind])return;hillsBuild();for(let n=0;n<3;n++)c.drawImage(hillCv[n],Math.max(-2,cx*HILL[worldKind][n][0]-W*HILL[worldKind][n][0]),0)}
 const STARS=[];for(let i=0;i<220;i++)STARS.push({x:Math.random(),y:Math.pow(Math.random(),1.3)*.72,b:.35+Math.random()*.65,p:Math.random()*6.28,s:Math.random()<.12?2:1});
 const SCL=[];for(let i=0;i<9;i++)SCL.push({x:Math.random()*1.3-.15,y:.04+Math.random()*.28,w:.05+Math.random()*.07,sp:.00003+Math.random()*.00005});
 let shoot=null,rainAcc=0,rainbowA=0,lastRain=-9999;
@@ -1324,7 +1380,7 @@ function drawSky(c,cw,ch){
   if(seasonOn){if(seasonIdx===3){top=mix3(top,[150,165,190],.35);bot=mix3(bot,[222,232,242],.3)}else if(seasonIdx===2){bot=mix3(bot,[255,172,92],.2)}}
   const gr=c.createLinearGradient(0,0,0,ch*.62);gr.addColorStop(0,rgb3(top));gr.addColorStop(1,rgb3(bot));
   c.fillStyle=gr;c.fillRect(0,0,cw,ch);
-  const hor=ch*.40;
+  const hor=Math.max(ch*.40,Math.min(ch*.7,hzS));skyTint={dk,tw,bot,na};
   c.save();c.beginPath();c.rect(0,0,cw,hor+2*u);c.clip();
   if(na>.02){for(const s of STARS){const al=na*s.b*(.65+.35*Math.sin(frame*.04+s.p));
     c.fillStyle='rgba(255,250,235,'+al.toFixed(2)+')';c.fillRect(Math.floor(s.x*cw),Math.floor(s.y*ch),s.s*u,s.s*u)}}
@@ -1349,10 +1405,9 @@ function drawSky(c,cw,ch){
   c.restore();
   // mraky v pozadí
   let cc=mix3([86,96,140],[255,255,255],dk);cc=mix3(cc,[255,186,140],tw*.5);
-  c.fillStyle=rgb3(cc);c.globalAlpha=.55+.3*dk;
-  for(const cl of SCL){const wp=Math.max(10,Math.round(cw*cl.w)),hh=Math.max(3,Math.round(wp*.22)),x0=Math.round(cl.x*cw)-wp,y0=Math.round(cl.y*ch);
-    c.fillRect(x0+Math.round(wp*.15),y0+Math.round(hh*.4),Math.round(wp*.7),Math.round(hh*.6));c.fillRect(x0,y0+Math.round(hh*.7),wp,Math.max(1,Math.round(hh*.3)));
-    c.fillRect(x0+Math.round(wp*.25),y0,Math.round(wp*.25),Math.round(hh*.5));c.fillRect(x0+Math.round(wp*.5),y0+Math.round(hh*.15),Math.round(wp*.2),Math.round(hh*.4))}
+  c.globalAlpha=.62+.3*dk;const cs=[mix3(cc,bot,.42),cc,mix3(cc,[255,255,255],.55*dk)].map(rgb3);
+  SCL.forEach((cl,n)=>{const wp=Math.max(14,Math.round(cw*cl.w*1.5)),sp=cloudRuns(n,wp),x0=Math.round(cl.x*cw)-wp,y0=Math.round(cl.y*ch);
+    for(let q=0;q<3;q++){c.fillStyle=cs[q];for(const r of sp[q])c.fillRect(x0+r[0],y0+r[1],r[2],1)}});
   c.globalAlpha=1;
   // dúha
   if(rainbowA>.02){c.globalAlpha=rainbowA*.5*Math.max(.35,dk);const bx=cw*.58,by=hor*1.25,R0=hor*.95;
@@ -1826,7 +1881,7 @@ function drawMap(){
   if(!mapOn||kino){mmEl.hidden=true;return}
   mmEl.hidden=false;const cw=mmEl.clientWidth||72,ch=Math.round(cw*H/W),bw=cw*2,bh=ch*2;
   if(mmEl.width!==bw||mmEl.height!==bh){mmEl.width=bw;mmEl.height=bh;mmEl.style.height=ch+'px'}
-  mmc.imageSmoothingEnabled=true;mmc.setTransform(1,0,0,1,0,0);mmc.clearRect(0,0,bw,bh);mmc.drawImage(skyCv,0,0,bw,bh);mmc.drawImage(off,0,0,bw,bh);
+  mmc.imageSmoothingEnabled=true;mmc.setTransform(1,0,0,1,0,0);mmc.clearRect(0,0,bw,bh);mmc.drawImage(skyCv,0,0,bw,bh);mmc.save();mmc.scale(bw/W,bw/W);drawHills(mmc,0);mmc.restore();mmc.drawImage(off,0,0,bw,bh);
   const k=bw/W;mmc.strokeStyle='#f4a63b';mmc.lineWidth=2;
   const x0=Math.max(1,cam.x*k),y0=Math.max(1,cam.y*k),x1=Math.min(bw-1,(cam.x+vw/cam.s)*k),y1=Math.min(bh-1,(cam.y+vh/cam.s)*k);
   mmc.strokeRect(x0,y0,Math.max(4,x1-x0),Math.max(4,y1-y0))}
@@ -1837,7 +1892,7 @@ mmEl.addEventListener('pointerup',()=>{mmDrag=false});mmEl.addEventListener('poi
 // ---------- fotka a zdieľanie ----------
 function photoCanvas(){
   const k=Math.max(2,Math.round(1200/W));const c=document.createElement('canvas');c.width=W*k;c.height=H*k;const x=c.getContext('2d');
-  x.imageSmoothingEnabled=false;x.drawImage(skyCv,0,0,W*k,H*k);x.drawImage(off,0,0,W*k,H*k);
+  x.imageSmoothingEnabled=false;x.drawImage(skyCv,0,0,W*k,H*k);x.save();x.scale(k,k);drawHills(x,0);x.restore();x.drawImage(off,0,0,W*k,H*k);
   x.save();x.globalCompositeOperation='lighter';x.imageSmoothingEnabled=true;x.drawImage(lcv,0,0,(LW<<LS)*k,(LH<<LS)*k);x.restore();
   const fs=Math.round(2.6*k);x.font='600 '+fs+'px "Pixelify Sans", ui-monospace, monospace';x.textAlign='right';
   x.fillStyle='rgba(0,0,0,.5)';x.fillText('durica.si/stvoril',c.width-k*2+1,c.height-k*2+1);x.fillStyle='rgba(236,230,210,.9)';x.fillText('durica.si/stvoril',c.width-k*2,c.height-k*2);
@@ -2552,10 +2607,19 @@ let nightToasted=false;function discoverOnce(k){if(!nightToasted){nightToasted=t
 
 // ---------- kreslenie bytostí do obrázka sveta ----------
 const CA={robHead:pack(178,190,204),robBody:pack(112,124,142),robWheel:pack(40,42,52),robEye:pack(120,255,170),robLow:pack(255,90,80),robAnt:pack(255,96,96),ant:pack(196,74,44),antHead:pack(120,40,26),helm:pack(242,193,78),lamp:pack(255,246,200),skin:pack(233,185,141),shirt:pack(59,111,182),pants:pack(46,46,62),bucket:pack(150,156,170),bucketFull:pack(80,140,235),ff:pack(214,255,120)};
-function px(x,y,c){if(x>=0&&y>=0&&x<W&&y<H)buf[y*W+x]=c}
+// bytosti dostanú tmavý obrys, aby ich bolo vidno na každom pozadí
+const olI=new Int32Array(6000);let olN=0,olOn=false,olM=new Uint8Array(0);
+function px(x,y,c){if(x>=0&&y>=0&&x<W&&y<H){const i=y*W+x;buf[i]=c;if(olOn&&olN<6000)olI[olN++]=i}}
+function outline(){if(olM.length!==W*H)olM=new Uint8Array(W*H);const n=olN;for(let k=0;k<n;k++)olM[olI[k]]=1;
+  for(let k=0;k<n;k++){const i=olI[k],x=i%W;for(let q=0;q<4;q++){const j=q===0?i-W:q===1?i+W:q===2?(x>0?i-1:-1):(x<W-1?i+1:-1);if(j<0||j>=W*H||olM[j])continue;
+    const c=buf[j],al=c>>>24;if(al<120)buf[j]=pack(24,22,44)&0xffffff|(120<<24);else buf[j]=((c&0xff000000)|((c>>>1)&0x7f7f7f))>>>0;
+    olM[j]=2;if(olN<6000)olI[olN++]=j}}
+  for(let k=0;k<olN;k++)olM[olI[k]]=0;olN=0}
 function drawAgents(){
   const s=sc();
+  olN=0;
   for(const a of agents){
+    olOn=a.k!==4&&a.k!==5;
     if(a.k===6){const d=a.dir,B=pack(214,196,150),Sh=pack(150,104,62),Sh2=pack(190,138,82),Ey=pack(244,238,206);
       const pa=(x,y,c)=>{if(inb(x,y)){const t=type[y*W+x];if(t===0||KIND[t]===3||t===E.FLOWER)buf[y*W+x]=c}};
       if(s===1){pa(a.x,a.y,B);pa(a.x-d,a.y,Sh);pa(a.x-d,a.y-1,Sh2);pa(a.x,a.y-1,Ey)}
@@ -2605,6 +2669,7 @@ function drawAgents(){
       px(a.dir>0?a.x-1:a.x+w,a.y-(s===2?1:0),a.bucket?CA.bucketFull:CA.bucket);
       LC[((a.y-h+1)>>LS)*LW+(a.x>>LS)]+=.7}
   }
+  olOn=false;outline();
   for(const f of fireflies){const on=Math.sin(frame*.08+f.p)>-.2;if(!on)continue;const x=f.x|0,y=f.y|0;if(inb(x,y)){px(x,y,CA.ff);LC[(y>>LS)*LW+(x>>LS)]+=.35}}
 }
 function carryColor(t){const p={[E.ORE]:P.ore[12],[E.SEED]:P.seed[8],[E.DIRT]:P.dirt[8],[E.SAND]:P.sand[8],[E.ASH]:P.ash[8]}[t];return p||P.dirt[8]}

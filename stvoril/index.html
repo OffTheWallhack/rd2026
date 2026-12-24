@@ -261,7 +261,7 @@ let particles=[];
 let rs=(Math.random()*2**31)|0||1;
 function rnd(){rs^=rs<<13;rs^=rs>>>17;rs^=rs<<5;return (rs>>>0)/4294967296}
 
-function alloc(w,h){W=w;H=h;type=new Uint8Array(w*h);data=new Uint8Array(w*h);cvar=new Uint8Array(w*h);ticks=new Uint8Array(w*h);plan=new Uint8Array(w*h);planN=0;
+function alloc(w,h){W=w;H=h;type=new Uint8Array(w*h);data=new Uint8Array(w*h);cvar=new Uint8Array(w*h);ticks=new Uint8Array(w*h);plan=new Uint8Array(w*h);planN=0;texW=0;
   for(let i=0;i<w*h;i++)cvar[i]=(rnd()*256)|0; buildBG();}
 
 // ---------- farby ----------
@@ -296,8 +296,37 @@ let BG,WT;
 function buildBG(){WT=new Uint32Array(H*16);const wa=hex('#3070d2'),wb=hex('#1c4389');
   for(let y=0;y<H;y++){const t=Math.min(1,y/H*1.2);for(let k=0;k<16;k++){const f=1+((k/15)-.5)*.12;
     WT[y*16+k]=pack((wa[0]+(wb[0]-wa[0])*t)*f|0,(wa[1]+(wb[1]-wa[1])*t)*f|0,(wa[2]+(wb[2]-wa[2])*t)*f|0)}}BG=new Uint32Array(H*4);const a=hex('#1a1b31'),b=hex('#0b0c17');
-  for(let y=0;y<H;y++){const t=y/H;for(let k=0;k<4;k++){const f=1+(k-1.5)*0.035;
+  for(let y=0;y<H;y++){const t=y/H;for(let k=0;k<4;k++){const f=1+(k-1.5)*0.13;
     BG[y*4+k]=pack((a[0]+(b[0]-a[0])*t)*f|0,(a[1]+(b[1]-a[1])*t)*f|0,(a[2]+(b[2]-a[2])*t)*f|0)}}}
+
+// ---------- textúry materiálov: vrstvy a praskliny kameňa, hrudky, kamienky a korienky hliny, tok lávy ----------
+// počítajú sa raz pre celý svet, vždy rovnako, takže uložený svet vyzerá po načítaní rovnako
+P.stoneT=pal('#6d7182',.62);P.stoneLit=pal('#a3a9ba',.16);P.dirtT=pal('#96602f',.62);P.wetT=pal('#6e4526',.62);P.pebble=pal('#8d8478',.3);P.sandT=pal('#d8b46c',.34);
+P.lavaT=grad(['#6e1606','#a92a08','#dd4c0c','#ff7a1a','#ffae34','#ffe07a']);
+const NT=new Uint8Array(4096),hsh=(a,b)=>{let h=(a*374761393+b*668265263)|0;h=Math.imul(h^(h>>>13),1274126177);return ((h^(h>>>16))>>>0)/4294967296};
+function vn(x,y,m){const xi=Math.floor(x),yi=Math.floor(y);let u=x-xi,v=y-yi;u=u*u*(3-2*u);v=v*v*(3-2*v);const w=m?q=>((q%m)+m)%m:q=>q;
+  const a=hsh(w(xi),w(yi)),b=hsh(w(xi+1),w(yi)),c=hsh(w(xi),w(yi+1)),d=hsh(w(xi+1),w(yi+1));return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
+for(let y=0;y<64;y++)for(let x=0;x<64;x++)NT[y*64+x]=255*Math.min(1,Math.max(0,(vn(x/8,y/8,8)*.65+vn(x/4+3,y/4,16)*.35-.2)/.6));
+let texW=0,STX,DTX,WD;
+function buildTex(){texW=W*4096+H;const s=sc(),n=W*H;STX=new Uint8Array(n);DTX=new Uint8Array(n);WD=new Uint8Array(n);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x,X=x/s,Y=y/s;
+    // kameň: zvlnené vrstvy + občasné praskliny
+    const by=Y+(vn(X/34,Y/26)-.5)*30+(vn(X/9,Y/9)-.5)*4,b=Math.floor(by/6),fr=by/6-b,cr=Math.abs(vn(X/13+40,Y/10)-.5);
+    let v=4.5+hsh(b,7)*6+(vn(X/3.2,Y/2.2)-.5)*5;if(fr<.17)v-=2.4;if(cr<.016&&vn(X/22,Y/22+9)>.42)v=0;
+    STX[i]=Math.max(0,Math.min(15,Math.round(v)));
+    // hlina: hrudky, kamienky (200+) a korienky (100)
+    let d=7.5+(vn(X/4.5,Y/3)-.5)*9;const gx=Math.floor(X/9),gy=Math.floor(Y/6),px=gx*9+1.5+hsh(gx,gy)*6,py=gy*6+1+hsh(gy,gx+99)*4,pr=.8+hsh(gx+5,gy)*.9;
+    d=Math.max(0,Math.min(15,Math.round(d)));
+    if(hsh(gx+31,gy+17)>.72&&(X-px)*(X-px)/1.7+(Y-py)*(Y-py)<pr)d=200+(Y<py?11:5);
+    else if(Math.abs(vn(X/5+80,Y/15)-.5)<.03&&vn(X/14,Y/14+50)>.55)d=100;
+    DTX[i]=d}}
+// voda: farba podľa hĺbky pod hladinou (32 stupňov) a jasu (8 stupňov)
+const WPAL=new Uint32Array(256);{const c=['#4c97ea','#2f6fd0','#2257b4','#1b4796','#163a7e'].map(hex);
+  for(let d=0;d<32;d++){const t=d/31*(c.length-1),a=Math.min(c.length-2,t|0),f=t-a;for(let k=0;k<8;k++){const m=.93+k*.035+(k>4?(k-4)*.03:0);WPAL[d*8+k]=pack(Math.min(255,(c[a][0]+(c[a+1][0]-c[a][0])*f)*m+(k>4?(k-4)*5:0))|0,Math.min(255,(c[a][1]+(c[a+1][1]-c[a][1])*f)*m+(k>4?(k-4)*6:0))|0,Math.min(255,(c[a][2]+(c[a+1][2]-c[a][2])*f)*m)|0)}}}
+P.foam=pack(206,230,255);P.crest=pack(122,180,246);
+let RAY=new Float32Array(0),rayF=-1;
+function buildRays(wf){rayF=wf;const n=W+H+8,s=sc();if(RAY.length!==n)RAY=new Float32Array(n);
+  for(let k=0;k<n;k++){const q=k/s,r=Math.sin(q*.13+wf*.05)+Math.sin(q*.071-wf*.034+1.7)+.6*Math.sin(q*.31+wf*.02);RAY[k]=r>.7?Math.min(3.2,(r-.7)*2.4):0}}
 
 // ---------- šum na generovanie jaskyne ----------
 function makeNoise(){const N=64,v=new Float32Array(N*N);for(let i=0;i<N*N;i++)v[i]=rnd();
@@ -1090,7 +1119,7 @@ function buildLight(){
 const GH={[E.BRICK]:pack(190,100,84),[E.WOOD]:pack(150,108,66),[E.STONE]:pack(150,160,182),[E.GLASS]:pack(170,226,244),[E.DIRT]:pack(160,112,70),[E.TORCH]:pack(255,206,96),[E.OBSID]:pack(120,90,170)};
 let sndFall=0,sndFire=0,sndSizzle=0,sndPop=0;const holesR=[];let bolts=[],flash=0,lightAge=-1;
 // ako často sa musí prekresliť časť, v ktorej je daný prvok (v snímkach)
-const ANIM=new Uint8Array(64);ANIM[E.FIRE]=ANIM[E.EMBER]=ANIM[E.TORCH]=2;ANIM[E.LAVA]=ANIM[E.SOURCE]=ANIM[E.CLONER]=ANIM[E.HOLE]=4;ANIM[E.LN2]=ANIM[E.MUSH]=ANIM[E.CRYS]=8;ANIM[E.ALGAE]=16;
+const ANIM=new Uint8Array(64);ANIM[E.FIRE]=ANIM[E.EMBER]=ANIM[E.TORCH]=2;ANIM[E.WATER]=6;ANIM[E.LAVA]=ANIM[E.SOURCE]=ANIM[E.CLONER]=ANIM[E.HOLE]=4;ANIM[E.LN2]=ANIM[E.MUSH]=ANIM[E.CRYS]=8;ANIM[E.ALGAE]=16;
 const SOL=new Uint8Array(64);for(let t=1;t<KIND.length;t++)if((KIND[t]===4||KIND[t]===1)&&![E.LEAF,E.FLOWER,E.TORCH,E.MUSH,E.CRYS,E.GLASS,E.ALGAE,E.SOURCE,E.HOLE,E.SEED,E.TIP].includes(t))SOL[t]=1;SOL[E.WOOD]=0;
 let base=new Uint32Array(0),lastSv=-9;
 // je za prázdnou bunkou obloha, alebo tma jaskyne? 16 = čistá obloha, 0 = tma, medzi tým plynulý prechod
@@ -1100,27 +1129,34 @@ function skyAt(x,y){const sz=1<<LS,fx=(x+.5)/sz-.5,fy=(y+.5)/sz-.5;let ix=Math.f
   const wa=(1-tx)*(1-ty)*(BLKL[k]?.12:1),wb=tx*(1-ty)*(BLKL[k+r]?.12:1),wc=(1-tx)*ty*(BLKL[k+d]?.12:1),we=tx*ty*(BLKL[k+r+d]?.12:1);
   return Math.round((a*wa+b*wb+c*wc+e*we)/(wa+wb+wc+we+1e-6)/2)*2}
 function paintChunk(c0,sv,gP,tP,fl){
+  const S2=sc(),wf=rayF;
   const ccx=c0%CW,ccy=(c0/CW)|0,X0=ccx<<4,X1=Math.min(W,X0+16),Y0=ccy<<4,Y1=Math.min(H,Y0+16);
   let an=255,fallN=0,fireN=0,hole=0;
   for(let ly=Y0>>LS;ly<=(Y1-1)>>LS;ly++)for(let lx=X0>>LS;lx<=(X1-1)>>LS;lx++){const k=ly*LW+lx;LCb[k]=0;LDb[k]=0;SO[k]=0;WO[k]=0}
   for(let y=Y0;y<Y1;y++){const row=y*W;for(let x=X0;x<X1;x++){const i=row+x;const t=type[i];const v=cvar[i]&15;let c;
     switch(t){
-      case 0:{const q=skyAt(x,y);c=q>=16?0:q<=0?BG[y*4+(cvar[i]&3)]:((BG[y*4+(cvar[i]&3)]&0xffffff)|(((16-q)*15.9)<<24))>>>0;
+      case 0:{const q=skyAt(x,y);c=q>=16?0:q<=0?BG[y*4+Math.min(3,STX[i]>>2)]:((BG[y*4+Math.min(3,STX[i]>>2)]&0xffffff)|(((16-q)*15.9)<<24))>>>0;
         if(y+1<H){const b=i+W;if(type[b]===E.DIRT&&(data[b]&GRASS)&&(cvar[b]&3)===0)c=tP[cvar[b]>>4]}
         break}
-      case E.SAND:c=P.sand[v];break;
+      case E.SAND:{const e=y>0&&type[i-W]===0;c=P.sandT[Math.max(0,Math.min(15,(e?12:5+((STX[i]+DTX[i]&7)>>1))+(v>>2)-1))];break}
       case E.DIRT:{const d=data[i];
         const air=(y>0&&type[i-W]===0);
         if((d&GRASS)&&air){c=gP[v];break}
         const edge=(x>0&&type[i-1]===0)||(x<W-1&&type[i+1]===0)||(y<H-1&&type[i+W]===0)||air;
-        c=(d&WET)?(edge?P.wetEdge[v]:P.wet[v]):(edge?P.dirtEdge[v]:P.dirt[v]);break}
+        const q=DTX[i];if(edge)c=(d&WET)?P.wetEdge[v]:P.dirtEdge[v];else if(q>=200)c=P.pebble[q-200];else{const k=q===100?1:Math.max(0,Math.min(15,q+(v>>2)-2));c=(d&WET)?P.wetT[k]:P.dirtT[k]}break}
       case E.WATER:{const d=data[i];
-        if(d&FALL){fallN++;c=(cvar[i]&3)===0?P.wfall[v]:P.wsurf[v]}
-        else if(y>0&&type[i-W]!==E.WATER&&type[i-W]!==E.SAND)c=P.wsurf[v];
-        else c=WT[y*16+v];break}
-      case E.LAVA:{const top=y>0&&type[i-W]!==E.LAVA;c=top?P.lavaTop[(v+fl)&15]:P.lava[(v+fl)&15];break}
+        if(d&FALL){fallN++;WD[i]=0;c=(cvar[i]&3)===0?P.wfall[v]:P.wsurf[v];break}
+        const up=y>0?type[i-W]:0,u2=up===E.WATER||up===E.ALGAE||up===E.BUBBLE;
+        const dp=u2?Math.min(254,WD[i-W]+1):up===0||KIND[up]===3?0:Math.min(254,(WD[i-W]|0)+1);WD[i]=dp;
+        const lk=(y>>LS)*LW+(x>>LS),q=dp/S2;
+        if(dp===0&&up===0){const w=((x/S2+wf*.45)|0)%13;c=w<2?P.foam:w<6?P.crest:P.wsurf[v]}
+        else{const lit=SKL[lk]>.3;let k=(v>>2)&1;if(lit&&q<46)k+=RAY[(x+y*.55)|0]*(1-q/46)+(q<2?1:0);
+          c=WPAL[Math.min(31,(q*.62)|0)*8+Math.min(7,(k+1)|0)]}
+        if(q<12&&SKYV[lk]>=12)c=((c&0xffffff)|((196+q*4.9|0)<<24))>>>0;
+        break}
+      case E.LAVA:{const top=y>0&&type[i-W]!==E.LAVA,X=(x/S2)|0,Y=(y/S2)|0,q=(NT[((Y&63)<<6)|((X+(fl>>1))&63)]+NT[(((Y+(fl>>3)+23)&63)<<6)|((X-(fl>>2)+17)&63)])>>1;c=top?P.lavaTop[(v+fl)&15]:P.lavaT[Math.max(0,Math.min(15,((q-70)*.13)|0))];break}
       case E.STEAM:c=P.steam[v];break;
-      case E.STONE:{const edge=(y>0&&type[i-W]===0)||(y<H-1&&type[i+W]===0)||(x>0&&type[i-1]===0)||(x<W-1&&type[i+1]===0);c=edge?P.stoneEdge[v]:P.stone[v];break}
+      case E.STONE:{const edge=(y>0&&type[i-W]===0)||(y<H-1&&type[i+W]===0)||(x>0&&type[i-1]===0)||(x<W-1&&type[i+1]===0);const lit=y>0&&type[i-W]===0;c=lit?P.stoneLit[Math.min(15,STX[i]+(v>>3))]:edge?P.stoneEdge[v]:P.stoneT[Math.min(15,STX[i]+(v>12?1:0))];break}
       case E.OBSID:c=P.obsid[v];break;
       case E.GLASS:c=P.glass[v];break;
       case E.SOURCE:c=P.source[(v+(frame>>2))&15];break;
@@ -1147,7 +1183,7 @@ function paintChunk(c0,sv,gP,tP,fl){
       case E.CLONER:c=P.cloner[(v+(frame>>2))&15];break;
       case E.HOLE:c=P.hole[(frame>>2)&15];hole=1;break;
       case E.TORCH:c=P.torch[(v+(frame>>1))&15];break;
-      case E.ORE:c=(v&3)===0||(v&7)===5?P.ore[v]:P.stone[v];break;
+      case E.ORE:c=(v&3)===0||(v&7)===5?P.ore[v]:P.stoneT[STX[i]];break;
       case E.BRICK:c=((y%2===0)||((x+((y>>1)&1)*2)%4===0))?P.mortar[v]:P.brick[v];break;
       case E.SALT:c=(v&7)===0?P.saltHi[v]:P.salt[v];break;
       case E.POWDER:c=P.powder[v];break;
@@ -1173,6 +1209,8 @@ function render(){
   if(LW!==(W>>LS)+1||LH!==(H>>LS)+1||LS!==(mode==='detail'?3:2)||!LC)sizeLight();
   if(base.length!==W*H){base=new Uint32Array(W*H);dirty.fill(1)}
   LC.fill(0);LD.fill(0);
+  if(texW!==W*4096+H){buildTex();dirty.fill(1)}
+  const wv=(frame/6)|0;if(rayF!==wv||RAY.length!==W+H+8)buildRays(wv);
   const fl=frame>>3,sv=seasonOn?seasonIdx:-1;if(sv!==lastSv){lastSv=sv;dirty.fill(1)}
   const gP=sv===2?P.grassAut:sv===3?P.grassWin:P.grass,tP=sv===2?P.tuftAut:sv===3?P.tuftWin:P.tuft;
   if(skyTop.length!==W||(skyStale&&frame%10===0)){

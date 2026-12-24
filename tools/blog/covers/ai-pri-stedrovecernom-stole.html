@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#0B0C0B}canvas{display:block}</style></head><body>
+<canvas id="c" width="1600" height="900"></canvas>
+<script src="_base.js"></script>
+<script>
+seed=1224;
+bg('#14131a','#0B0C0B');
+ascii(.2,360);
+// snow dots
+for(let i=0;i<140;i++){x.fillStyle=`rgba(245,245,242,${.08+r()*.3})`;x.beginPath();x.arc(r()*W,r()*800,1+r()*2.5,0,7);x.fill();}
+glitch(8,36);
+// table (seen from above)
+x.fillStyle='rgba(245,245,242,.05)';rr(300,330,1000,440,40);x.fill();
+x.strokeStyle='rgba(245,245,242,.25)';x.lineWidth=3;rr(300,330,1000,440,40);x.stroke();
+// plate
+x.fillStyle='rgba(245,245,242,.12)';x.beginPath();x.arc(640,560,130,0,7);x.fill();
+x.strokeStyle='rgba(245,245,242,.45)';x.lineWidth=4;x.beginPath();x.arc(640,560,130,0,7);x.stroke();
+x.beginPath();x.arc(640,560,90,0,7);x.stroke();
+// fish shape on plate
+x.fillStyle='rgba(245,245,242,.55)';x.beginPath();x.ellipse(630,560,58,26,0,0,7);x.fill();
+x.beginPath();x.moveTo(680,560);x.lineTo(715,535);x.lineTo(715,585);x.closePath();x.fill();
+x.fillStyle='#14131a';x.beginPath();x.arc(598,553,5,0,7);x.fill();
+// cutlery
+x.fillStyle='rgba(245,245,242,.4)';x.fillRect(470,460,10,200);x.fillRect(800,460,10,200);
+// candle
+x.fillStyle='rgba(245,245,242,.85)';x.fillRect(960,440,40,130);
+const fl=x.createRadialGradient(980,420,4,980,420,110);fl.addColorStop(0,'rgba(255,190,90,.55)');fl.addColorStop(1,'rgba(255,190,90,0)');x.fillStyle=fl;x.fillRect(860,300,240,240);
+x.fillStyle='#FFC25A';x.beginPath();x.ellipse(980,418,12,24,0,0,7);x.fill();
+// chat bubble above table
+x.fillStyle='rgba(245,245,242,.92)';rr(520,110,560,170,40);x.fill();
+x.beginPath();x.moveTo(640,275);x.lineTo(610,330);x.lineTo(700,275);x.closePath();x.fill();
+x.fillStyle='#E60608';for(let i=0;i<3;i++){x.beginPath();x.arc(720+i*80,195,20,0,7);x.fill();}
+// phone with lock
+x.fillStyle='rgba(11,12,11,.9)';rr(1180,380,220,380,30);x.fill();
+x.strokeStyle='#F5F5F2';x.lineWidth=4;rr(1180,380,220,380,30);x.stroke();
+x.fillStyle='#E60608';rr(1240,560,100,80,12);x.fill();
+x.strokeStyle='#E60608';x.lineWidth=14;x.beginPath();x.arc(1290,560,32,Math.PI,0);x.stroke();
+x.fillStyle='#0B0C0B';x.beginPath();x.arc(1290,595,10,0,7);x.fill();
+x.font='700 24px monospace';x.fillStyle='#F5F5F2';x.textAlign='center';x.fillText('HESLO?',1290,700);x.textAlign='left';
+// big text
+x.font='800 60px monospace';x.fillStyle='#F5F5F2';x.fillText('3 VETY',70,170);x.fillText('1 HESLO',70,240);
+vignette();
+tag('ŠTEDRÝ VEČER · ako vysvetliť AI rodine pri stole');
+</script></body></html>

@@ -70,7 +70,7 @@ ui: {
   'rules.origNote': 'The original BANG! name is in brackets, so you can find your way around.',
   'rules.roles.t': 'Roles (secret):', 'rules.roles': '⭐ The Sheriff is known to everyone and wants to take out the outlaws and the renegade. 🦹 The Outlaws want to shoot the sheriff. 🐍 The Renegade wants to be the last one standing. 🔰 The Deputy (from 5 players) protects the sheriff. With 4 players: sheriff, renegade and 2 outlaws.',
   'rules.turn.t': 'Your turn:', 'rules.turn': '1) draw 2 cards, 2) play as many cards as you like ({c} only once per turn), 3) at the end you may hold at most as many cards as you have lives.',
-  'rules.controls.t': 'Controls:', 'rules.controls': 'grab a card and drag it up. A card with a target pulls an arrow — drop it on a player. Or tap a card, choose a player and press {go}. Hold your finger on a card or player to see details.',
+  'rules.controls.t': 'Controls:', 'rules.controls': 'grab a card and drag it up. A card with a target pulls an arrow — drop it on a player. Or tap a card, choose a player and it flies. Cards without a target need {go}. Slide your finger across your hand to see the cards enlarged. Hold your finger on a card or player to see details.',
   'rules.dist.t': 'Distance', 'rules.dist': 'is the number of seats to a player (the shorter way around the table). A Shot only hits a player within your weapon’s range (no weapon = range 1).',
   'rules.check.t': 'Draw!', 'rules.check': '= the top card of the deck is flipped and its suit decides (hearts, spades…).',
   'rules.rewards.t': 'Rewards:', 'rules.rewards': 'whoever kills an outlaw draws 3 cards. A sheriff who kills a deputy loses all their cards. Beer saves you from death automatically.',

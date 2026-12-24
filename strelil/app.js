@@ -45,7 +45,7 @@
   }
   function loadLang(code, done) {
     if (LS[code] || code === 'sk') { done(); return; }
-    const sc = document.createElement('script'); sc.src = 'lang/' + code + '.js?v=3';
+    const sc = document.createElement('script'); sc.src = 'lang/' + code + '.js?v=5';
     sc.onload = done; sc.onerror = () => { LANG = 'sk'; done(); };
     document.head.appendChild(sc);
   }
@@ -215,17 +215,22 @@
   function charArt(k) { const h = hashHue(k); return ['hsl(' + h + ',70%,78%)', 'hsl(' + ((h + 30) % 360) + ',45%,28%)']; }
 
   // univerzálna karta: o = { w, kind, emo, a1, a2, name, orig, text, gem, gemRed, rng, hp, band, cls, attrs, x }
+  const AR = window.StrelilArt;
+  const bg = u => " style='background-image:" + u + "'";
+  // názov sa vždy zmestí na jeden riadok
+  const nameSize = n => { let w = 0; for (const ch of String(n)) w += ch.charCodeAt(0) > 0x2e80 ? 1.05 : 0.6; return Math.max(0.5, Math.min(1.16, 6.5 / w)); };
+  // dlhší text dostane menšie písmo, aby sa nikdy neorezal
+  const txt = s => { s = String(s || ''); let w = 0; for (const ch of s) w += ch.charCodeAt(0) > 0x2e80 ? 1.8 : 1; return '<span style="--f:' + (w > 98 ? 0.68 : w > 76 ? 0.76 : w > 48 ? 0.87 : 1) + '">' + esc(s) + '</span>'; };
   function shell(o) {
     return '<div class="cc cc-' + (o.kind || 'b') + (o.x ? ' cc-x' : '') + ' ' + (o.cls || '') + '" style="--w:' + (o.w || 92) + 'px;--a1:' + o.a1 + ';--a2:' + o.a2 + '" ' + (o.attrs || '') + '>' +
       '<div class="cc-in">' +
-      (o.band ? '<div class="cc-band">' + esc(o.band) + '</div>' : '') +
-      '<div class="cc-art"><i class="cc-sun"></i><i class="cc-mesa"></i><span class="cc-emo">' + o.emo + '</span></div>' +
+      '<div class="cc-rib' + (o.gem ? '' : ' ctr') + '"><span style="font-size:' + nameSize(o.name).toFixed(2) + 'em">' + esc(o.name) + '</span></div>' +
+      (o.pic ? '<div class="cc-art pic"' + bg(o.pic) + '></div>' : '<div class="cc-art"><i class="cc-sun"></i><i class="cc-mesa"></i><span class="cc-emo">' + o.emo + '</span></div>') +
       (o.gem ? '<div class="cc-gem' + (o.gemRed ? ' red' : '') + '">' + o.gem + '</div>' : '') +
       (o.rng ? '<div class="cc-rng" title="' + esc(t('card.range')) + '">' + o.rng + '</div>' : '') +
       (o.hp ? '<div class="cc-hp">' + o.hp + '</div>' : '') +
-      '<div class="cc-rib"><span>' + esc(o.name) + '</span></div>' +
-      '<div class="cc-txt">' + esc(o.text || '') + '</div>' +
-      (o.orig ? '<div class="cc-org">' + esc(o.orig) + '</div>' : '') +
+      '<div class="cc-txt">' + txt(o.text) + '</div>' + (o.long ? '<div class="cc-txt long">' + txt(o.long) + '</div>' : '') +
+      (o.band ? '<div class="cc-band">' + esc(o.band) + '</div>' : '') +
       '</div><i class="cc-shine"></i></div>';
   }
   const kindBand = c => c === 'm' ? t('band.m') : c === 'w' ? t('band.w') : '';
@@ -233,7 +238,7 @@
     opt = opt || {};
     const d = D.CARDS[k]; const a = artOf(k);
     const c = opt.cid != null && S && S.cards[opt.cid] ? S.cards[opt.cid] : null;
-    return shell({ w: opt.w, kind: d.c, emo: d.ic, a1: a[0], a2: a[1], name: d.n, orig: d.o, text: opt.full ? d.d : d.s,
+    return shell({ w: opt.w, kind: d.c, pic: AR.card(k), emo: d.ic, a1: a[0], a2: a[1], name: d.n, orig: d.o, text: opt.full ? d.d : d.s, long: opt.both ? d.d : '',
       gem: c ? (E.RANK_N[c.r] || c.r) + '<small>' + E.SUIT_IC[c.s] + '</small>' : '', gemRed: c && (c.s === 'h' || c.s === 'd'),
       rng: d.r || '', band: opt.band === false ? '' : kindBand(d.c), cls: opt.cls, attrs: opt.attrs, x: d.x });
   }
@@ -241,15 +246,71 @@
   function charFace(k, opt) {
     opt = opt || {};
     const d = D.CHARS[k]; const a = charArt(k);
-    return shell({ w: opt.w, kind: 'ch', emo: d.ic, a1: a[0], a2: a[1], name: d.n, orig: d.o, text: d.d, hp: (d.hp + (opt.extraHp || 0)), band: t('band.char'), cls: opt.cls, attrs: opt.attrs, x: d.x });
+    return shell({ w: opt.w, kind: 'ch', pic: AR.char(k), emo: d.ic, a1: a[0], a2: a[1], name: d.n, orig: d.o, text: d.d, hp: (d.hp + (opt.extraHp || 0)), band: t('band.char'), cls: opt.cls, attrs: opt.attrs, x: d.x });
   }
   function roleFace(k, opt) {
     opt = opt || {};
     const d = D.ROLES[k]; const A = { serif: ['#ffe9a8', '#a8761a'], pomocnik: ['#cfe3ff', '#2e5a8a'], bandita: ['#ffb8a8', '#7a1a12'], odpadlik: ['#d4f0c0', '#2e5a22'] }[k];
-    return shell({ w: opt.w, kind: 'role', emo: d.ic, a1: A[0], a2: A[1], name: d.n, orig: d.o, text: d.d, band: t('band.role'), cls: opt.cls, attrs: opt.attrs });
+    return shell({ w: opt.w, kind: 'role', pic: AR.role(k), emo: d.ic, a1: A[0], a2: A[1], name: d.n, orig: d.o, text: d.d, band: t('band.role'), cls: opt.cls, attrs: opt.attrs });
   }
   function eventFace(k, opt) { opt = opt || {}; const d = D.EVENTS[k]; return shell({ w: opt.w, kind: 'ev', emo: d.ic, a1: '#ffe2a0', a2: '#8a5a10', name: d.n, orig: d.o, text: d.d, band: t('band.event'), cls: opt.cls, attrs: opt.attrs }); }
-  function itemFace(k, opt) { opt = opt || {}; const d = D.ITEMS[k]; return shell({ w: opt.w, kind: 'it', emo: d.ic, a1: '#fff0b0', a2: '#7a5a10', name: d.n, text: d.d + (d.once ? ' ' + t('item.once') : ''), gem: '🪙' + d.cost, band: t('band.shop'), cls: opt.cls, attrs: opt.attrs }); }
+  function itemFace(k, opt) { opt = opt || {}; const d = D.ITEMS[k]; return shell({ w: opt.w, kind: 'it', emo: d.ic, a1: '#fff0b0', a2: '#7a5a10', name: d.n, text: d.d + (d.once ? ' ' + t('item.once') : ''), rng: d.cost, band: t('band.shop'), cls: opt.cls, attrs: opt.attrs }); }
+
+  // ---------- FYZIKA KARIET (pružiny) ----------
+  // Každá karta je teleso: poloha, mierka a natočenie idú k cieľu cez pružinu, takže má váhu,
+  // zotrvačnosť a pri pohybe sa nakláňa. Slučka beží, len kým sa niečo hýbe.
+  const CALM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const K_HAND = [230, 25], K_DRAG = [620, 40], K_CAST = [170, 22];
+  const active = new Set();
+  let rafId = 0, lastT = 0;
+  function mkBody(el, o) {
+    const b = Object.assign({ el, w: 100, h: 142, k: K_HAND, tilt: 1, local: false }, o || {});
+    b.p = Object.assign({ x: 0, y: 0, s: 1, r: 0, rx: 0, ry: 0 }, o && o.p);
+    b.g = Object.assign({}, b.p); b.v = { x: 0, y: 0, s: 0, r: 0, rx: 0, ry: 0 };
+    paint(b); return b;
+  }
+  function aimBody(b, g, k) { Object.assign(b.g, g); if (k) b.k = k; wake(b); }
+  function wake(b) { active.add(b); kick(); }
+  function kick() { if (!rafId) { lastT = performance.now(); rafId = requestAnimationFrame(frame); } }
+  function stepBody(b, dt) {
+    const p = b.p, g = b.g, v = b.v, k = CALM ? 900 : b.k[0], c = CALM ? 60 : b.k[1];
+    for (const a of ['x', 'y', 's']) { v[a] += (k * (g[a] - p[a]) - c * v[a]) * dt; p[a] += v[a] * dt; }
+    const tl = CALM ? 0 : b.tilt;
+    const ang = { r: g.r + clamp(v.x * 0.007, -11, 11) * tl, ry: g.ry + clamp(v.x * 0.024, -34, 34) * tl, rx: g.rx - clamp(v.y * 0.022, -30, 30) * tl };
+    for (const a of ['r', 'rx', 'ry']) { v[a] += (190 * (ang[a] - p[a]) - 17 * v[a]) * dt; p[a] += v[a] * dt; }
+  }
+  function paint(b) {
+    const p = b.p;
+    b.el.style.transform = 'translate3d(' + (p.x - b.w / 2).toFixed(2) + 'px,' + (p.y - b.h / 2).toFixed(2) + 'px,0) perspective(900px) rotateZ(' + p.r.toFixed(2) + 'deg) rotateX(' + p.rx.toFixed(2) + 'deg) rotateY(' + p.ry.toFixed(2) + 'deg) scale(' + Math.max(0.01, p.s).toFixed(4) + ')';
+    const back = Math.cos(p.ry * Math.PI / 180) < 0;
+    if (back !== b.back) { b.back = back; b.el.classList.toggle('back', back); }
+  }
+  function atRest(b) {
+    const p = b.p, g = b.g, v = b.v;
+    return Math.abs(v.x) + Math.abs(v.y) < 3 && Math.abs(g.x - p.x) + Math.abs(g.y - p.y) < 0.3 && Math.abs(g.s - p.s) < 0.002 && Math.abs(v.s) < 0.01 &&
+      Math.abs(g.r - p.r) + Math.abs(g.rx - p.rx) + Math.abs(g.ry - p.ry) < 0.25 && Math.abs(v.r) + Math.abs(v.rx) + Math.abs(v.ry) < 1.5;
+  }
+  function frame(now) {
+    const dt = Math.min(0.034, Math.max(0.001, (now - lastT) / 1000)); lastT = now;
+    const n = Math.ceil(dt / 0.005);
+    active.forEach(b => {
+      for (let i = 0; i < n; i++) stepBody(b, dt / n);
+      if (atRest(b)) { Object.assign(b.p, b.g); active.delete(b); }
+      paint(b);
+    });
+    stepAim(dt);
+    rafId = active.size || aim ? requestAnimationFrame(frame) : 0;
+  }
+  const BACK_IN = '<div class="cc-back"><i>★</i></div>';
+  // voľná karta nad stolom (súradnice obrazovky)
+  function freeCard(html, w, p, cls) {
+    const box = document.createElement('div'); box.className = 'phys ' + (cls || ''); box.style.setProperty('--w', w + 'px');
+    box.innerHTML = html + '<div class="cardback pback" style="--w:' + w + 'px"><i>★</i></div>';
+    $('#fxlayer').appendChild(box);
+    return mkBody(box, { w, h: w * 1.42, k: K_CAST, p });
+  }
+  function killBody(b) { active.delete(b); b.el.remove(); }
+  function toLocal(b, pt) { if (!b.local) return pt; const r = $('#hand').getBoundingClientRect(); return { x: pt.x - r.left, y: pt.y - r.top }; }
 
   // ---------- toasty a efekty ----------
   function toast(msg, kind) {
@@ -269,30 +330,89 @@
   }
   function flashSeat(pid, cls) { const el = seatEl(pid); if (!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); setTimeout(() => el.classList.remove(cls), 900); }
   function stageCenter() { const m = $('#mid'); if (m) { const c = centerOf(m); return { x: c.x, y: c.y }; } return { x: innerWidth / 2, y: innerHeight * 0.45 }; }
-  // karta vyletí od hráča do stredu stola a zmizne
-  function flyCard(fromPid, key, toPid) {
-    const fl = $('#fxlayer'); if (!fl || !E.CARDS[key]) return;
-    const w = Math.min(150, innerWidth * 0.36);
-    const wrap = document.createElement('div'); wrap.className = 'flycard';
-    wrap.innerHTML = cardFace(key, { w, full: false });
-    fl.appendChild(wrap);
-    const src = seatEl(fromPid); const s = src ? centerOf(src) : { x: innerWidth / 2, y: innerHeight };
+  function seatPt(pid) { const s = seatEl(pid); if (!s) return pid === me.id ? { x: innerWidth / 2, y: innerHeight - 60 } : stageCenter(); const c = centerOf(s.querySelector('.pt-ring') || s); return { x: c.x, y: c.y }; }
+  function spotPt(sel) { const e = document.querySelector(sel); if (!e) return stageCenter(); const c = centerOf(e); return { x: c.x, y: c.y, w: c.r.width }; }
+  const discardPt = () => { const e = document.querySelector('#discard') || document.querySelector('.discard'); if (!e) return Object.assign(stageCenter(), { w: 80 }); const c = centerOf(e); return { x: c.x, y: c.y, w: parseFloat(getComputedStyle(e).getPropertyValue('--w')) || 80 }; };
+  // zahraná karta: priletí do stredu, všetci si ju prečítajú, potom dopadne na kôpku alebo pred hráča
+  const casts = new Map(); // moje karty, ktoré už letia z ruky (cid -> teleso)
+  function revealCard(f, opt) {
+    const d = E.CARDS[f.card]; if (!d || !$('#fxlayer')) return;
+    const mine = f.pid === me.id;
     const c = stageCenter();
-    const h = w * 1.42;
-    const tf = (x, y, sc, r) => 'translate(' + (x - w / 2) + 'px,' + (y - h / 2) + 'px) scale(' + sc + ') rotate(' + r + 'deg)';
-    const anim = wrap.animate([
-      { transform: tf(s.x, s.y, 0.25, -12), opacity: 0 },
-      { transform: tf(c.x, c.y, 1.05, 3), opacity: 1, offset: 0.25 },
-      { transform: tf(c.x, c.y, 1, 0), opacity: 1, offset: 0.75 },
-      { transform: tf(c.x, c.y - 20, 0.9, 0), opacity: 0 },
-    ], { duration: 2100, easing: 'cubic-bezier(.2,.8,.2,1)' });
-    anim.onfinish = () => wrap.remove();
-    if (toPid) setTimeout(() => tracer(c, toPid), 750);
+    let b = null, W;
+    if (mine) for (const [cid, x] of casts) if (S.cards[cid] && S.cards[cid].t === f.card) { b = x; casts.delete(cid); break; }
+    if (b) W = b.w;
+    else {
+      W = Math.min(TV ? 260 : 170, innerWidth * 0.42, innerHeight * 0.24);
+      const s = seatPt(f.pid);
+      b = freeCard(cardFace(f.card, { w: W, full: true }), W, { x: s.x, y: s.y, s: 0.22, ry: 180, r: -12 });
+    }
+    const lc = toLocal(b, c);
+    aimBody(b, { x: lc.x, y: lc.y, s: mine ? 0.8 : 1, r: 0, rx: 0, ry: 0 }, K_CAST);
+    snd('swoosh');
+    let cap = null;
+    if (!mine) {
+      const a = E.P(S, f.pid), q = f.target && E.P(S, f.target);
+      cap = document.createElement('div'); cap.className = 'cap';
+      cap.innerHTML = '<b>' + esc(a ? a.name : '') + '</b>' + (q ? ' <i>➜</i> <b class="' + (q.id === me.id ? 'you' : '') + '">' + esc(q.name) + '</b>' : '');
+      cap.style.left = c.x + 'px'; cap.style.top = (c.y + W * 0.71 + 8) + 'px';
+      $('#fxlayer').appendChild(cap);
+    }
+    const hit = mine ? 330 : 800, go = mine ? 760 : opt && opt.quick ? 1000 : 1550;
+    if (opt && opt.onShow) setTimeout(() => opt.onShow(c), hit);
+    setTimeout(() => {
+      if (cap) cap.remove();
+      const onTable = d.c !== 'b' && !(f.as && E.CARDS[f.as].c === 'b') && !(opt && opt.quick);
+      const who = f.card === 'basa' && f.target ? f.target : f.pid;
+      const to = onTable ? (who === me.id && document.querySelector('#myboard') ? spotPt(d.c === 'w' ? '#weapon' : '#myboard') : seatPt(who)) : discardPt();
+      const lt = toLocal(b, to);
+      aimBody(b, { x: lt.x, y: lt.y, s: onTable ? 0.2 : (to.w || 80) / b.w, r: onTable ? 0 : pileRot(S.discard[S.discard.length - 1] || 0) }, [260, 27]);
+      setTimeout(() => { snd('thud'); if (onTable) flashSeat(who, 'landed'); else landTop(f.card); killBody(b); }, 330);
+    }, go);
   }
+  const pileRot = cid => ((cid * 47) % 23) - 11;
+  function landTop(key) { for (let i = S.discard.length - 1; i >= Math.max(0, S.discard.length - 8); i--) if (S.cards[S.discard[i]].t === key) { ui.topN = i + 1; break; } drawPile(); }
+  // projektil: zásah, alebo tesne vedľa
+  function bullet(fromPid, toPid, miss, ic) {
+    const a = seatPt(fromPid), b0 = seatPt(toPid); const fl = $('#fxlayer');
+    const dx = b0.x - a.x, dy = b0.y - a.y, L = Math.hypot(dx, dy) || 1;
+    const b = miss ? { x: b0.x + dx / L * 130 - dy / L * 46, y: b0.y + dy / L * 130 + dx / L * 46 } : b0;
+    const el = document.createElement('div'); el.className = 'bullet' + (ic ? ' ic' : ''); if (ic) el.textContent = ic; fl.appendChild(el);
+    const an = Math.atan2(b.y - a.y, b.x - a.x);
+    const tf = p => 'translate(' + p.x + 'px,' + p.y + 'px) rotate(' + an + 'rad)';
+    el.animate([{ transform: tf(a), opacity: 1 }, { transform: tf(b), opacity: miss ? 0 : 1 }], { duration: miss ? 330 : 210, easing: 'linear' }).onfinish = () => el.remove();
+    const s = seatEl(fromPid), art = s && s.querySelector('.pt-ring');
+    if (art) art.animate([{ transform: 'none' }, { transform: 'translate(' + (-dx / L * 12) + 'px,' + (-dy / L * 12) + 'px) scale(1.05)', offset: 0.25 }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,.9,.3,1.3)' });
+    sparks(a, 5, '#ffe08a');
+    return { x: dx / L, y: dy / L };
+  }
+  function sparks(p, n, col) {
+    if (CALM) return; const fl = $('#fxlayer');
+    for (let i = 0; i < n; i++) {
+      const e = document.createElement('i'); e.className = 'spark'; e.style.background = col; e.style.left = p.x + 'px'; e.style.top = p.y + 'px'; fl.appendChild(e);
+      const an = Math.random() * 6.283, d = 26 + Math.random() * 46;
+      e.animate([{ transform: 'translate(-50%,-50%) scale(1)', opacity: 1 }, { transform: 'translate(' + Math.cos(an) * d + 'px,' + (Math.sin(an) * d + 18) + 'px) scale(.2)', opacity: 0 }], { duration: 380 + Math.random() * 260, easing: 'cubic-bezier(.1,.8,.4,1)' }).onfinish = () => e.remove();
+    }
+  }
+  function recoil(pid, dir, side) {
+    const s = seatEl(pid), r = s && s.querySelector('.pt-ring'); if (!r) return;
+    const x = side ? -dir.y * 26 : dir.x * 18, y = side ? dir.x * 26 : dir.y * 18;
+    r.animate([{ transform: 'none' }, { transform: 'translate(' + x + 'px,' + y + 'px) rotate(' + (side ? 8 : 5) + 'deg)', offset: 0.2 }, { transform: 'translate(' + (-x * 0.35) + 'px,' + (-y * 0.35) + 'px)', offset: 0.5 }, { transform: 'none' }], { duration: side ? 620 : 520, easing: 'ease-out' });
+  }
+  function splat(pid, txt, cls) {
+    const c = seatPt(pid); const e = document.createElement('div'); e.className = 'splat ' + (cls || ''); e.innerHTML = '<b>' + esc(txt) + '</b>';
+    e.style.left = c.x + 'px'; e.style.top = c.y + 'px'; $('#fxlayer').appendChild(e); setTimeout(() => e.remove(), 1250);
+  }
+  // životy na portréte klesnú až vtedy, keď zásah naozaj dopadne
+  const pendHit = {}, pendDead = {}, lastSrc = {};
+  const shownHp = p => p.alive || pendDead[p.id] ? Math.min(p.maxHp, Math.max(pendDead[p.id] ? 1 : 0, p.hp + (pendHit[p.id] || 0))) : 0;
+  const shownAlive = p => p.alive || !!pendDead[p.id];
+  function patchHp(pid) { const p = E.P(S, pid), s = seatEl(pid), h = s && s.querySelector('.pt-hp'); if (!p || !h || !shownAlive(p)) return; h.textContent = shownHp(p); h.classList.remove('bump'); void h.offsetWidth; h.classList.add('bump'); }
   // červená stopa výstrelu k cieľu
   function tracer(from, toPid) {
     const t = seatEl(toPid); if (!t) return;
-    const c = centerOf(t);
+    const c = centerOf(t.querySelector('.pt-ring') || t);
+    { const L = Math.hypot(c.x - from.x, c.y - from.y) || 1, m = Math.min(95, L * 0.45); from = { x: from.x + (c.x - from.x) / L * m, y: from.y + (c.y - from.y) / L * m }; }
     const svg = $('#fxsvg'); if (!svg) return;
     const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
     const mx = (from.x + c.x) / 2, my = Math.min(from.y, c.y) - 60;
@@ -315,44 +435,90 @@
 
   function playFx(list) {
     const fresh = list.filter(f => f.i > ui.lastFx);
-    if (!fresh.length) return;
+    if (!fresh.length) return [];
     ui.lastFx = fresh[fresh.length - 1].i;
-    if (ui.firstState) return;
+    if (ui.firstState) return [];
     // keď je rad príliš dlhý (napr. po výpadku), staré efekty preskočíme
     let list2 = fresh.slice(-10);
     if (fxBusy() > 14000) list2 = list2.filter(f => f.t === 'death' || f.t === 'win');
-    list2.forEach(f => queueFx(FX_MS[f.t] || 900, () => runFx(f)));
+    list2.forEach(f => {
+      if (f.t === 'hit') pendHit[f.pid] = (pendHit[f.pid] || 0) + f.n;
+      if (f.t === 'death') pendDead[f.pid] = 1;
+      queueFx(fxMs(f), () => runFx(f));
+    });
+    return fresh;
   }
   // ---------- dramatické efekty, jeden po druhom ----------
   let fxEnd = 0;
-  const FX_MS = { play: 2000, hit: 1200, dodge: 1200, block: 1000, boom: 2800, death: 5600, check: 2900, event: 3800, win: 3000 };
+  const FX_MS = { play: 2000, hit: 1050, dodge: 1050, block: 1000, boom: 2000, death: 5600, check: 2900, event: 3800, win: 3000 };
+  const QUICK = ['vedla', 'uskok'];
+  const fxMs = f => f.t === 'play' ? (f.pid === me.id ? 1150 : QUICK.indexOf(f.card) >= 0 ? 1400 : 1950) : FX_MS[f.t] || 900;
   function fxBusy() { return Math.max(0, fxEnd - Date.now()); }
-  function queueFx(ms, fn) { const now = Date.now(); const at = Math.max(now, fxEnd); fxEnd = at + ms; setTimeout(fn, at - now); }
+  function queueFx(ms, fn) { const now = Date.now(); const at = Math.max(now, fxEnd); fxEnd = at + ms; setTimeout(() => { if (S) fn(); }, at - now); }
   function runFx(f) {
     const name = id => { const p = E.P(S, id); return p ? p.name : ''; };
     if (f.t === 'play') {
       const key = f.as || f.card;
       const shot = ['vystrel', 'past', 'odstrelovac'].indexOf(key) >= 0;
+      const quick = QUICK.indexOf(f.card) >= 0 && !f.as;
+      if (shot && f.target) lastSrc[f.target] = { pid: f.pid };
       if (key === 'gulomet' || key === 'prepad') {
-        flyCard(f.pid, f.card, null);
-        const others = S.players.filter(q => q.alive && q.id !== f.pid);
-        others.forEach((q, i) => setTimeout(() => { tracer(stageCenter(), q.id); flashSeat(q.id, 'aimed'); snd(key === 'gulomet' ? 'shot' : 'swoosh'); }, 800 + i * 220));
-        shakeTable(); if (f.pid !== me.id) buzz([60, 40, 60, 40, 60]);
+        const others = S.players.filter(q => shownAlive(q) && q.id !== f.pid);
+        others.forEach(q => { lastSrc[q.id] = { pid: f.pid, ic: key === 'prepad' ? '🏹' : '' }; });
+        revealCard(f, { onShow: c => { others.forEach((q, i) => setTimeout(() => { tracer(c, q.id); flashSeat(q.id, 'aimed'); snd(key === 'gulomet' ? 'shot' : 'swoosh'); }, i * 110)); shakeTable(); if (f.pid !== me.id) buzz([60, 40, 60, 40, 60]); } });
       } else {
-        flyCard(f.pid, f.card, shot || f.target ? f.target : null);
-        if (shot) { setTimeout(() => snd('shot'), 780); if (f.target) setTimeout(() => flashSeat(f.target, 'aimed'), 820); } else snd('swoosh');
-        if (key === 'suboj' && f.target) setTimeout(() => banner('🤺 ' + D.CARDS.suboj.n + '!', name(f.pid) + ' ⚔ ' + name(f.target), 'gold'), 900);
+        revealCard(f, { quick, onShow: c => {
+          if (f.target) { tracer(c, f.target); flashSeat(f.target, 'aimed'); }
+          if (key === 'suboj' && f.target) banner('🤺 ' + D.CARDS.suboj.n + '!', name(f.pid) + ' ⚔ ' + name(f.target), 'gold');
+          if (f.target === me.id) { buzz([60, 40, 60]); if (shot) flashScreen(); }
+        } });
       }
-      if (f.target === me.id) { buzz([60, 40, 60]); if (shot) setTimeout(flashScreen, 800); }
     }
-    if (f.t === 'hit') { flashSeat(f.pid, 'shake'); floatAt(f.pid, '−' + f.n + ' ♥', 'neg'); snd('hit'); if (f.pid === me.id) { buzz(200); flashScreen(); } }
-    if (f.t === 'dodge') { floatAt(f.pid, t('fx.dodge'), 'pos'); snd('dodge'); }
-    if (f.t === 'block') floatAt(f.pid, '🦺', 'pos');
+    if (f.t === 'hit') {
+      const ls0 = f.how !== 'dynamit' && f.how !== 'poludnie' && f.how !== 'suboj' && f.how ? lastSrc[f.pid] : null; let dir = { x: 0, y: 1 };
+      if (ls0 && ls0.pid !== f.pid) { dir = bullet(ls0.pid, f.pid, false, ls0.ic); snd(ls0.ic ? 'swoosh' : 'shot'); }
+      setTimeout(() => {
+        pendHit[f.pid] = Math.max(0, (pendHit[f.pid] || 0) - f.n); patchHp(f.pid);
+        recoil(f.pid, dir); splat(f.pid, '−' + f.n); sparks(seatPt(f.pid), 12, '#ff6a3c'); snd('hit');
+        if (f.pid === me.id) { buzz(200); flashScreen(); shakeTable(); }
+      }, ls0 ? 200 : 0);
+    }
+    if (f.t === 'dodge') { const l = lastSrc[f.pid]; if (l && l.pid !== f.pid) { const dir = bullet(l.pid, f.pid, true, l.ic); snd(l.ic ? 'swoosh' : 'shot'); recoil(f.pid, dir, true); } floatAt(f.pid, t('fx.dodge'), 'pos'); setTimeout(() => snd('dodge'), 160); }
+    if (f.t === 'block') { const l = lastSrc[f.pid]; if (l && l.pid !== f.pid) { recoil(f.pid, bullet(l.pid, f.pid, false, l.ic)); snd('shot'); } floatAt(f.pid, '🦺', 'pos'); }
     if (f.t === 'boom') { showBoom(f.pid); }
-    if (f.t === 'death') revealRole(f.pid, f.role, name(f.pid));
+    if (f.t === 'death') { delete pendDead[f.pid]; pendHit[f.pid] = 0; revealRole(f.pid, f.role, name(f.pid)); if (!drag) render(); }
     if (f.t === 'check') showCheck(f, name(f.pid));
     if (f.t === 'event') { snd('event'); showEvent(f.e); }
     if (f.t === 'win') { snd('win'); confetti(); }
+  }
+  // karty sa hýbu aj samé: ťahanie z balíčka, krádeže, odhadzovanie (porovná starý a nový stav)
+  function whereAll(s) {
+    const m = new Map(); s.deck.forEach(c => m.set(c, 'deck')); s.discard.forEach(c => m.set(c, 'disc'));
+    s.players.forEach(p => { p.hand.forEach(c => m.set(c, 'h:' + p.id)); p.table.forEach(c => m.set(c, 't:' + p.id)); });
+    (s.q || []).forEach(h => (h.cards || []).forEach(c => m.set(c, 'q'))); return m;
+  }
+  function placePt(w) { return w === 'deck' ? spotPt('.deck') : w === 'disc' ? discardPt() : w === 'q' || !w ? stageCenter() : seatPt(w.slice(2)); }
+  function flights(prev, fresh) {
+    if (!prev || prev.games !== S.games || prev.phase !== 'play') return;
+    const A = ui.prevAt, B = whereAll(S);
+    const played = {}; fresh.forEach(f => { if (f.t === 'play') played[f.card] = (played[f.card] || 0) + 1; });
+    const list = [];
+    B.forEach((to, c) => {
+      const fr = A.get(c); if (!fr || fr === to || to === 'q' || to === 'deck' || to === 'h:' + me.id || fr === 'h:' + me.id) return;
+      if (fr === 'deck' && to === 'disc') return; // ukáže ju „Ťah!“
+      const ty = S.cards[c].t;
+      if (fr[0] === 'h' && (to === 'disc' || to[0] === 't') && played[ty]) { played[ty]--; return; }
+      list.push({ c, fr, to, hide: to[0] === 'h' && (fr === 'deck' || fr[0] === 'h') });
+    });
+    const at = fxBusy(); const W = TV ? 90 : 60;
+    list.slice(0, 12).forEach((m, i) => setTimeout(() => {
+      if (!S || !$('#fxlayer')) return;
+      const a = placePt(m.fr), z = placePt(m.to);
+      const b = freeCard(cardEl(m.c, { w: W, band: false }), W, { x: a.x, y: a.y, s: m.fr === 'deck' ? 0.9 : 0.5, ry: m.hide ? 180 : 0 });
+      aimBody(b, { x: z.x, y: z.y, s: m.to === 'disc' ? z.w / W : 0.42, r: m.to === 'disc' ? pileRot(m.c) : 0 }, [150, 23]);
+      snd('card'); setTimeout(() => { if (m.to === 'disc') { ui.topN = S.discard.length; drawPile(); } killBody(b); }, 520);
+    }, at + i * 95));
+    if (list.length) fxEnd = Math.max(Date.now(), fxEnd) + 380 + Math.min(12, list.length) * 95;
   }
   function shakeTable() { const tb = $('#table') || $('#tv'); if (!tb) return; tb.classList.remove('tshake'); void tb.offsetWidth; tb.classList.add('tshake'); setTimeout(() => tb.classList.remove('tshake'), 700); }
   function overlay(cls, html, ms) {
@@ -414,12 +580,13 @@
   }
 
   // ---------- zmena stavu ----------
-  let wasMyTurn = false, pendingRender = false;
+  let wasMyTurn = false, pendingRender = false, prevS = null, viewTm = null;
   function onState() {
     if (!S) return;
     const meP = E.P(S, me.id);
+    if (prevS && prevS.games !== S.games) { [pendHit, pendDead, lastSrc].forEach(o => Object.keys(o).forEach(k => delete o[k])); ui.topN = null; }
     const myTurnNow = S.phase === 'play' && S.turnPid === me.id && S.stage === 'play';
-    if (myTurnNow && !wasMyTurn && !ui.firstState) setTimeout(() => { snd('turn'); buzz(80); banner(t('yourTurn'), '', 'gold'); }, fxBusy() + 250);
+    const turnStart = myTurnNow && !wasMyTurn && !ui.firstState;
     wasMyTurn = myTurnNow;
     if (ui.play) {
       if (!meP || meP.hand.indexOf(ui.play.card) < 0 || S.turnPid !== me.id || S.q.length || S.phase !== 'play') ui.play = null;
@@ -433,10 +600,22 @@
       ui.multi = ui.multi.filter(c => meP && meP.hand.indexOf(c) >= 0);
     }
     if (ui.sheet && ['shop', 'ability', 'player', 'log'].indexOf(ui.sheet.kind) >= 0) renderSheet();
-    playFx(S.fx || []);
+    if (!fxBusy()) ui.topN = prevS && S.discard.length >= prevS.discard.length ? prevS.discard.length : null;
+    const fresh = playFx(S.fx || []);
+    if (S.phase === 'play' || S.phase === 'over') {
+      if (!ui.firstState) {
+        flights(prevS, fresh);
+        // vyliečenie nemá vlastný efekt, spoznáme ho podľa životov
+        if (prevS && prevS.games === S.games) S.players.forEach(p => { const o = E.P(prevS, p.id); if (o && o.alive && p.alive && p.hp > o.hp && !pendHit[p.id]) { const n = p.hp - o.hp; setTimeout(() => { if (S) { splat(p.id, '+' + n, 'heal'); patchHp(p.id); } }, fxBusy()); } });
+      }
+      ui.drawAt = Date.now() + fxBusy() + (turnStart ? 900 : 0);
+      if (turnStart) { setTimeout(() => { snd('turn'); buzz(80); banner(t('yourTurn'), '', 'gold'); }, fxBusy() + 60); fxEnd = Math.max(Date.now(), fxEnd) + 60; }
+    }
     if (drag) pendingRender = true; else render();
     chatFx();
-    ui.firstState = false;
+    ui.firstState = false; prevS = S; ui.prevAt = S.cards ? whereAll(S) : null;
+    clearTimeout(viewTm);
+    viewTm = setTimeout(() => { if (!S || mode !== 'game') return; ui.topN = null; if (!drag) render(); }, fxBusy() + 60);
     drive();
   }
   function refreshOnline() { document.querySelectorAll('[data-online]').forEach(el => el.classList.toggle('on', online(el.getAttribute('data-online')))); }
@@ -464,7 +643,7 @@
     else me.id = myId;
     const h = '#' + c + (TV ? '/tv' : '');
     if (location.hash !== h) history.replaceState(null, '', h);
-    code = c; S = null; VER = 0; ui.firstState = true; ui.lastFx = 0; ui.lastChat = 0; joining = false;
+    code = c; S = null; VER = 0; ui.firstState = true; ui.lastFx = 0; ui.lastChat = 0; prevS = null; ui.prevAt = null; fxEnd = 0; joining = false;
     render(); tick();
   }
   function leaveRoom() {
@@ -590,17 +769,18 @@
       app.innerHTML = '<div class="table" id="table">' +
         '<div class="tbar" id="tbar"></div>' +
         '<div class="opps" id="opps"></div>' +
-        '<div class="mid" id="mid"></div>' +
+        '<div class="arena" id="arena"><div class="ring" id="ring"><span>' + esc(t('play.go')) + '</span></div><div class="hist" id="hist"></div><div class="mid" id="mid"></div><div class="side" id="side"></div></div>' +
         '<div class="herozone" id="herozone"></div>' +
         '<div class="hand" id="hand"></div>' +
-        '</div><svg class="aim" id="aim"><defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffd75a"/></marker></defs><path id="aimpath" d=""/><circle id="aimdot" r="0"/></svg>' +
+        '</div><svg class="aim" id="aim"><g id="aimsegs"></g><path id="aimhead" d="M-15,-15 L17,0 L-15,15 L-7,0 z"/><g id="aimret"><circle r="25"/><path d="M-34,0H-15M34,0H15M0,-34V-15M0,34V15"/></g></svg>' +
         '<svg class="fxsvg" id="fxsvg"></svg><div id="overwrap"></div>';
-      handEls.clear();
+      handB.clear(); casts.clear(); aim = null;
     }
-    renderBar(); renderOpps(); renderMid(); renderHero(); renderHand(); renderOver();
+    renderBar(); renderOpps(); renderSide(); renderMid(); renderHist(); renderHero(); renderHand(); renderOver();
     refreshOnline();
     requestAnimationFrame(drawStaticAim);
   }
+  const lowScreen = () => innerHeight < 720;
 
   function renderBar() {
     const ev = S.event && (S.opts.events || S.event === 'poludnie') ? D.EVENTS[S.event] : null;
@@ -620,26 +800,26 @@
   }
   function portrait(p, size, opts) {
     opts = opts || {};
+    const live = shownAlive(p);
     const ch = p.char ? D.CHARS[p.char] : null; const a = p.char ? charArt(p.char) : ['#e8d0a0', '#5a3a1a'];
     const tg = opts.targets; const isT = tg && tg.indexOf(p.id) >= 0;
-    const roleKnown = p.role === 'serif' || !p.alive || S.phase === 'over' || (p.id === me.id && ui.role);
+    const roleKnown = p.role === 'serif' || !live || (S.phase === 'over' && !fxBusy()) || (p.id === me.id && ui.role);
     const h = S.q[0];
-    const cls = ['pt', S.turnPid === p.id ? 'turn' : '', !p.alive ? (p.ghost && p.ghostTurns > 0 ? 'ghost' : 'dead') : '', isT ? 'tgt' : '', tg && !isT && p.id !== me.id ? 'dim' : '', ui.play && ui.play.target === p.id ? 'chosen' : '', h && h.pid === p.id ? 'acting' : '', p.id === me.id ? 'me' : ''].join(' ');
+    const cls = ['pt', S.turnPid === p.id ? 'turn' : '', !live ? (p.ghost && p.ghostTurns > 0 ? 'ghost' : 'dead') : '', isT ? 'tgt' : '', tg && !isT && p.id !== me.id ? 'dim' : '', ui.play && ui.play.target === p.id ? 'chosen' : '', h && h.pid === p.id ? 'acting' : '', p.id === me.id ? 'me' : ''].join(' ');
     const meP = E.P(S, me.id);
     const dist = isT && meP && meP.alive ? E.distance(S, meP, p) : null;
     const dd = !isT && ui.dist && meP && meP.alive && p.alive && p.id !== me.id && S.phase === 'play' ? { d: E.distance(S, meP, p), ok: E.distance(S, meP, p) <= E.range(S, meP), danger: E.distance(S, p, meP) <= E.range(S, p) } : null;
-    const eq = p.table.map(c => '<i class="eq eq-' + E.CARDS[S.cards[c].t].c + '">' + E.CARDS[S.cards[c].t].ic + '</i>').join('') + p.items.map(it => '<i class="eq eq-i">' + E.ITEMS[it].ic + '</i>').join('');
+    const eq = opts.noEq ? '' : p.table.map(c => { const d = E.CARDS[S.cards[c].t]; return '<i class="eq eq-' + d.c + (S.cards[c].t === 'dynamit' || S.cards[c].t === 'basa' ? ' bad' : '') + '">' + d.ic + (d.r ? '<b>' + d.r + '</b>' : '') + '</i>'; }).join('') + p.items.map(it => '<i class="eq eq-i">' + E.ITEMS[it].ic + '</i>').join('');
     return '<button class="' + cls + '" data-seat="' + esc(p.id) + '" style="--ps:' + size + 'px;--a1:' + a[0] + ';--a2:' + a[1] + (opts.pos || '') + '">' +
-      '<span class="pt-ring"><span class="pt-art"><span class="pt-emo">' + (ch ? ch.ic : '🤠') + '</span></span></span>' +
-      (p.alive ? '<span class="pt-hp">' + p.hp + '</span>' : '<span class="pt-hp dead">' + (p.ghost && p.ghostTurns > 0 ? '👻' : '☠') + '</span>') +
+      '<span class="pt-ring"><span class="pt-art"' + (ch ? bg(AR.char(p.char)) : '') + '><span class="pt-emo">' + (ch ? '' : '🤠') + '</span></span></span>' +
+      (live ? '<span class="pt-hp">' + shownHp(p) + '</span>' : '<span class="pt-hp dead">' + (p.ghost && p.ghostTurns > 0 ? '👻' : '☠') + '</span>') +
       (p.id !== me.id ? '<span class="pt-cards">' + p.hand.length + '</span>' : '') +
       (roleKnown && p.role ? '<span class="pt-role r-' + p.role + '" title="' + esc(D.ROLES[p.role].n) + '">' + D.ROLES[p.role].ic + '</span>' : '') +
-      (S.opts.gold && p.alive && p.id !== me.id ? '<span class="pt-gold">' + p.gold + '</span>' : '') +
+      (S.opts.gold && live && p.id !== me.id ? '<span class="pt-gold">' + p.gold + '</span>' : '') +
       (dist ? '<span class="pt-dist">↔' + dist + '</span>' : '') +
       (dd ? '<span class="pt-dd ' + (dd.ok ? 'ok' : 'no') + '">↔' + dd.d + (dd.ok ? ' ✔' : '') + '</span>' + (dd.danger ? '<span class="pt-danger" title="' + esc(t('dist.danger')) + '">🎯</span>' : '') : '') +
-      '<span class="pt-nm"><i class="dot" data-online="' + esc(p.id) + '"></i>' + esc(p.name) + '</span>' +
+      '<span class="pt-nm"><i class="dot" data-online="' + esc(p.id) + '"></i><span>' + esc(p.name) + '</span></span>' +
       (eq ? '<span class="pt-eq">' + eq + '</span>' : '') +
-      (S.turnPid === p.id && S.phase === 'play' ? '<span class="pt-turn"></span>' : '') +
       '</button>';
   }
 
@@ -648,19 +828,27 @@
     const ordered = S.players.slice().sort((a, b) => a.seat - b.seat);
     const myIdx = meP ? ordered.findIndex(p => p.id === me.id) : -1;
     const others = myIdx < 0 ? ordered : ordered.slice(myIdx + 1).concat(ordered.slice(0, myIdx));
-    const n = others.length;
+    const n = others.length, low = lowScreen();
     const W = ($('#opps') && $('#opps').clientWidth) || Math.min(innerWidth, 640);
-    const size = n <= 3 ? 74 : n === 4 ? 64 : n === 5 ? 56 : 52;
-    const pad = (size + 34) / 2 + 6;
+    const size = Math.round((n <= 3 ? 74 : n === 4 ? 62 : n === 5 ? 54 : 50) * (low ? 0.86 : 1));
+    const pad = (size + 34) / 2 + 4;
     const tg = targetsNow();
+    const row2 = size + (low ? 40 : 48), arc = n >= 5 ? 0 : low ? 26 : 44;
     let h = '';
     others.forEach((p, i) => {
-      const t = n === 1 ? 0.5 : i / (n - 1);
-      const left = pad + t * (W - 2 * pad);
-      const top = n >= 5 ? 4 + (i % 2) * 66 + (1 - Math.sin(Math.PI * (0.12 + t * 0.76))) * 22 : 6 + (1 - Math.sin(Math.PI * (0.12 + t * 0.76))) * (n <= 3 ? 70 : 58);
+      // 5 a viac súperov sedí v dvoch radoch, nech sa mená ani karty neprekrývajú
+      let left, top;
+      if (n >= 5) {
+const up = i % 2 ? 0 : 1;
+        const x = i / (n - 1);
+        left = pad + x * (W - 2 * pad); top = 4 + up * row2 * 0.72;
+      } else {
+        const x = n === 1 ? 0.5 : i / (n - 1);
+        left = pad + x * (W - 2 * pad); top = 4 + (1 - Math.sin(Math.PI * (0.12 + x * 0.76))) * arc * 1.6;
+      }
       h += portrait(p, size, { targets: tg, pos: ';left:' + left.toFixed(1) + 'px;top:' + top.toFixed(1) + 'px' });
     });
-    const el = $('#opps'); el.innerHTML = h; el.style.height = (size + (n >= 5 ? 130 : 92 + (n <= 3 ? 40 : 26))) + 'px';
+    const el = $('#opps'); el.innerHTML = h; el.style.height = (n >= 5 ? row2 * 1.72 + 18 : size + arc + (low ? 44 : 54)) + 'px';
     el.querySelectorAll('.pt').forEach(b => b.onclick = () => { if (suppressClick) return; seatTap(b.getAttribute('data-seat')); });
   }
 
@@ -683,26 +871,55 @@
     return S.turnPid === me.id ? t('st.yourTurn') : t('st.turn', { n: tp.name }) + (tp.bot ? ' 🤖' : (offlineLong(tp.id) ? ' ' + t('st.autopilot') : ''));
   }
 
+  // pravý okraj stola: koniec ťahu a balíček
+  function renderSide() {
+    const meP = E.P(S, me.id); const h = S.q[0];
+    const myTurn = !!meP && S.turnPid === me.id && S.stage === 'play' && !h && S.phase === 'play';
+    const anyPlayable = myTurn && meP.hand.some(c => E.cardOptions(S, me.id, c).ok);
+    $('#side').innerHTML = (meP ? '<button class="endbtn' + (myTurn ? (anyPlayable ? ' on' : ' on done') : '') + '" id="endturn" ' + (myTurn ? '' : 'disabled') + '><span>' + (myTurn ? t('hero.end') : (S.phase === 'play' ? esc(t('hero.wait')) : '')) + '</span></button>' : '') +
+      '<div class="deck" style="--w:' + (lowScreen() ? 44 : 54) + 'px"><i></i><i></i><i></i><b>' + S.deck.length + '</b></div>';
+    const b = $('#endturn'); if (b) b.onclick = () => armed('#endturn', esc(t('armed.end')), () => act({ a: 'end' }), () => anyPlayable);
+  }
+
+  // ľavý okraj: posledné zahrané karty, najnovšia hore; ťuknutím vidno, čo sa stalo
+  const HIST = { 'l.play': 1, 'l.playT': 1, 'l.placed': 1, 'l.jail': 'basa', 'l.dodge': 1, 'l.dodgeMore': 1, 'l.ambushResp': 1, 'l.duelBack': 'vystrel', 'l.doc': 'vystrel', 'l.dynBoom': 'dynamit', 'l.death': '☠️' };
+  function renderHist() {
+    const el = $('#hist'); if (!el || fxBusy() > 250 && el.firstChild) return;
+    const idx = []; for (let i = S.log.length - 1; i >= 0 && idx.length < 9; i--) if (S.log[i].key && HIST[S.log[i].key]) idx.push(i);
+    const max = Math.max(2, Math.floor((el.clientHeight || 220) / 44));
+    const top = idx.length ? S.log[idx[0]].i : 0; const isNew = el.dataset.top && +el.dataset.top !== top; el.dataset.top = top;
+    el.innerHTML = idx.slice(0, max).map((li, n) => {
+      const l = S.log[li], P = l.p || {}, k = HIST[l.key] === 1 ? P.c0 || P.c : HIST[l.key], cd = E.CARDS[k];
+      const who = S.players.find(p => p.name === P.n), a = cd ? artOf(k) : ['#999', '#222'];
+      return '<button class="ht' + (n === 0 && isNew ? ' new' : '') + (who && who.id === me.id ? ' mine' : '') + '" data-h="' + li + '" style="--a1:' + a[0] + ';--a2:' + a[1] + '">' + (cd ? '<span class="tk"' + bg(AR.card(k)) + '></span>' : k) + '<small' + (who && who.char ? bg(AR.char(who.char)) : '') + '></small></button>';
+    }).join('');
+    el.querySelectorAll('.ht').forEach(b => b.onclick = () => {
+      const li = +b.getAttribute('data-h'), l = S.log[li]; if (!l) return; const P = l.p || {}, k = HIST[l.key] === 1 ? P.c0 || P.c : HIST[l.key];
+      const lines = [logText(l)]; for (let i = li + 1; i < S.log.length && lines.length < 6 && !HIST[S.log[i].key] && S.log[i].k !== 'turn'; i++) lines.push(logText(S.log[i]));
+      zoom((E.CARDS[k] ? cardFace(k, { w: zoomW() * 0.8, full: true }) : '<div class="bigsk">' + k + '</div>') + '<div class="zoom-meta big">' + lines.map(esc).join('<br>') + '</div>');
+    });
+  }
+
+  function pileHTML(w) {
+    const n = ui.topN != null ? Math.min(ui.topN, S.discard.length) : S.discard.length;
+    const cs = S.discard.slice(Math.max(0, n - 3), n);
+    return cs.length ? cs.map(c => cardEl(c, { w, band: false, attrs: 'data-pile="' + c + '"' }).replace('style="', 'style="transform:rotate(' + pileRot(c) + 'deg);')).join('') : '<div class="emptyslot" style="--w:' + w + 'px"></div>';
+  }
+  function drawPile() { const e = $('#discard'); if (e) e.innerHTML = pileHTML(parseFloat(e.style.getPropertyValue('--w'))); }
   function renderMid() {
     const meP = E.P(S, me.id); const h = S.q[0];
     const el = $('#mid');
-    let html = '';
-    if (ui.play && meP) html = stageHTML(meP);
-    else if (h && h.pid === me.id && meP && S.phase === 'play') html = promptHTML(meP, h);
-    else {
-      const top = S.discard[S.discard.length - 1];
-      const w = Math.min(84, innerWidth * 0.2);
-      html = '<div class="board">' +
-        '<div class="deck" style="--w:' + w + 'px"><i></i><i></i><i></i><b>' + S.deck.length + '</b></div>' +
-        '<div class="discard" id="discard">' + (top != null ? cardEl(top, { w, cls: 'tilt', band: false }) : '<div class="emptyslot" style="--w:' + w + 'px"></div>') + '</div>' +
-        '</div><div class="status' + (S.turnPid === me.id && !h ? ' mine' : '') + '">' + esc(statusText()) + '</div>' +
-        (ui.dist ? '<div class="distleg">' + esc(t('dist.legend', { r: meP ? E.range(S, meP) : 1 })) + '</div>' : '<div class="ticker">' + esc(lastLogLine()) + '</div>');
-    }
-    el.innerHTML = html;
+    const w = clamp(Math.round((($('#arena').clientHeight || 260) - 92) / 1.5), 62, 112);
+    const mine = h && h.pid === me.id && meP && S.phase === 'play';
+    const pr = ui.play && meP ? stageHTML(meP) : mine && fxBusy() < 260 ? promptHTML(meP, h) : '';
+    el.innerHTML = '<div class="board"><div class="discard" id="discard" style="--w:' + w + 'px">' + pileHTML(w) + '</div></div>' +
+      (pr ? '<div class="over-mid">' + pr + '</div>' : '<div class="status' + (S.turnPid === me.id && !h ? ' mine' : '') + '">' + esc(statusText()) + '</div>' +
+        (ui.dist ? '<div class="distleg">' + esc(t('dist.legend', { r: meP ? E.range(S, meP) : 1 })) + '</div>' : '<div class="ticker">' + (fxBusy() > 250 ? '&nbsp;' : esc(lastLogLine())) + '</div>'));
+    $('#arena').classList.toggle('busy', !!pr);
     bindMid();
   }
 
-  // panel pri hraní karty: veľká karta + kroky + potvrdenie
+  // panel pri hraní karty: karta je zdvihnutá v ruke, tu je len ďalší krok
   const cname = cid => D.CARDS[S.cards[cid].t].n;
   function playReady(pl) {
     const o = pl.o;
@@ -712,24 +929,28 @@
     if (o.tcard && pl.tcard === undefined) return false;
     return true;
   }
+  // keď je na výber len jedna možnosť, netreba sa pýtať
+  function autoTcard(pl) {
+    if (!pl.o.tcard || !pl.target || pl.tcard !== undefined) return;
+    const q = E.P(S, pl.target); if (!q.table.length) pl.tcard = 'hand'; else if (!q.hand.length && q.table.length === 1) pl.tcard = q.table[0];
+  }
   function stageHTML(meP) {
     const pl = ui.play, o = pl.o, d = D.CARDS[S.cards[pl.card].t];
     const shown = o.as ? D.CARDS[o.as] : d;
-    const w = Math.min(132, innerWidth * 0.33);
-    let s = '<div class="stage"><div class="st-card" id="stcard">' + cardEl(pl.card, { w, full: true }) + '</div><div class="st-side">';
-    s += '<div class="st-t">' + esc(shown.n) + (o.as ? ' <small>(' + esc(d.n) + ')</small>' : '') + '</div>';
+    let s = '<div class="stage"><div class="st-t">' + shown.ic + ' ' + esc(shown.n) + (o.as ? ' <small>(' + esc(d.n) + ')</small>' : '') + '</div>';
+    const ready = playReady(pl);
     if (!o.ok) s += '<p class="warn">' + esc(t(o.why, o.wp)) + '</p>';
     else {
-      if (o.extra) s += '<div class="st-step' + (pl.extra != null ? ' done' : '') + '">' + esc(pl.extra != null ? t('play.discarding', { c: cname(pl.extra) }) : t('play.pickDiscard')) + '</div><div class="minis">' + meP.hand.filter(x => x !== pl.card).map(x => cardEl(x, { w: 44, cls: pl.extra === x ? 'sel' : '', attrs: 'data-ex="' + x + '"', band: false })).join('') + '</div>';
+      if (o.extra) s += '<div class="st-step' + (pl.extra != null ? ' done' : '') + '">' + esc(pl.extra != null ? t('play.discarding', { c: cname(pl.extra) }) : t('play.pickDiscard')) + '</div>';
       if (o.targets) s += '<div class="st-step' + (pl.target ? ' done' : '') + '">' + (pl.target ? t('play.target', { n: '<b>' + esc(E.P(S, pl.target).name) + '</b>' }) : esc(t('play.tapPlayer'))) + '</div>';
       if (o.tcard && pl.target) {
-        const q = E.P(S, pl.target);
-        s += '<div class="st-step' + (pl.tcard !== undefined ? ' done' : '') + '">' + esc(t('play.whichCard')) + '</div><div class="chips">' + (q.hand.length ? '<button class="chipbtn' + (pl.tcard === 'hand' ? ' on' : '') + '" data-tc="hand">' + esc(t('play.fromHand', { x: q.hand.length })) + '</button>' : '') + q.table.map(tc => '<button class="chipbtn' + (pl.tcard === tc ? ' on' : '') + '" data-tc="' + tc + '">' + D.CARDS[S.cards[tc].t].ic + ' ' + esc(cname(tc)) + '</button>').join('') + '</div>';
+        const q = E.P(S, pl.target), k = q.table.length + (q.hand.length ? 1 : 0);
+        const w = clamp((Math.min(innerWidth, 640) - 60) / k - 8, 44, 84);
+        s += '<div class="st-step">' + esc(t('play.whichCard')) + '</div><div class="pickrow">' + (q.hand.length ? '<button class="tcb" data-tc="hand"><div class="cardback" style="--w:' + w + 'px"><i>★</i></div><b>' + q.hand.length + '×</b></button>' : '') + q.table.map(tc => cardEl(tc, { w, attrs: 'data-tc="' + tc + '"', band: false })).join('') + '</div>';
       }
     }
-    const ready = playReady(pl);
-    s += '<div class="st-go"><button class="btn red go" id="playgo" ' + (ready ? '' : 'disabled') + '>' + (ready ? '✔ ' : '') + esc(t('play.go')) + '</button><button class="btn ghost" id="playcancel">' + esc(t('play.back')) + '</button></div>';
-    return s + '</div></div>';
+    s += '<div class="st-go">' + (ready || o.ok && !o.targets ? '<button class="btn red go" id="playgo" ' + (ready ? '' : 'disabled') + '>' + (ready ? '✔ ' : '') + esc(t('play.go')) + '</button>' : '') + '<button class="btn ghost" id="playcancel">' + esc(t('play.back')) + '</button></div>';
+    return s + '</div>';
   }
 
   function promptHTML(meP, h) {
@@ -747,7 +968,7 @@
         '<button class="btn ' + (ui.resp != null ? 'ghost' : 'red go') + '" id="pass">' + esc(h.k === 'shot' ? t('resp.take', { x: h.dmg || 1 }) : h.k === 'suboj' ? t('resp.giveUp') : t('resp.loseLife')) + '</button></div>';
     } else if (h.k === 'jarmok' || h.k === 'kit') {
       tt = esc(h.k === 'jarmok' ? t('pick.fair', { c: D.CARDS.jarmok.n }) : t('pick.kit'));
-      const w = Math.min(86, (innerWidth - 40) / Math.max(3, h.cards.length));
+      const cols = h.cards.length > 4 ? 4 : Math.max(3, h.cards.length), rows = Math.ceil(h.cards.length / cols); const w = Math.floor(Math.min(104, (Math.min(innerWidth, 640) - 56) / cols - 8, Math.max(64, (innerHeight * 0.4 - 90) / rows / 1.42)));
       body = '<div class="pickrow">' + h.cards.map(c => cardEl(c, { w, cls: 'pk' + (ui.pickSel === c ? ' sel' : ''), attrs: 'data-pick="' + c + '"', band: false })).join('') + '</div><div class="st-go"><button class="btn red go" id="pickgo" ' + (ui.pickSel != null ? '' : 'disabled') + '>' + esc(ui.pickSel != null ? t(h.k === 'jarmok' ? 'pick.take' : 'pick.ret', { c: cname(ui.pickSel) }) : t('pick.tap')) + '</button></div>';
     } else if (h.k === 'odhod') {
       tt = esc(t('disc.t', { x: h.n }));
@@ -767,9 +988,8 @@
     const on = (id, f) => { const b = $(id); if (b) b.onclick = f; };
     on('#playgo', () => doPlay());
     on('#playcancel', () => { ui.play = null; render(); });
-    document.querySelectorAll('#mid [data-tc]').forEach(b => b.onclick = () => { const v = b.getAttribute('data-tc'); ui.play.tcard = v === 'hand' ? 'hand' : +v; render(); });
-    document.querySelectorAll('#mid [data-ex]').forEach(b => b.onclick = () => { if (suppressClick) return; ui.play.extra = +b.getAttribute('data-ex'); snd('pick'); render(); });
-    on('#respgo', () => { const c = ui.resp; ui.resp = null; if (c != null) act({ a: 'respond', card: c }); });
+    document.querySelectorAll('#mid [data-tc]').forEach(b => b.onclick = () => { if (suppressClick || !ui.play) return; const v = b.getAttribute('data-tc'); ui.play.tcard = v === 'hand' ? 'hand' : +v; snd('pick'); if (playReady(ui.play)) doPlay(); else render(); });
+    on('#respgo', () => { const c = ui.resp; if (c != null) useCard(c, { a: 'respond', card: c }); });
     on('#pass', () => armed('#pass', esc(t('armed.pass')), () => { ui.resp = null; act({ a: 'respond', pass: true }); }, () => { const mp = E.P(S, me.id); const h = S.q[0]; return mp && h && E.responseCards(S, mp, h).length > 0; }));
     document.querySelectorAll('#mid [data-pick]').forEach(b => b.onclick = () => { if (suppressClick) return; const c = +b.getAttribute('data-pick'); ui.pickSel = ui.pickSel === c ? null : c; snd('pick'); render(); });
     on('#pickgo', () => { const c = ui.pickSel; ui.pickSel = null; if (c != null) act({ a: 'pick', card: c }); });
@@ -781,129 +1001,170 @@
   function renderHero() {
     const meP = E.P(S, me.id);
     const el = $('#herozone');
-    if (!meP) { el.innerHTML = '<p class="muted center-t">' + esc(t('hero.spectator')) + '</p>'; return; }
+    if (!meP) { el.innerHTML = '<p class="muted center-t" style="grid-column:1/-1">' + esc(t('hero.spectator')) + '</p>'; return; }
     const h = S.q[0];
     const myTurn = S.turnPid === me.id && S.stage === 'play' && !h && S.phase === 'play';
-    const anyPlayable = myTurn && meP.hand.some(c => E.cardOptions(S, me.id, c).ok);
     const abil = meP.char && ['sid', 'doc', 'chucho'].indexOf(meP.char) >= 0 && E.ab(S, meP, meP.char);
-    let s = '<div class="hz-left">';
-    if (S.opts.gold) s += '<button class="rb gold" id="shop" aria-label="' + esc(t('a.shop')) + '"><span>🏪</span><b>' + meP.gold + '</b></button>';
-    if (abil) s += '<button class="rb power" id="abil" aria-label="' + esc(t('a.ability')) + '"><span>' + D.CHARS[meP.char].ic + '</span><b>✨</b></button>';
-    s += '<button class="rb" id="chat" aria-label="' + esc(t('a.chat')) + '"><span>💬</span></button><button class="rb mic" id="mic" aria-label="' + esc(t('voice.hold')) + '"><span>🎙️</span></button></div>';
-    s += '<div class="hz-mid">' + portrait(meP, 86, {}) +
-      '<button class="rolepill r-' + meP.role + (ui.role || meP.role === 'serif' || !meP.alive ? ' open' : '') + '" id="myrole">' + (ui.role || meP.role === 'serif' || !meP.alive ? D.ROLES[meP.role].ic + ' ' + esc(D.ROLES[meP.role].n) : esc(t('hero.role'))) + '</button>' +
-      '<span class="rangepill">⌖ ' + E.range(S, meP) + '</span></div>';
-    s += '<div class="hz-right"><button class="endbtn' + (myTurn ? (anyPlayable ? ' on' : ' on done') : '') + '" id="endturn" ' + (myTurn ? '' : 'disabled') + '><span>' + (myTurn ? t('hero.end') : (S.phase === 'play' ? esc(t('hero.wait')) : '')) + '</span></button></div>';
+    const wid = meP.table.find(c => E.CARDS[S.cards[c].t].c === 'w'); const wd = wid != null ? D.CARDS[S.cards[wid].t] : null;
+    const lim = E.bangLimit(S, meP), shots = myTurn ? Math.max(0, lim - meP.bangs) : 0;
+    const rest = meP.table.filter(c => c !== wid);
+    const roleOpen = ui.role || meP.role === 'serif' || !meP.alive;
+    // moja strana stola: vyložené modré karty a vylepšenia
+    let s = '<div class="myboard" id="myboard">' + rest.map(c => { const k = S.cards[c].t, a = artOf(k); return '<button class="tok' + (k === 'dynamit' || k === 'basa' ? ' bad' : '') + '" data-mt="' + c + '" style="--a1:' + a[0] + ';--a2:' + a[1] + '"><span class="tk"' + bg(AR.card(k)) + '></span><small>' + esc(D.CARDS[k].n) + '</small></button>'; }).join('') +
+      meP.items.map(it => '<button class="tok it" data-mi="' + it + '" style="--a1:#fff0b0;--a2:#7a5a10"><span>' + D.ITEMS[it].ic + '</span><small>' + esc(D.ITEMS[it].n) + '</small></button>').join('') + '</div>';
+    s += '<div class="hz-left"><button class="rb" id="chat" aria-label="' + esc(t('a.chat')) + '"><span>💬</span></button><button class="rb mic" id="mic" aria-label="' + esc(t('voice.hold')) + '"><span>🎙️</span></button></div>';
+    s += '<button class="wpn' + (shots ? ' on' : '') + '" id="weapon" title="' + esc(t('card.range')) + '"><span class="tk"' + bg(AR.card(wid != null ? S.cards[wid].t : 'kolt')) + '></span><b>' + E.range(S, meP) + '</b><small>' + (myTurn ? (lim > 9 ? '∞' : '●'.repeat(shots) + '○'.repeat(Math.max(0, lim - shots))) : esc(t('card.range'))) + '</small></button>';
+    s += '<div class="hz-mid">' + portrait(meP, lowScreen() ? 70 : 84, { noEq: true }) +
+      '<button class="rolepill r-' + meP.role + (roleOpen ? ' open' : '') + '" id="myrole">' + (roleOpen ? D.ROLES[meP.role].ic + ' ' + esc(D.ROLES[meP.role].n) : esc(t('hero.role'))) + '</button></div>';
+    s += '<div class="hz-right">' + (abil ? '<button class="rb power" id="abil" aria-label="' + esc(t('a.ability')) + '"><span>' + D.CHARS[meP.char].ic + '</span><b>✨</b></button>' : '') +
+      (S.opts.gold ? '<button class="rb gold" id="shop" aria-label="' + esc(t('a.shop')) + '"><span>🏪</span><b>' + meP.gold + '</b></button>' : '') + '</div>';
     el.innerHTML = s;
     const on = (id, f) => { const b = $(id); if (b) b.onclick = f; };
     on('#shop', () => openSheet({ kind: 'shop' }));
     on('#abil', () => openSheet({ kind: 'ability', cards: [] }));
     on('#chat', () => openSheet({ kind: 'chat' }));
+    on('#weapon', () => { if (wid != null) zoomCard(wid); else seatTap(me.id); });
+    el.querySelectorAll('[data-mt]').forEach(b => b.onclick = () => zoomCard(+b.getAttribute('data-mt')));
+    el.querySelectorAll('[data-mi]').forEach(b => b.onclick = () => zoom(itemFace(b.getAttribute('data-mi'), { w: zoomW() })));
     bindMic($('#mic'));
     on('#myrole', () => { ui.role = !ui.role; render(); });
-    on('#endturn', () => armed('#endturn', esc(t('armed.end')), () => act({ a: 'end' }), () => anyPlayable));
     el.querySelectorAll('.pt').forEach(b => b.onclick = () => { if (suppressClick) return; seatTap(me.id); });
   }
 
-  // ---------- RUKA (oblúk, ťahanie, šípka) ----------
-  const handEls = new Map();
-  let geo = { cw: 92, ch: 131 };
+  // ---------- RUKA (vejár na pružinách) ----------
+  const handB = new Map(); // cid -> teleso
+  let geo = { cw: 92, ch: 131, B: 170, BH: 241, W: 390, H: 110 };
+  let peek = null;         // karta pod prstom / myšou, ukáže sa veľká
   function handState(cid, meP, h) {
     const cls = [];
     if (h && h.pid === me.id && (h.k === 'shot' || h.k === 'prepad' || h.k === 'suboj')) cls.push(E.responseCards(S, meP, h).indexOf(cid) >= 0 ? 'glow' : 'off');
     else if (h && h.pid === me.id && h.k === 'odhod') { if (ui.multi.indexOf(cid) >= 0) cls.push('marked'); }
+    else if (ui.play && ui.play.o.ok && ui.play.o.extra && ui.play.card !== cid) cls.push(ui.play.extra === cid ? 'marked' : 'glow');
     else if (S.turnPid === me.id && S.stage === 'play' && !h && S.phase === 'play') cls.push(E.cardOptions(S, me.id, cid).ok ? 'glow' : 'off');
-    if (ui.play && ui.play.card === cid) cls.push('lifted');
-    if (ui.resp === cid) cls.push('lifted');
+    if ((ui.play && ui.play.card === cid) || ui.resp === cid) cls.push('lifted');
     return cls;
   }
   function renderHand() {
     const meP = E.P(S, me.id); const wrap = $('#hand');
-    if (!meP) { wrap.innerHTML = ''; handEls.clear(); return; }
-    const W = wrap.clientWidth || Math.min(innerWidth, 640);
-    geo.cw = W < 380 ? 84 : W < 520 ? 92 : 104; geo.ch = geo.cw * 1.42;
-    const h = S.q[0];
-    const deckEl = document.querySelector('.deck');
-    const wr = wrap.getBoundingClientRect();
-    // odstráň karty, ktoré už nemám
-    handEls.forEach((el, cid) => { if (meP.hand.indexOf(cid) < 0) { handEls.delete(cid); el.classList.add('leaving'); setTimeout(() => el.remove(), 260); } });
+    if (!meP) { wrap.innerHTML = ''; handB.clear(); return; }
+    const W = wrap.clientWidth || Math.min(innerWidth, 640), low = lowScreen();
+    const cw = W < 380 ? 84 : W < 520 ? 92 : W < 700 ? 104 : 116;
+    const B = Math.round(Math.min(W * 0.46, innerHeight * 0.225, 230));
+    geo = { cw, ch: cw * 1.42, B, BH: B * 1.42, W, H: Math.round(cw * 1.42 * (low ? 0.68 : 0.86)) };
+    wrap.style.height = geo.H + 'px';
+    const h = S.q[0], wr = wrap.getBoundingClientRect();
+    // karty, ktoré už nemám, odletia tam, kde naozaj skončili
+    handB.forEach((b, cid) => {
+      if (meP.hand.indexOf(cid) >= 0) return;
+      handB.delete(cid); if (peek === cid) peek = null;
+      const di = S.discard.indexOf(cid) >= 0, ow = S.players.find(p => p.hand.indexOf(cid) >= 0 || p.table.indexOf(cid) >= 0);
+      const to = di ? discardPt() : ow && ow.id !== me.id ? seatPt(ow.id) : null;
+      b.el.classList.add('leaving'); if (!to) { b.el.style.opacity = 0; setTimeout(() => killBody(b), 260); return; }
+      const l = toLocal(b, to); aimBody(b, { x: l.x, y: l.y, s: di ? to.w / b.w : 0.2, r: di ? pileRot(cid) : 0 }, K_CAST); snd('card');
+      setTimeout(() => killBody(b), 480);
+    });
+    let k = 0; const fresh = meP.hand.filter(c => !handB.has(c) && !casts.has(c));
     meP.hand.forEach(cid => {
-      let el = handEls.get(cid);
-      if (!el) {
-        const tmp = document.createElement('div'); tmp.innerHTML = cardEl(cid, { w: geo.cw, attrs: 'data-hc="' + cid + '"' });
-        el = tmp.firstChild; el.classList.add('hc');
-        // nová karta prilieta z balíčka
-        if (!ui.firstState && deckEl) { const d = deckEl.getBoundingClientRect(); el.style.transform = 'translate(' + (d.left - wr.left) + 'px,' + (d.top - wr.top) + 'px) scale(.6) rotate(-20deg)'; el.style.opacity = '0'; }
-        wrap.appendChild(el); handEls.set(cid, el);
-      } else if (el.style.getPropertyValue('--w') !== geo.cw + 'px') el.style.setProperty('--w', geo.cw + 'px');
-      el.className = 'cc cc-' + E.CARDS[S.cards[cid].t].c + (E.CARDS[S.cards[cid].t].x ? ' cc-x' : '') + ' hc ' + handState(cid, meP, h).join(' ');
+      if (casts.has(cid)) return;
+      let b = handB.get(cid);
+      if (!b) {
+        const tmp = document.createElement('div'); tmp.innerHTML = cardEl(cid, { w: geo.B, both: true, attrs: 'data-hc="' + cid + '"' });
+        const el = tmp.firstChild; el.insertAdjacentHTML('beforeend', BACK_IN); wrap.appendChild(el);
+        const fr = ui.prevAt && !ui.firstState ? ui.prevAt.get(cid) : null; const a = fr ? placePt(fr) : null;
+        b = mkBody(el, { w: geo.B, h: geo.BH, local: true, p: a ? { x: a.x - wr.left, y: a.y - wr.top, s: 0.3, ry: fr === 'deck' || fr[0] === 'h' ? 180 : 0, r: -8 } : { x: W / 2, y: geo.H + geo.ch, s: cw / B } });
+        handB.set(cid, b);
+        if (a) { // potiahnutá karta: otočí sa pred tebou a až potom zapadne do ruky
+          b.held = b.show = true; b.i = k++; b.n = fresh.length; el.style.opacity = '0';
+          const wait = Math.max(0, (ui.drawAt || 0) - Date.now()) + b.i * Math.min(170, 800 / b.n);
+          setTimeout(() => {
+            if (handB.get(cid) !== b) return;
+            const sc = Math.min(0.74, (geo.W - 16) / (b.n * geo.B * 1.04));
+            b.held = false; el.style.opacity = ''; snd('card');
+            aimBody(b, { x: geo.W / 2 + (b.i - (b.n - 1) / 2) * geo.B * sc * 1.04, y: -geo.BH * 0.42, s: sc, r: 0, ry: 0, rx: 0 }, K_CAST); layoutHand();
+            setTimeout(() => { b.show = false; b.k = K_HAND; layoutHand(); }, 620);
+          }, wait);
+        }
+      } else if (b.w !== geo.B) { b.w = geo.B; b.h = geo.BH; b.el.style.setProperty('--w', geo.B + 'px'); }
+      b.el.className = 'cc cc-' + E.CARDS[S.cards[cid].t].c + (E.CARDS[S.cards[cid].t].x ? ' cc-x' : '') + ' hc ' + handState(cid, meP, h).join(' ') + (b.back ? ' back' : '') + (drag && drag.cid === cid ? ' dragging' : '');
     });
-    wrap.style.height = Math.round(geo.ch * 0.9) + 'px';
-    requestAnimationFrame(() => layoutHand());
+    layoutHand();
   }
+  function restX(i, n) { const step = n > 1 ? Math.min(geo.cw * 0.8, (geo.W - geo.cw - 18) / (n - 1)) : 0; return geo.W / 2 + (i - (n - 1) / 2) * step; }
+  function handList() { const p = S && E.P(S, me.id); return p ? p.hand.filter(c => { const b = handB.get(c); return b && !b.held; }) : []; }
   function layoutHand() {
-    const meP = S && E.P(S, me.id); const wrap = $('#hand'); if (!meP || !wrap) return;
-    const W = wrap.clientWidth; const n = meP.hand.length;
-    const cw = geo.cw, ch = geo.ch;
-    const maxSpan = Math.max(0, W - cw - 44);
-    const step = n > 1 ? Math.min(cw * 0.78, maxSpan / (n - 1)) : 0;
-    const rotStep = n > 1 ? Math.min(6, 34 / (n - 1)) : 0;
-    meP.hand.forEach((cid, i) => {
-      const el = handEls.get(cid); if (!el || (drag && drag.cid === cid && drag.free)) return;
+    const list = handList(), n = list.length; if (!n) return;
+    const s0 = geo.cw / geo.B, up = ui.play ? ui.play.card : ui.resp;
+    const big = drag ? null : peek != null ? peek : up, fi = big != null ? list.indexOf(big) : -1;
+    const rs = n > 1 ? Math.min(6, 36 / (n - 1)) : 0;
+    list.forEach((cid, i) => {
+      const b = handB.get(cid); b.el.style.zIndex = drag && drag.cid === cid ? 100 : cid === big ? 60 : b.show ? 50 : 10 + i;
+      b.el.classList.toggle('big', cid === big || !!(drag && drag.cid === cid));
+      if (b.show || (drag && drag.cid === cid)) return;
       const off = i - (n - 1) / 2;
-      let x = W / 2 - cw / 2 + off * step, y = 10 + off * off * (n > 6 ? 1.1 : 2.2), r = off * rotStep, sc = 1;
-      if (el.classList.contains('lifted')) { y -= ch * 0.32; r *= 0.3; sc = 1.06; }
-      if (el.classList.contains('marked')) y -= 22;
-      if (hoverCid === cid && !drag) { y -= ch * 0.28; r = 0; sc = 1.12; }
-      if (drag && drag.cid === cid && !drag.free) { y -= ch * 0.25; r = 0; sc = 1.05; }
-      el.style.zIndex = (hoverCid === cid || el.classList.contains('lifted')) ? 60 : 10 + i;
-      el.style.opacity = '';
-      el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + r.toFixed(2) + 'deg) scale(' + sc + ')';
+      const g = { x: restX(i, n), y: geo.ch / 2 + 8 + off * off * (n > 6 ? 1.2 : 2.4), r: off * rs, s: s0, rx: 0, ry: 0 };
+      if (fi >= 0 && i !== fi) g.x += Math.sign(i - fi) * geo.cw * 0.4 / Math.pow(Math.abs(i - fi), 0.9);
+      if (cid === big) {
+        const s = peek === cid ? 1 : 0.86, hw = geo.B * s / 2;
+        g.x = clamp(g.x, hw + 2, geo.W - hw - 2); g.r = 0; g.s = s;
+        g.y = geo.H - geo.BH * s / 2 - (peek === cid && press && press.touch ? geo.H * 0.42 : 8);
+      } else if (cid === up) g.y -= 26;
+      else if (b.el.classList.contains('marked')) { g.y -= 30; g.r *= 0.4; }
+      aimBody(b, g, K_HAND);
     });
   }
+  function cidAtX(clientX) {
+    const list = handList(), n = list.length; if (!n) return null; const x = clientX - $('#hand').getBoundingClientRect().left;
+    let best = 0; for (let i = 1; i < n; i++) if (Math.abs(restX(i, n) - x) < Math.abs(restX(best, n) - x)) best = i; return list[best];
+  }
+  function setPeek(c) { if (peek === c) return; peek = c; if (c != null) snd('tap'); layoutHand(); }
   window.addEventListener('resize', () => { if (mode === 'game' && S) render(); });
+  document.addEventListener('pointerover', e => { if (e.pointerType !== 'mouse' || press || drag || mode !== 'game') return; const el = e.target.closest('.hc'); setPeek(el ? +el.getAttribute('data-hc') : null); });
 
-  let hoverCid = null;
-  document.addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; const el = e.target.closest('.hc'); const c = el ? +el.getAttribute('data-hc') : null; if (c !== hoverCid) { hoverCid = c; layoutHand(); } });
-
-  // ---------- dotyk: ťuknutie / podržanie / ťahanie ----------
+  // ---------- dotyk: ťuknutie / prezeranie ruky / ťahanie ----------
   const LP_MS = 430;
   let press = null, drag = null, suppressClick = false;
   function dragKind(cid) {
-    if (!S || S.phase !== 'play') return null;
-    const meP = E.P(S, me.id); if (!meP || meP.hand.indexOf(cid) < 0) return null;
+    if (!S || S.phase !== 'play') return 'no';
+    const meP = E.P(S, me.id); if (!meP || meP.hand.indexOf(cid) < 0) return 'no';
     const h = S.q[0];
-    if (h && h.pid === me.id && (h.k === 'shot' || h.k === 'prepad' || h.k === 'suboj')) return E.responseCards(S, meP, h).indexOf(cid) >= 0 ? 'respond' : null;
-    if (!h && S.turnPid === me.id && S.stage === 'play') return E.cardOptions(S, me.id, cid).ok ? 'play' : null;
-    return null;
+    if (h && h.pid === me.id && (h.k === 'shot' || h.k === 'prepad' || h.k === 'suboj')) return E.responseCards(S, meP, h).indexOf(cid) >= 0 ? 'respond' : 'no';
+    if (h && h.pid === me.id && h.k === 'odhod') return 'mark';
+    if (!h && S.turnPid === me.id && S.stage === 'play') return E.cardOptions(S, me.id, cid).ok ? 'play' : 'no';
+    return 'no';
   }
   function pressTarget(e) {
     const hc = e.target.closest('.hc'); if (hc) return { kind: 'hand', el: hc, cid: +hc.getAttribute('data-hc') };
-    const cc = e.target.closest('[data-pick],[data-ex],#discard .cc,#stcard .cc'); if (cc) { const id = cc.getAttribute('data-pick') || cc.getAttribute('data-ex'); const cid = id != null ? +id : (cc.closest('#discard') ? S.discard[S.discard.length - 1] : (ui.play ? ui.play.card : null)); if (cid != null) return { kind: 'card', el: cc, cid }; }
+    const cc = e.target.closest('.cc[data-pick],.cc[data-tc],.cc[data-pile]'); if (cc) return { kind: 'card', el: cc, cid: +(cc.getAttribute('data-pick') || cc.getAttribute('data-tc') || cc.getAttribute('data-pile')) };
     const pt = e.target.closest('.pt'); if (pt) { const p = E.P(S, pt.getAttribute('data-seat')); if (p && p.char) return { kind: 'char', el: pt, p }; }
     return null;
   }
   document.addEventListener('pointerdown', e => {
-    if (!S || mode !== 'game' || (e.button && e.button !== 0)) return;
-    const t = pressTarget(e); if (!t) return;
-    press = Object.assign(t, { x: e.clientX, y: e.clientY, id: e.pointerId, t0: Date.now(), lp: false });
+    if (!S || mode !== 'game' || press || drag || (e.button && e.button !== 0)) return;
+    const tg = pressTarget(e); if (!tg) return;
+    press = Object.assign(tg, { x: e.clientX, y: e.clientY, id: e.pointerId, t0: Date.now(), lp: false, touch: e.pointerType !== 'mouse', scrub: false });
+    if (tg.kind === 'hand') { e.preventDefault(); try { $('#hand').setPointerCapture(e.pointerId); } catch (er) {} setPeek(tg.cid); layoutHand(); return; }
     press.timer = setTimeout(() => {
       if (!press || drag) return;
       press.lp = true; suppressClick = true; buzz(15);
       if (press.kind === 'char') zoom(charFace(press.p.char, { w: zoomW(), extraHp: press.p.role === 'serif' ? 1 : 0 }) + playerExtra(press.p));
       else zoomCard(press.cid);
     }, LP_MS);
-    if (t.kind === 'hand') { e.preventDefault(); try { t.el.setPointerCapture(e.pointerId); } catch (er) {} }
   });
   document.addEventListener('pointermove', e => {
     if (!press || e.pointerId !== press.id) return;
     const dx = e.clientX - press.x, dy = e.clientY - press.y;
     if (!drag) {
       if (Math.hypot(dx, dy) > 8) clearTimeout(press.timer);
-      if (press.kind !== 'hand' || press.lp || Math.hypot(dx, dy) < 10) return;
-      const kind = dragKind(press.cid);
-      if (!kind) return;
-      startDrag(kind, e);
+      if (press.kind !== 'hand') return;
+      e.preventDefault();
+      const pull = press.touch ? dy < -20 && -dy > Math.abs(dx) * 0.6 : Math.hypot(dx, dy) > 8;
+      if (!pull) {
+        // prst po ruke do strán: listujem v kartách
+        if (press.touch && (press.scrub || Math.abs(dx) > 9)) { press.scrub = true; const c = cidAtX(e.clientX); if (c != null && c !== press.cid) { press.cid = c; setPeek(c); buzz(5); } press.y = Math.max(press.y, e.clientY); }
+        return;
+      }
+      const b = handB.get(press.cid); if (!b || b.held) return;
+      startDrag(dragKind(press.cid), e);
     }
     e.preventDefault();
     moveDrag(e.clientX, e.clientY);
@@ -912,109 +1173,134 @@
     if (!press || e.pointerId !== press.id) return;
     clearTimeout(press.timer);
     const p = press; press = null;
-    if (drag) { finishDrag(e.clientX, e.clientY); suppressClick = true; setTimeout(() => { suppressClick = false; }, 80); return; }
+    if (p.kind === 'hand' || drag) { suppressClick = true; setTimeout(() => { suppressClick = false; }, 60); }
+    if (drag) { finishDrag(e.clientX, e.clientY); return; }
     if (p.lp) { setTimeout(() => { suppressClick = false; }, 80); return; }
-    if (p.kind === 'hand' && Date.now() - p.t0 < LP_MS) handTap(p.cid);
+    if (p.kind === 'hand') { if (p.touch) peek = null; if (!p.scrub && Date.now() - p.t0 < LP_MS) handTap(p.cid); layoutHand(); }
   });
-  document.addEventListener('pointercancel', () => { if (press) clearTimeout(press.timer); if (drag) cancelDrag(); press = null; });
+  document.addEventListener('pointercancel', e => { if (!press || e.pointerId !== press.id) return; clearTimeout(press.timer); press = null; peek = null; if (drag) cancelDrag(); else layoutHand(); });
   document.addEventListener('click', e => { if (suppressClick) { e.stopPropagation(); e.preventDefault(); } }, true);
   document.addEventListener('contextmenu', e => { if (e.target.closest('.cc,.pt')) e.preventDefault(); });
 
   function startDrag(kind, e) {
-    const el = press.el; const wrap = $('#hand');
-    const o = kind === 'play' ? E.cardOptions(S, me.id, press.cid) : null;
-    drag = { kind, cid: press.cid, el, wrap, targets: o && o.targets ? o.targets : null, free: true, lx: e.clientX, ly: e.clientY, vx: 0, vy: 0, over: null, aiming: false };
-    ui.play = null; ui.resp = null;
-    hoverCid = null;
-    el.classList.add('dragging'); el.style.zIndex = 100;
-    document.body.classList.add('dragmode');
-    snd('pick'); buzz(10);
+    const cid = press.cid, b = handB.get(cid);
+    const o = kind === 'play' ? E.cardOptions(S, me.id, cid) : null;
+    const hadPlay = ui.play || ui.resp != null;
+    drag = { kind, cid, b, targets: o && o.targets ? o.targets : null, over: null, aiming: false, up: false, x0: b.p.x, y0: b.p.y, px: e.clientX, py: e.clientY };
+    b.show = false; peek = null; ui.play = null; ui.resp = null;
+    b.el.classList.add('dragging'); $('#table').classList.add('dragmode');
+    snd(kind === 'no' ? 'tap' : 'pick'); buzz(10);
+    if (kind === 'no') { // karta sa nedá zahrať: povie prečo a pruží späť
+      const meP = E.P(S, me.id), h = S.q[0];
+      if (meP && !h && S.turnPid === me.id && S.stage === 'play') { const w = E.cardOptions(S, me.id, cid); if (!w.ok) toast(t(w.why, w.wp)); }
+    }
+    if (hadPlay) renderMid();
     if (drag.targets) renderOpps();
+    hideAim(); layoutHand();
   }
   function moveDrag(x, y) {
-    const d = drag; const wr = d.wrap.getBoundingClientRect();
-    d.vx = d.vx * 0.6 + (x - d.lx) * 0.4; d.vy = d.vy * 0.6 + (y - d.ly) * 0.4; d.lx = x; d.ly = y;
-    const handTop = wr.top;
-    const aim = d.targets && y < handTop - 24;
-    if (aim !== d.aiming) {
-      d.aiming = aim; d.free = !aim;
-      d.el.classList.toggle('aiming', aim);
-      if (aim) { snd('pick'); layoutHand(); }
-    }
-    if (aim) {
-      // karta ostane zdvihnutá v ruke a ťaháme šípku
-      const er = d.el.getBoundingClientRect();
-      drawAim(er.left + er.width / 2, er.top + 10, x, y);
-      let over = null; const t = document.elementFromPoint(x, y); const pt = t && t.closest('.pt');
-      if (pt && d.targets.indexOf(pt.getAttribute('data-seat')) >= 0) over = pt.getAttribute('data-seat');
-      if (over !== d.over) { document.querySelectorAll('.pt.hover').forEach(q => q.classList.remove('hover')); if (over) { seatEl(over).classList.add('hover'); buzz(8); } d.over = over; }
-      $('#aim').classList.toggle('locked', !!over);
+    const d = drag, b = d.b, wr = $('#hand').getBoundingClientRect(), lx = x - wr.left, ly = y - wr.top;
+    if (d.kind === 'no') { aimBody(b, { x: d.x0 + (x - d.px) * 0.22, y: d.y0 + Math.max(-70, (y - d.py) * 0.22), s: 0.8, r: 0 }, K_DRAG); return; }
+    const up = y < wr.top - 26; d.up = up;
+    if (d.targets && up) {
+      // karta čaká pri tebe a mieriš šípkou
+      if (!d.aiming) { d.aiming = true; snd('pick'); b.el.classList.add('aiming'); }
+      const s = 0.62; aimBody(b, { x: geo.B * s / 2 + 8, y: -geo.BH * s * 0.16, s, r: -4 }, K_HAND);
+      let over = null, best = 1e9;
+      d.targets.forEach(id => { const q = seatEl(id); if (!q) return; const r = q.querySelector('.pt-ring').getBoundingClientRect(); const m = Math.hypot(r.left + r.width / 2 - x, r.top + r.height / 2 - y); if (m < r.width / 2 + 34 && m < best) { best = m; over = id; } });
+      if (over !== d.over) { document.querySelectorAll('.pt.hover').forEach(q => q.classList.remove('hover')); if (over) { seatEl(over).classList.add('hover'); buzz(12); snd('pick'); } d.over = over; }
+      setAim({ body: b, tx: x, ty: y, lock: over });
       return;
     }
-    hideAim();
-    const cw = geo.cw, ch = geo.ch;
-    const tx = x - wr.left - cw / 2, ty = y - wr.top - ch * 0.55;
-    const rz = clamp(d.vx * 1.4, -18, 18), ry = clamp(d.vx * 2.2, -28, 28), rx = clamp(-d.vy * 1.6, -24, 24);
-    const lift = y < handTop - 10 ? 1.12 : 1.04;
-    d.el.style.transform = 'translate(' + tx + 'px,' + ty + 'px) rotate(' + rz + 'deg) rotateY(' + ry + 'deg) rotateX(' + rx + 'deg) scale(' + lift + ')';
-    d.el.classList.toggle('overboard', y < handTop - 10);
+    if (d.aiming) { d.aiming = false; d.over = null; b.el.classList.remove('aiming'); document.querySelectorAll('.pt.hover').forEach(q => q.classList.remove('hover')); hideAim(); }
+    const s = up ? 0.8 : 0.72;
+    aimBody(b, { x: lx, y: ly - geo.BH * s * (press && press.touch ? 0.32 : 0.05), s, r: 0, rx: 0, ry: 0 }, K_DRAG);
+    b.el.classList.toggle('overboard', up);
+    $('#ring').classList.toggle('on', up && !d.targets);
   }
-  function drawAim(x1, y1, x2, y2) {
-    const svg = $('#aim'); if (!svg) return;
-    const mx = (x1 + x2) / 2, my = Math.min(y1, y2) - Math.abs(x2 - x1) * 0.25 - 40;
-    $('#aimpath').setAttribute('d', 'M' + x1 + ',' + y1 + ' Q' + mx + ',' + my + ' ' + x2 + ',' + y2);
-    $('#aimpath').setAttribute('marker-end', 'url(#ah)');
-    $('#aimdot').setAttribute('cx', x2); $('#aimdot').setAttribute('cy', y2); $('#aimdot').setAttribute('r', 16);
-    svg.classList.add('on');
+
+  // ---------- mieriaca šípka ----------
+  let aim = null; // { body|fx,fy, tx,ty, lock, threat, cx,cy,vx,vy,ph }
+  const SEG = 22;
+  function setAim(o) {
+    const g = $('#aimsegs'); if (!g) return;
+    if (!g.firstChild) g.innerHTML = '<path d="M-7,-9 L5,-9 L12,0 L5,9 L-7,9 L-1,0 z"/>'.repeat(SEG);
+    aim = Object.assign(aim && !!aim.threat === !!o.threat ? aim : { ph: 0, vx: 0, vy: 0 }, { body: null, lock: null, threat: false }, o);
+    const sv = $('#aim'); sv.classList.add('on'); sv.classList.toggle('locked', !!aim.lock); sv.classList.toggle('threat', !!aim.threat); sv.classList.toggle('under', !drag);
+    kick();
   }
-  function hideAim() { const svg = $('#aim'); if (svg) { svg.classList.remove('on', 'locked', 'static'); } }
+  function hideAim() { aim = null; const s = $('#aim'); if (s) s.classList.remove('on', 'locked', 'threat', 'under'); }
+  function stepAim(dt) {
+    if (!aim) return; const a = aim, g = $('#aimsegs'); if (!g) { aim = null; return; }
+    let x1 = a.fx, y1 = a.fy;
+    if (a.body) { const r = $('#hand').getBoundingClientRect(); x1 = a.body.p.x + r.left; y1 = a.body.p.y + r.top - a.body.h * a.body.p.s * 0.42; }
+    let x2 = a.tx, y2 = a.ty;
+    if (a.lock && !a.threat) { const c = seatPt(a.lock); x2 = c.x; y2 = c.y; }
+    // hrot sa pritiahne na cieľ plynulo, oblúk šípky pruží za ním
+    a.hx = a.hx == null ? x2 : a.hx + (x2 - a.hx) * Math.min(1, dt * 32); a.hy = a.hy == null ? y2 : a.hy + (y2 - a.hy) * Math.min(1, dt * 32);
+    x2 = a.hx; y2 = a.hy;
+    const L = Math.hypot(x2 - x1, y2 - y1), gx = x1 + (x2 - x1) * 0.32, gy = Math.min(y1, y2) + Math.abs(y2 - y1) * 0.25 - L * 0.16;
+    if (a.cx == null || CALM) { a.cx = gx; a.cy = gy; }
+    for (let i = 0; i < 4; i++) { const h = dt / 4; a.vx += (150 * (gx - a.cx) - 14 * a.vx) * h; a.vy += (150 * (gy - a.cy) - 14 * a.vy) * h; a.cx += a.vx * h; a.cy += a.vy * h; }
+    a.ph = (a.ph + dt * (CALM ? 0 : a.threat ? 1.4 : 2.6)) % 1;
+    const n = clamp(Math.round(L / 24), 4, SEG), at = q => { const u = 1 - q; return [u * u * x1 + 2 * u * q * a.cx + q * q * x2, u * u * y1 + 2 * u * q * a.cy + q * q * y2]; };
+    const dir = q => Math.atan2(2 * (1 - q) * (a.cy - y1) + 2 * q * (y2 - a.cy), 2 * (1 - q) * (a.cx - x1) + 2 * q * (x2 - a.cx)) * 57.2958;
+    for (let i = 0; i < SEG; i++) {
+      const e = g.children[i]; if (i >= n) { e.setAttribute('opacity', 0); continue; }
+      const q = (i + a.ph) / n * 0.93, p = at(q);
+      e.setAttribute('transform', 'translate(' + p[0].toFixed(1) + ',' + p[1].toFixed(1) + ') rotate(' + dir(q).toFixed(1) + ') scale(' + (0.6 + q * 0.6).toFixed(2) + ')');
+      e.setAttribute('opacity', Math.min(1, q * 7, (0.95 - q) * 14).toFixed(2));
+    }
+    $('#aimhead').setAttribute('transform', 'translate(' + x2.toFixed(1) + ',' + y2.toFixed(1) + ') rotate(' + dir(1).toFixed(1) + ') scale(1.5)');
+    $('#aimret').setAttribute('transform', 'translate(' + x2.toFixed(1) + ',' + y2.toFixed(1) + ') rotate(' + (a.ph * 90).toFixed(1) + ')');
+  }
+  // stála šípka: moja karta -> vybraný cieľ, alebo kto práve mieri na koho
   function drawStaticAim() {
-    if (drag) return;
-    if (ui.play && ui.play.target) {
-      const c = $('#stcard'), t = seatEl(ui.play.target);
-      if (c && t) { const a = centerOf(c), b = centerOf(t); drawAim(a.x, a.r.top + 6, b.x, b.y); $('#aim').classList.add('static', 'locked'); return; }
+    if (drag || !S || mode !== 'game') return;
+    if (ui.play && ui.play.target && handB.get(ui.play.card)) { const c = seatPt(ui.play.target); setAim({ body: handB.get(ui.play.card), tx: c.x, ty: c.y, lock: ui.play.target }); return; }
+    const h = S.q[0], src = h && S.phase === 'play' && !ui.play && (h.k === 'shot' || h.k === 'prepad' ? h.src : h.k === 'suboj' ? h.other : null);
+    if (src && src !== h.pid && fxBusy() < 260 && seatEl(src) && seatEl(h.pid)) {
+      const a = seatPt(src), b = seatPt(h.pid), L = Math.hypot(b.x - a.x, b.y - a.y) || 1, m = Math.min(46, L * 0.25);
+      setAim({ fx: a.x + (b.x - a.x) / L * m, fy: a.y + (b.y - a.y) / L * m, tx: b.x - (b.x - a.x) / L * m, ty: b.y - (b.y - a.y) / L * m, threat: true, hx: null, hy: null }); return;
     }
     hideAim();
   }
   function endDragVisual() {
     if (!drag) return;
-    drag.el.classList.remove('dragging', 'aiming', 'overboard');
-    document.body.classList.remove('dragmode');
+    drag.b.el.classList.remove('dragging', 'aiming', 'overboard');
+    $('#table').classList.remove('dragmode'); $('#ring').classList.remove('on');
     document.querySelectorAll('.pt.hover').forEach(q => q.classList.remove('hover'));
     hideAim();
   }
-  function cancelDrag() { endDragVisual(); drag = null; if (pendingRender) { pendingRender = false; } render(); }
+  function cancelDrag() { endDragVisual(); drag = null; pendingRender = false; render(); }
   function finishDrag(x, y) {
-    const d = drag; endDragVisual();
-    const handTop = d.wrap.getBoundingClientRect().top;
-    drag = null;
-    const above = y < handTop - 10;
-    if (d.kind === 'respond') {
-      if (above) { animateUse(d.el); act({ a: 'respond', card: d.cid }); }
-      render(); return;
-    }
-    if (d.targets) {
-      if (d.over) {
-        ui.play = { card: d.cid, o: E.cardOptions(S, me.id, d.cid), target: d.over, tcard: undefined, extra: null };
-        if (playReady(ui.play)) { animateUse(d.el); doPlay(); return; }
-        render(); return; // ešte treba vybrať kartu / odhodenie
-      }
-      render(); return;
-    }
-    if (above) {
-      ui.play = { card: d.cid, o: E.cardOptions(S, me.id, d.cid), target: null, tcard: undefined, extra: null };
-      if (playReady(ui.play)) { animateUse(d.el); doPlay(); return; }
+    const d = drag; const up = d.up; endDragVisual();
+    drag = null; pendingRender = false;
+    const meP = E.P(S, me.id);
+    if (!meP || meP.hand.indexOf(d.cid) < 0 || (d.kind !== 'no' && dragKind(d.cid) !== d.kind)) { render(); return; } // medzitým sa hra zmenila
+    if (up && d.kind === 'respond') { useCard(d.cid, { a: 'respond', card: d.cid }); return; }
+    if (up && d.kind === 'mark') { handTap(d.cid); return; }
+    if (d.kind === 'play' && (d.targets ? d.over : up)) {
+      ui.play = { card: d.cid, o: E.cardOptions(S, me.id, d.cid), target: d.targets ? d.over : null, tcard: undefined, extra: null };
+      autoTcard(ui.play);
+      if (playReady(ui.play)) { doPlay(); return; }
     }
     render();
   }
-  function animateUse(el) {
-    const r = el.getBoundingClientRect(); const c = stageCenter();
-    const g = el.cloneNode(true); g.className = el.className + ' usefly'; g.removeAttribute('data-hc');
-    g.style.left = r.left + 'px'; g.style.top = r.top + 'px'; g.style.transform = 'none';
-    document.body.appendChild(g);
-    g.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: 'translate(' + (c.x - r.left - r.width / 2) + 'px,' + (c.y - r.top - r.height / 2) + 'px) scale(1.25)', opacity: 1, offset: 0.55 }, { transform: 'translate(' + (c.x - r.left - r.width / 2) + 'px,' + (c.y - r.top - r.height / 2 - 30) + 'px) scale(1.1)', opacity: 0 }], { duration: 650, easing: 'cubic-bezier(.2,.8,.2,1)' }).onfinish = () => g.remove();
-    el.style.opacity = '0';
-    snd('swoosh');
+  // karta opustí ruku hneď a drží si rýchlosť; keď ju server odmietne, vráti sa
+  function castCard(cid) {
+    const b = handB.get(cid); if (!b) return;
+    handB.delete(cid); casts.set(cid, b); b.el.className = b.el.className.replace(/ (lifted|glow|off|dragging|marked)\b/g, '') + ' big casting'; b.el.style.zIndex = 90;
+    const c = toLocal(b, stageCenter()); aimBody(b, { x: c.x, y: c.y, s: 0.8, r: 0, rx: 0, ry: 0 }, K_CAST); snd('swoosh');
+  }
+  async function useCard(cid, a) {
+    if (busy) { toast(t('hero.wait')); render(); return false; }
+    ui.play = null; ui.resp = null; castCard(cid); render();
+    const b = casts.get(cid);
+    const ok = await act(a);
+    if (!ok && b && casts.get(cid) === b) { casts.delete(cid); handB.set(cid, b); if (S) render(); }
+    else setTimeout(() => { if (casts.get(cid) === b && b) { casts.delete(cid); killBody(b); } }, fxBusy() + 2500);
+    return ok;
   }
 
   function handTap(cid) {
@@ -1031,12 +1317,16 @@
     }
     if (ui.play && ui.play.card === cid) { ui.play = null; render(); return; }
     if (S.turnPid !== me.id || S.stage !== 'play' || S.q.length || S.phase !== 'play') { zoomCard(cid); return; }
+    if (ui.play && ui.play.o.ok && ui.play.o.extra) { ui.play.extra = ui.play.extra === cid ? null : cid; render(); return; }
     ui.play = { card: cid, o: E.cardOptions(S, me.id, cid), target: null, tcard: undefined, extra: null };
     render();
   }
   function seatTap(pid) {
     if (pid === me.id && !(ui.play && ui.play.o.ok && ui.play.o.targets)) { ui.dist = !ui.dist; snd('pick'); if (ui.dist) toast(t('dist.on')); render(); return; }
-    if (ui.play && ui.play.o.ok && ui.play.o.targets && ui.play.o.targets.indexOf(pid) >= 0) { ui.play.target = ui.play.target === pid ? null : pid; ui.play.tcard = undefined; snd('pick'); render(); return; }
+    if (ui.play && ui.play.o.ok && ui.play.o.targets && ui.play.o.targets.indexOf(pid) >= 0) {
+      ui.play.target = pid; ui.play.tcard = undefined; autoTcard(ui.play); snd('pick');
+      if (playReady(ui.play)) doPlay(); else render(); return;
+    }
     openSheet({ kind: 'player', pid });
   }
   async function doPlay() {
@@ -1045,9 +1335,7 @@
     if (pl.target) a.target = pl.target;
     if (pl.tcard !== undefined) a.tcard = pl.tcard;
     if (pl.extra != null) a.extra = pl.extra;
-    ui.play = null;
-    const ok = await act(a);
-    if (!ok) render();
+    await useCard(pl.card, a);
   }
 
   // dvojité potvrdenie: prvé ťuknutie len „nabije“ tlačidlo
@@ -1105,8 +1393,8 @@
 
   const GAL_TABS = [['karty', 'gal.cards'], ['postavy', 'gal.chars'], ['role', 'gal.roles'], ['udalosti', 'gal.events'], ['obchod', 'gal.shop']];
   function galleryItems(tab, w) {
-    if (tab === 'karty') return Object.keys(E.CARDS).sort((a, b) => (E.CARDS[a].x || 0) - (E.CARDS[b].x || 0)).map(k => cardFace(k, { w, full: true }) + '<div class="gal-meta">' + esc(t('gal.inDeck', { x: (E.DECK_BASE[k] || 0) + (E.DECK_EXTRA[k] || 0) })) + (E.CARDS[k].x ? ' · ' + esc(t('pill.new')) : '') + '</div>');
-    if (tab === 'postavy') return Object.keys(E.CHARS).map(k => charFace(k, { w }) + '<div class="gal-meta">' + esc(E.CHARS[k].x ? t('gal.newChar') : t('gal.baseChar')) + '</div>');
+    if (tab === 'karty') return Object.keys(E.CARDS).sort((a, b) => (E.CARDS[a].x || 0) - (E.CARDS[b].x || 0)).map(k => cardFace(k, { w, full: true }) + '<div class="gal-meta">' + esc(t('gal.inDeck', { x: (E.DECK_BASE[k] || 0) + (E.DECK_EXTRA[k] || 0) })) + (E.CARDS[k].o ? ' · <i>' + esc(E.CARDS[k].o) + '</i>' : '') + (E.CARDS[k].x ? ' · ' + esc(t('pill.new')) : '') + '</div>');
+    if (tab === 'postavy') return Object.keys(E.CHARS).map(k => charFace(k, { w }) + '<div class="gal-meta">' + esc(E.CHARS[k].x ? t('gal.newChar') : t('gal.baseChar')) + (E.CHARS[k].o ? ' · <i>' + esc(E.CHARS[k].o) + '</i>' : '') + '</div>');
     if (tab === 'role') return Object.keys(E.ROLES).map(k => roleFace(k, { w }) + '<div class="gal-meta">' + esc(t('gal.at4', { x: ({ serif: '1×', odpadlik: '1×', bandita: '2×', pomocnik: '—' })[k] })) + '</div>');
     if (tab === 'udalosti') return Object.keys(E.EVENTS).map(k => eventFace(k, { w }));
     return Object.keys(E.ITEMS).map(k => itemFace(k, { w }));
@@ -1271,6 +1559,9 @@
   const SFX = {
     drumroll: () => { noise(1.7, x => (0.4 + 0.6 * x) * (0.6 + 0.4 * Math.sin(x * 1.7 * 2 * Math.PI * 22)), 'bandpass', 900, 0.5); noise(0.35, x => Math.pow(1 - x, 3), 'lowpass', 2500, 0.8, 1.72); },
     reveal: () => { tone('sawtooth', [[220, 0.25], [330, 0.25], [440, 0.6]], 0.07); tone('triangle', [[110, 1.1]], 0.12); },
+    tap: () => noise(0.03, x => 1 - x, 'highpass', 3200, 0.07),
+    thud: () => { noise(0.12, x => Math.pow(1 - x, 3), 'lowpass', 700, 0.7); tone('sine', [[130, 0.02], [70, 0.06]], 0.16); },
+    card: () => noise(0.09, x => Math.sin(Math.PI * x), 'bandpass', 2600, 0.22),
     tick: () => { tone('square', [[1400, 0.03]], 0.05); tone('square', [[1100, 0.03]], 0.05, 0.25); tone('square', [[1400, 0.03]], 0.05, 0.5); },
   };
   function playReaction(r) {
@@ -1371,7 +1662,7 @@
     const W = innerWidth, H = innerHeight;
     const ps = S.players.slice().sort((a, b) => a.seat - b.seat);
     const n = ps.length, size = Math.round(Math.min(W, H) * (n <= 5 ? 0.15 : 0.13));
-    const cx = W / 2, cy = H * 0.52, rx = W * 0.4, ry = H * 0.36;
+    const cx = W / 2, cy = H * 0.49, rx = W * 0.4, ry = H * 0.36;
     let seats = '';
     ps.forEach((p, i) => { const a = Math.PI / 2 + (i / n) * Math.PI * 2; const x = cx + rx * Math.cos(a), y = cy + ry * Math.sin(a) - size * 0.4; seats += portrait(p, size, { pos: ';left:' + x.toFixed(0) + 'px;top:' + y.toFixed(0) + 'px' }); });
     const ev = S.event && (S.opts.events || S.event === 'poludnie') ? D.EVENTS[S.event] : null;
@@ -1381,7 +1672,7 @@
     const over = S.phase === 'over' && fxBusy() === 0;
     app.innerHTML = '<div class="tv" id="tv"><div class="tv-top"><div class="logo sm">si/<em>strelil</em></div><div class="tv-round">' + esc(code) + ' · ' + esc(t('bar.round', { n: S.round })) + '</div>' + (ev ? '<div class="evchip">' + ev.ic + ' ' + esc(ev.n) + '<small>' + esc(ev.d) + '</small></div>' : '<span></span>') + '</div>' +
       '<div class="tv-ring">' + seats + '</div>' +
-      '<div class="tv-mid" id="mid"><div class="board"><div class="deck" style="--w:' + cw + 'px"><i></i><i></i><i></i><b>' + S.deck.length + '</b></div><div class="discard">' + (top != null ? cardEl(top, { w: cw, cls: 'tilt', band: false }) : '<div class="emptyslot" style="--w:' + cw + 'px"></div>') + '</div></div>' +
+      '<div class="tv-mid" id="mid"><div class="board"><div class="deck" style="--w:' + cw + 'px"><i></i><i></i><i></i><b>' + S.deck.length + '</b></div><div class="discard" style="--w:' + cw + 'px">' + (top != null ? cardEl(top, { w: cw, cls: '', band: false }) : '<div class="emptyslot" style="--w:' + cw + 'px"></div>') + '</div></div>' +
       '<div class="status">' + esc(statusText()) + '</div><ul class="tv-log">' + logs + '</ul></div>' +
       (over ? '<div class="tv-over"><div class="ov-t">' + esc(S.winner ? t('over.' + S.winner) : t('over.end')) + '</div><div class="ov-cards">' + ps.map(p => '<div class="ov-p' + (E.winners(S).indexOf(p.id) >= 0 ? ' win' : '') + '">' + roleFace(p.role, { w: 110 }) + '<b>' + esc(p.name) + '</b></div>').join('') + '</div></div>' : '') +
       '<div class="tv-corner">' + joinBox + '</div></div>';

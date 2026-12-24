@@ -69,7 +69,7 @@
   'rules.origNote': 'V zátvorke je pôvodný názov z BANG!, nech sa vyznáte.',
   'rules.roles.t': 'Role (tajné):', 'rules.roles': '⭐ Šerif (Sheriff) je známy všetkým a chce zlikvidovať banditov aj odpadlíka. 🦹 Banditi (Outlaws) chcú zastreliť šerifa. 🐍 Odpadlík (Renegade) chce ostať posledný. 🔰 Pomocník (Deputy, od 5 hráčov) chráni šerifa. Pri 4 hráčoch: šerif, odpadlík a 2 banditi.',
   'rules.turn.t': 'Tvoj ťah:', 'rules.turn': '1) potiahneš 2 karty, 2) hráš koľko kariet chceš ({c} len 1× za ťah), 3) na konci môžeš mať v ruke najviac toľko kariet, koľko máš životov.',
-  'rules.controls.t': 'Ovládanie:', 'rules.controls': 'kartu chyť a potiahni hore. Karta s cieľom ťahá šípku — pusti ju na hráča. Alebo ťukni na kartu, vyber hráča a stlač {go}. Podržaním prsta na karte alebo hráčovi uvidíš detail.',
+  'rules.controls.t': 'Ovládanie:', 'rules.controls': 'kartu chyť a potiahni hore. Karta s cieľom ťahá šípku — pusti ju na hráča. Alebo ťukni na kartu, vyber hráča a letí. Karty bez cieľa potvrdíš cez {go}. Prstom po ruke do strán si karty prezrieš zväčšené. Podržaním prsta na karte alebo hráčovi uvidíš detail.',
   'rules.dist.t': 'Vzdialenosť', 'rules.dist': 'je počet miest k hráčovi (kratšou cestou okolo stola). Výstrelom trafíš len hráča v dosahu zbrane (bez zbrane dosah 1).',
   'rules.check.t': 'Ťah!', 'rules.check': '= otočí sa vrchná karta balíčka a rozhoduje jej znak (srdce, pika…).',
   'rules.rewards.t': 'Odmeny:', 'rules.rewards': 'kto zastrelí banditu, ťahá 3 karty. Šerif, ktorý zastrelí pomocníka, stratí všetky karty. Pivo ťa zachráni pred smrťou automaticky.',

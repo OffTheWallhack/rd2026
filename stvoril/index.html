@@ -990,18 +990,60 @@ function tryMush(x,y){ // y = zem (DIRT alebo MUD), nad ňou musí byť vzduch a
   let n=0;for(let k=0;k<16;k++){const xx=x+(((rnd()*2-1)*12*s)|0),yy=y+(((rnd()*2-1)*6*s)|0);if(at(xx,yy)===E.MUSH&&++n>=2)return}
   if(plantMush(x,y-1))discover('mush')}
 
+// ---------- časti sveta 16×16: počíta a kreslí sa len to, kde sa niečo deje ----------
+// awake: koľko krokov ešte bude časť plne počítaná. need: spiaca časť má bunky, ktoré žijú pomaly (tráva, machy, stromy).
+const NAP=120;let CW=0,CH=0,chT=null,chD=null,vT=null,vD=null,pT,pD,awake,need,runC,dirty,touched,cAnim,cPaint,cFall,cFire,cHole,skyStale=true;
+const INERT=new Uint8Array(64);for(const t of [0,E.SAND,E.STONE,E.OBSID,E.GLASS,E.BEDROCK,E.WOOD,E.TORCH,E.ORE,E.BRICK,E.OIL,E.CACTUS])INERT[t]=1;
+function sizeChunks(){chT=type;chD=data;CW=(W+15)>>4;CH=(H+15)>>4;const n=CW*CH;
+  awake=new Uint8Array(n).fill(NAP);need=new Uint8Array(n).fill(1);runC=new Uint8Array(n).fill(2);dirty=new Uint8Array(n).fill(1);touched=new Uint8Array(n);
+  cAnim=new Uint8Array(n);cPaint=new Int32Array(n);cFall=new Uint16Array(n);cFire=new Uint16Array(n);cHole=new Uint8Array(n);skyStale=true;
+  if((W&3)===0&&type.length===W*H&&data.length===W*H){vT=new Uint32Array(type.buffer,type.byteOffset,(W*H)>>2);vD=new Uint32Array(data.buffer,data.byteOffset,(W*H)>>2);pT=vT.slice();pD=vD.slice()}else vT=vD=null}
+function wakeAll(){if(awake)awake.fill(NAP)}
+// porovná svet s minulým stavom, takže zachytí aj zmeny od bytostí, štetca alebo počasia
+function diffWorld(){
+  if(chT!==type||chD!==data){sizeChunks();return}
+  if(!vT){awake.fill(NAP);dirty.fill(1);skyStale=true;return}
+  const w4=W>>2;let any=false;
+  for(let y=0,q=0;y<H;y++){const cr=(y>>4)*CW,ey=y&15;for(let k=0;k<w4;k++,q++){
+    const nt=vT[q]!==pT[q];if(!nt&&vD[q]===pD[q])continue;
+    pT[q]=vT[q];pD[q]=vD[q];const cx=k>>2,c=cr+cx,kx=k&3;dirty[c]=1;need[c]=1;
+    // zmena látky zobudí časť a cez okraj aj suseda; zmena vlhkosti alebo trávy ju len prekreslí
+    if(nt){any=true;skyStale=true;touched[c]|=1|(kx===0?2:0)|(kx===3?4:0)|(ey<4?8:0)|(ey>11?16:0)}
+    if(kx===0&&cx>0)dirty[c-1]=1;else if(kx===3&&cx<CW-1)dirty[c+1]=1;
+    if(ey===0&&cr>0)dirty[c-CW]=1;else if(ey===15&&cr+CW<CW*CH)dirty[c+CW]=1}}
+  if(any)for(let cy=0;cy<CH;cy++)for(let cx=0;cx<CW;cx++){const c=cy*CW+cx;const m=touched[c];if(!m)continue;touched[c]=0;
+    for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if((dx<0&&!(m&2))||(dx>0&&!(m&4))||(dy<0&&!(m&8))||(dy>0&&!(m&16)))continue;const a=cx+dx,b=cy+dy;if(a>=0&&b>=0&&a<CW&&b<CH)awake[b*CW+a]=NAP}}}
+function scanNeed(c){const cx=c%CW,cy=(c/CW)|0,x1=Math.min(W,(cx<<4)+16),y1=Math.min(H,(cy<<4)+16);
+  for(let y=cy<<4;y<y1;y++)for(let x=cx<<4;x<x1;x++){const i=y*W+x,t=type[i];if(INERT[t])continue;
+    if(x<1||y<1||x>=W-1||y>=H-1)return 1;
+    const a=type[i-W],b=type[i+W],l=type[i-1],r=type[i+1];
+    if(t===E.WATER&&a===t&&b===t&&l===t&&r===t)continue;
+    if(t===E.DIRT){const d=data[i];if(!(d&(WET|GRASS)))continue;
+      if(!(d&GRASS)&&a!==0&&a!==E.WATER){const dry=(u,j)=>u===E.DIRT&&!(data[j]&WET);if(!dry(a,i-W)&&!dry(b,i+W)&&!dry(l,i-1)&&!dry(r,i+1))continue}}
+    return 1}
+  return 0}
+function planChunks(){for(let c=0;c<awake.length;c++){
+  if(awake[c]>0){if(--awake[c]===0)need[c]=scanNeed(c);runC[c]=2}
+  else if(((tick+c*7)&31)===0){runC[c]=2;need[c]=scanNeed(c)}else runC[c]=need[c]?1:0}}
+function napCell(x,y){const i=y*W+x,t=type[i];if(INERT[t])return;
+  if(t===E.DIRT){if(rnd()<.03&&ticks[i]!==tick)dirtLife(i,x,y,data[i]);return}
+  if(t===E.WATER&&x>0&&y>0&&x<W-1&&y<H-1&&type[i-W]===t&&type[i+W]===t&&type[i-1]===t&&type[i+1]===t)return;
+  updateCell(x,y)}
+
 function step(){
   tick=tick%255+1;
   D=DIRS[g];DL=DIRS[(g+1)&7];DR=DIRS[(g+7)&7];SL=DIRS[(g+2)&7];SR=DIRS[(g+6)&7];UP=DIRS[(g+4)&7];UL=DIRS[(g+3)&7];UR=DIRS[(g+5)&7];
-  const flip=tick&1;
+  const flip=tick&1;diffWorld();planChunks();
   if(D[1]!==0){
     const ys=D[1]>0?-1:1,y0=D[1]>0?H-1:0,y1=D[1]>0?-1:H;
     const xs=D[0]>0?-1:D[0]<0?1:(flip?1:-1),x0=xs>0?0:W-1,x1=xs>0?W:-1;
-    for(let y=y0;y!==y1;y+=ys)for(let x=x0;x!==x1;x+=xs)updateCell(x,y);
+    for(let y=y0;y!==y1;y+=ys){const cr=(y>>4)*CW;for(let q=0;q<CW;q++){const cx=xs>0?q:CW-1-q,m=runC[cr+cx];if(!m)continue;
+      const a=cx<<4,b=Math.min(W,a+16),e=xs>0?b:a-1;
+      if(m===2)for(let x=xs>0?a:b-1;x!==e;x+=xs)updateCell(x,y);else for(let x=xs>0?a:b-1;x!==e;x+=xs)napCell(x,y)}}
   } else {
     const xs=D[0]>0?-1:1,x0=D[0]>0?W-1:0,x1=D[0]>0?-1:W;
     const ys=flip?1:-1,y0=ys>0?0:H-1,y1=ys>0?H:-1;
-    for(let x=x0;x!==x1;x+=xs)for(let y=y0;y!==y1;y+=ys)updateCell(x,y);
+    for(let x=x0;x!==x1;x+=xs)for(let y=y0;y!==y1;y+=ys){const m=runC[(y>>4)*CW+(x>>4)];if(m===2)updateCell(x,y);else if(m)napCell(x,y)}
   }
   stepParticles();
 }
@@ -1020,32 +1062,50 @@ const cvs=document.getElementById('world');const ctx=cvs.getContext('2d');
 const off=document.createElement('canvas');const octx=off.getContext('2d');
 let img,buf;
 function sizeOff(){off.width=W;off.height=H;img=octx.createImageData(W,H);buf=new Uint32Array(img.data.buffer)}
-// svetlo z lávy a ohňa: malá mapa svetla, rozmazaná a pridaná navrch
-const lcv=document.createElement('canvas'),lctx=lcv.getContext('2d');let LS=2,LW=0,LH=0,LC,LT,LD,LT2,limg,lbuf;
-function sizeLight(){LS=mode==='detail'?3:2;LW=(W>>LS)+1;LH=(H>>LS)+1;LC=new Float32Array(LW*LH);LT=new Float32Array(LW*LH);LD=new Float32Array(LW*LH);LT2=new Float32Array(LW*LH);lcv.width=LW;lcv.height=LH;limg=lctx.createImageData(LW,LH);lbuf=new Uint32Array(limg.data.buffer)}
-function blurL(A,B){
-  for(let pass=0;pass<2;pass++){for(let y=0;y<LH;y++)for(let x=0;x<LW;x++){let s=0,n=0;
-      for(let dy=-1;dy<=1;dy++){const yy=y+dy;if(yy<0||yy>=LH)continue;for(let dx=-1;dx<=1;dx++){const xx=x+dx;if(xx<0||xx>=LW)continue;s+=A[yy*LW+xx];n++}}
-      B[y*LW+x]=s/n}
-    const t=A;A=B;B=t}}
+// svetlo: malá mapa (1 políčko = 4 alebo 8 buniek). Denné svetlo preteká zhora, láva, oheň, huby a kryštály svietia do okolia.
+const lcv=document.createElement('canvas'),lctx=lcv.getContext('2d'),dcv=document.createElement('canvas'),dctx=dcv.getContext('2d');
+let LS=2,LW=0,LH=0,LC,LD,LCb,LDb,SO,WO,BLKL,OP,SKYV,SKL,LA,LB,limg,lbuf,dimg,dbuf;
+function sizeLight(){LS=mode==='detail'?3:2;LW=(W>>LS)+1;LH=(H>>LS)+1;const n=LW*LH;LC=new Float32Array(n);LD=new Float32Array(n);LCb=new Float32Array(n);LDb=new Float32Array(n);SO=new Uint8Array(n);WO=new Uint8Array(n);BLKL=new Uint8Array(n);OP=new Float32Array(n);SKYV=new Uint8Array(n).fill(255);SKL=new Float32Array(n);LA=new Float32Array(n);LB=new Float32Array(n);
+  for(const [cv,cx,k] of [[lcv,lctx,0],[dcv,dctx,1]]){cv.width=LW;cv.height=LH;const im=cx.createImageData(LW,LH);if(k){dimg=im;dbuf=new Uint32Array(im.data.buffer)}else{limg=im;lbuf=new Uint32Array(im.data.buffer)}}
+  if(dirty)dirty.fill(1);skyStale=true}
+// rozleje hodnoty do okolia: cez vzduch ďaleko, cez pevné len kúsok
+const TR=new Float32Array(65);
+function spread(A,air,wall){const full=1<<(2*LS);for(let k=0;k<=full;k++)TR[k]=air+(wall-air)*Math.min(1,k/full*1.15);
+  const w=LW,dg=.93;
+  for(let y=0;y<LH;y++){const r=y*w;for(let x=0;x<w;x++){const k=r+x;let v=0;if(x>0)v=A[k-1];if(y>0){if(A[k-w]>v)v=A[k-w];if(x>0&&A[k-w-1]*dg>v)v=A[k-w-1]*dg;if(x<w-1&&A[k-w+1]*dg>v)v=A[k-w+1]*dg}v*=TR[SO[k]];if(v>A[k])A[k]=v}
+    for(let x=w-2;x>=0;x--){const k=r+x,v=A[k+1]*TR[SO[k]];if(v>A[k])A[k]=v}}
+  for(let y=LH-1;y>=0;y--){const r=y*w;for(let x=w-1;x>=0;x--){const k=r+x;let v=0;if(x<w-1)v=A[k+1];if(y<LH-1){if(A[k+w]>v)v=A[k+w];if(x>0&&A[k+w-1]*dg>v)v=A[k+w-1]*dg;if(x<w-1&&A[k+w+1]*dg>v)v=A[k+w+1]*dg}v*=TR[SO[k]];if(v>A[k])A[k]=v}
+    for(let x=1;x<w;x++){const k=r+x,v=A[k-1]*TR[SO[k]];if(v>A[k])A[k]=v}}}
 function buildLight(){
-  blurL(LC,LT);blurL(LD,LT2);
-  const area=(1<<LS)*(1<<LS);
-  for(let k=0;k<LW*LH;k++){const a=Math.min(1,LC[k]/area*2.2),b=Math.min(1,LD[k]/area*2.6);
-    lbuf[k]=(a<.01&&b<.01)?0:pack(Math.min(255,255*a*.55+70*b*.8)|0,Math.min(255,110*a*.55+190*b*.8)|0,Math.min(255,30*a*.55+255*b*.8)|0);LC[k]=0;LD[k]=0}
-  lctx.putImageData(limg,0,0)}
+  const n=LW*LH,area=1<<(2*LS),nt=nightF/.66,day=1-nt*.66,amb=.54-nt*.12,fk=.95+.05*Math.sin(frame*.31)*Math.sin(frame*.17);
+  for(let k=0;k<n;k++){LA[k]=Math.min(1,(LC[k]+LCb[k])/area*7);LB[k]=Math.min(1,(LD[k]+LDb[k])/area*2.6)}
+  spread(LA,.83,.5);spread(LB,.78,.5);
+  for(let k=0;k<n;k++){const a=LA[k]*fk,b=LB[k],sl=SKL[k];
+    const ga=a*a*.42,gb=b*b*.4;
+    lbuf[k]=(ga<.008&&gb<.008)?0:pack(Math.min(255,255*ga+60*gb)|0,Math.min(255,122*ga+170*gb)|0,Math.min(255,34*ga+235*gb)|0);
+    let lum=amb;const d=sl*day;if(d>lum)lum=d;const e=a*.95+b*.5;lum=Math.min(1,lum+e*(1-lum*.6));
+    const o=sl*nt;
+    dbuf[k]=((Math.max(0,1-lum)*.9*255|0)<<24)|((22+o*34|0)<<16)|((7+o*12|0)<<8)|(5+o*5|0)}
+  dctx.putImageData(dimg,0,0);lctx.putImageData(limg,0,0)}
 const GH={[E.BRICK]:pack(190,100,84),[E.WOOD]:pack(150,108,66),[E.STONE]:pack(150,160,182),[E.GLASS]:pack(170,226,244),[E.DIRT]:pack(160,112,70),[E.TORCH]:pack(255,206,96),[E.OBSID]:pack(120,90,170)};
-let sndFall=0,sndFire=0,sndSizzle=0,sndPop=0;const holesR=[];let bolts=[],flash=0;
-function render(){
-  if(off.width!==W||off.height!==H)sizeOff();
-  let fallN=0,fireN=0;holesR.length=0;
-  if(LW!==(W>>LS)+1||LS!==(mode==='detail'?3:2)||!LC)sizeLight();
-  if(skyM.length!==W*H||(frame%12)===0)calcSky();
-  const fl=frame>>3;
-  const sv=seasonOn?seasonIdx:-1;const gP=sv===2?P.grassAut:sv===3?P.grassWin:P.grass,tP=sv===2?P.tuftAut:sv===3?P.tuftWin:P.tuft;
-  for(let y=0;y<H;y++){const row=y*W;for(let x=0;x<W;x++){const i=row+x;const t=type[i];const v=cvar[i]&15;let c;
+let sndFall=0,sndFire=0,sndSizzle=0,sndPop=0;const holesR=[];let bolts=[],flash=0,lightAge=-1;
+// ako často sa musí prekresliť časť, v ktorej je daný prvok (v snímkach)
+const ANIM=new Uint8Array(64);ANIM[E.FIRE]=ANIM[E.EMBER]=ANIM[E.TORCH]=2;ANIM[E.LAVA]=ANIM[E.SOURCE]=ANIM[E.CLONER]=ANIM[E.HOLE]=4;ANIM[E.LN2]=ANIM[E.MUSH]=ANIM[E.CRYS]=8;ANIM[E.ALGAE]=16;
+const SOL=new Uint8Array(64);for(let t=1;t<KIND.length;t++)if((KIND[t]===4||KIND[t]===1)&&![E.LEAF,E.FLOWER,E.TORCH,E.MUSH,E.CRYS,E.GLASS,E.ALGAE,E.SOURCE,E.HOLE,E.SEED,E.TIP].includes(t))SOL[t]=1;SOL[E.WOOD]=0;
+let base=new Uint32Array(0),lastSv=-9;
+// je za prázdnou bunkou obloha, alebo tma jaskyne? 16 = čistá obloha, 0 = tma, medzi tým plynulý prechod
+function skyAt(x,y){const sz=1<<LS,fx=(x+.5)/sz-.5,fy=(y+.5)/sz-.5;let ix=Math.floor(fx),iy=Math.floor(fy),tx=fx-ix,ty=fy-iy;
+  if(ix<0){ix=0;tx=0}if(iy<0){iy=0;ty=0}const k=iy*LW+ix,r=ix<LW-1?1:0,d=iy<LH-1?LW:0;
+  const a=SKYV[k],b=SKYV[k+r],c=SKYV[k+d],e=SKYV[k+r+d];if(a===b&&b===c&&c===e)return a
+  const wa=(1-tx)*(1-ty)*(BLKL[k]?.12:1),wb=tx*(1-ty)*(BLKL[k+r]?.12:1),wc=(1-tx)*ty*(BLKL[k+d]?.12:1),we=tx*ty*(BLKL[k+r+d]?.12:1);
+  return Math.round((a*wa+b*wb+c*wc+e*we)/(wa+wb+wc+we+1e-6)/2)*2}
+function paintChunk(c0,sv,gP,tP,fl){
+  const ccx=c0%CW,ccy=(c0/CW)|0,X0=ccx<<4,X1=Math.min(W,X0+16),Y0=ccy<<4,Y1=Math.min(H,Y0+16);
+  let an=255,fallN=0,fireN=0,hole=0;
+  for(let ly=Y0>>LS;ly<=(Y1-1)>>LS;ly++)for(let lx=X0>>LS;lx<=(X1-1)>>LS;lx++){const k=ly*LW+lx;LCb[k]=0;LDb[k]=0;SO[k]=0;WO[k]=0}
+  for(let y=Y0;y<Y1;y++){const row=y*W;for(let x=X0;x<X1;x++){const i=row+x;const t=type[i];const v=cvar[i]&15;let c;
     switch(t){
-      case 0:{c=(y<skyTop[x]||skyM[i])?0:BG[y*4+(cvar[i]&3)];
+      case 0:{const q=skyAt(x,y);c=q>=16?0:q<=0?BG[y*4+(cvar[i]&3)]:((BG[y*4+(cvar[i]&3)]&0xffffff)|(((16-q)*15.9)<<24))>>>0;
         if(y+1<H){const b=i+W;if(type[b]===E.DIRT&&(data[b]&GRASS)&&(cvar[b]&3)===0)c=tP[cvar[b]>>4]}
         break}
       case E.SAND:c=P.sand[v];break;
@@ -1085,7 +1145,7 @@ function render(){
       case E.CLOUD:c=data[i]>140?P.cloudDark[v]:P.cloud[v];break;
       case E.SPONGE:c=((x*7+y*3+(cvar[i]&3))&7)===0?P.spongePore[v]:data[i]>12?P.spongeWet[v]:P.sponge[v];break;
       case E.CLONER:c=P.cloner[(v+(frame>>2))&15];break;
-      case E.HOLE:c=P.hole[(frame>>2)&15];holesR.push(x,y);break;
+      case E.HOLE:c=P.hole[(frame>>2)&15];hole=1;break;
       case E.TORCH:c=P.torch[(v+(frame>>1))&15];break;
       case E.ORE:c=(v&3)===0||(v&7)===5?P.ore[v]:P.stone[v];break;
       case E.BRICK:c=((y%2===0)||((x+((y>>1)&1)*2)%4===0))?P.mortar[v]:P.brick[v];break;
@@ -1101,8 +1161,30 @@ function render(){
       case E.FLOWER:c=(y+1<H&&type[i+W]===E.FLOWER)?P.tuft[v]:P.flower[cvar[i]>>6];break;
       default:c=P.bed[v];
     }
-    buf[i]=c;
-    const em=EMIT[t];if(em){LC[((y>>LS)*LW)+(x>>LS)]+=em}else if(t===E.MUSH&&(data[i]&1)){LD[((y>>LS)*LW)+(x>>LS)]+=EMITC[38]}else if(t===E.CRYS){LD[((y>>LS)*LW)+(x>>LS)]+=EMITC[41]}}}
+    base[i]=c;
+    if(t===0)continue;
+    const A=ANIM[t];if(A&&A<an)an=A;
+    const k=(y>>LS)*LW+(x>>LS);if(SOL[t])SO[k]++;else if(t===E.WATER)WO[k]++;
+    const em=EMIT[t];if(em)LCb[k]+=em;else if(t===E.MUSH&&(data[i]&1))LDb[k]+=EMITC[38];else if(t===E.CRYS)LDb[k]+=EMITC[41]}}
+  cAnim[c0]=an===255?0:an;cFall[c0]=fallN;cFire[c0]=fireN;cHole[c0]=hole;cPaint[c0]=frame;dirty[c0]=0}
+function render(){
+  if(off.width!==W||off.height!==H)sizeOff();
+  diffWorld();
+  if(LW!==(W>>LS)+1||LH!==(H>>LS)+1||LS!==(mode==='detail'?3:2)||!LC)sizeLight();
+  if(base.length!==W*H){base=new Uint32Array(W*H);dirty.fill(1)}
+  LC.fill(0);LD.fill(0);
+  const fl=frame>>3,sv=seasonOn?seasonIdx:-1;if(sv!==lastSv){lastSv=sv;dirty.fill(1)}
+  const gP=sv===2?P.grassAut:sv===3?P.grassWin:P.grass,tP=sv===2?P.tuftAut:sv===3?P.tuftWin:P.tuft;
+  if(skyTop.length!==W||(skyStale&&frame%10===0)){
+    // pevné časti sa počítajú pri kreslení, preto najprv dokresliť zmenené
+    for(let c=0;c<dirty.length;c++)if(dirty[c])paintChunk(c,sv,gP,tP,fl);
+    skyStale=false;calcSky()}
+  let fallN=0,fireN=0;holesR.length=0;
+  for(let c=0;c<dirty.length;c++){const an=cAnim[c];
+    if(dirty[c]||(an&&Math.abs(frame-cPaint[c])>=(Q<2?an*2:an)))paintChunk(c,sv,gP,tP,fl);
+    fallN+=cFall[c];fireN+=cFire[c];
+    if(cHole[c]){const x0=(c%CW)<<4,y0=((c/CW)|0)<<4;for(let y=y0;y<Math.min(H,y0+16);y++)for(let x=x0;x<Math.min(W,x0+16);x++)if(type[y*W+x]===E.HOLE)holesR.push(x,y)}}
+  buf.set(base);
   if(planN>0){const par=(frame>>4)&1;for(let i=0;i<W*H;i++){const m=plan[i];if(!m)continue;const t=type[i];
     if(t===m){plan[i]=0;planN--;continue}
     if(t===0&&(((i%W)+((i/W)|0)+par)&1)===0)buf[i]=GH[m]||P.bed[8]}}
@@ -1111,16 +1193,15 @@ function render(){
     if(--b.life<=0)bolts.splice(k,1)}
   drawAgents();drawFx();
   octx.putImageData(img,0,0);
-  if(nightF>0||sv>0){octx.globalCompositeOperation='source-atop';
-    if(nightF>0){octx.fillStyle=`rgba(4,6,24,${nightF.toFixed(3)})`;octx.fillRect(0,0,W,H)}
-    if(sv>0){octx.fillStyle=sv===1?'rgba(255,206,90,.05)':sv===2?'rgba(255,120,30,.06)':'rgba(150,190,255,.09)';octx.fillRect(0,0,W,H)}
-    octx.globalCompositeOperation='source-over'}
-  buildLight();
-  const dpr=Math.min(window.devicePixelRatio||1,2);
+  if(lightAge<0||Math.abs(frame-lightAge)>=(Q===2?2:Q===1?3:5)){lightAge=frame;buildLight()}
+  octx.globalCompositeOperation='source-atop';octx.imageSmoothingEnabled=true;octx.drawImage(dcv,0,0,LW<<LS,LH<<LS);
+  if(sv>0){octx.fillStyle=sv===1?'rgba(255,206,90,.05)':sv===2?'rgba(255,120,30,.06)':'rgba(150,190,255,.09)';octx.fillRect(0,0,W,H)}
+  octx.globalCompositeOperation='source-over';
+  const dpr=DPR();
   ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#07070e';ctx.fillRect(0,0,cvs.width,cvs.height);
   ctx.imageSmoothingEnabled=false;
   ctx.setTransform(dpr*cam.s,0,0,dpr*cam.s,-cam.x*cam.s*dpr,-cam.y*cam.s*dpr);
-  drawSky(ctx,W,H);
+  skyCache();ctx.drawImage(skyCv,0,0);
   ctx.drawImage(off,0,0);
   ctx.save();ctx.globalCompositeOperation='lighter';ctx.imageSmoothingEnabled=true;ctx.drawImage(lcv,0,0,LW<<LS,LH<<LS);ctx.restore();
   for(let k=0;k<holesR.length;k+=2){const hx=holesR[k]+.5,hy=holesR[k+1]+.5,r0=7*sc();
@@ -1144,10 +1225,9 @@ function render(){
 // ---------- obloha ----------
 const BLK=new Uint8Array(64).fill(1);
 for(const t of [0,E.STEAM,E.SMOKE,E.FIRE,E.EMBER,E.ASH,E.BUBBLE,E.CLOUD,E.FLOWER,E.LEAF,E.WOOD,E.TIP,E.SEED,E.SNOW,E.TORCH,E.MUSH,E.CACTUS,E.GAS])BLK[t]=0;
-let skyTop=new Int16Array(0),skyM=new Uint8Array(0),skyW=new Uint8Array(0),skyStk=new Int32Array(0);
+let skyTop=new Int16Array(0);
 function calcSky(){
   if(skyTop.length!==W)skyTop=new Int16Array(W);
-  if(skyM.length!==W*H){skyM=new Uint8Array(W*H);skyW=new Uint8Array(W*H);skyStk=new Int32Array(W*H)}
   const y0=2*sc();
   for(let x=0;x<W;x++){let y=y0;
     for(;y<H-y0;y++){const i=y*W+x,t=type[i];if(!BLK[t])continue;
@@ -1155,21 +1235,32 @@ function calcSky(){
       if(t===E.WATER&&(data[i]&FALL))continue;
       if(BLK[type[i+W]]&&BLK[type[i+2*W]]&&BLK[type[i+3*W]]&&(BLK[type[i-1]]||BLK[type[i+1]]))break}
     skyTop[x]=y}
-  // otvorený vzduch: široké prázdne pásy spojené s vrchom (ostrovy, previsy), úzke tunely a jaskyne ostávajú tmavé
-  const minW=Math.max(20*sc(),Math.round(W*.08));skyW.fill(0);skyM.fill(0);
-  for(let y=y0;y<H-y0;y++){const row=y*W;let x=0;
-    while(x<W){let t=type[row+x];
-      if(BLK[t]&&(KIND[t]===4||(!(data[row+x]&FALL)&&BLK[type[row+x+W]]&&BLK[type[row+x+2*W]]))){x++;continue}
-      const st=x;x++;
-      while(x<W){t=type[row+x];if(BLK[t]&&(KIND[t]===4||(!(data[row+x]&FALL)&&BLK[type[row+x+W]]&&BLK[type[row+x+2*W]])))break;x++}
-      if(x-st>=minW)for(let k=st;k<x;k++)skyW[row+k]=1}}
-  let sp=0;const r2=y0*W;for(let x=0;x<W;x++)if(skyW[r2+x]){skyM[r2+x]=1;skyStk[sp++]=r2+x}
-  while(sp>0){const i=skyStk[--sp],x=i%W,y=(i/W)|0;
-    if(y>y0){const n=i-W;if(skyW[n]&&!skyM[n]){skyM[n]=1;skyStk[sp++]=n}}
-    if(y<H-y0-1){const n=i+W;if(skyW[n]&&!skyM[n]){skyM[n]=1;skyStk[sp++]=n}}
-    if(x>0){const n=i-1;if(skyW[n]&&!skyM[n]){skyM[n]=1;skyStk[sp++]=n}}
-    if(x<W-1){const n=i+1;if(skyW[n]&&!skyM[n]){skyM[n]=1;skyStk[sp++]=n}}}
+  // otvorenosť: obloha tečie zhora dole a pod previsy, pod nimi postupne prechádza do tmy
+  const full=1<<(2*LS),w=LW,n=LW*LH,cave=worldKind==='cave'||worldKind==='winter'||worldKind==='volcano'||worldKind==='forest';
+  const side=worldKind==='islands'?.99:cave?.88:.92,down=cave?.975:.999;
+  for(let k=0;k<n;k++)BLKL[k]=SO[k]+WO[k]>=full*.6?1:0;
+  for(let x=0;x<w;x++)OP[x]=1;
+  for(let y=1;y<LH;y++){const r=y*w;
+    for(let x=0;x<w;x++){const k=r+x;if(BLKL[k]){OP[k]=0;continue}const wide=(x===0||!BLKL[k-1])&&(x===w-1||!BLKL[k+1]);OP[k]=OP[k-w]*(wide?down:.86)}
+    for(let x=1;x<w;x++){const k=r+x;if(!BLKL[k]&&OP[k-1]*side>OP[k])OP[k]=OP[k-1]*side}
+    for(let x=w-2;x>=0;x--){const k=r+x;if(!BLKL[k]&&OP[k+1]*side>OP[k])OP[k]=OP[k+1]*side}}
+  for(let y=LH-2;y>0;y--){const r=y*w;
+    for(let x=0;x<w;x++){const k=r+x;if(!BLKL[k]&&OP[k+w]*side>OP[k])OP[k]=OP[k+w]*side}
+    for(let x=1;x<w;x++){const k=r+x;if(!BLKL[k]&&OP[k-1]*side>OP[k])OP[k]=OP[k-1]*side}
+    for(let x=w-2;x>=0;x--){const k=r+x;if(!BLKL[k]&&OP[k+1]*side>OP[k])OP[k]=OP[k+1]*side}}
+  for(let k=0;k<n;k++)SKL[k]=Math.min(1,Math.max(0,(OP[k]-.2)/.5));
+  // okraje pevných častí prevezmú oblohu od suseda, aby pri zemi nevznikal tmavý lem
+  for(let y=0;y<LH;y++)for(let x=0;x<w;x++){const k=y*w+x;let v=OP[k];
+    if(BLKL[k])for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const a=x+dx,b=y+dy;if(a>=0&&b>=0&&a<w&&b<LH&&OP[b*w+a]>v)v=OP[b*w+a]}
+    let q=Math.min(1,Math.max(0,(v-.32)/.3));q=Math.round(q*q*(3-2*q)*16);
+    if(q!==SKYV[k]){SKYV[k]=q;const cx=Math.min(CW-1,(x<<LS)>>4),cy=Math.min(CH-1,(y<<LS)>>4);
+      for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const a=cx+dx,b=cy+dy;if(a>=0&&b>=0&&a<CW&&b<CH)dirty[b*CW+a]=1}}}
+  spread(SKL,.945,.76);
 }
+// obloha sa kreslí do malého obrázka a obnovuje sa len občas
+const skyCv=document.createElement('canvas'),skyCtx=skyCv.getContext('2d');let skyAge=-99,skyKey='';
+function skyCache(){const key=W+'x'+H+worldKind;if(key!==skyKey||Math.abs(frame-skyAge)>=(Q===2?3:6)){
+  if(skyCv.width!==W||skyCv.height!==H){skyCv.width=W;skyCv.height=H}skyKey=key;skyAge=frame;skyCtx.clearRect(0,0,W,H);drawSky(skyCtx,W,H)}}
 const STARS=[];for(let i=0;i<220;i++)STARS.push({x:Math.random(),y:Math.pow(Math.random(),1.3)*.72,b:.35+Math.random()*.65,p:Math.random()*6.28,s:Math.random()<.12?2:1});
 const SCL=[];for(let i=0;i<9;i++)SCL.push({x:Math.random()*1.3-.15,y:.04+Math.random()*.28,w:.05+Math.random()*.07,sp:.00003+Math.random()*.00005});
 let shoot=null,rainAcc=0,rainbowA=0,lastRain=-9999;
@@ -1235,8 +1326,10 @@ function drawSky(c,cw,ch){
 // ---------- kamera ----------
 const cam={x:0,y:0,s:5};
 let vw=innerWidth,vh=innerHeight;
+// kvalita: 2 plná, 1 úspornejšia, 0 najúspornejšia. Appka ju uberie sama, keď zariadenie nestíha
+let Q=2;const DPR=()=>Math.min(window.devicePixelRatio||1,Q===2?2:Q===1?1.5:1);
 let wasLand=innerWidth>innerHeight;
-function resize(){vw=innerWidth;vh=innerHeight;const nl=vw>vh;if(nl!==wasLand){wasLand=nl;if(touchDev()&&type){setTimeout(()=>{initCam()},0)}}const dpr=Math.min(window.devicePixelRatio||1,2);cvs.width=Math.round(vw*dpr);cvs.height=Math.round(vh*dpr);clampCam()}
+function resize(){vw=innerWidth;vh=innerHeight;const nl=vw>vh;if(nl!==wasLand){wasLand=nl;if(touchDev()&&type){setTimeout(()=>{initCam()},0)}}const dpr=DPR();cvs.width=Math.round(vw*dpr);cvs.height=Math.round(vh*dpr);clampCam()}
 function minS(){return Math.max(vw/W,vh/H)}
 function maxS(){return (mode==='retro'?36:18)}
 function clampCam(){cam.s=Math.max(minS(),Math.min(maxS(),cam.s));
@@ -1571,7 +1664,7 @@ document.getElementById('recBtn').onclick=startRec;
 recLbl.onclick=()=>{if(recorder&&recorder.state!=='inactive')recorder.stop()};
 // ---------- gravitácia, naklápanie, zatrasenie ----------
 const gravSvg=document.querySelector('#gravBtn svg');
-function setGrav(k){g=(k+8)&7;gravSvg.style.transform=`rotate(${(g-2)*45}deg)`}
+function setGrav(k){const og=g;g=(k+8)&7;if(g!==og)wakeAll();gravSvg.style.transform=`rotate(${(g-2)*45}deg)`}
 document.getElementById('gravBtn').onclick=()=>{if(!tiltOn)setGrav(2)};
 document.getElementById('rotL').onclick=()=>setGrav(g+1);
 document.getElementById('rotR').onclick=()=>setGrav(g-1);
@@ -1695,7 +1788,7 @@ function drawMap(){
   if(!mapOn||kino){mmEl.hidden=true;return}
   mmEl.hidden=false;const cw=mmEl.clientWidth||72,ch=Math.round(cw*H/W),bw=cw*2,bh=ch*2;
   if(mmEl.width!==bw||mmEl.height!==bh){mmEl.width=bw;mmEl.height=bh;mmEl.style.height=ch+'px'}
-  mmc.imageSmoothingEnabled=true;mmc.setTransform(1,0,0,1,0,0);mmc.clearRect(0,0,bw,bh);mmc.save();mmc.scale(bw/W,bw/W);drawSky(mmc,W,H);mmc.restore();mmc.drawImage(off,0,0,bw,bh);
+  mmc.imageSmoothingEnabled=true;mmc.setTransform(1,0,0,1,0,0);mmc.clearRect(0,0,bw,bh);mmc.drawImage(skyCv,0,0,bw,bh);mmc.drawImage(off,0,0,bw,bh);
   const k=bw/W;mmc.strokeStyle='#f4a63b';mmc.lineWidth=2;
   const x0=Math.max(1,cam.x*k),y0=Math.max(1,cam.y*k),x1=Math.min(bw-1,(cam.x+vw/cam.s)*k),y1=Math.min(bh-1,(cam.y+vh/cam.s)*k);
   mmc.strokeRect(x0,y0,Math.max(4,x1-x0),Math.max(4,y1-y0))}
@@ -1706,7 +1799,7 @@ mmEl.addEventListener('pointerup',()=>{mmDrag=false});mmEl.addEventListener('poi
 // ---------- fotka a zdieľanie ----------
 function photoCanvas(){
   const k=Math.max(2,Math.round(1200/W));const c=document.createElement('canvas');c.width=W*k;c.height=H*k;const x=c.getContext('2d');
-  x.imageSmoothingEnabled=false;x.save();x.scale(k,k);drawSky(x,W,H);x.restore();x.drawImage(off,0,0,W*k,H*k);
+  x.imageSmoothingEnabled=false;x.drawImage(skyCv,0,0,W*k,H*k);x.drawImage(off,0,0,W*k,H*k);
   x.save();x.globalCompositeOperation='lighter';x.imageSmoothingEnabled=true;x.drawImage(lcv,0,0,(LW<<LS)*k,(LH<<LS)*k);x.restore();
   const fs=Math.round(2.6*k);x.font='600 '+fs+'px "Pixelify Sans", ui-monospace, monospace';x.textAlign='right';
   x.fillStyle='rgba(0,0,0,.5)';x.fillText('durica.si/stvoril',c.width-k*2+1,c.height-k*2+1);x.fillStyle='rgba(236,230,210,.9)';x.fillText('durica.si/stvoril',c.width-k*2,c.height-k*2);
@@ -2530,15 +2623,14 @@ resize();
 if(!loadFit())generate(desk()?'land':false);
 setGrav(g);
 initCam();
-const rotEl=document.getElementById('rot');
 document.getElementById('rotFs').onclick=async()=>{try{await document.documentElement.requestFullscreen();if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('landscape')}catch(_){toast('Otoč telefón ručne na šírku')}};
 function tryLock(){try{if(touchDev()&&screen.orientation&&screen.orientation.lock&&document.fullscreenElement)screen.orientation.lock('landscape').catch(()=>{})}catch(_){}}
 document.addEventListener('fullscreenchange',tryLock);
-let lastStep=0;
-function loop(now){
+const rotMQ=matchMedia('(pointer:coarse) and (orientation:portrait)');
+let lastStep=0,lastNow=0,acc=0,slowN=0,okN=0;
+function gameTick(){
   frame++;
-  const rotShown=getComputedStyle(rotEl).display!=='none';
-  if(!paused&&!rotShown){
+  if(!paused&&!rotMQ.matches){
     if(drawing&&last&&(typeof tool==='number')&&KIND[tool]!==4)paint(last.x,last.y);
     const t0=performance.now();
     const base=mode==='detail'&&lastStep<5.5?2:1;
@@ -2546,9 +2638,21 @@ function loop(now){
     for(let r=0;r<speed;r++){for(let k=0;k<base;k++){step();done++}updateAgents();updateSky();if(performance.now()-t0>15)break}
     lastStep=(performance.now()-t0)/Math.max(1,done);
   }
-  kinoCam();updateAudio();
+  kinoCam();
   if((frame%150)===0)checkChallenges();
-  render();if((frame%3)===0)drawMap();if((frame%6)===0)updateHud();requestAnimationFrame(loop)}
+  if((frame%6)===0)updateHud()}
+// keď je obrázok dlhodobo pomalý, uberie sa kvalita; späť sa už nepridáva, aby obraz neblikal
+function watchSpeed(dt){if(document.hidden||dt>250||rotMQ.matches){slowN=0;return}
+  if(dt>23)slowN+=1;else slowN=Math.max(0,slowN-.6);
+  if(slowN>90&&Q>0){Q--;slowN=0;resize()}}
+function loop(now){
+  requestAnimationFrame(loop);
+  let dt=lastNow?now-lastNow:16.67;lastNow=now;watchSpeed(dt);
+  if(dt>250)dt=16.67;if(Math.abs(dt-16.67)<2.5)dt=16.67;   // 60 krokov za sekundu na každom displeji
+  acc=Math.min(2.5,acc+dt*.06);
+  let n=0;while(acc>=.99&&n<2){acc=Math.max(0,acc-1);n++;gameTick()}
+  if(!n)return;
+  updateAudio();render();if((frame%4)===0||n>1)drawMap()}
 requestAnimationFrame(loop);
 if(oldWorldMsg)setTimeout(()=>toast('Starý úzky svet som odložil. Terárko je teraz na šírku'),3800);
 setTimeout(()=>toast(fine?'Kresli myšou, koliesko zoomuje':'Kresli prstom, dvoma prstami posúvaš a zoomuješ'),600);

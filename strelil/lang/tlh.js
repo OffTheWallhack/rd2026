@@ -70,7 +70,7 @@ ui: {
   'rules.origNote': 'BANG! pong wa\'DIch: ( ) Daq.',
   'rules.roles.t': 'Qu\'mey (pegh):', 'rules.roles': '⭐ yaS (Sheriff): Hoch Sov. nuHpInpu\' \'urwI\' je HoH. 🦹 nuHpInpu\' (Outlaws): yaS HoH. 🐍 \'urwI\' (Renegade): Qav yIn. 🔰 boQ (Deputy, vagh QujwI\'): yaS Hub. loS QujwI\': yaS, \'urwI\', cha\' nuHpIn.',
   'rules.turn.t': 'poHlIj:', 'rules.turn': '1) cha\' nav yItlhap, 2) navmey yIQuj ({c}: wa\'logh neH), 3) Qav: yInlIj mI\' — nav mI\' law\' Hutlh.',
-  'rules.controls.t': 'SeHlaw:', 'rules.controls': 'nav yIjon \'ej Dung yIjuS. DoS poQbogh nav: naQ \'ay\' — QujwI\'Daq yIchagh. pagh nav yI\'uy, QujwI\' yIwIv, {go} yI\'uy. nI\': nav pagh QujwI\' yI\'uy \'ej yIghap.',
+  'rules.controls.t': 'SeHlaw:', 'rules.controls': 'nav yIjon \'ej Dung yIjuS. DoS poQbogh nav: naQ \'ay\' — QujwI\'Daq yIchagh. pagh nav yI\'uy, QujwI\' yIwIv. DoS Hutchugh nav, {go} yI\'uy. nI\': nav pagh QujwI\' yI\'uy \'ej yIghap.',
   'rules.dist.t': 'chuq', 'rules.dist': ': QujwI\' Daq mI\' (raS bIng ghIchDaq). nuHlIj chuqDaq neH bIbach (nuH Hutlh: chuq wa\').',
   'rules.check.t': 'yIwuq!', 'rules.check': '= nav ghom nav Dung yIghoS — degh wuq (tIq, pIk…).',
   'rules.rewards.t': 'pop:', 'rules.rewards': 'nuHpIn DaHoHDI\': wej nav. boQ HoHDI\' yaS: Hoch nav chagh. HIq DutoD — Hegh DaHutlh.',

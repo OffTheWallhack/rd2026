@@ -70,7 +70,7 @@ ui: {
   'rules.origNote': 'W nawiasie oryginalna nazwa z BANG!, żebyście się połapali.',
   'rules.roles.t': 'Role (tajne):', 'rules.roles': '⭐ Szeryfa (Sheriff) znają wszyscy, a on chce zlikwidować bandytów i renegata. 🦹 Bandyci (Outlaws) chcą zastrzelić szeryfa. 🐍 Renegat (Renegade) chce zostać ostatni. 🔰 Zastępca (Deputy, od 5 graczy) chroni szeryfa. Przy 4 graczach: szeryf, renegat i 2 bandytów.',
   'rules.turn.t': 'Twoja tura:', 'rules.turn': '1) dobierasz 2 karty, 2) zagrywasz, ile chcesz kart ({c} tylko 1× na turę), 3) na końcu możesz mieć w ręce najwyżej tyle kart, ile masz żyć.',
-  'rules.controls.t': 'Sterowanie:', 'rules.controls': 'chwyć kartę i przeciągnij w górę. Karta z celem ciągnie strzałkę — upuść ją na gracza. Albo stuknij kartę, wybierz gracza i naciśnij {go}. Przytrzymaj palec na karcie lub graczu, by zobaczyć szczegóły.',
+  'rules.controls.t': 'Sterowanie:', 'rules.controls': 'chwyć kartę i przeciągnij w górę. Karta z celem ciągnie strzałkę — upuść ją na gracza. Albo stuknij kartę, wybierz gracza i karta leci. Karty bez celu potwierdzasz przyciskiem {go}. Przesuń palcem po ręce, by zobaczyć karty w powiększeniu. Przytrzymaj palec na karcie lub graczu, by zobaczyć szczegóły.',
   'rules.dist.t': 'Odległość', 'rules.dist': 'to liczba miejsc do gracza (krótszą drogą wokół stołu). Strzałem trafisz tylko gracza w zasięgu broni (bez broni zasięg 1).',
   'rules.check.t': 'Dobierz!', 'rules.check': '= odkrywa się wierzchnia karta talii i decyduje jej kolor (kier, pik…).',
   'rules.rewards.t': 'Nagrody:', 'rules.rewards': 'kto zastrzeli bandytę, dobiera 3 karty. Szeryf, który zastrzeli zastępcę, traci wszystkie karty. Piwo ratuje cię przed śmiercią automatycznie.',

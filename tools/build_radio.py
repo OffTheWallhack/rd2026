@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generátor rádia si/počúval: prečíta priečinky v pocuval/stanice/ a zapíše pocuval/program.json.
+"""Generátor rádia si/pocuval: prečíta priečinky v pocuval/stanice/ a zapíše pocuval/program.json.
 
 Spustenie:
   python3 tools/build_radio.py          # prepíše pocuval/program.json (len ak sa niečo zmenilo)

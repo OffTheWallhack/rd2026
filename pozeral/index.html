@@ -332,7 +332,7 @@ body.fs #rd-stats{display:none !important}
 
 <header class="top" id="top">
   <div class="wrap topbar-in topbar">
-    <a class="logo" href="#" id="logo" aria-label="Si pozeral – na začiatok">durica.<b class="si">si</b>/<b>pozeral</b></a>
+    <a class="logo" href="#" id="logo" aria-label="si/pozeral – na začiatok">durica.<b class="si">si</b>/<b>pozeral</b></a>
     <nav class="nav" aria-label="Menu">
       <a href="#kanaly">Kanály</a>
       <a href="#program">Program</a>
@@ -593,7 +593,7 @@ function vlajky(ci, text){
   if (text && j.length === 1 && j[0] === 'EN'){ const b = document.createElement('b'); b.textContent = 'ENGLISH'; w.appendChild(b); }
   return w;
 }
-const label = it => it.kind === 'ad' ? 'Reklamná prestávka' : it.kind === 'ident' ? 'Si pozeral' : it.show;
+const label = it => it.kind === 'ad' ? 'Reklamná prestávka' : it.kind === 'ident' ? 'si/pozeral' : it.show;
 const chName = ci => (ci + 1) + ' · ' + (CH[ci] ? CH[ci].k.nazov : '');
 const $ = id => document.getElementById(id);
 

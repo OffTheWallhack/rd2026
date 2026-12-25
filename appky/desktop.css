@@ -22,9 +22,9 @@ html.rd-lock, html.rd-page { overflow: hidden !important; }
 
 /* ---------- ikony ---------- */
 .rd-icons { position: absolute; left: 6px; top: 6px; bottom: 40px; display: flex; flex-direction: column; flex-wrap: wrap; align-content: flex-start; gap: 6px 2px; }
-.rd .rd-icon { width: 88px; padding: 4px 2px 3px; background: none; border: 0; display: flex; flex-direction: column; align-items: center; gap: 5px; color: #fff; text-align: center; }
+.rd .rd-icon { width: 92px; padding: 4px 2px 3px; background: none; border: 0; display: flex; flex-direction: column; align-items: center; gap: 5px; color: #fff; text-align: center; }
 .rd-icon img { width: 64px; height: 64px; image-rendering: pixelated; }
-.rd-icon span { max-width: 100%; padding: 1px 3px; line-height: 1.2; text-shadow: 1px 1px 0 #000; overflow-wrap: anywhere; border: 1px dotted transparent; }
+.rd-icon span { max-width: 100%; padding: 1px 0; letter-spacing: -.02em; line-height: 1.2; text-shadow: 1px 1px 0 #000; overflow-wrap: anywhere; border: 1px dotted transparent; }
 .rd-icon:focus { outline: 0; }
 .rd-icon.sel img, .rd-icon:focus-visible img { filter: brightness(.7) contrast(1.15) sepia(.6) hue-rotate(190deg) saturate(2.5); }
 .rd-icon.sel span, .rd-icon:focus-visible span { background: var(--rd-navy); text-shadow: none; border-color: #ffff80; }

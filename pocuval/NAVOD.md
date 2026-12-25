@@ -1,4 +1,4 @@
-# si/počúval – návod
+# si/pocuval – návod
 
 Rádio je na **durica.si/pocuval**. Stanice bežia stále (ako skutočné rádio): kto sa naladí,
 začuje to, čo práve hrá. Medzi skladbami a nad nimi hovoria tvoje hlášky a hudba sa pri nich stíši.

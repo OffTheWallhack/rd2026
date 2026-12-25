@@ -577,7 +577,7 @@ window.POZERAL = {
     { id:'8H47R46HuMg', ep:'Kačeří příběhy – znělka', lang:'CZ', sek:60, kanaly:[1] }
   ],
 
-  /* Tvoje vlastné videá (znelky Si pozeral). Mp4 nahraj do priečinka pozeral/videa/.
+  /* Tvoje vlastné videá (znelky si/pozeral). Mp4 nahraj do priečinka pozeral/videa/.
      Príklad: { src:'videa/znelka-1.mp4', ep:'Znelka', sek:10 }  alebo  { id:'YOUTUBE_ID', ep:'Predel', sek:15 } */
   znelky: [
   ]

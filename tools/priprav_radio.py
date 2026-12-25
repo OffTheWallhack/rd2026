@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Priprav nahrávky pre si/počúval (ffmpeg).
+"""Priprav nahrávky pre si/pocuval (ffmpeg).
 
   python3 tools/priprav_radio.py VSTUP VYSTUP            # hudba / DJ set
   python3 tools/priprav_radio.py VSTUP VYSTUP --hlas     # tvoje hlášky z telefónu

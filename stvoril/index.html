@@ -1978,10 +1978,10 @@ document.getElementById('photoBtn').onclick=async()=>{closeMenu();const b=await 
 document.getElementById('photoViewBtn').onclick=async()=>{closeMenu();await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));const b=await toBlobP(cvs);if(b)saveBlob('si-stvoril-pohlad-'+stamp()+'.png',b,'Fotka pohľadu uložená');else toast('Fotka sa nepodarila')};
 async function shareFile(blob,name,type,title){
   const file=new File([blob],name,{type});
-  if(navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){try{await navigator.share({files:[file],title:'Si stvoril',text:title});return}catch(e){if(e&&e.name==='AbortError')return}}
+  if(navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){try{await navigator.share({files:[file],title:'si/stvoril',text:title});return}catch(e){if(e&&e.name==='AbortError')return}}
   saveBlob(name,blob,'Zdieľanie tu nejde, súbor sa uložil')}
-document.getElementById('shareBtn').onclick=async()=>{closeMenu();const b=await toBlobP(photoCanvas());if(b)shareFile(b,'si-stvoril.png','image/png','Môj svet v Si stvoril: durica.si/stvoril');else toast('Fotka sa nepodarila')};
-document.getElementById('shareWorldBtn').onclick=()=>{closeMenu();shareFile(new Blob([worldJSON()],{type:'application/json'}),'si-stvoril-svet.json','application/json','Môj svet v Si stvoril. Otvoríš ho cez Načítať zo súboru na durica.si/stvoril')};
+document.getElementById('shareBtn').onclick=async()=>{closeMenu();const b=await toBlobP(photoCanvas());if(b)shareFile(b,'si-stvoril.png','image/png','Môj svet v si/stvoril: durica.si/stvoril');else toast('Fotka sa nepodarila')};
+document.getElementById('shareWorldBtn').onclick=()=>{closeMenu();shareFile(new Blob([worldJSON()],{type:'application/json'}),'si-stvoril-svet.json','application/json','Môj svet v si/stvoril. Otvoríš ho cez Načítať zo súboru na durica.si/stvoril')};
 const mapBtn=document.getElementById('mapBtn');
 function renderMapBtn(){mapBtn.classList.toggle('on',mapOn);mapBtn.textContent=mapOn?'Mapa sveta: zapnutá':'Mapa sveta: vypnutá'}
 mapBtn.onclick=()=>{mapOn=!mapOn;saveSettings();renderMapBtn();drawMap()};
@@ -2011,7 +2011,7 @@ const fileIn=document.getElementById('fileIn');
 document.getElementById('fileLoadBtn').onclick=()=>fileIn.click();
 fileIn.onchange=()=>{const f=fileIn.files&&fileIn.files[0];if(!f)return;const rd=new FileReader();
   rd.onload=()=>{let ok=false;try{ok=applyWorld(JSON.parse(rd.result))}catch(_){ok=false}
-    if(ok){undoStack=[];undoBtn.disabled=true;initCam();closeMenu();save();toast('Svet načítaný')}else toast('Tento súbor nie je svet zo Si stvoril');fileIn.value=''};
+    if(ok){undoStack=[];undoBtn.disabled=true;initCam();closeMenu();save();toast('Svet načítaný')}else toast('Tento súbor nie je svet zo si/stvoril');fileIn.value=''};
   rd.readAsText(f)};
 setInterval(()=>{if(!paused)save()},12000);
 addEventListener('pagehide',save);

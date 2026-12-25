@@ -19,6 +19,18 @@ python3 nove.py 440 26 r/ meno        # vykreslí r/meno_a.png a r/meno_b.png
 python3 post3d.py r/ ../../img/brand/3d meno   # pridá tieň a uloží webp
 ```
 
+## Ikony appiek (`ikony.py`, `ikony_web.py`)
+
+Appky so `si/` majú červený lakovaný predmet s bielym D na tmavom betóne. Hry a appky s vlastným menom majú ten istý betón a svetlo, ale vlastnú farbu a predmet. Red Bull logá sa na ikony nedávajú.
+
+```
+python3 ikony.py 640 64 r/i/ strelil      # vykreslí r/i/strelil_a.png a _b.png
+python3 ikony_web.py r/i/                 # náhľad r/i/nahlad.png
+python3 ikony_web.py r/i/ --ulozit        # zapíše všetky veľkosti, karty na titulku a obrázky na linky
+```
+
+Nová ikona: funkcia a riadok v `ALL` (`ikony.py`), cesty v `KDE` a farba steny vo `FARBA` (`ikony_web.py`). Názov appky sa píše všade rovnako: `si/nazov`, malými, bez medzery a bez diakritiky.
+
 ## Obrázky článkov (`img/blog/`)
 
 Každý kreslený článok má malú 3D scénu z dvoch vrstiev: stena s podlahou (`<adresa>-b.webp`) a veci pred ňou (`<adresa>-f.webp`). Veci smú vyčnievať z rámu a pri scrollovaní sa hýbu inak než stena. Články s fotkou alebo záberom z hry majú svoj obrázok a pred ním 3D predmet.

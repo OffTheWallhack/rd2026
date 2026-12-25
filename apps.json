@@ -54,7 +54,7 @@
     {
       "id": "vibecodoval",
       "name": "si/vibecodoval",
-      "short": "Vibecodoval",
+      "short": "si/vibecodoval",
       "group": "nastroje",
       "url": "vibecodoval/",
       "icon": "vibecodoval/ikony/icon-192.png",
@@ -118,7 +118,7 @@
     {
       "id": "zine",
       "name": "Zine.sk",
-      "short": "zine.sk",
+      "short": "Zine.sk",
       "group": "nastroje",
       "url": "zine/",
       "icon": "appky/img/zine-192.png",
@@ -142,24 +142,24 @@
         "section": "nove",
         "order": 0,
         "banner": "t-zine.webp",
-        "title": "zine.sk",
+        "title": "Zine.sk",
         "line": "filtre, pasparty, texty ako v IG storke",
         "gc": "zine"
       },
       "titulka": {
         "order": 0,
-        "img": "zine/thumb.webp",
+        "img": "appky/img/karty/zine.webp",
         "w": 512,
         "h": 512,
-        "alt": "zine.sk",
+        "alt": "Zine.sk",
         "sk": "Appka na mobil: z fotiek urobíš zine, vytlačíš ho doma a poskladáš podľa návodu.",
         "en": "A phone app: turn photos into a zine, print it at home and fold it with the guide."
       }
     },
     {
       "id": "strelil",
-      "name": "Si strelil",
-      "short": "Si strelil",
+      "name": "si/strelil",
+      "short": "si/strelil",
       "group": "hry",
       "url": "strelil/",
       "icon": "appky/img/strelil-192.png",
@@ -189,10 +189,10 @@
       },
       "titulka": {
         "order": 5,
-        "img": "strelil/thumb.webp",
+        "img": "appky/img/karty/strelil.webp",
         "w": 512,
         "h": 512,
-        "alt": "Si strelil",
+        "alt": "si/strelil",
         "sk": "Westernová kartová hra so skrytými rolami. Založ miestnosť, pošli kód partii a hrajte z mobilov.",
         "en": "A Wild West card game with hidden roles. Create a room, send the code and play on your phones."
       }
@@ -200,7 +200,7 @@
     {
       "id": "drift",
       "name": "Event Car Game",
-      "short": "Car Game",
+      "short": "Event Car",
       "group": "hry",
       "url": "appky/event-car-drift/",
       "icon": "appky/img/drift-192.png",
@@ -230,7 +230,7 @@
       },
       "titulka": {
         "order": 20,
-        "img": "appky/event-car-drift/img/car-zubor.webp",
+        "img": "appky/img/karty/drift.webp",
         "w": 512,
         "h": 512,
         "alt": "Event Car Game",
@@ -271,7 +271,7 @@
       },
       "titulka": {
         "order": 5,
-        "img": "appky/grand-theft-bratislava/thumb.webp",
+        "img": "appky/img/karty/gtb.webp",
         "w": 512,
         "h": 512,
         "alt": "Grand Theft Bratislava",
@@ -305,9 +305,9 @@
       },
       "titulka": {
         "order": 30,
-        "img": "img/blog/usage-of-empires-sm.webp",
-        "w": 800,
-        "h": 450,
+        "img": "appky/img/karty/uoe.webp",
+        "w": 512,
+        "h": 512,
         "alt": "Usage of Empires",
         "name": "Usage of Empires 1 a 2",
         "sk": "Dve hry o dedine, stavané len cez AI. V príprave.",
@@ -523,7 +523,7 @@
       },
       "titulka": {
         "order": 1,
-        "img": "pochopil/thumb.webp",
+        "img": "appky/img/karty/pochopil.webp",
         "w": 512,
         "h": 512,
         "alt": "si/pochopil",
@@ -534,7 +534,7 @@
     {
       "id": "dizajnoval",
       "name": "si/dizajnoval",
-      "short": "Dizajnoval",
+      "short": "si/dizajnoval",
       "group": "nastroje",
       "url": "dizajnoval/",
       "icon": "appky/img/dizajnoval-192.png",
@@ -563,7 +563,7 @@
       },
       "titulka": {
         "order": 0,
-        "img": "dizajnoval/thumb.webp",
+        "img": "appky/img/karty/dizajnoval.webp",
         "w": 512,
         "h": 512,
         "alt": "si/dizajnoval",
@@ -573,8 +573,8 @@
     },
     {
       "id": "led",
-      "name": "LED IT ROLL",
-      "short": "LED IT ROLL",
+      "name": "LED It Roll",
+      "short": "LED It Roll",
       "group": "nastroje",
       "url": "appky/led-it-roll/",
       "icon": "appky/img/led-192.png",
@@ -651,8 +651,8 @@
     },
     {
       "id": "stvoril",
-      "name": "Si stvoril",
-      "short": "Si stvoril",
+      "name": "si/stvoril",
+      "short": "si/stvoril",
       "group": "hry",
       "url": "stvoril/",
       "icon": "appky/img/stvoril-192.png",
@@ -682,10 +682,10 @@
       },
       "titulka": {
         "order": 40,
-        "img": "stvoril/thumb.webp",
+        "img": "appky/img/karty/stvoril.webp",
         "w": 512,
         "h": 512,
-        "alt": "Si stvoril",
+        "alt": "si/stvoril",
         "sk": "Pixelové terárko v prehliadači. Sypeš piesok, vodu a lávu a pozeráš, čo sa stane.",
         "en": "A pixel terrarium in your browser. Pour sand, water and lava and watch what happens."
       }
@@ -693,7 +693,7 @@
     {
       "id": "tmgc",
       "name": "si/tmgc",
-      "short": "Tmgc",
+      "short": "si/tmgc",
       "group": "hry",
       "url": "tmgc/",
       "icon": "tmgc/ikony/icon-192.png",
@@ -716,8 +716,8 @@
     },
     {
       "id": "pocuval",
-      "name": "si/počúval",
-      "short": "Počúval",
+      "name": "si/pocuval",
+      "short": "si/pocuval",
       "group": "dj",
       "url": "pocuval/",
       "icon": "appky/img/pocuval-192.png",

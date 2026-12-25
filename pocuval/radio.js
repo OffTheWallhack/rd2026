@@ -1,4 +1,4 @@
-/* si/počúval: rádio.
+/* si/pocuval: rádio.
    - stanice sa berú z program.json (zapisuje ich tools/build_radio.py z priečinkov v stanice/)
    - stanice bežia "živo": čo hrá, vyplýva z hodín, takže po prepnutí tam nájdeš to, čo by práve hralo
    - hlásky DJ-a sa púšťajú cez úvod skladby, hudba sa pri nich pomaly stíši a potom sa vráti
@@ -366,7 +366,7 @@
     if (!('mediaSession' in navigator) || !cur) return;
     try {
       const tr = P.st === cur && cur.tracks[P.idx];
-      navigator.mediaSession.metadata = new MediaMetadata({ title: tr ? trackLine(tr) : cur.name, artist: cur.name + ' · ' + cur.freq.toFixed(1) + ' FM', album: 'si/počúval' });
+      navigator.mediaSession.metadata = new MediaMetadata({ title: tr ? trackLine(tr) : cur.name, artist: cur.name + ' · ' + cur.freq.toFixed(1) + ' FM', album: 'si/pocuval' });
       navigator.mediaSession.playbackState = on ? 'playing' : 'paused';
       navigator.mediaSession.setActionHandler('previoustrack', () => seek(-1));
       navigator.mediaSession.setActionHandler('nexttrack', () => seek(1));

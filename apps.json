@@ -52,6 +52,38 @@
   ],
   "apps": [
     {
+      "id": "vibecodoval",
+      "name": "si/vibecodoval",
+      "short": "Vibecodoval",
+      "group": "nastroje",
+      "url": "vibecodoval/",
+      "icon": "vibecodoval/ikony/icon-192.png",
+      "desc": {
+        "sk": "Checklist pre appky z AI: 40 vecí pred spustením, ku každej prompt. Každý projekt má vlastný zoznam.",
+        "en": "Checklist for AI-built apps: 40 things to do before launch, each with a prompt. One list per project."
+      },
+      "visibility": "public",
+      "embed": true,
+      "away": true,
+      "allow": "clipboard-write",
+      "win": [
+        1000,
+        760
+      ],
+      "sitemap": {
+        "priority": 0.7
+      },
+      "status": "new",
+      "linky": {
+        "section": "nove",
+        "order": -2,
+        "banner": "t-vibecodoval.webp",
+        "title": "si/vibecodoval",
+        "line": "40 vecí, kým pustíš appku z AI von",
+        "gc": "vibecodoval"
+      }
+    },
+    {
       "id": "skenoval",
       "name": "si/skenoval",
       "short": "si/skenoval",

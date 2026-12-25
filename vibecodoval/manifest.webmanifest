@@ -1,0 +1,26 @@
+{
+  "name": "si/vibecodoval",
+  "short_name": "vibecodoval",
+  "description": "40 vecí, ktoré treba vyriešiť, kým appku z AI pustíš medzi ľudí. Pri každej je vysvetlenie po ľudsky a prompt na skopírovanie. Každý projekt má vlastný zoznam.",
+  "lang": "sk",
+  "id": "/vibecodoval/",
+  "start_url": "/vibecodoval/",
+  "scope": "/vibecodoval/",
+  "display": "standalone",
+  "background_color": "#17171C",
+  "theme_color": "#17171C",
+  "icons": [
+    {
+      "src": "ikony/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "ikony/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

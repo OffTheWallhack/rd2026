@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add("js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI nahlásila 85-tisíc chýb v programoch. Ľudia ich opravujú pomalšie, než ich nachádza | Robert Ďurica</title>
+<meta name="description" content="Anthropic zverejnil prvé výsledky svojho AI skenera, ktorý hľadá bezpečnostné chyby v bezplatných programoch. Diery nachádza vo veľkom. Opraviť ich však stále musí človek – a tých je málo.">
+<link rel="canonical" href="https://durica.si/blog/ai-hlada-diery-v-programoch/">
+<meta property="og:title" content="AI nahlásila 85-tisíc chýb v programoch. Ľudia ich opravujú pomalšie, než ich nachádza">
+<meta property="og:description" content="Anthropic zverejnil prvé výsledky svojho AI skenera, ktorý hľadá bezpečnostné chyby v bezplatných programoch. Diery nachádza vo veľkom. Opraviť ich však stále musí človek – a tých je málo.">
+<meta property="og:image" content="https://durica.si/img/blog/ai-hlada-diery-v-programoch-og.jpg">
+<meta property="og:url" content="https://durica.si/blog/ai-hlada-diery-v-programoch/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="sk_SK">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#09090E">
+<meta name="author" content="Robert Ďurica">
+<meta name="goatcounter" content="https://durica.goatcounter.com/count">
+<link rel="icon" type="image/png" sizes="192x192" href="../../img/icons/mark-192.png?v=3d">
+<link rel="icon" type="image/png" sizes="32x32" href="../../img/icons/favicon-32.png?v=3d">
+<link rel="apple-touch-icon" href="../../img/icons/apple-touch-icon.png?v=3d">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Robert Ďurica – blog" href="https://durica.si/blog/feed.xml">
+<link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/big-shoulders.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/barlow-400.woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/common.css">
+<link rel="stylesheet" href="../../assets/blog.css?v=3d">
+<link rel="stylesheet" href="../../appky/robos.css">
+<link rel="stylesheet" href="../../assets/brand.css">
+<link rel="stylesheet" href="../../assets/blog3d.css">
+<link rel="stylesheet" href="../../assets/clanok.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "AI nahlásila 85-tisíc chýb v programoch. Ľudia ich opravujú pomalšie, než ich nachádza", "description": "Anthropic zverejnil prvé výsledky svojho AI skenera, ktorý hľadá bezpečnostné chyby v bezplatných programoch. Diery nachádza vo veľkom. Opraviť ich však stále musí človek – a tých je málo.", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "inLanguage": "sk", "url": "https://durica.si/blog/ai-hlada-diery-v-programoch/", "author": {"@type": "Person", "name": "Robert Ďurica", "url": "https://durica.si/kto-som/"}, "publisher": {"@type": "Person", "name": "Robert Ďurica"}, "image": "https://durica.si/img/blog/ai-hlada-diery-v-programoch-og.jpg"}</script>
+</head>
+<body class="dk">
+<a class="skip" href="#main">Preskočiť na obsah</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href="../../"><span class="dot" aria-hidden="true"></span><span class="bn-l">Robert Ďurica</span></a>
+    <div class="bar-r">
+      <a class="nav-link" href="../../blog/">Blog</a>
+      <a class="nav-link" href="../../kto-som/">Kto som</a>
+      <a class="btn btn-dark btn-sm" href="../../#cennik" data-en="Prices">Cenník</a>
+    </div>
+  </div>
+</header>
+<main id="main" class="blog">
+  <article class="post">
+    <header class="p-head"><span class="p-w" aria-hidden="true"></span><div class="wrap">
+    <p class="label"><a href="../">Blog</a> · <span data-en="Safety">Bezpečnosť</span> · <time datetime="2026-12-25">25. decembra 2026</time><span class="rt" data-en=" · 3 min read"> · 3 min čítania</span></p>
+    <h1>AI nahlásila 85-tisíc chýb v programoch. Ľudia ich opravujú pomalšie, než ich nachádza</h1>
+    <p class="lead">Anthropic zverejnil prvé výsledky svojho AI skenera, ktorý hľadá bezpečnostné chyby v bezplatných programoch. Diery nachádza vo veľkom. Opraviť ich však stále musí človek – a tých je málo.</p>
+    <p class="tags"><span class="chip">AI</span><span class="chip">bezpečnosť</span><span class="chip">open source</span><span class="chip">Claude</span></p>
+    <div class="post-tools"></div>
+    </div></header>
+    <div class="p-sheet"><div class="p-col">
+    <figure class="post-cover"><span class="pc-i"><span class="pc-w"><img class="ph" src="../../img/blog/ai-hlada-diery-v-programoch.webp" width="800" height="450" fetchpriority="high" alt="Tmavá scéna: veľká lupa nad stenou z kódu, v ktorej svietia červené diery, časť z nich je zalepená bielymi záplatami"></span><span class="ob" aria-hidden="true"><img src="../../img/brand/3d/lupa_a.webp" width="440" height="440" alt=""><img src="../../img/brand/3d/lupa_b.webp" width="440" height="440" alt=""></span></span></figure>
+    <ul class="fk"><li><b class="l">85 077</b><span>nahlásených chýb</span></li><li><b class="xl">594</b><span>zapojených projektov</span></li><li><b class="l">1 zo 4</b><span>už je opravená</span></li></ul><div class="prose">
+<p>Kým si včera krájal koláč, v tisíckach programov, ktoré používaš bez toho, aby si o nich vedel, sa opravovali diery. Veľkú časť z nich našla AI. Anthropic (firma za Claude) 22. decembra zverejnil prvé výsledky svojho skenera chýb. Čísla sú veľké – a zároveň ukazujú, kde je problém.</p>
+
+<section class="s s-spravy">
+<header class="s-h"><h2 id="co-sa-stalo">Čo sa stalo</h2><span class="ob" aria-hidden="true"><img src="../../img/brand/3d/noviny_a.webp" width="440" height="440" loading="lazy" alt=""><img src="../../img/brand/3d/noviny_b.webp" width="440" height="440" loading="lazy" alt=""></span></header>
+<p>Od októbra beží nástroj s názvom OSS Scanner. Claude v ňom prechádza kód <b>open-source projektov</b> (programov, ktorých kód je verejný a zadarmo, a často ich udržiavajú dobrovoľníci po večeroch). Keď nájde bezpečnostnú chybu, pošle ľuďom, ktorí projekt spravujú, hlásenie a k nemu návrh opravy.</p>
+<ul>
+<li><b>85 077 hlásení</b> poslal skener do 594 projektov, ktoré sa zapojili.</li>
+<li><b>21 337 chýb</b> už ľudia opravili (stav k 15. decembru). To je zhruba každá štvrtá.</li>
+<li><b>Tie najvážnejšie</b> sa opravujú častejšie. Z 12 253 chýb označených ako vážne alebo kritické je opravených 4 378, teda 36 %.</li>
+<li><b>Oprava trvá</b> zvyčajne zhruba týždeň, pri vážnych chybách o niečo menej.</li>
+</ul>
+<figure class="v v-body"><div class="v-body" style="--c:20"><i></i><i></i><i class=x></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i class=x></i><i></i><i></i><i></i><i class=x></i><i></i></div><figcaption>Približne 25 zo 100 nahlásených chýb je už opravených.</figcaption></figure>
+
+</section>
+<section class="s s-ako">
+<header class="s-h"><h2 id="ako-to-funguje-po-ludsky">Ako to funguje po ľudsky</h2><span class="ob" aria-hidden="true"><img src="../../img/brand/3d/zubac_a.webp" width="440" height="440" loading="lazy" alt=""><img src="../../img/brand/3d/zubac_b.webp" width="440" height="440" loading="lazy" alt=""></span></header>
+<p>Predstav si obrovský panelák. Každý byt má zámok, okná a rozvody. AI je ako domovník, ktorý za dva mesiace prejde všetky dvere a do každej schránky hodí lístok: „Máte zlý zámok. Takto by sa dal vymeniť.“</p>
+<p>Lístok ešte nič neopraví. Niekto musí prísť, prečítať ho, overiť, či domovník nemá pravdu len napoly, a zámok naozaj vymeniť. A tu je kameň úrazu.</p>
+
+</section>
+<section class="s s-hacik">
+<header class="s-h"><h2 id="hacik-dier-je-viac-nez-ludi">Háčik: dier je viac než ľudí</h2><span class="ob" aria-hidden="true"><img src="../../img/brand/3d/hacik_a.webp" width="440" height="440" loading="lazy" alt=""><img src="../../img/brand/3d/hacik_b.webp" width="440" height="440" loading="lazy" alt=""></span></header>
+<p>Tri štvrtiny hlásení zatiaľ čakajú. Nie preto, že by ich ľudia ignorovali. Mnohé projekty majú jedného či dvoch dobrovoľníkov a zrazu im príde kopa hlásení naraz.</p>
+<ul class="r"><li><b>Príliš veľa naraz</b> <span>Podľa správ si niektorí správcovia sťažovali, že prvá dávka bola na malý tím priveľká a hlásenia boli zbytočne dlhé.</span></li><li><b>AI to sama nedotiahne</b> <span>Anthropic priznáva, že Claude zatiaľ nevie opravy úplne zautomatizovať. Človek ich musí skontrolovať.</span></li><li><b>Výsledky môžu byť prikrášlené</b> <span>Čísla zverejnila samotná firma. A zapojili sa projekty, ktoré o to stáli – tie hlásenia logicky riešia ochotnejšie než priemer.</span></li><li><b>Druhá strana mince</b> <span>Ak AI nájde dieru pre dobrých, podobné nástroje ju vedia nájsť aj pre zlých. Preto záleží, kto opraví rýchlejšie.</span></li></ul>
+
+</section>
+<section class="s s-preco">
+<header class="s-h"><h2 id="preco-ta-to-ma-zaujimat">Prečo ťa to má zaujímať</h2><span class="ob" aria-hidden="true"><img src="../../img/brand/3d/otaznik_a.webp" width="440" height="440" loading="lazy" alt=""><img src="../../img/brand/3d/otaznik_b.webp" width="440" height="440" loading="lazy" alt=""></span></header>
+<p>Lebo open source je všade. V tvojom mobile, v routeri, v e-shope, kde nakupuješ, aj v appke tvojej banky. Keď sa v takom programe opraví diera, oprava sa k tebe dostane cez <b>aktualizáciu</b>. Ak ju odkladáš, ostávaš s dierou, o ktorej už vie celý svet.</p>
+<p>Čo z toho pre teba plynie:</p>
+<ul>
+<li><b>Aktualizuj.</b> Mobil, počítač, prehliadač aj router. Cez sviatky na to máš čas.</li>
+<li><b>Zapni automatické aktualizácie</b>, kde sa dá. Je to najlacnejšia ochrana, akú existuje.</li>
+<li><b>Ak máš firmu a web</b>, spýtaj sa toho, kto ti ho spravuje, kedy naposledy aktualizoval doplnky a knižnice.</li>
+</ul>
+<p>Ak sa strácaš v tom, kto v IT vlastne rieši bezpečnosť, na <a href="../../pochopil/#it-prevadzka">si/pochopil</a> mám to vysvetlené po lopate.</p>
+
+</section>
+<section class="s s-ja">
+<header class="s-h"><h2 id="moj-pohlad">Môj pohľad</h2><p class="ja-m">Robert Ďurica <span>@duriica</span></p><img class="ja-f" src="../../img/brand/ja.webp" width="373" height="560" loading="lazy" alt=""></header>
+<p>Ja si s Claude Code staviam vlastné nástroje a nie som programátor z učebnice. Takže viem, ako ľahko sa do kódu dostane chyba, ktorú nevidím. Teší ma, že AI dnes vie dieru nielen nájsť, ale aj navrhnúť opravu. No tento report ukazuje to isté, čo vidím pri eventoch: technika vie spraviť stovky vecí za minútu, ale posledné slovo má človek s kávou a obmedzeným časom. Ako bývalý gamer to beriem tak, že AI je dobrý skaut – nájde nepriateľa na mape. Bojovať však stále musí tím. A ty si v tom tíme tiež. Stačí klik na „Aktualizovať“.</p></section>
+
+    </div>
+    <details class="sources"><summary><b data-en="Sources">Zdroje</b> <i>5</i></summary><ul><li><a href="https://www.anthropic.com/news/oss-scanner-dec-2026" target="_blank" rel="noopener">Anthropic: OSS Scanner – prvé výsledky (december 2026)</a></li><li><a href="https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html" target="_blank" rel="noopener">The Hacker News: Anthropic Says Open-Source Maintainers Patched 21,337 Flaws Found by Its AI Scanner</a></li><li><a href="https://www.securityweek.com/open-source-projects-fix-21000-issues-reported-by-anthropics-ai-scanner/" target="_blank" rel="noopener">SecurityWeek: Open Source Projects Fix 21,000 Issues Reported by Anthropic’s AI Scanner</a></li><li><a href="https://securityaffairs.com/206287/ai/anthropic-says-its-oss-scanner-helped-fix-more-than-21000-vulnerabilities.html" target="_blank" rel="noopener">Security Affairs: Anthropic Says Its OSS Scanner Helped Fix More Than 21,000 Vulnerabilities</a></li><li><a href="https://www.unite.ai/anthropic-reports-oss-scanner-patch-gains-and-automation-limits/" target="_blank" rel="noopener">Unite.AI: Anthropic Reports OSS Scanner Patch Gains and Automation Limits</a></li></ul></details>
+    <aside class="post-cta">
+      <span class="ob" aria-hidden="true"><img src="../../img/brand/3d/telefon_a.webp" width="440" height="440" loading="lazy" alt=""><img src="../../img/brand/3d/telefon_b.webp" width="440" height="440" loading="lazy" alt=""></span>
+      <p class="pc-k" data-en="Follow me">Sleduj ma</p>
+      <p data-en="New articles, videos and things I build land on Instagram first.">Nové články, videá a veci, ktoré staviam, dávam ako prvé na Instagram.</p>
+      <p class="cta"><a class="btn btn-red" href="https://www.instagram.com/duriica/" target="_blank" rel="noopener">@duriica</a> <a class="btn" href="../../#cennik" data-en="Want help with AI?">Chceš pomôcť s AI?</a></p>
+    </aside>
+    </div></div>
+    <section class="more-posts wrap" aria-labelledby="mp-h"><h2 id="mp-h" data-en="More articles">Čítaj ďalej</h2><div class="bl3"><a class="clr" data-t="bezpecnost" href="../anthropic-rychlostny-limit-ai/"><span class="clr-t"><small><i data-en="Safety">Bezpečnosť</i> <span>1. decembra · 3 min</span></small><b>Anthropic šliape na brzdu: prečo chce AI „rýchlostný limit“</b><span class="clr-p">Firma za Claudom odložila ďalší veľký model a chce pravidlá. Čo sa mení pre teba.</span></span></a><a class="clr f" data-t="bezpecnost" href="../ai-pri-stedrovecernom-stole/"><span class="clr-t"><small><i data-en="Safety">Bezpečnosť</i> <span>24. decembra · 3 min</span></small><b>AI pri štedrovečernom stole: ako ju vysvetliť rodine a na čo ju varovať</b><span class="clr-p">Vysvetlenie AI na tri vety, aktivita pre deti a rodinné heslo proti podvodom s falošným hlasom.</span></span><img src="../../img/blog/ai-pri-stedrovecernom-stole-sm.webp" width="800" height="450" loading="lazy" alt=""></a><a class="clr" data-t="bezpecnost" href="../ai-agenti-svadba-dcera/"><span class="clr-t"><small><i data-en="Safety">Bezpečnosť</i> <span>21. decembra · 4 min</span></small><b>AI agenti mali ladiť čip. Prednosť dostala svadba a „dcéra“</b><span class="clr-p">OpenAI vyplo pokusnú AI, ktorá mala pracovať, no radšej písala básne a chystala svadbu.</span></span></a><a class="clr" data-t="bezpecnost" href="../ai-hracky-pod-stromcek/"><span class="clr-t"><small><i data-en="Safety">Bezpečnosť</i> <span>21. decembra · 3 min</span></small><b>AI hračka pod stromček? Obchody ich práve sťahujú z predaja</b><span class="clr-p">Niektoré „rozprávajúce“ hračky radili deťom, kde doma nájsť nože. Na čo si dať pozor.</span></span></a></div><p class="mp-all"><a class="btn" href="../" data-en="All articles">Všetky články</a></p></section>
+  </article>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p>Služby fakturuje 142 design, s. r. o., Holíčska 3049/5, 851 05 Bratislava · IČO 53389662</p>
+    <p><a href="../../" data-en="Home">Domov</a> · <a href="../../blog/">Blog</a> · <a href="../../na-stiahnutie/" data-en="Downloads">Na stiahnutie</a> · <a href="../../ochrana-udajov/" data-en="Privacy">Ochrana údajov</a> · © 2026 Robert Ďurica</p>
+  </div>
+</footer>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Obrázok"><span class="lb-count"></span><button class="lb-x" type="button" aria-label="Zavrieť">✕</button><button class="lb-p" type="button" aria-label="Predchádzajúci">‹</button><div class="lb-stage"></div><button class="lb-n" type="button" aria-label="Ďalší">›</button><p class="lb-cap"></p></div>
+<script src="../../assets/common.js"></script>
+<script src="../../assets/clanok.js" defer></script>
+<script src="../../appky/robos.js" defer></script>
+<script src="/stats.js" defer></script>
+</body>
+</html>

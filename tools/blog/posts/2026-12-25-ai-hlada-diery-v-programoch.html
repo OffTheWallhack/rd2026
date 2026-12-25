@@ -1,0 +1,55 @@
+<!--meta {
+  "title": "AI nahlásila 85-tisíc chýb v programoch. Ľudia ich opravujú pomalšie, než ich nachádza",
+  "date": "2026-12-25",
+  "slug": "ai-hlada-diery-v-programoch",
+  "lead": "Anthropic zverejnil prvé výsledky svojho AI skenera, ktorý hľadá bezpečnostné chyby v bezplatných programoch. Diery nachádza vo veľkom. Opraviť ich však stále musí človek – a tých je málo.",
+  "kratko": "Čo ukázali prvé výsledky AI skenera chýb a prečo sa to týka aj tvojho mobilu.",
+  "tags": ["AI", "bezpečnosť", "open source", "Claude"],
+  "cover_alt": "Tmavá scéna: veľká lupa nad stenou z kódu, v ktorej svietia červené diery, časť z nich je zalepená bielymi záplatami",
+  "sources": [
+    ["Anthropic: OSS Scanner – prvé výsledky (december 2026)", "https://www.anthropic.com/news/oss-scanner-dec-2026"],
+    ["The Hacker News: Anthropic Says Open-Source Maintainers Patched 21,337 Flaws Found by Its AI Scanner", "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html"],
+    ["SecurityWeek: Open Source Projects Fix 21,000 Issues Reported by Anthropic’s AI Scanner", "https://www.securityweek.com/open-source-projects-fix-21000-issues-reported-by-anthropics-ai-scanner/"],
+    ["Security Affairs: Anthropic Says Its OSS Scanner Helped Fix More Than 21,000 Vulnerabilities", "https://securityaffairs.com/206287/ai/anthropic-says-its-oss-scanner-helped-fix-more-than-21000-vulnerabilities.html"],
+    ["Unite.AI: Anthropic Reports OSS Scanner Patch Gains and Automation Limits", "https://www.unite.ai/anthropic-reports-oss-scanner-patch-gains-and-automation-limits/"]
+  ],
+  "fakty": [["85 077", "nahlásených chýb"], ["594", "zapojených projektov"], ["1 zo 4", "už je opravená"]],
+  "predmet": "lupa"
+} -->
+<p>Kým si včera krájal koláč, v tisíckach programov, ktoré používaš bez toho, aby si o nich vedel, sa opravovali diery. Veľkú časť z nich našla AI. Anthropic (firma za Claude) 22. decembra zverejnil prvé výsledky svojho skenera chýb. Čísla sú veľké – a zároveň ukazujú, kde je problém.</p>
+
+<h2>Čo sa stalo</h2>
+<p>Od októbra beží nástroj s názvom OSS Scanner. Claude v ňom prechádza kód <b>open-source projektov</b> (programov, ktorých kód je verejný a zadarmo, a často ich udržiavajú dobrovoľníci po večeroch). Keď nájde bezpečnostnú chybu, pošle ľuďom, ktorí projekt spravujú, hlásenie a k nemu návrh opravy.</p>
+<ul>
+<li><b>85 077 hlásení</b> poslal skener do 594 projektov, ktoré sa zapojili.</li>
+<li><b>21 337 chýb</b> už ľudia opravili (stav k 15. decembru). To je zhruba každá štvrtá.</li>
+<li><b>Tie najvážnejšie</b> sa opravujú častejšie. Z 12 253 chýb označených ako vážne alebo kritické je opravených 4 378, teda 36 %.</li>
+<li><b>Oprava trvá</b> zvyčajne zhruba týždeň, pri vážnych chybách o niečo menej.</li>
+</ul>
+<!--viz {"typ": "body", "n": 100, "zle": 25, "stlpce": 20, "popis": "Približne 25 zo 100 nahlásených chýb je už opravených."}-->
+
+<h2>Ako to funguje po ľudsky</h2>
+<p>Predstav si obrovský panelák. Každý byt má zámok, okná a rozvody. AI je ako domovník, ktorý za dva mesiace prejde všetky dvere a do každej schránky hodí lístok: „Máte zlý zámok. Takto by sa dal vymeniť.“</p>
+<p>Lístok ešte nič neopraví. Niekto musí prísť, prečítať ho, overiť, či domovník nemá pravdu len napoly, a zámok naozaj vymeniť. A tu je kameň úrazu.</p>
+
+<h2>Háčik: dier je viac než ľudí</h2>
+<p>Tri štvrtiny hlásení zatiaľ čakajú. Nie preto, že by ich ľudia ignorovali. Mnohé projekty majú jedného či dvoch dobrovoľníkov a zrazu im príde kopa hlásení naraz.</p>
+<ul>
+<li><b>Príliš veľa naraz.</b> Podľa správ si niektorí správcovia sťažovali, že prvá dávka bola na malý tím priveľká a hlásenia boli zbytočne dlhé.</li>
+<li><b>AI to sama nedotiahne.</b> Anthropic priznáva, že Claude zatiaľ nevie opravy úplne zautomatizovať. Človek ich musí skontrolovať.</li>
+<li><b>Výsledky môžu byť prikrášlené.</b> Čísla zverejnila samotná firma. A zapojili sa projekty, ktoré o to stáli – tie hlásenia logicky riešia ochotnejšie než priemer.</li>
+<li><b>Druhá strana mince.</b> Ak AI nájde dieru pre dobrých, podobné nástroje ju vedia nájsť aj pre zlých. Preto záleží, kto opraví rýchlejšie.</li>
+</ul>
+
+<h2>Prečo ťa to má zaujímať</h2>
+<p>Lebo open source je všade. V tvojom mobile, v routeri, v e-shope, kde nakupuješ, aj v appke tvojej banky. Keď sa v takom programe opraví diera, oprava sa k tebe dostane cez <b>aktualizáciu</b>. Ak ju odkladáš, ostávaš s dierou, o ktorej už vie celý svet.</p>
+<p>Čo z toho pre teba plynie:</p>
+<ul>
+<li><b>Aktualizuj.</b> Mobil, počítač, prehliadač aj router. Cez sviatky na to máš čas.</li>
+<li><b>Zapni automatické aktualizácie</b>, kde sa dá. Je to najlacnejšia ochrana, akú existuje.</li>
+<li><b>Ak máš firmu a web</b>, spýtaj sa toho, kto ti ho spravuje, kedy naposledy aktualizoval doplnky a knižnice.</li>
+</ul>
+<p>Ak sa strácaš v tom, kto v IT vlastne rieši bezpečnosť, na <a href="../../pochopil/#it-prevadzka">si/pochopil</a> mám to vysvetlené po lopate.</p>
+
+<h2>Môj pohľad</h2>
+<p>Ja si s Claude Code staviam vlastné nástroje a nie som programátor z učebnice. Takže viem, ako ľahko sa do kódu dostane chyba, ktorú nevidím. Teší ma, že AI dnes vie dieru nielen nájsť, ale aj navrhnúť opravu. No tento report ukazuje to isté, čo vidím pri eventoch: technika vie spraviť stovky vecí za minútu, ale posledné slovo má človek s kávou a obmedzeným časom. Ako bývalý gamer to beriem tak, že AI je dobrý skaut – nájde nepriateľa na mape. Bojovať však stále musí tím. A ty si v tom tíme tiež. Stačí klik na „Aktualizovať“.</p>

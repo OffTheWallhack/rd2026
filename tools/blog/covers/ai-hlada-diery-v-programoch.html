@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#0B0C0B}canvas{display:block}</style></head><body>
+<canvas id="c" width="1600" height="900"></canvas>
+<script src="_base.js"></script>
+<script>
+seed=1225;
+bg('#13141a','#0B0C0B');
+ascii(.18,420);
+// wall of code lines
+const holes=[];
+for(let row=0;row<26;row++){const y=60+row*28;let xx=520;
+ while(xx<1540){const w=30+r()*140;x.fillStyle=`rgba(245,245,242,${.08+r()*.14})`;x.fillRect(xx,y,w,10);
+  if(r()<.07)holes.push([xx+w/2,y+5]);xx+=w+14;}}
+glitch(9,40);
+// holes: red, some patched
+holes.forEach((h,i)=>{const [hx,hy]=h;
+ if(i%4===0){x.save();x.translate(hx,hy);x.rotate(.25);x.fillStyle='rgba(245,245,242,.92)';x.fillRect(-26,-14,52,28);
+  x.strokeStyle='rgba(11,12,11,.5)';x.lineWidth=2;x.beginPath();x.moveTo(-10,-14);x.lineTo(-10,14);x.moveTo(10,-14);x.lineTo(10,14);x.stroke();x.restore();}
+ else{const gl=x.createRadialGradient(hx,hy,2,hx,hy,34);gl.addColorStop(0,'rgba(230,6,8,.6)');gl.addColorStop(1,'rgba(230,6,8,0)');x.fillStyle=gl;x.fillRect(hx-34,hy-34,68,68);
+  x.fillStyle='#E60608';x.beginPath();x.arc(hx,hy,9,0,7);x.fill();}});
+// magnifier
+const mx=900,my=380,mr=170;
+x.fillStyle='rgba(245,245,242,.06)';x.beginPath();x.arc(mx,my,mr,0,7);x.fill();
+x.strokeStyle='#F5F5F2';x.lineWidth=22;x.beginPath();x.arc(mx,my,mr,0,7);x.stroke();
+x.lineCap='round';x.lineWidth=40;x.beginPath();x.moveTo(mx+mr*.72,my+mr*.72);x.lineTo(mx+mr*1.55,my+mr*1.55);x.stroke();
+x.fillStyle='#E60608';x.font='800 120px monospace';x.textAlign='center';x.fillText('!',mx,my+42);x.textAlign='left';
+// big text left
+x.font='800 78px monospace';x.fillStyle='#F5F5F2';x.fillText('85 077',70,190);
+x.font='700 34px monospace';x.fillStyle='rgba(245,245,242,.75)';x.fillText('nahlásených chýb',74,240);
+x.font='800 78px monospace';x.fillStyle='#E60608';x.fillText('1 zo 4',70,400);
+x.font='700 34px monospace';x.fillStyle='rgba(245,245,242,.75)';x.fillText('už opravená',74,450);
+vignette();
+tag('AI SKENER CHÝB · nájde rýchlo, opravuje človek');
+</script></body></html>

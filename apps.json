@@ -52,6 +52,38 @@
   ],
   "apps": [
     {
+      "id": "odkazal",
+      "name": "si/odkazal",
+      "short": "si/odkazal",
+      "group": "nastroje",
+      "url": "odkazal/",
+      "icon": "odkazal/ikony/icon-192.png",
+      "desc": {
+        "sk": "Hlasovky ukryté na miestach. Kamoš si ju vypočuje, až keď tam naozaj príde. Verejne na mape alebo súkromne s kódom.",
+        "en": "Voice messages hidden at real places. Your friend hears it only after getting there. Public on the map or private with a code."
+      },
+      "visibility": "public",
+      "embed": false,
+      "away": true,
+      "allow": "geolocation; microphone; web-share; clipboard-write",
+      "win": [
+        480,
+        820
+      ],
+      "sitemap": {
+        "priority": 0.7
+      },
+      "status": "new",
+      "linky": {
+        "section": "nove",
+        "order": -3,
+        "banner": "t-odkazal.webp",
+        "title": "si/odkazal",
+        "line": "hlasovky ukryté na miestach",
+        "gc": "odkazal"
+      }
+    },
+    {
       "id": "vibecodoval",
       "name": "si/vibecodoval",
       "short": "Vibecodoval",

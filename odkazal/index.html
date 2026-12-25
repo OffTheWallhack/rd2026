@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<title>si/odkazal · Hlasovky ukryté na miestach</title>
+<meta name="description" content="Nechaj hlasovku na lavičke, pod mostom alebo pred školou. Vypočuje si ju len ten, kto tam naozaj príde. Verejne na mape alebo súkromne s kódom.">
+<meta name="theme-color" content="#0E0E12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="si/odkazal">
+<meta name="format-detection" content="telephone=no">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://durica.si/odkazal/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikony/icon-192.png">
+<link rel="apple-touch-icon" href="ikony/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="durica.si">
+<meta property="og:title" content="Niekto ti nechal odkaz">
+<meta property="og:description" content="Je to hlasovka ukrytá na mieste. Vypočuješ si ju, až keď tam prídeš.">
+<meta property="og:url" content="https://durica.si/odkazal/">
+<meta property="og:image" content="https://durica.si/odkazal/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="stylesheet" href="leaflet/leaflet.css">
+<link rel="stylesheet" href="../assets/skin.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="home">
+  <div id="mapa" aria-label="Mapa verejných odkazov"></div>
+  <div class="lista">
+    <a class="sk-back" href="/"><img src="../img/brand/duriica-D.svg" alt="">durica.si</a>
+    <span class="sp"></span>
+    <button class="sklo ib" id="bMoje" aria-label="Moje odkazy"><svg><use href="#i-list"/></svg></button>
+    <button class="sklo ib" id="bPoloha" aria-label="Nájsť ma na mape"><svg><use href="#i-loc"/></svg></button>
+  </div>
+  <section class="dok" id="dok">
+    <div id="uvod">
+      <h1>Nechaj hlasovku na mieste</h1>
+      <p id="uvodTxt">Kamoš si ju vypočuje, až keď tam naozaj príde.</p>
+    </div>
+    <div id="karta" hidden></div>
+    <div class="dva"><button class="primary" id="bNovy"><svg><use href="#i-mic"/></svg>Nahrať odkaz</button><button class="sklo" id="bKod">Mám kód</button></div>
+  </section>
+</main>
+
+<!-- nový odkaz -->
+<section class="view" id="nahrat" hidden aria-label="Nahrať odkaz">
+  <div class="top"><button class="ib" data-zavri aria-label="Zavrieť"><svg><use href="#i-x"/></svg></button><span class="sp"></span></div>
+  <div class="telo stred">
+    <h2 id="nNadpis">Čo mu chceš povedať?</h2>
+    <div class="kazeta" id="kaz1"></div>
+    <canvas id="vlna" width="640" height="120" aria-hidden="true"></canvas>
+    <p class="cas" id="cas">0:00</p>
+    <div class="hlasy" id="hlasy" role="group" aria-label="Hlas" hidden>
+      <button data-h="moj" aria-pressed="true">Môj hlas</button><button data-h="hlboky">Hlboký</button><button data-h="veverica">Veverička</button><button data-h="robot">Robot</button><button data-h="kazeta">Stará kazeta</button>
+    </div>
+  </div>
+  <div class="spodok">
+    <button id="bRec" aria-label="Nahrávať"><i></i></button>
+    <p class="note" id="recNote">Ťukni a hovor. Najviac 60 sekúnd.</p>
+    <div class="dva" id="poRec" hidden><button class="sklo" id="bZnova">Znova</button><button class="sklo" id="bPocut">Vypočuť</button><button class="primary" id="bMiesto">Ďalej</button></div>
+  </div>
+</section>
+
+<section class="view" id="miesto" hidden aria-label="Miesto odkazu">
+  <div class="top"><button class="ib" data-spat="nahrat" aria-label="Späť"><svg><use href="#i-back"/></svg></button><h2>Kde ho necháš?</h2></div>
+  <div class="mapbox"><div id="mapa2"></div><div id="spendlik" aria-hidden="true"><i></i><img src="../img/brand/3d/kazeta_a.webp" alt=""></div><button class="sklo ib" id="bTu" aria-label="Kde stojím"><svg><use href="#i-loc"/></svg></button></div>
+  <div class="spodok">
+    <p class="note" id="mNote">Posuň mapu tak, aby bola kazeta presne na mieste.</p>
+    <div class="seg dark" id="polomer" role="group" aria-label="Ako blízko treba prísť"><button data-p="30">do 30 m</button><button data-p="50" aria-pressed="true">do 50 m</button><button data-p="100">do 100 m</button></div>
+    <button class="primary big" id="bKomu">Ďalej</button>
+  </div>
+</section>
+
+<section class="view" id="komu" hidden aria-label="Pre koho je odkaz">
+  <div class="top"><button class="ib" data-spat="miesto" aria-label="Späť"><svg><use href="#i-back"/></svg></button><h2>Pre koho je?</h2></div>
+  <form class="telo" id="fKomu" autocomplete="off">
+    <div class="volby" role="radiogroup" aria-label="Kto si ho vypočuje">
+      <label><input type="radio" name="druh" value="sukromny" checked><span><svg><use href="#i-lock"/></svg><b>Len pre vybraných</b><small>Na mape ho nikto nevidí. Otvorí ho len človek s kódom.</small></span></label>
+      <label><input type="radio" name="druh" value="verejny"><span><svg><use href="#i-globe"/></svg><b>Pre všetkých</b><small>Bude na mape. Vypočuje si ho každý, kto príde.</small></span></label>
+    </div>
+    <label class="pole"><span id="lNazov">Názov alebo nápoveda</span><input id="iNazov" maxlength="60" placeholder="Pozri sa pod lavičku" enterkeyhint="next"></label>
+    <label class="pole"><span>Od koho</span><input id="iAutor" maxlength="24" placeholder="nepovinné" enterkeyhint="done"></label>
+    <div class="nast">
+      <label class="riadok" data-len="sukromny"><span><b>Zima, teplo, horí</b><small>Miesto neuvidí na mape, musí ho nájsť.</small></span><input type="checkbox" class="sw" id="iSkryt"></label>
+      <label class="riadok" data-len="sukromny"><span><b>Len raz</b><small>Po prvom vypočutí sa zmaže.</small></span><input type="checkbox" class="sw" id="iRaz"></label>
+      <label class="riadok"><span><b>Otvoriť najskôr</b><small>Do tohto dňa ostane zamknutý.</small></span><input type="date" id="iOd"></label>
+      <label class="riadok"><span><b>Zmaže sa</b></span><select id="iDni"><option value="1">o deň</option><option value="7">o týždeň</option><option value="30" selected>o mesiac</option><option value="365">o rok</option></select></label>
+    </div>
+    <p class="note" id="kNote"></p>
+    <button class="primary big" id="bUloz">Nechať odkaz tu</button>
+  </form>
+</section>
+
+<section class="view" id="hotovo" hidden aria-label="Hotovo">
+  <div class="top"><button class="ib" data-zavri aria-label="Zavrieť"><svg><use href="#i-x"/></svg></button></div>
+  <div class="telo stred">
+    <div class="kazeta" id="kaz2"></div>
+    <h2 id="hNadpis"></h2><p id="hTxt"></p>
+    <button id="hKod" aria-label="Skopírovať kód"></button>
+    <p class="note" id="hNote"></p>
+  </div>
+  <div class="spodok"><button class="primary big" id="bPoslat">Poslať kamošovi</button><button class="sklo big" data-zavri>Hotovo</button></div>
+</section>
+
+<!-- otvoriť súkromný -->
+<section class="view" id="kod" hidden aria-label="Zadať kód">
+  <div class="top"><button class="ib" data-zavri aria-label="Zavrieť"><svg><use href="#i-x"/></svg></button></div>
+  <form class="telo stred" id="fKod" autocomplete="off">
+    <h2>Aký máš kód?</h2>
+    <input id="iKod" aria-label="Kód" inputmode="text" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="14" placeholder="XXXXX-XXXXX" enterkeyhint="go">
+    <p class="note">Kód ti poslal ten, kto odkaz nechal.</p>
+    <button class="primary big" id="bOtvor">Otvoriť</button>
+  </form>
+</section>
+
+<section class="view" id="hladat" hidden aria-label="Odkaz">
+  <div class="top"><button class="ib" data-zavri aria-label="Zavrieť"><svg><use href="#i-x"/></svg></button><span class="sp"></span><button class="ib" id="bNahlas" aria-label="Nahlásiť odkaz"><svg><use href="#i-flag"/></svg></button></div>
+  <div class="telo stred" id="hlTelo">
+    <h2 id="gNazov"></h2><p id="gAutor"></p>
+    <div id="radar"><div class="kruh"><i></i><i></i><i></i></div><svg id="sipka" viewBox="0 0 100 100" hidden><path d="M50 8 74 60 50 48 26 60z"/></svg><div id="gCislo"><b></b><span></span></div></div>
+    <div class="kazeta" id="kaz3" hidden></div>
+    <div id="ciara" hidden><i></i></div>
+    <p class="note" id="gNote" role="status"></p>
+  </div>
+  <div class="spodok"><button class="primary big" id="bPusti" disabled>Najprv tam príď</button><button class="sklo big" id="bNavig" hidden>Ukázať cestu</button></div>
+</section>
+
+<section class="view" id="moje" hidden aria-label="Moje odkazy">
+  <div class="top"><button class="ib" data-zavri aria-label="Zavrieť"><svg><use href="#i-x"/></svg></button><h2>Moje odkazy</h2></div>
+  <div class="telo"><ul id="mojeZ"></ul><p class="note" id="mojeN">Zatiaľ žiadny. Prvý odkaz sa sem uloží sám.</p></div>
+</section>
+
+<section class="view" id="sprava" hidden aria-label="Správa odkazov">
+  <div class="top"><button class="ib" data-zavri aria-label="Zavrieť"><svg><use href="#i-x"/></svg></button><h2>Na schválenie</h2></div>
+  <div class="telo"><form id="fSprava"><label class="pole"><span>Kľúč správcu</span><input id="iKluc" type="password" autocomplete="off"></label><button class="primary big">Otvoriť</button></form><ul id="spravaZ"></ul></div>
+</section>
+
+<dialog id="okno"><h2></h2><p></p><div class="dva"><button class="sklo" value="nie">Zrušiť</button><button class="primary" value="ano"></button></div></dialog>
+<div id="toast" role="status"></div>
+<audio id="audio" playsinline></audio>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
+<symbol id="i-loc" viewBox="0 0 24 24"><path d="M20 4 4 11l7 2 2 7z"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12.500" rx="2.500"/><circle cx="8.500" cy="12" r="1.800"/><circle cx="15.500" cy="12" r="1.800"/><path d="M10.300 12h3.400"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3.500" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.500" width="14" height="9.500" rx="2.500"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><path d="M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4.500h11l-2 4 2 4H6"/></symbol>
+</defs></svg>
+<script src="leaflet/leaflet.js"></script>
+<script src="zvuk.js"></script>
+<script src="app.js"></script>
+<script data-goatcounter="https://durica.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="/stats.js" defer></script>
+<script src="/cta.js" defer data-app="si/odkazal"></script>
+</body>
+</html>

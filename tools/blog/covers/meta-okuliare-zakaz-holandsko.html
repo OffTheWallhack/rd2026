@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#0B0C0B}canvas{display:block}</style></head><body>
+<canvas id="c" width="1600" height="900"></canvas>
+<script src="_base.js"></script>
+<script>
+seed=1226;
+bg('#14151b','#0B0C0B');
+ascii(.18,520);
+// viewfinder corners (being filmed)
+x.strokeStyle='rgba(245,245,242,.35)';x.lineWidth=4;
+[[90,70,1,1],[1510,70,-1,1],[90,780,1,-1],[1510,780,-1,-1]].forEach(([a,b,sx,sy])=>{x.beginPath();x.moveTo(a,b+sy*60);x.lineTo(a,b);x.lineTo(a+sx*60,b);x.stroke();});
+x.fillStyle='#E60608';x.beginPath();x.arc(140,130,12,0,7);x.fill();
+x.font='700 30px monospace';x.fillStyle='#F5F5F2';x.fillText('REC',165,141);
+// glasses
+const cy=380;
+function lens(cx){rr(cx-190,cy-110,380,220,70);}
+x.lineWidth=26;x.strokeStyle='#F5F5F2';x.fillStyle='rgba(245,245,242,.05)';
+lens(560);x.fill();x.stroke();lens(1010);x.fill();x.stroke();
+x.beginPath();x.moveTo(750,cy-50);x.quadraticCurveTo(785,cy-90,820,cy-50);x.stroke();
+x.beginPath();x.moveTo(370,cy-80);x.lineTo(250,cy-120);x.stroke();
+x.beginPath();x.moveTo(1200,cy-80);x.lineTo(1320,cy-120);x.stroke();
+// camera + LED on frame corner
+x.fillStyle='#0B0C0B';x.beginPath();x.arc(410,cy-92,22,0,7);x.fill();
+x.strokeStyle='#F5F5F2';x.lineWidth=6;x.beginPath();x.arc(410,cy-92,22,0,7);x.stroke();
+x.fillStyle='#2a2c33';x.beginPath();x.arc(410,cy-92,11,0,7);x.fill();
+const gl=x.createRadialGradient(1170,cy-92,1,1170,cy-92,60);gl.addColorStop(0,'rgba(230,6,8,.85)');gl.addColorStop(1,'rgba(230,6,8,0)');x.fillStyle=gl;x.fillRect(1110,cy-152,120,120);
+x.fillStyle='#E60608';x.beginPath();x.arc(1170,cy-92,8,0,7);x.fill();
+// tiny label pointing at LED
+x.strokeStyle='rgba(245,245,242,.6)';x.lineWidth=3;x.beginPath();x.moveTo(1180,cy-104);x.lineTo(1260,cy-200);x.lineTo(1400,cy-200);x.stroke();
+x.font='600 28px monospace';x.fillStyle='rgba(245,245,242,.85)';x.fillText('svieti = nahráva',1190,cy-214);
+// lens reflections: tiny people dots
+x.fillStyle='rgba(245,245,242,.22)';
+for(let i=0;i<7;i++){const px=470+i*28,py=cy+30+(i%2)*10;x.beginPath();x.arc(px,py-34,10,0,7);x.fill();x.fillRect(px-10,py-22,20,34);}
+for(let i=0;i<5;i++){const px=930+i*34,py=cy+30;x.beginPath();x.arc(px,py-34,10,0,7);x.fill();x.fillRect(px-10,py-22,20,34);}
+glitch(8,36);
+// gavel
+x.fillStyle='rgba(245,245,242,.85)';rr(1120,760,240,28,6);x.fill();
+x.save();x.translate(1230,620);x.rotate(-.5);
+x.fillStyle='#E60608';rr(-90,-34,180,68,12);x.fill();
+x.fillStyle='#F5F5F2';x.fillRect(-12,30,24,110);x.restore();
+// left text
+x.font='800 72px monospace';x.fillStyle='#F5F5F2';x.fillText('NL · 24.12.',90,640);
+x.font='700 32px monospace';x.fillStyle='rgba(245,245,242,.75)';x.fillText('predaj zastavený',94,690);
+x.fillText('zatiaľ dočasne',94,732);
+vignette();
+tag('OKULIARE S KAMEROU · súd: ľudia si nahrávanie nemusia všimnúť');
+</script></body></html>

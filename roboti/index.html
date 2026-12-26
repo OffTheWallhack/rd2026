@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<title>Enter Out Solutions</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#F3F4F1">
+<meta property="og:title" content="Enter Out Solutions">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111413' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M20.2 8.2A9 9 0 1 0 20.2 15.8M11 12h11'/%3E%3C/svg%3E">
+<link rel="preload" href="pismo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Enterout;src:url(pismo.woff2) format('woff2');font-weight:200 900;font-stretch:75% 125%;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Enterout;src:url(pismo-ext.woff2) format('woff2');font-weight:200 900;font-stretch:75% 125%;font-display:swap;unicode-range:U+0100-02BA}
+*{box-sizing:border-box;margin:0;padding:0}
+html{height:100%;background:#F3F4F1;color-scheme:light;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+body{min-height:100%;display:grid;place-content:center;justify-items:center;gap:clamp(28px,5svh,48px);padding:32px max(22px,5.2vw);font:400 17px/1.45 Enterout,system-ui,sans-serif;color:#111413;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+svg{width:min(52vw,30svh,250px);overflow:visible;fill:none;stroke-linecap:round}
+.off{stroke:#fff;stroke-width:1.25;filter:drop-shadow(0 .5px .9px rgba(17,20,19,.16))}
+.on{stroke:#B6FBE6;stroke-width:1.05;filter:drop-shadow(0 0 .35px #0FA47F) drop-shadow(0 0 1.3px rgba(24,214,166,.75));stroke-dasharray:1.02 2;stroke-dashoffset:1.03;opacity:0;transition:stroke-dashoffset .5s ease,opacity .3s}
+.busy .on{opacity:1;stroke-dashoffset:.35;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1),opacity .2s}
+.open .on{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset .45s ease}
+h1{font-weight:460;font-stretch:112%;font-size:clamp(28px,8vw,44px);letter-spacing:-.05em;line-height:1;text-align:center}
+form{width:min(100%,360px);display:grid;gap:12px;justify-self:center}
+label{font-size:15px;color:#5B615E}
+.f{position:relative}
+input{width:100%;height:56px;border:1px solid rgba(17,20,19,.22);border-radius:28px;background:#fff;padding:0 92px 0 22px;font:inherit;color:inherit;appearance:none}
+.f button{position:absolute;right:6px;top:6px;height:44px;padding:0 14px;border:0;background:none;font:inherit;font-size:15px;color:#5B615E;cursor:pointer;border-radius:22px}
+.go{height:56px;border:0;border-radius:28px;background:#111413;color:#fff;font:inherit;font-weight:500;cursor:pointer}
+input:focus-visible,button:focus-visible{outline:2px solid #0A7F63;outline-offset:2px}
+.go:disabled{opacity:.55;cursor:default}
+p{min-height:1.45em;font-size:15px;text-align:center;color:#A3261B}
+@media (prefers-reduced-motion:reduce){.on,.busy .on,.open .on{transition:none}}
+</style>
+</head>
+<body>
+<svg viewBox="0 0 24 24" aria-hidden="true"><path class="off" d="M20.2 15.8A9 9 0 1 1 20.2 8.2M11 12h11"/><path class="on" pathLength="1" d="M20.2 15.8A9 9 0 1 1 20.2 8.2"/><path class="on" pathLength="1" d="M11 12h11"/></svg>
+<h1>Enter Out Solutions</h1>
+<form>
+<label for="h">Heslo</label>
+<div class="f"><input id="h" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" required aria-describedby="m"><button type="button" aria-pressed="false">Ukázať</button></div>
+<button class="go">Otvoriť</button>
+<p id="m" role="status"></p>
+</form>
+<script>
+(() => {
+  const FILE = 'web.bin?v=a68ea416a3', KEY = 'enter-out-kluc', $ = s => document.querySelector(s), input = $('#h'), say = t => { $('#m').textContent = t; }, eye = $('.f button'), S = crypto.subtle;
+  const load = () => fetch(FILE).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => new Uint8Array(b));
+  let file = load(); file.catch(() => {});
+  const keep = v => { try { v ? sessionStorage.setItem(KEY, v) : sessionStorage.removeItem(KEY); } catch (e) {} };
+  const kept = () => { try { return sessionStorage.getItem(KEY); } catch (e) { return null; } };
+  async function open(raw, b) { // throws when the key is wrong
+    const key = await S.importKey('raw', raw, 'AES-GCM', false, ['decrypt']), zip = await S.decrypt({ name: 'AES-GCM', iv: b.subarray(16, 28) }, key, b.subarray(28));
+    return new Response(new Blob([zip]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+  }
+  const show = html => { document.body.className = 'open'; input.blur(); setTimeout(() => { scrollTo(0, 0); document.open(); document.write(html); document.close(); }, 420); };
+  const get = async () => { try { return await file; } catch (e) { file = load(); return file; } };
+  eye.onclick = () => { const on = input.type === 'password'; input.type = on ? 'text' : 'password'; eye.textContent = on ? 'Skryť' : 'Ukázať'; eye.setAttribute('aria-pressed', on); input.focus(); };
+  $('form').onsubmit = async e => {
+    e.preventDefault(); const go = $('.go'); go.disabled = true; say(''); document.body.className = 'busy'; let b;
+    try { b = await get(); } catch (e) { document.body.className = ''; go.disabled = false; return say('Web sa nenačítal. Skúste to znova.'); }
+    if (!S || !window.DecompressionStream) { document.body.className = ''; go.disabled = false; return say('Aktualizujte prehliadač a skúste to znova.'); }
+    try {
+      const pw = await S.importKey('raw', new TextEncoder().encode(input.value.trim().toLowerCase()), 'PBKDF2', false, ['deriveBits']), raw = new Uint8Array(await S.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: b.subarray(0, 16), iterations: 600000 }, pw, 256));
+      const html = await open(raw, b); keep(btoa(String.fromCharCode(...raw))); show(html);
+    } catch (e) { document.body.className = ''; go.disabled = false; say('Heslo nesedí. Skúste to znova.'); input.focus(); input.select(); }
+  };
+  const k = kept(); if (k) { document.body.className = 'busy'; $('form').style.visibility = 'hidden'; get().then(b => open(Uint8Array.from(atob(k), c => c.charCodeAt(0)), b)).then(show).catch(() => { keep(); document.body.className = ''; $('form').style.visibility = ''; }); }
+})();
+</script>
+</body>
+</html>

@@ -105,6 +105,17 @@ def pismo():
             if not a.any():G[ch]=[adv,0,0,0,''];continue
             ys,xs=np.where(a);b=a[ys.min():ys.max()+1,xs.min():xs.max()+1];h,w=b.shape;bits=''.join('1' if v else '0' for v in b.ravel());bits+='0'*(-len(bits)%4);G[ch]=[adv,int(xs.min()-size),int(ys.min()-base),w,'%0*x'%(len(bits)//4,int(bits,2))]
         O[size]=G
+    # číslice do hodín: rovnako vysoké (OpenType lnum), aby sekundy neposkakovali
+    from fontTools.ttLib import TTFont as T
+    t=T(P[0]);gs=t['GSUB'].table;ix={i for f in gs.FeatureList.FeatureRecord if f.FeatureTag=='lnum' for i in f.Feature.LookupListIndex};mp={}
+    for i in ix:
+        for st in gs.LookupList.Lookup[i].SubTable:mp.update(getattr(getattr(st,'ExtSubTable',st),'mapping',{}))
+    for tb in t['cmap'].tables:
+        for c in '0123456789':
+            if ord(c) in tb.cmap:tb.cmap[ord(c)]=mp.get(tb.cmap[ord(c)],tb.cmap[ord(c)])
+    t.save('/tmp/lnum.ttf');f=ImageFont.truetype('/tmp/lnum.ttf',24);O['24n']={}
+    for ch in '0123456789':
+        im=Image.new('1',(72,48),0);d=ImageDraw.Draw(im);d.fontmode='1';d.text((24,30),ch,font=f,fill=1,anchor='ls');a=np.array(im);ys,xs=np.where(a);b=a[14:30,xs.min():xs.max()+1];w=b.shape[1];bits=''.join('1' if v else '0' for v in b.ravel());bits+='0'*(-len(bits)%4);O['24n'][ch]=[w,0,-16,w,'%0*x'%(len(bits)//4,int(bits,2))]
     (OUT/'pismo.js').write_text('/* EB Garamond (OFL) na pixely, vyrába tools/pocitadlo/vyrob.py: znak → [posun, x, y, šírka, bity] */\nwindow.PISMO='+json.dumps(O,ensure_ascii=False,separators=(',',':'))+';\n')
 if __name__=='__main__':
     OBR.mkdir(exist_ok=True);WID.mkdir(exist_ok=True);T=sys.argv[1:] or['pozadia','medaily','pismo','rastliny']

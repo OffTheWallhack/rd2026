@@ -57,7 +57,6 @@ def rostliny():
 def strip_png(a,f,n=64):png(a,f,n)
 def pozadie(ph):
     K.grid(-90,870,-240,1700);ls=K.landscape(ph)
-    if ph=='mesiac':png(K.scene(ls,20),OBR/'mesiac.png');return ph
     png(K.scene(ls,18),OBR/f'krajina-{ph}.png')
     # detail: krajina + parapet, dole končí hranou parapetu
     im=K.wood(ls.copy(),ph);png(K.scene(im[1552:1940],14),OBR/f'spodok-{ph}.png');C,fl=K.candle(ph)
@@ -96,7 +95,7 @@ def pismo():
     from PIL import ImageDraw,ImageFont
     from fontTools.ttLib import TTFont
     P=[str(K.SRC/f'g500-{u}.ttf') for u in('latin','latin-ext')];cm=[set(TTFont(p).getBestCmap()) for p in P];O={}
-    for size,chars in((60,'0123456789'),(30,'0123456789'),(24,'0123456789'),(34,'NádychVý'),(26,ABC),(22,ABC)):
+    for size,chars in((60,'0123456789'),(30,'0123456789'),(24,'0123456789'),(26,ABC),(22,ABC)):
         F=[ImageFont.truetype(p,size) for p in P];G={};base=int(size*1.15)
         for ch in dict.fromkeys(chars):
             f=next((f for f,c in zip(F,cm) if ord(ch) in c),None)
@@ -120,7 +119,7 @@ def pismo():
 if __name__=='__main__':
     OBR.mkdir(exist_ok=True);WID.mkdir(exist_ok=True);T=sys.argv[1:] or['pozadia','medaily','pismo','rastliny']
     if 'pozadia' in T:
-        with Pool(2) as p:print(list(p.imap_unordered(pozadie,['rano','den','vecer','noc','mesiac'])))
+        with Pool(2) as p:print(list(p.imap_unordered(pozadie,['rano','den','vecer','noc'])))
     if 'medaily' in T:
         with Pool(2) as p:png(np.vstack([a for _,a in sorted(p.map(medaila,range(9)),key=lambda q:q[0])]),OBR/'medaily.png')
     if 'pismo' in T:pismo()

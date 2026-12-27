@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#0B0C0B}canvas{display:block}</style></head><body>
+<canvas id="c" width="1600" height="900"></canvas>
+<script src="_base.js"></script>
+<script>
+seed=1227;
+bg('#14151b','#0B0C0B');
+ascii(.18,560);
+// editor window
+x.fillStyle='rgba(245,245,242,.06)';rr(300,120,760,560,22);x.fill();
+x.strokeStyle='#F5F5F2';x.lineWidth=8;rr(300,120,760,560,22);x.stroke();
+x.beginPath();x.moveTo(300,195);x.lineTo(1060,195);x.stroke();
+[[340],[380],[420]].forEach(([a])=>{x.fillStyle='rgba(245,245,242,.5)';x.beginPath();x.arc(a,158,10,0,7);x.fill();});
+x.font='600 30px monospace';x.fillStyle='rgba(245,245,242,.6)';x.fillText('poznamky.txt',470,169);
+// text lines
+x.fillStyle='rgba(245,245,242,.55)';
+[[620],[520],[660],[420],[580]].forEach(([w],i)=>{rr(350,250+i*52,w,18,9);x.fill();});
+x.fillStyle='#F5F5F2';x.fillRect(350,520,14,40); // cursor
+// AI button (locked)
+x.fillStyle='rgba(31,191,98,.18)';rr(350,590,250,60,14);x.fill();
+x.strokeStyle='rgba(31,191,98,.9)';x.lineWidth=4;rr(350,590,250,60,14);x.stroke();
+x.font='700 30px monospace';x.fillStyle='#1FBF62';x.fillText('✦ AI prepíš',372,631);
+// brush
+x.save();x.translate(1360,480);x.rotate(.55);
+x.fillStyle='#F5F5F2';rr(-16,-230,32,250,14);x.fill();
+x.fillStyle='rgba(245,245,242,.5)';x.fillRect(-22,20,44,40);
+x.fillStyle='#1FBF62';x.beginPath();x.moveTo(-22,60);x.quadraticCurveTo(0,170,22,60);x.closePath();x.fill();
+x.restore();
+x.strokeStyle='#1FBF62';x.lineWidth=14;x.lineCap='round';x.beginPath();x.moveTo(1120,660);x.bezierCurveTo(1190,610,1270,700,1360,650);x.stroke();
+glitch(8,36);
+// big lock
+const lx=930,ly=470;
+x.strokeStyle='#E60608';x.lineWidth=30;x.beginPath();x.arc(lx,ly-40,80,Math.PI,0);x.lineTo(lx+80,ly+10);x.moveTo(lx-80,ly-40);x.lineTo(lx-80,ly+10);x.stroke();
+x.fillStyle='#E60608';rr(lx-125,ly,250,200,26);x.fill();
+x.fillStyle='#0B0C0B';x.beginPath();x.arc(lx,ly+80,24,0,7);x.fill();x.fillRect(lx-9,ly+90,18,60);
+// price chip
+x.font='800 60px monospace';x.fillStyle='#F5F5F2';x.fillText('60 kreditov',1120,200);
+x.font='600 30px monospace';x.fillStyle='rgba(245,245,242,.75)';x.fillText('/ mesiac',1124,244);
+x.fillText("písanie = zadarmo",1124,740);x.fillText('AI = predplatné',1124,782);
+vignette();
+tag('AI V POZNÁMKOVOM BLOKU A SKICÁRI · teraz za predplatné');
+x.fillStyle='#1FBF62';x.fillRect(0,812,W,6);
+</script></body></html>

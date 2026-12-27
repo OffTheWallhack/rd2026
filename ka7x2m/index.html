@@ -21,7 +21,7 @@
 @font-face{font-family:AS;font-weight:700;src:url(pismo/latin-ext-700.woff2) format("woff2");unicode-range:U+0100-02FF,U+1E00-1EFF;font-display:swap}
 @font-face{font-family:AS;font-weight:700;src:url(pismo/latin-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2212;font-display:swap}
 :root{--cr:#fff0d2;--gold:#f6cf8c;--brown:#432a2c;--red:#ffb09a;--font:AS,"Alegreya Sans",ui-sans-serif,system-ui,sans-serif;
- --st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--dock:calc(66px + max(18px,var(--sb)));color-scheme:dark;
+ --st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--end:max(18px,var(--sb));color-scheme:dark;
  --px:polygon(0 6px,2px 6px,2px 4px,4px 4px,4px 2px,6px 2px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 2px,calc(100% - 4px) 2px,calc(100% - 4px) 4px,calc(100% - 2px) 4px,calc(100% - 2px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 2px) calc(100% - 6px),calc(100% - 2px) calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) calc(100% - 2px),calc(100% - 6px) calc(100% - 2px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 2px),4px calc(100% - 2px),4px calc(100% - 4px),2px calc(100% - 4px),2px calc(100% - 6px),0 calc(100% - 6px))}
 [data-ph=rano]{--ink:#1c3a43;--sky:#6f9fb0;--sheet:#4e3034;--up:#633f41;--line:#7d5852;--mut:#dcc3ae;--land:url(obr/krajina-rano.png);--shelf:url(obr/polica-rano.png);--wood:url(obr/drevo-rano.png);--base:url(obr/spodok-rano.png)}
 [data-ph=den]{--ink:#17383f;--sky:#6fadc8;--sheet:#4f3331;--up:#64433f;--line:#7f5c51;--mut:#dfc7b0;--land:url(obr/krajina-den.png);--shelf:url(obr/polica-den.png);--wood:url(obr/drevo-den.png);--base:url(obr/spodok-den.png)}
@@ -33,7 +33,7 @@
 html,body{margin:0;height:100%;background:var(--sheet);color:var(--cr);overflow:hidden;overscroll-behavior:none;touch-action:pan-y;-webkit-text-size-adjust:100%}
 body{font:400 18px/1.35 var(--font);font-variant-numeric:lining-nums;position:fixed;inset:0;-webkit-font-smoothing:antialiased}
 .app{position:relative;height:100%;max-width:480px;margin:0 auto;overflow:hidden;background:var(--sheet)}
-.view{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:none;padding-bottom:var(--dock);scrollbar-width:none}
+.view{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:none;padding-bottom:var(--end);scrollbar-width:none}
 .view::-webkit-scrollbar,.card::-webkit-scrollbar{display:none}
 canvas{display:block;image-rendering:pixelated}
 h1,h2,h3,p{margin:0;font-weight:inherit;font-size:inherit}
@@ -57,14 +57,16 @@ button:not(.bare):focus-visible{outline-offset:-5px;outline-color:#b06a3c}
 /* záhrada */
 .land{position:absolute;inset:0;background:var(--sky) var(--land) center bottom/480px 970px no-repeat;image-rendering:pixelated}
 #sky{position:absolute;inset:0;width:100%;height:100%}
-#vGarden{display:flex;flex-direction:column}
-.gh{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:calc(max(var(--st),14px) + 14px) 28px 0;color:var(--ink)}
-.gh .sum{text-align:right;line-height:1.2;padding-top:3px;min-width:0}
+#vGarden{display:flex;flex-direction:column;padding-bottom:0}
+.gh{padding:calc(max(var(--st),14px) + 1px) 10px 0 28px;color:var(--ink)}
+.gh .row{display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.gh .sum{line-height:1.25;padding-top:2px}
 #shelves{margin-top:auto;padding-top:18px}
 .shelf{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px}
 .shelf:first-child{margin-top:0}
 .shelf::before{content:"";position:absolute;left:0;right:0;bottom:-16px;height:84px;background:var(--shelf) center top/480px 84px;image-rendering:pixelated;z-index:1}
 .shelf:last-child::before{bottom:0;height:68px}
+.floor{flex:none;height:var(--end);background:var(--sheet) var(--base) center top/480px 194px;image-rendering:pixelated}
 .plot{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;min-width:0;color:var(--cr)}
 .plot canvas.p{width:124px;height:148px}
 .plot.add canvas.p{opacity:.62}
@@ -76,7 +78,7 @@ button:not(.bare):focus-visible{outline-offset:-5px;outline-color:#b06a3c}
 .tag .clock{font-size:16px;line-height:1.1;color:var(--mut);font-variant-numeric:lining-nums tabular-nums}
 
 /* detail: obraz cez celú obrazovku */
-.scene{position:relative;height:calc(100% + var(--dock));min-height:560px;display:flex;flex-direction:column;overflow:hidden}
+.scene{position:relative;height:calc(100% + var(--end));min-height:560px;display:flex;flex-direction:column;overflow:hidden}
 .pic{flex:1;position:relative;min-height:0}
 #plant{position:absolute;inset:0;width:100%;height:100%}
 .over{position:absolute;inset:0;color:var(--ink);pointer-events:none}
@@ -88,12 +90,12 @@ button:not(.bare):focus-visible{outline-offset:-5px;outline-color:#b06a3c}
 .hms>span{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:15px;line-height:1}
 .hms b{display:flex;height:34px}
 .hms b i{width:22px;display:flex;justify-content:center;align-items:flex-end}
-.panel{flex:none;background:var(--sheet) var(--wood) center top/480px 194px no-repeat;image-rendering:pixelated;padding:10px 28px var(--dock);position:relative}
+.panel{flex:none;background:var(--sheet) var(--wood) center top/480px 194px no-repeat;image-rendering:pixelated;padding:12px 28px var(--end);position:relative}
 .panel .goal{font-weight:500;font-size:20px;line-height:1.2;padding-bottom:9px}
 .stats{display:flex;justify-content:space-between;padding-top:2px}
 .stats button{min-height:44px;font-size:18px;font-weight:400}
 
-.sheet{position:relative;z-index:2;background:var(--sheet);padding-bottom:20px}
+.sheet{min-height:calc(100% + var(--end));position:relative;z-index:2;background:var(--sheet);padding-bottom:20px}
 .seg{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;background:var(--sheet);padding:max(6px,var(--st)) 20px 0;border-bottom:2px solid var(--line)}
 .seg button{background:none;clip-path:none;color:var(--mut);padding:10px 4px 11px;font-weight:500;font-size:17px;border-bottom:4px solid transparent;margin-bottom:-2px}
 .seg button[aria-selected=true]{color:var(--cr);border-color:var(--gold);font-weight:700}
@@ -124,9 +126,6 @@ a.lnk{display:inline-block;padding:10px 0}
 .cal i.today{box-shadow:inset 0 0 0 2px var(--gold)}
 .cal i.slip{box-shadow:inset 0 0 0 2px var(--red)}
 .cal i.full::after{content:"";position:absolute;left:50%;bottom:4px;width:4px;height:4px;margin-left:-2px;background:var(--gold)}
-.hours{display:flex;align-items:flex-end;gap:2px;height:56px}
-.hours i{flex:1;background:var(--line)}
-.hours i.top{background:var(--gold)}
 .medals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 8px;text-align:center;line-height:1.15}
 .medals .m{display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer}
 .medals i{width:104px;height:104px;background:url(obr/medaily.png) 0 0/208px 936px;image-rendering:pixelated}
@@ -163,34 +162,12 @@ details .body{display:flex;flex-direction:column;gap:12px;padding-top:14px}
 #vMore,#vPlant{background:var(--sheet)}
 #vMore .top{display:flex;align-items:center;padding:calc(max(var(--st),14px) + 1px) 10px 8px 8px}
 
-/* dolné tlačidlo */
-.dock{position:absolute;left:0;right:0;bottom:0;z-index:12;display:flex;gap:8px;padding:14px 28px max(18px,var(--sb));height:var(--dock);background:var(--sheet)}
-.g .dock{background:var(--sheet) var(--base) center top/480px 194px no-repeat;image-rendering:pixelated}
-.dock.clear{background:none}
-.dock #fab{flex:1;height:52px;font-size:19px}
-.dock #navM{width:56px;height:52px;padding:0;display:grid;place-items:center;background:var(--up);color:var(--cr)}
-
-/* vlna: mesiac dýcha */
-.wave{position:absolute;inset:0;z-index:20;background:#16274a;color:var(--cr);display:flex;flex-direction:column;align-items:center;text-align:center;overflow-y:auto;overscroll-behavior:none}
-#moon{position:absolute;inset:0;width:100%;height:100%}
-.wave>*:not(canvas){position:relative}
-.wave .row{width:100%;display:flex;justify-content:space-between;align-items:center;padding:calc(max(var(--st),14px) + 1px) 28px 0;min-height:60px}
-.wave .mid{margin-top:auto;padding:0 28px;width:100%}
-#breathLbl{display:grid;place-items:center;height:62px}
-#waveTime{font-size:20px;font-variant-numeric:lining-nums tabular-nums}
-.reason{font-size:25px;line-height:1.25;font-weight:500;text-wrap:balance;min-height:64px;display:grid;place-items:center;margin-top:12px}
-.doNow{font-size:19px;color:#c8d6e6;text-wrap:balance;min-height:52px}
-.wave .foot{width:100%;padding:10px 28px max(18px,var(--sb));display:flex;flex-direction:column;gap:10px}
-.wave .foot button:not(.bare){width:100%;height:52px;font-size:19px}
-.wave .bare{min-height:44px}
-
 .modal{position:absolute;inset:0;background:rgba(12,10,24,.66);z-index:30;display:flex;align-items:flex-end}
 .card{background:var(--sheet);border-top:4px solid var(--gold);padding:22px 28px max(20px,var(--sb));width:100%;max-height:92%;overflow-y:auto;overscroll-behavior:none;display:flex;flex-direction:column;gap:14px;scrollbar-width:none}
 .card .pic2{align-self:center;width:196px;height:234px}
 .toast{position:absolute;left:50%;top:calc(max(var(--st),14px) + 8px);transform:translate(-50%,-260%);background:var(--cr);color:var(--brown);clip-path:var(--px);padding:12px 18px;transition:transform .35s;width:max-content;max-width:calc(100% - 40px);text-align:center;font-weight:500;z-index:40}
 .toast.show{transform:translate(-50%,0)}
-@media (max-width:359px){.gh,.panel,.pane>section,.dock,.card{padding-left:18px;padding-right:18px}.big{padding-left:18px}.medals i{transform:scale(.88)}.gal{grid-template-columns:repeat(3,minmax(0,1fr))}.seg{padding-left:8px;padding-right:8px}.seg button{font-size:16px}}
-@media (max-height:620px){.wave .reason{min-height:0;font-size:21px}.wave .doNow{min-height:0}#breathLbl{height:50px}}
+@media (max-width:359px){.panel,.pane>section,.card{padding-left:18px;padding-right:18px}.big,.gh{padding-left:18px}.medals i{transform:scale(.88)}.gal{grid-template-columns:repeat(3,minmax(0,1fr))}.seg{padding-left:8px;padding-right:8px}.seg button{font-size:16px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script>
@@ -200,11 +177,11 @@ document.documentElement.dataset.ph=phase();
 </script>
 </head>
 <body>
-<div class="app g" id="app">
+<div class="app" id="app">
   <div class="land" id="land"></div><canvas id="sky" aria-hidden="true"></canvas>
   <main class="view" id="vGarden">
-    <div class="gh"><h1 id="gTitle" aria-label="Záhrada"></h1><div class="sum" id="gSum"></div></div>
-    <div id="shelves"></div>
+    <div class="gh"><div class="row"><h1 id="gTitle" aria-label="Záhrada"></h1><button class="bare ico" type="button" id="navM" aria-label="Viac: widgety, záloha"><svg width="20" height="14" viewBox="0 0 10 7" fill="currentColor" shape-rendering="crispEdges"><path d="M0 0h10v1H0zM0 3h10v1H0zM0 6h10v1H0z"/></svg></button></div><div class="sum" id="gSum"></div></div>
+    <div id="shelves"></div><div class="floor"></div>
   </main>
 
   <main class="view" id="vPlant" hidden>
@@ -258,11 +235,6 @@ document.documentElement.dataset.ph=phase();
         <p class="mut" id="calNote"></p>
         <p class="mut" id="since"></p>
       </section>
-      <section>
-        <h2 id="waveCount"></h2>
-        <div id="hoursBox" hidden><div class="hours" id="hours"></div><p class="mut" id="hoursText" style="margin-top:8px"></p></div>
-        <div class="btns"><button class="soft" id="wipeWaves" type="button" hidden>Vymazať vlny</button></div>
-      </section>
     </div>
 
     <div class="pane" id="s-badge" hidden>
@@ -293,7 +265,7 @@ document.documentElement.dataset.ph=phase();
       </section>
       <section>
         <div class="btns"><button class="danger" id="resetGame" type="button">Reštartovať hru</button><button class="danger" id="delCounter" type="button">Odstrániť počítadlo</button></div>
-        <p class="mut" id="resetMsg">Reštart vymaže vlny, odznaky a celkové čisté dni. Štart, suma a cieľ ostanú.</p>
+        <p class="mut" id="resetMsg">Reštart vymaže odznaky a celkové čisté dni. Štart, suma a cieľ ostanú.</p>
       </section>
     </div>
     </div>
@@ -309,7 +281,6 @@ document.documentElement.dataset.ph=phase();
       <textarea class="code" id="code" readonly aria-label="Skript widgetu"></textarea>
       <p class="mut">Keď zmeníš štart, rastlinu alebo pridáš novú, skopíruj skript znova.</p>
     </div></details></section>
-    <section><details><summary>Moje dôvody</summary><div class="body"><p class="mut">Každý na nový riadok. Ukážu sa ti, keď ťa chytí chuť.</p><textarea id="reasonsIn" aria-label="Moje dôvody"></textarea><button id="saveR" type="button">Uložiť dôvody</button></div></details></section>
     <section><details id="bakBox"><summary>Záloha dát</summary><div class="body">
       <p class="mut">Dáta sú len v tomto telefóne. Skopíruj zálohu a ulož si ju do Poznámok.</p>
       <button id="bakCopy" type="button">Kopírovať zálohu</button><p class="mut" id="bakMsg"></p>
@@ -319,24 +290,6 @@ document.documentElement.dataset.ph=phase();
     </div></details></section>
     <section><h2>Keď je toho veľa</h2><p>Linka dôvery Nezábudka, zadarmo a nonstop: <a href="tel:0800800566">0800 800 566</a></p><p>Ohrozenie života: <a href="tel:112">112</a></p></section>
   </main>
-
-  <nav class="dock">
-    <button id="fab" type="button">Mám chuť</button>
-    <button type="button" id="navM" aria-label="Viac: widgety, dôvody, záloha"><svg width="20" height="14" viewBox="0 0 10 7" fill="currentColor" shape-rendering="crispEdges"><path d="M0 0h10v1H0zM0 3h10v1H0zM0 6h10v1H0z"/></svg></button>
-  </nav>
-
-  <div class="wave" id="wave" role="dialog" aria-modal="true" aria-label="Vlna" hidden>
-    <canvas id="moon" aria-hidden="true"></canvas>
-    <div class="row"><span id="waveName"></span><button class="bare" id="waveMin" type="button">Zmenšiť</button></div>
-    <div class="mid"><div id="breathLbl" aria-label="Nádych 4 sekundy, výdych 6 sekúnd"></div><div id="waveTime"></div>
-    <div class="reason" id="reason"></div>
-    <div class="doNow" id="doNow"></div></div>
-    <div class="foot"><button class="bare" id="waveAgain" type="button">Znova od 20 minút</button>
-    <p>Linka dôvery, nonstop: <a href="tel:0800800566">0800 800 566</a></p>
-    <button id="waveStop" type="button">Už je to dobré</button></div>
-  </div>
-
-  <div class="modal" id="pickModal" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="pickT"><h2 id="pickT">Na čo máš chuť?</h2><div class="gal" id="pickGal"></div><button class="soft" id="pickX" type="button">Zavrieť</button></div></div>
 
   <div class="modal" id="addModal" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="addTitle">
     <h2 id="addTitle">Čo púšťaš?</h2>
@@ -499,12 +452,12 @@ else {
 }
 Script.complete();
 </script>
-<script src="pismo.js?v=3"></script>
+<script src="pismo.js?v=4"></script>
 <script>
 const DAY=864e5, HOUR=36e5;
 const QUESTS=[["voda","Vypiť vodu"],["jedlo","Teplé jedlo"],["von","10 minút vonku"],["pohyb","Cvičenie alebo strečing"]];
 const NAMES=["Štart","Iskra","Rozbeh","Pevná pôda","Stabilný","Jasná hlava","Silný","Pokojný","Majster","Legenda"];
-const EGGS=[{"id": "h1", "k": "h", "v": 1, "t": "GL HF", "b": "Prvá hodina za tebou. Ide sa."}, {"id": "h13", "k": "h", "v": 13, "t": "Trinástka", "b": "13 hodín. Pech? Dnes nie."}, {"id": "h42", "k": "h", "v": 42, "t": "42", "b": "42 hodín. Odpoveď na život, vesmír a všetko."}, {"id": "h69", "k": "h", "v": 69, "t": "Nice", "b": "69 hodín. Nice."}, {"id": "h100", "k": "h", "v": 100, "t": "Triple digits", "b": "100 hodín. Trojciferné číslo."}, {"id": "h111", "k": "h", "v": 111, "t": "1-1-1", "b": "111 hodín. Samé jednotky."}, {"id": "h128", "k": "h", "v": 128, "t": "Tickrate 128", "b": "128 hodín. Pro server, žiadny lag."}, {"id": "h144", "k": "h", "v": 144, "t": "144 Hz", "b": "144 hodín. Hladký obraz."}, {"id": "h222", "k": "h", "v": 222, "t": "2-2-2", "b": "222 hodín. Vraj anjelské číslo."}, {"id": "h240", "k": "h", "v": 240, "t": "240 Hz", "b": "240 hodín. Ešte hladší obraz."}, {"id": "h300", "k": "h", "v": 300, "t": "THIS IS SPARTA", "b": "300 hodín."}, {"id": "h404", "k": "h", "v": 404, "t": "404", "b": "404 hodín. Chuť not found."}, {"id": "h420", "k": "h", "v": 420, "t": "Ironické", "b": "420 hodín. Ironické, čo?"}, {"id": "h500", "k": "h", "v": 500, "t": "500", "b": "500 hodín. Žiadny server error, všetko beží."}, {"id": "h666", "k": "h", "v": 666, "t": "666", "b": "666 hodín. Diabolsky dobrý výkon."}, {"id": "h777", "k": "h", "v": 777, "t": "Jackpot", "b": "777 hodín. Tri sedmičky."}, {"id": "h1000", "k": "h", "v": 1000, "t": "Kilohodina", "b": "1000 hodín."}, {"id": "h1337", "k": "h", "v": 1337, "t": "1337 h", "b": "1337 hodín. Elite."}, {"id": "h2048", "k": "h", "v": 2048, "t": "2048", "b": "2048 hodín. Spojil si všetky kocky."}, {"id": "d2", "k": "d", "v": 2, "t": "Double kill", "b": "Dva dni."}, {"id": "d5", "k": "d", "v": 5, "t": "ACE", "b": "5 dní. Celý tím dole."}, {"id": "d10", "k": "d", "v": 10, "t": "Desiatka", "b": "10 dní v kuse."}, {"id": "d13", "k": "d", "v": 13, "t": "MR12", "b": "13 dní. V CS2 by si práve vyhral zápas."}, {"id": "d16", "k": "d", "v": 16, "t": "MR15", "b": "16 dní. Aj v starom CS by si vyhral."}, {"id": "d21", "k": "d", "v": 21, "t": "Blackjack", "b": "21 dní. Porazil si dealera."}, {"id": "d42", "k": "d", "v": 42, "t": "Zase 42", "b": "42 dní. Vesmír ti niečo hovorí."}, {"id": "d50", "k": "d", "v": 50, "t": "Polstovka", "b": "50 dní."}, {"id": "d64", "k": "d", "v": 64, "t": "N64", "b": "64 dní. Nintendo 64 era."}, {"id": "d67", "k": "d", "v": 67, "t": "Sixseeeveeen", "b": "67 dní. Six seveeeeen."}, {"id": "d69", "k": "d", "v": 69, "t": "Nice nice", "b": "69 dní. Nice, ale v dňoch."}, {"id": "d77", "k": "d", "v": 77, "t": "Dve sedmičky", "b": "77 dní."}, {"id": "d99", "k": "d", "v": 99, "t": "Skoro", "b": "99 dní. Jeden do stovky."}, {"id": "d100", "k": "d", "v": 100, "t": "Stovka", "b": "100 dní."}, {"id": "d111", "k": "d", "v": 111, "t": "Jednotky", "b": "111 dní."}, {"id": "d128", "k": "d", "v": 128, "t": "128 dní", "b": "Tickrate, ale v dňoch."}, {"id": "d200", "k": "d", "v": 200, "t": "Dvesto", "b": "200 dní."}, {"id": "d256", "k": "d", "v": 256, "t": "Bajt", "b": "256 dní. Plný bajt."}, {"id": "d300", "k": "d", "v": 300, "t": "Spartan", "b": "300 dní."}, {"id": "d360", "k": "d", "v": 360, "t": "No-scope 360", "b": "360 dní. Celé kolo dookola."}, {"id": "d404", "k": "d", "v": 404, "t": "Not found", "b": "404 dní. Chuť sa stále nenašla."}, {"id": "d500", "k": "d", "v": 500, "t": "Päťsto", "b": "500 dní."}, {"id": "d1000", "k": "d", "v": 1000, "t": "Tisíc dní", "b": "1000 dní. Legenda."}, {"id": "m12", "k": "m", "v": 12, "t": "Prvých 12", "b": "12 € ostalo v peňaženke."}, {"id": "m69", "k": "m", "v": 69, "t": "Nice €", "b": "69 € ušetrených. Nice."}, {"id": "m200", "k": "m", "v": 200, "t": "Eco round", "b": "200 €. Konečne žiadny eco round."}, {"id": "m420", "k": "m", "v": 420, "t": "Stále ironické", "b": "420 € ušetrených."}, {"id": "m666", "k": "m", "v": 666, "t": "666 €", "b": "Diabolsky dobrá úspora."}, {"id": "m777", "k": "m", "v": 777, "t": "Jackpot €", "b": "777 €. Automat by ti toľko nedal."}, {"id": "m1337", "k": "m", "v": 1337, "t": "Leet", "b": "1337 € ušetrených. Elite."}, {"id": "m2000", "k": "m", "v": 2000, "t": "2k", "b": "2000 € ušetrených."}, {"id": "m4750", "k": "m", "v": 4750, "t": "AWP", "b": "4750 €. Presne na AWP."}, {"id": "m5000", "k": "m", "v": 5000, "t": "Päť tisíc", "b": "5000 €."}, {"id": "m9001", "k": "m", "v": 9001, "t": "Over 9000", "b": "It's over 9000!"}, {"id": "w3", "k": "w", "v": 3, "t": "Hattrick", "b": "Tri vlny prečkané."}, {"id": "w10", "k": "w", "v": 10, "t": "Surf pro", "b": "10 vĺn prečkaných."}, {"id": "w50", "k": "w", "v": 50, "t": "Pán oceánu", "b": "50 vĺn. Už ťa nič neprevalí."}, {"id": "f7", "k": "f", "v": 7, "t": "Disciplína", "b": "7 dní so všetkými questami."}, {"id": "f30", "k": "f", "v": 30, "t": "Mašina", "b": "30 dní so všetkými questami."}, {"id": "night", "k": "n", "v": 0, "t": "Nočná sova", "b": "Appka otvorená medzi 2:00 a 5:00. Aj tak si to dal."}];
+const EGGS=[{"id": "h1", "k": "h", "v": 1, "t": "GL HF", "b": "Prvá hodina za tebou. Ide sa."}, {"id": "h13", "k": "h", "v": 13, "t": "Trinástka", "b": "13 hodín. Pech? Dnes nie."}, {"id": "h42", "k": "h", "v": 42, "t": "42", "b": "42 hodín. Odpoveď na život, vesmír a všetko."}, {"id": "h69", "k": "h", "v": 69, "t": "Nice", "b": "69 hodín. Nice."}, {"id": "h100", "k": "h", "v": 100, "t": "Triple digits", "b": "100 hodín. Trojciferné číslo."}, {"id": "h111", "k": "h", "v": 111, "t": "1-1-1", "b": "111 hodín. Samé jednotky."}, {"id": "h128", "k": "h", "v": 128, "t": "Tickrate 128", "b": "128 hodín. Pro server, žiadny lag."}, {"id": "h144", "k": "h", "v": 144, "t": "144 Hz", "b": "144 hodín. Hladký obraz."}, {"id": "h222", "k": "h", "v": 222, "t": "2-2-2", "b": "222 hodín. Vraj anjelské číslo."}, {"id": "h240", "k": "h", "v": 240, "t": "240 Hz", "b": "240 hodín. Ešte hladší obraz."}, {"id": "h300", "k": "h", "v": 300, "t": "THIS IS SPARTA", "b": "300 hodín."}, {"id": "h404", "k": "h", "v": 404, "t": "404", "b": "404 hodín. Chuť not found."}, {"id": "h420", "k": "h", "v": 420, "t": "Ironické", "b": "420 hodín. Ironické, čo?"}, {"id": "h500", "k": "h", "v": 500, "t": "500", "b": "500 hodín. Žiadny server error, všetko beží."}, {"id": "h666", "k": "h", "v": 666, "t": "666", "b": "666 hodín. Diabolsky dobrý výkon."}, {"id": "h777", "k": "h", "v": 777, "t": "Jackpot", "b": "777 hodín. Tri sedmičky."}, {"id": "h1000", "k": "h", "v": 1000, "t": "Kilohodina", "b": "1000 hodín."}, {"id": "h1337", "k": "h", "v": 1337, "t": "1337 h", "b": "1337 hodín. Elite."}, {"id": "h2048", "k": "h", "v": 2048, "t": "2048", "b": "2048 hodín. Spojil si všetky kocky."}, {"id": "d2", "k": "d", "v": 2, "t": "Double kill", "b": "Dva dni."}, {"id": "d5", "k": "d", "v": 5, "t": "ACE", "b": "5 dní. Celý tím dole."}, {"id": "d10", "k": "d", "v": 10, "t": "Desiatka", "b": "10 dní v kuse."}, {"id": "d13", "k": "d", "v": 13, "t": "MR12", "b": "13 dní. V CS2 by si práve vyhral zápas."}, {"id": "d16", "k": "d", "v": 16, "t": "MR15", "b": "16 dní. Aj v starom CS by si vyhral."}, {"id": "d21", "k": "d", "v": 21, "t": "Blackjack", "b": "21 dní. Porazil si dealera."}, {"id": "d42", "k": "d", "v": 42, "t": "Zase 42", "b": "42 dní. Vesmír ti niečo hovorí."}, {"id": "d50", "k": "d", "v": 50, "t": "Polstovka", "b": "50 dní."}, {"id": "d64", "k": "d", "v": 64, "t": "N64", "b": "64 dní. Nintendo 64 era."}, {"id": "d67", "k": "d", "v": 67, "t": "Sixseeeveeen", "b": "67 dní. Six seveeeeen."}, {"id": "d69", "k": "d", "v": 69, "t": "Nice nice", "b": "69 dní. Nice, ale v dňoch."}, {"id": "d77", "k": "d", "v": 77, "t": "Dve sedmičky", "b": "77 dní."}, {"id": "d99", "k": "d", "v": 99, "t": "Skoro", "b": "99 dní. Jeden do stovky."}, {"id": "d100", "k": "d", "v": 100, "t": "Stovka", "b": "100 dní."}, {"id": "d111", "k": "d", "v": 111, "t": "Jednotky", "b": "111 dní."}, {"id": "d128", "k": "d", "v": 128, "t": "128 dní", "b": "Tickrate, ale v dňoch."}, {"id": "d200", "k": "d", "v": 200, "t": "Dvesto", "b": "200 dní."}, {"id": "d256", "k": "d", "v": 256, "t": "Bajt", "b": "256 dní. Plný bajt."}, {"id": "d300", "k": "d", "v": 300, "t": "Spartan", "b": "300 dní."}, {"id": "d360", "k": "d", "v": 360, "t": "No-scope 360", "b": "360 dní. Celé kolo dookola."}, {"id": "d404", "k": "d", "v": 404, "t": "Not found", "b": "404 dní. Chuť sa stále nenašla."}, {"id": "d500", "k": "d", "v": 500, "t": "Päťsto", "b": "500 dní."}, {"id": "d1000", "k": "d", "v": 1000, "t": "Tisíc dní", "b": "1000 dní. Legenda."}, {"id": "m12", "k": "m", "v": 12, "t": "Prvých 12", "b": "12 € ostalo v peňaženke."}, {"id": "m69", "k": "m", "v": 69, "t": "Nice €", "b": "69 € ušetrených. Nice."}, {"id": "m200", "k": "m", "v": 200, "t": "Eco round", "b": "200 €. Konečne žiadny eco round."}, {"id": "m420", "k": "m", "v": 420, "t": "Stále ironické", "b": "420 € ušetrených."}, {"id": "m666", "k": "m", "v": 666, "t": "666 €", "b": "Diabolsky dobrá úspora."}, {"id": "m777", "k": "m", "v": 777, "t": "Jackpot €", "b": "777 €. Automat by ti toľko nedal."}, {"id": "m1337", "k": "m", "v": 1337, "t": "Leet", "b": "1337 € ušetrených. Elite."}, {"id": "m2000", "k": "m", "v": 2000, "t": "2k", "b": "2000 € ušetrených."}, {"id": "m4750", "k": "m", "v": 4750, "t": "AWP", "b": "4750 €. Presne na AWP."}, {"id": "m5000", "k": "m", "v": 5000, "t": "Päť tisíc", "b": "5000 €."}, {"id": "m9001", "k": "m", "v": 9001, "t": "Over 9000", "b": "It's over 9000!"}, {"id": "f7", "k": "f", "v": 7, "t": "Disciplína", "b": "7 dní so všetkými questami."}, {"id": "f30", "k": "f", "v": 30, "t": "Mašina", "b": "30 dní so všetkými questami."}, {"id": "night", "k": "n", "v": 0, "t": "Nočná sova", "b": "Appka otvorená medzi 2:00 a 5:00. Aj tak si to dal."}];
 const $=id=>document.getElementById(id), pad=n=>String(n).padStart(2,"0");
 function clean(o){const r={};for(const k in o)if(o[k]!==undefined)r[k]=o[k];return r}
 function newCounter(o){return Object.assign({id:"c"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:"Deň",start:nowLocal(),per:24,prevMs:0,resets:0,waves:0,waveEnd:0,waveLog:[],goalName:"Cieľ",goal:1000,seen:null,eggSeen:[],plantMode:"cannabis",born:todayKey(),slips:[],series:[],s72:[],earned:null,eggAt:{},stSeen:null,startHide:false},clean(o||{}))}
@@ -589,6 +542,7 @@ function weekItems(wk){const days=[];for(let i=0;i<7;i++)days.push(S.log[addDays
  return out}
 const RL_FULL=3;
 function dayFull(k){const a=S.log[k];return (!!a&&a.length===QUESTS.length&&a.every(Boolean))||(ROOT.rl[k]||0)>=RL_FULL}
+/* body za staré vlny ostávajú započítané, aby level neklesol */
 function stats(){
  const now=Date.now(),start=new Date(S.start).getTime(),curMs=Math.max(0,now-start),totalMs=S.prevMs+curMs;
  let questsDone=0,fullDays=0;const sk=S.start.slice(0,10),from=S.born&&S.born<sk?S.born:sk;for(const k in S.log){if(k<from)continue;const n=S.log[k].filter(Boolean).length;questsDone+=n;if(n===QUESTS.length)fullDays++}
@@ -610,7 +564,6 @@ function plural(v,a,b,c){return v===1?a:v<5?b:c}
 const TRACKS=[
  {id:"days",name:"Čisté dni",lv:[1,3,7,14,30,90,365],val:s=>s.curDays,short:v=>v+"d",u:" d",txt:v=>"Čisto "+v+" "+dayWord(v)+" v kuse",at:(v,s)=>s.start+v*DAY},
  {id:"money",name:"Ušetrené",lv:[50,100,250,500,1000,2500,5000],val:s=>s.money,short:v=>v>=1000?(v/1000)+"k":v+"€",u:" €",txt:v=>"Ušetrených "+v+" €",hide:()=>!(S.per>0),at:(v,s)=>s.start+(v/S.per*DAY-S.prevMs)},
- {id:"waves",name:"Vlny",lv:[1,5,10,25,50,100,200],val:()=>S.waves,short:v=>"×"+v,u:"",txt:v=>v+" "+plural(v,"prečkaná vlna","prečkané vlny","prečkaných vĺn"),at:v=>(S.waveLog||[])[v-1]},
  {id:"full",name:"Dobré dni",lv:[1,3,7,14,30,60,100],val:s=>s.fullDays,short:v=>v+"×",u:"",txt:v=>v+" "+dayWord(v)+" s aspoň 3 úlohami z Lounge"},
  {id:"quests",name:"Úlohy",lv:[10,50,100,250,500,1000,2000],val:s=>s.questsDone,short:v=>String(v),u:"",txt:v=>v+" splnených úloh"}
 ];
@@ -643,12 +596,12 @@ function renderBadges(s){
  $("badgeCount").textContent=got+" z "+total;const all=got+S0(s);$("stBad").textContent=all+" "+(all===1?"odznak":all>1&&all<5?"odznaky":"odznakov");
  renderEggs(s);
 }
-const S0=s=>(S.eggSeen||[]).length;
+const S0=()=>EGGS.filter(e=>(S.eggSeen||[]).includes(e.id)).length;
 function renderMedals(s){const box=$("medals"),k=S.id+MEDALS.map(q=>q[2] in S.earned?1:0).join("");if(box.dataset.k===k)return;box.dataset.k=k;box.innerHTML="";
  MEDALS.forEach((q,i)=>{const ok=q[2] in S.earned,e=document.createElement("div");e.className="m"+(ok?"":" no");e.innerHTML="<i></i><span></span>";e.firstChild.style.backgroundPosition=(ok?0:-104)+"px "+(-104*i)+"px";e.lastChild.textContent=q[1];
   e.setAttribute("aria-label",q[1]+(ok?", získaný":", ešte nie"));clickable(e,()=>openInfo("Medaila",q[1],ok?"Čisto "+q[0]+" "+dayWord(q[0])+" v kuse.\n\nZískané: "+fmtAt(S.earned[q[2]]):"Ešte nie. Príde "+leftWord(q[0]-stats().curDays)+".","left"));box.appendChild(e)})}
 let eggQ=[];
-function eggOk(e,s){if(e.k==="h")return s.curMs>=e.v*HOUR;if(e.k==="d")return s.curDays>=e.v;if(e.k==="m")return s.money>=e.v;if(e.k==="w")return S.waves>=e.v;if(e.k==="f")return s.fullDays>=e.v;
+function eggOk(e,s){if(e.k==="h")return s.curMs>=e.v*HOUR;if(e.k==="d")return s.curDays>=e.v;if(e.k==="m")return s.money>=e.v;if(e.k==="f")return s.fullDays>=e.v;
  if(e.k==="n"){const h=new Date().getHours();return (S.eggSeen||[]).includes("night")||(h>=2&&h<5)}return false}
 function eggTime(e,s,live){let t=null;if(e.k==="h")t=s.start+e.v*HOUR;else if(e.k==="d")t=s.start+e.v*DAY;else if(e.k==="m"&&S.per>0)t=s.start+(e.v/S.per*DAY-S.prevMs);
  if(t==null||isNaN(t))return live?Date.now():0;return Math.round(t)}
@@ -656,12 +609,12 @@ function renderEggs(s){if(!Array.isArray(S.eggSeen))S.eggSeen=[];if(!S.eggAt)S.e
  EGGS.forEach(e=>{if(eggOk(e,s)&&!S.eggSeen.includes(e.id)){S.eggSeen.push(e.id);S.eggAt[e.id]=eggTime(e,s,true);eggQ.push(e);changed=true}});
  S.eggSeen.forEach(id=>{if(!(id in S.eggAt)){const e=EGGS.find(x=>x.id===id);S.eggAt[id]=e?eggTime(e,s,false):0;changed=true}});
  if(changed){save();showEgg()}
- const box=$("eggs");if(box.childElementCount!==S.eggSeen.length){box.innerHTML="";
-  EGGS.filter(e=>S.eggSeen.includes(e.id)).forEach(e=>{const b=document.createElement("div");b.className="badge";const face=e.k==="m"?e.v+"€":e.k==="h"?e.v+"h":e.k==="d"?e.v+"d":e.k==="w"?"×"+e.v:e.k==="f"?e.v+"×":"2am";
+ const box=$("eggs");if(box.childElementCount!==S0()){box.innerHTML="";
+  EGGS.filter(e=>S.eggSeen.includes(e.id)).forEach(e=>{const b=document.createElement("div");b.className="badge";const face=e.k==="m"?e.v+"€":e.k==="h"?e.v+"h":e.k==="d"?e.v+"d":e.k==="f"?e.v+"×":"2am";
    b.innerHTML='<div class="face">'+face+'</div><div class="name"></div>';b.querySelector(".name").textContent=e.t;
    clickable(b,()=>openInfo("Tajný odznak",e.t,e.b+"\n\nZískané: "+fmtAt(S.eggAt[e.id]),"left"));box.appendChild(b)})}
- $("eggCount").textContent=S.eggSeen.length+" z "+EGGS.length;
- $("eggNote").hidden=S.eggSeen.length>0;
+ $("eggCount").textContent=S0()+" z "+EGGS.length;
+ $("eggNote").hidden=S0()>0;
 }
 function showEgg(){if(!$("modal").hidden||view!=="plant")return;if(eggQ.length>3){const q=eggQ.splice(0);openInfo("Kým si tu nebol",q.length+" nových tajných odznakov",q.slice(0,8).map(e=>e.t).join(", ")+(q.length>8?" a ďalšie. Nájdeš ich v Odznakoch.":"."));return}const e=eggQ.shift();if(!e)return;openInfo("Tajný odznak",e.t,e.b)}
 $("mOk").addEventListener("click",()=>{$("modal").hidden=true;$("mPic").hidden=true;showEgg()});
@@ -725,36 +678,31 @@ function life(c,W,H,t){const p=phase();if(p!=="noc"&&p!=="vecer")return;
  if(p==="noc")for(let i=0;i<16;i++){const a=.5+.5*Math.sin(t*(.5+i%4*.2)+i*1.7);c.fillStyle="rgba(255,247,224,"+(a*.8).toFixed(2)+")";c.fillRect((i*61+23)%W,(i*43+9)%Math.round(H*.42),1,1)}
  for(let i=0;i<9;i++){const x=Math.round(W/2+W*.46*Math.sin(t*(.07+i%4*.02)+i*2.3)),y=Math.round(H*.78+H*.13*Math.sin(t*(.06+i%3*.03)+i*1.7)),a=Math.max(0,Math.sin(t*(.7+i%5*.13)+i*1.9));if(!a)continue;c.fillStyle="rgba(255,214,130,"+(a*.28).toFixed(2)+")";c.fillRect(x-1,y,3,1);c.fillRect(x,y-1,1,3);c.fillStyle="rgba(255,240,190,"+a.toFixed(2)+")";c.fillRect(x,y,1,1)}}
 function paintHero(t){const cv=$("plant"),z=fit(cv);if(!z)return;const[W,H]=z,c=cv.getContext("2d"),p=phase(),bg=img("parapet-"+p,repaint);c.imageSmoothingEnabled=false;
- c.fillStyle=css("--sky");c.fillRect(0,0,W,H);const bx=Math.round((W-240)/2),by=H-386;if(!bg)return;c.drawImage(bg,bx,by);if(by>0)c.drawImage(bg,0,0,240,1,bx,0,240,by);if(W>240)c.drawImage(bg,0,0,240,386,bx-240,by,240,386);
+ c.fillStyle=css("--sky");c.fillRect(0,0,W,H);const bx=Math.round((W-240)/2),by=H-386;if(!bg)return;c.drawImage(bg,bx,by);if(W>240)c.drawImage(bg,0,0,240,386,bx-240,by,240,386);
  life(c,W,H-30,t);
  if(p==="noc"||p==="vecer"){const f=REDUCED?0:Math.round(Math.sin(t*5)*.8+Math.sin(t*7.3)*.5);FLAME.forEach((w,i)=>{const s=i<4?f:0;c.fillStyle=i<3?"#ffcf6b":"#ffb84f";c.fillRect(bx+64-(w>>1)+s,by+340+i,w,1);if(w>1&&i>3){c.fillStyle="#fff3c0";c.fillRect(bx+64-(w>>1)+1,by+340+i,w-2,1)}})}
- const s=H>=285?"v":"k",[w,h]=SZ[s],sh=img(kindOf(hero.mode)+"-"+light()+"-"+s,repaint);if(!sh)return;
+ const s=H>=316?"v":"k",[w,h]=SZ[s],sh=img(kindOf(hero.mode)+"-"+light()+"-"+s,repaint);if(!sh)return;
  const x0=Math.round((W-w)/2)+(s==="v"?6:14),y0=H-10-h,sx=hero.stage*w,pot=Math.round(h*.74),still=hero.mode==="kaktus"||hero.stage<3,amp=still?0:s==="v"?1.5:1;
  if(REDUCED||!amp)c.drawImage(sh,sx,0,w,h,x0,y0,w,h);else{for(let y=0;y<pot;y+=3){const f=1-y/pot;c.drawImage(sh,sx,y,w,3,x0+Math.round(amp*f*Math.sin(t*.8+y*.025)),y0+y,w,3)}c.drawImage(sh,sx,pot-pot%3,w,h-pot+pot%3,x0,y0+pot-pot%3,w,h-pot+pot%3)}
  const now=performance.now()/1000;if(now<hero.rainUntil){c.fillStyle="rgba(205,228,240,.8)";for(let i=0;i<26;i++)c.fillRect((i*37)%W,Math.round((now*95+i*29)%(H-28)),1,4)}}
 function paintSky(t){const cv=$("sky"),z=fit(cv);if(!z)return;const c=cv.getContext("2d");c.clearRect(0,0,z[0],z[1]);life(c,z[0],z[1]*.62,t)}
-/* mesiac: kruhy okolo neho rastú s nádychom */
-function paintMoon(e){const cv=$("moon"),z=fit(cv);if(!z)return;const[W,H]=z,c=cv.getContext("2d"),bg=img("mesiac",()=>paintMoon(e));c.fillStyle="#0c1533";c.fillRect(0,0,W,H);if(!bg)return;
- const lb=$("breathLbl").getBoundingClientRect().top/2,my=Math.round(Math.max(46,Math.min(165,H*.36,lb-46))),y=my-220,x=Math.round((W-240)/2);c.drawImage(bg,x,y);if(y>0)c.drawImage(bg,0,0,240,1,x,0,240,y);if(y+485<H){c.drawImage(bg,0,470,240,14,x,y+484,240,H-y-484)}
- [[39+6*e,.13],[39+17*e,.09],[39+30*e,.06]].forEach(([r,a])=>{c.fillStyle="rgba(207,226,238,"+a+")";r=Math.round(r);for(let d=-r;d<=r;d++){const q=Math.round(Math.sqrt(r*r-d*d)),i=Math.abs(d)<=37?Math.round(Math.sqrt(37*37-d*d)):-1,cx=x+120;if(i<0)c.fillRect(cx-q,my+d,2*q,1);else{c.fillRect(cx-q,my+d,q-i,1);c.fillRect(cx+i,my+d,q-i,1)}}})}
 let _last=0;
-function frame(ts){requestAnimationFrame(frame);if(ts-_last<90||document.hidden)return;_last=ts;const t=ts/1000;if(waveShown())breathe();else if(view==="garden")paintSky(t);else if(view==="plant"&&$("vPlant").scrollTop<innerHeight*.8)paintHero(t)}
+function frame(ts){requestAnimationFrame(frame);if(ts-_last<90||document.hidden)return;_last=ts;const t=ts/1000;if(view==="garden")paintSky(t);else if(view==="plant"&&$("vPlant").scrollTop<innerHeight*.8)paintHero(t)}
 function repaint(){if(view==="garden")paintSky(8);else if(view==="plant")paintHero(8)}
-window.addEventListener("resize",()=>{repaint();if(waveShown())breathe()});
+window.addEventListener("resize",repaint);
 function titles(){const ink=css("--ink"),n=Math.min(480,innerWidth);px($("gTitle"),"Záhrada",26,ink);px($("mTop"),"Viac",26,"#fff0d2");px($("pName"),S.name,22,ink,n-124)}
 
 /* ---------- obrazovky ---------- */
 let view="garden",seg="today";
-function go(v){view=v;["garden","plant","more"].forEach(k=>$("v"+k[0].toUpperCase()+k.slice(1)).hidden=k!==v);$("app").classList.toggle("g",v==="garden");$("sky").hidden=$("land").hidden=v!=="garden";$("navM").hidden=v!=="garden";if(v==="garden")renderGarden();if(v==="more"){renderPick();refreshBak();$("vMore").scrollTop=0}clr();repaint()}
+function go(v){view=v;["garden","plant","more"].forEach(k=>$("v"+k[0].toUpperCase()+k.slice(1)).hidden=k!==v);$("sky").hidden=$("land").hidden=v!=="garden";if(v==="garden")renderGarden();if(v==="more"){renderPick();refreshBak();$("vMore").scrollTop=0}repaint()}
 function setSeg(s){seg=s;document.querySelectorAll("#seg button").forEach(b=>b.setAttribute("aria-selected",b.dataset.s===s));["today","grow","hist","badge","edit"].forEach(k=>$("s-"+k).hidden=k!==s);if(s==="grow")paintGrow()}
-const clr=()=>document.querySelector(".dock").classList.toggle("clear",view==="plant"&&$("vPlant").scrollTop<4);$("vPlant").addEventListener("scroll",clr,{passive:true});
 const sheetTop=()=>$("seg").parentElement.offsetTop;
 function toSheet(s){setSeg(s);$("vPlant").scrollTo({top:sheetTop(),behavior:REDUCED?"auto":"smooth"})}
 document.querySelectorAll("#seg button").forEach(b=>b.addEventListener("click",()=>{setSeg(b.dataset.s);$("vPlant").scrollTop=sheetTop()}));
-$("downBtn").addEventListener("click",()=>toSheet(seg));$("stLvl").addEventListener("click",()=>toSheet("badge"));$("stBad").addEventListener("click",()=>toSheet("badge"));$("stMon").addEventListener("click",()=>toSheet(S.per>0?"today":"hist"));
+$("downBtn").addEventListener("click",()=>toSheet(seg));$("stLvl").addEventListener("click",()=>toSheet("badge"));$("stBad").addEventListener("click",()=>toSheet("badge"));$("stMon").addEventListener("click",()=>toSheet("today"));
 function openPlant(id){const c=ROOT.counters.find(x=>x.id===id);if(!c)return;ROOT.active=id;S=c;save();
  $("eggs").innerHTML="";eggQ=[];prevWatered=null;hero.rainUntil=0;$("startList").dataset.k="";$("badges").dataset.k="";$("medals").dataset.k="";calY=null;["slipMsg","saveMsg"].forEach(k=>$(k).textContent="");$("dayMsg").hidden=true;
- setSeg("today");go("plant");$("vPlant").scrollTop=0;clr();titles();fill();renderQuests();renderHours();grown();tick();repaint()}
+ setSeg("today");go("plant");$("vPlant").scrollTop=0;titles();fill();renderQuests();grown();tick();repaint()}
 /* keď rastlina medzitým podrástla, ukáže sa to ako prvé */
 function grown(){const st=stageOf(curDays(S)),was=S.stSeen;S.stSeen=st;if(was!==st)save();if(was==null||st<=was||st<2)return;
  spr($("mPic"),S.plantMode,st,"v");$("mPic").style.cssText="width:"+(innerHeight<700?126:196)+"px;height:"+(innerHeight<700?151:235)+"px";$("mPic").hidden=false;openInfo(S.name+", "+STAGE_WHEN[st],STAGE_NAMES[st],GROWN[st]||"Podrástla ti rastlina. Toto si vypestoval sám.")}
@@ -764,8 +712,8 @@ function push(){if(!(history.state&&history.state.p))try{history.pushState({p:1}
 function visit(id){push();openPlant(id)}
 window.addEventListener("popstate",()=>{closeSheets();go("garden")});
 $("back").addEventListener("click",toGarden);$("backM").addEventListener("click",toGarden);$("navM").addEventListener("click",()=>{push();go("more")});
-function closeSheets(){["addModal","pickModal","modal"].forEach(k=>$(k).hidden=true);$("mPic").hidden=true}
-["addModal","pickModal"].forEach(k=>$(k).addEventListener("click",e=>{if(e.target===$(k))$(k).hidden=true}));
+function closeSheets(){["addModal","modal"].forEach(k=>$(k).hidden=true);$("mPic").hidden=true}
+["addModal"].forEach(k=>$(k).addEventListener("click",e=>{if(e.target===$(k))$(k).hidden=true}));
 
 /* ---------- záhrada ---------- */
 const euro=n=>{const q=n.toFixed(2).split(".");return q[0].replace(/\B(?=(\d{3})+(?!\d))/g,"\u00a0")+","+q[1]+"\u00a0€"};
@@ -789,7 +737,7 @@ const NOTES={
  all:[[0,"Prvá noc je najbližší cieľ."],[.5,"Prvá noc zvládnutá."],[1,"Prvý deň za tebou."],[3,"Tri dni. Začiatok býva najťažší a ty ho máš za sebou."],[7,"Týždeň."],[14,"Dva týždne. Chuť zvykne chodiť menej často."],[30,"Mesiac."],[60,"Dva mesiace."],[90,"Tri mesiace. Nový normál."],[180,"Pol roka."],[365,"Rok."]],
  cannabis:[[1,"Prvý deň za tebou. Podráždenosť a horší spánok sú prvé dni bežné."],[3,"Prvý týždeň býva najťažší. Potom to zvyčajne ustupuje."],[7,"Týždeň. Spánok a chuť do jedla sa začínajú vracať."],[14,"Dva týždne. Živé sny sú normálne, prejdú."],[30,"Mesiac. Väčšina telesných príznakov býva preč."]],
  tabak:[[1,"Deň. Nikotín je z krvi takmer preč."],[3,"Prvé tri dni bývajú najťažšie. Máš ich."],[7,"Týždeň. Jedna chuť trvá len pár minút."],[14,"Dva týždne. Chute sú kratšie a redšie."],[30,"Mesiac. Väčšina príznakov trvá 2 až 4 týždne, si za nimi."]],
- koka:[[1,"Únava a prázdno sú po vysadení bežné. Spi a jedz."],[3,"Tri dni. Nálada ešte môže kolísať, je to súčasť cesty."],[7,"Týždeň. Chute vedia chodiť vo vlnách ešte dlho. Nie je to zlyhanie."],[30,"Mesiac. Chuť vie vrátiť miesto alebo človek. Maj na to plán."]],
+ koka:[[1,"Únava a prázdno sú po vysadení bežné. Spi a jedz."],[3,"Tri dni. Nálada ešte môže kolísať, je to súčasť cesty."],[7,"Týždeň. Chuť sa vie vracať ešte dlho. Nie je to zlyhanie."],[30,"Mesiac. Chuť vie vrátiť miesto alebo človek. Maj na to plán."]],
  vinic:[[.5,"Prvé dni sleduj, ako ti je, a nebuď na to sám."],[1,"Prvý deň za tebou. Pi vodu, jedz a nebuď sám."],[3,"Tri dni. Ak ti je zle, stále platí: lekár."],[7,"Týždeň. Spánok sa môže ešte chvíľu ladiť."],[14,"Dva týždne bez alkoholu."],[30,"Mesiac. Telo si poriadne oddýchlo."]],
  huby:[[1,"Prvý deň za tebou. Telesný absťák tu väčšinou nebýva, ide skôr o zvyk."],[3,"Tri dni. Všímaj si, kedy a s kým na to myslíš."],[7,"Týždeň."]]};
 function noteOf(m,d){const a=NOTES[m]||[],b=NOTES.all,last=l=>[...l].reverse().find(x=>x[0]<=d),p=last(a),q=last(b);return p&&(!q||p[0]>=q[0])?p[1]:q?q[1]:""}
@@ -806,52 +754,26 @@ function tick(){
  const s=stats(),n=Math.floor(s.curDays),r=s.curMs-n*DAY,m=S.plantMode||"cannabis",st=stageOf(s.curDays),ink=css("--ink");
  px($("days"),n,60,ink);$("daysW").textContent=dayWord(n);
  clockTo($("clock"),hms(s.curDays),ink);
- mile(s);$("stLvl").textContent="Level "+s.lvl;$("stMon").hidden=!(S.per>0||S.waves);$("stMon").textContent=S.per>0?euro0(s.money):S.waves+" "+(S.waves===1?"vlna":S.waves>1&&S.waves<5?"vlny":"vĺn");
+ mile(s);$("stLvl").textContent="Level "+s.lvl;$("stMon").hidden=!(S.per>0);$("stMon").textContent=euro0(s.money);
  $("lvlName").textContent="Level "+s.lvl+", "+NAMES[Math.min(s.lvl-1,NAMES.length-1)].toLowerCase();
- $("xp").textContent=s.xp+" XP";$("xpNext").textContent="Do levelu "+(s.lvl+1)+" chýba "+(s.lvlTo-s.xp)+" XP. Pribúda 1 za hodinu, 5 za úlohu a 25 za vlnu.";
+ $("xp").textContent=s.xp+" XP";$("xpNext").textContent="Do levelu "+(s.lvl+1)+" chýba "+(s.lvlTo-s.xp)+" XP. Pribúda 1 za hodinu a 5 za úlohu.";
  beads($("xpbar"),Math.floor((s.xp-s.lvlFrom)/(s.lvlTo-s.lvlFrom)*30),30);
  const sd=new Date(S.start);$("since").textContent=s.now<s.start?"Odpočet začne "+sd.toLocaleString("sk-SK")+".":"Beží od "+sd.toLocaleString("sk-SK")+".";
  $("moneyCard").hidden=!(S.per>0);const gp=Math.min(100,s.money/S.goal*100);$("goalName").textContent=S.goalName;$("goalPct").textContent=gp.toFixed(gp<10?1:0).replace(".",",")+" %";beads($("goalbar"),Math.floor(gp/100*30),30);$("goalLeft").textContent=s.money>=S.goal?"Máš našetrené. "+euro(s.money):euro(s.money)+" z "+euro(Number(S.goal)).replace(",00","");
  let best=s.curMs;(S.series||[]).forEach(q=>{const v=new Date(q.b)-new Date(q.a);if(v>best)best=v});
- const P=[["Najdlhšia séria",Math.floor(best/DAY)+" "+dayWord(Math.floor(best/DAY))],["Všetky čisté dni spolu",String(Math.floor(s.totalDays))]];if(S.waves)P.push(["Prečkané vlny",String(S.waves)]);if(s.questsDone)P.push(["Splnené úlohy",String(s.questsDone)]);if(S.per>0)P.push(["Ušetrené",euro0(s.money)]);
+ const P=[["Najdlhšia séria",Math.floor(best/DAY)+" "+dayWord(Math.floor(best/DAY))],["Všetky čisté dni spolu",String(Math.floor(s.totalDays))]];if(s.questsDone)P.push(["Splnené úlohy",String(s.questsDone)]);if(S.per>0)P.push(["Ušetrené",euro0(s.money)]);
  const pk=P.join();if($("proud").dataset.k!==pk){$("proud").dataset.k=pk;$("proud").innerHTML=P.map(q=>"<div><span>"+q[0]+"</span><b>"+q[1]+"</b></div>").join("")}
  const nx=Math.min(st+1,STAGES.length-1),done=st===STAGES.length-1,k=[S.id,m,st].join();
  if(k!==stKey){stKey=k;$("stages").innerHTML=STAGE_NAMES.map((q,i)=>'<div class="'+(i===st?"now":i>st?"fut":"")+'"><span>'+q+(i===st?", si tu":"")+"</span><span>"+STAGE_WHEN[i]+"</span></div>").join("");if(seg==="grow")paintGrow()}
  $("next").textContent=done?"Má všetko":"Ďalej: "+STAGE_NAMES[nx].toLowerCase();
  $("nextIn").textContent=done?"Viac sa z nej už nedá dostať.":"Príde "+leftWord(STAGES[nx]-s.curDays)+".";
  $("nextnote").textContent=noteOf(m,s.curDays);$("alcCard").hidden=!(m==="vinic"&&s.curDays<10);
- $("waveCount").textContent=S.waves?"Prečkané vlny: "+S.waves:"Zatiaľ žiadna vlna";$("wipeWaves").hidden=!(S.waves||(S.waveLog&&S.waveLog.length));
  const wv=dayFull(todayKey())?1:0;if(prevWatered===0&&wv===1)rain(4);prevWatered=wv;const ch=hero.mode!==m||hero.stage!==st;hero.mode=m;hero.stage=st;if(ch)repaint();
  renderBadges(s);renderStart(s)}
 /* päť kvetináčov na polici: odkiaľ kam */
 function paintGrow(){const cv=$("grow"),z=fit(cv);if(!z)return;const[W,H]=z,c=cv.getContext("2d"),p=phase(),m=kindOf(S.plantMode),l=light(),bg=img("krajina-"+p,paintGrow),sf=img("polica-"+p,paintGrow),A=img(m+"-"+l+"-m",paintGrow),B=img(m+"-"+l+"-s",paintGrow);if(!bg||!sf||!A||!B)return;
  const x=Math.round((W-240)/2);c.drawImage(bg,x,H-20-345);c.drawImage(sf,0,0,240,34,x,H-14,240,34);
  const L=[[1,"s"],[4,"s"],[7,"s"],[9,"m"],[13,"m"]],w=[34,34,36,46,46],tot=w.reduce((a,b)=>a+b),k=(W-8)/tot;let q=4;L.forEach(([st,s],i)=>{const[sw,sh]=SZ[s],cw=w[i]*k;c.drawImage(s==="m"?A:B,st*sw,0,sw,sh,Math.round(q+cw/2-sw/2),H-11-sh,sw,sh);q+=cw})}
-
-/* ---------- vlna ---------- */
-const DEF_REASONS="Spať v noci a mať energiu\nPeniaze na moje projekty\nSlobodná hlava";
-function reasonsList(){return (ROOT.reasons!=null?ROOT.reasons:DEF_REASONS).split("\n").map(x=>x.trim()).filter(Boolean)}
-const waveC=()=>ROOT.counters.find(c=>c.waveEnd>0);
-const waveShown=()=>!$("wave").hidden;
-const DONOW=["20 drepov alebo 10 klikov. Hneď teraz.","Vypi veľký pohár vody.","Vyjdi von na 5 minút. Zmeň prostredie.","Zjedz niečo: banán, orechy, jogurt.","Umy riady alebo uprac jeden kút.","2 minúty strečingu.","Napíš jednu vetu o tom, čo práve cítiš.","Daj si teplú sprchu."];
-function breathe(){const c=waveC();if(!c)return;const el=(((Date.now()-(c.waveEnd-20*6e4))%10000)+10000)%10000,p=el<4000?el/4000:1-(el-4000)/6000,e=p*p*(3-2*p);paintMoon(REDUCED?.6:e);px($("breathLbl"),el<4000?"Nádych":"Výdych",34,"#fff0d2")}
-function setWave(c){const t=c?"Vlna "+mmss(c):"Mám chuť";if($("fab").textContent!==t)$("fab").textContent=t}
-const mmss=c=>{const r=Math.max(0,c.waveEnd-Date.now());return pad(Math.floor(r/6e4))+":"+pad(Math.floor(r/1e3)%60)};
-function waveWon(c){c.waveEnd=0;c.waves++;save();$("wave").hidden=true;setWave(waveC());toast("Prečkal si to. +25 XP");rain(4);tick();repaint()}
-function waveTick(){const c=waveC();setWave(c);if(!c){$("wave").hidden=true;return}const r=c.waveEnd-Date.now();
- if(r<=0){waveWon(c);return}
- const m=Math.ceil(r/6e4);$("waveTime").textContent=r>6e4?"ešte "+m+" "+(m<5?"minúty":"minút"):"posledná minúta";$("waveName").textContent=c.name;const L=reasonsList();$("reason").textContent=L.length?L[Math.floor((20*6e4-r)/8000)%L.length]:"";$("doNow").textContent=DONOW[Math.floor((20*6e4-r)/30000)%DONOW.length]}
-function startWave(c){c.waveLog=(c.waveLog||[]).concat(Date.now()).slice(-300);c.waveEnd=Date.now()+20*6e4;save();$("wave").hidden=false;waveTick();breathe();if(view==="plant")renderHours()}
-$("fab").addEventListener("click",()=>{if(waveC()){$("wave").hidden=false;waveTick();breathe();return}if(view==="plant"||ROOT.counters.length===1){startWave(view==="plant"?S:ROOT.counters[0]);return}
- const g=$("pickGal");g.innerHTML="";ROOT.counters.forEach(c=>{const b=document.createElement("button");b.type="button";const cv=document.createElement("canvas");spr(cv,c.plantMode,Math.max(3,stageOf(curDays(c))),"s","d");b.appendChild(cv);const s=document.createElement("span");s.textContent=c.name;b.appendChild(s);b.addEventListener("click",()=>{$("pickModal").hidden=true;startWave(c)});g.appendChild(b)});$("pickModal").hidden=false});
-$("pickX").addEventListener("click",()=>{$("pickModal").hidden=true});
-$("waveMin").addEventListener("click",()=>{$("wave").hidden=true;repaint()});
-$("waveAgain").addEventListener("click",()=>{const c=waveC();if(c){c.waveEnd=Date.now()+20*6e4;save();waveTick()}});
-$("waveStop").addEventListener("click",()=>{const c=waveC();if(c&&20*6e4-(c.waveEnd-Date.now())>=5*6e4){waveWon(c);return}if(c){c.waveEnd=0;save();toast("Dobre. Vlna sa počíta od 5 minút.")}waveTick();repaint()});
-function renderHours(){const L=S.waveLog||[],box=$("hoursBox");if(L.length<3){box.hidden=true;return}box.hidden=false;
- const c=Array(24).fill(0);L.forEach(t=>c[new Date(t).getHours()]++);const mx=Math.max(...c),top=c.indexOf(mx);
- $("hours").innerHTML=c.map((v,h)=>'<i class="'+(h===top?"top":"")+'" style="height:'+Math.max(3,Math.round(v/mx*56))+'px" title="'+h+':00"></i>').join("");
- $("hoursText").textContent="Najčastejšie ťa to chytá okolo "+top+":00. Na ten čas si naplánuj niečo iné."}
 
 /* ---------- výber rastliny, úpravy ---------- */
 function gallery(box,sel,cb){box.innerHTML="";TYPES.forEach(t=>{const b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed",String(t[0]===sel));const cv=document.createElement("canvas");spr(cv,t[0],9,"s","d");b.appendChild(cv);const s=document.createElement("span");s.textContent=t[1]==="Iné"?t[2]:t[1];b.appendChild(s);b.addEventListener("click",()=>{box.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));cb(t)});box.appendChild(b)})}
@@ -873,16 +795,13 @@ function fmtLocal(d){d.setMilliseconds(0);return d.getFullYear()+"-"+pad(d.getMo
 function shiftDays(n){const d=new Date(new Date(S.start).getTime()-n*DAY);if(d.getTime()>Date.now())d.setTime(Date.now());S.start=fmtLocal(d);S.stSeen=stageOf(curDays(S));save();$("start").value=S.start;renderCal();tick();
  const k=Math.floor(stats().curDays);$("dayMsg").hidden=false;$("dayMsg").textContent="Uložené. Teraz máš "+k+" "+dayWord(k)+"."}
 $("dayMinus").addEventListener("click",()=>shiftDays(-1));$("dayPlus").addEventListener("click",()=>shiftDays(1));
-let wipeArmed=false;
-$("wipeWaves").addEventListener("click",()=>{if(!wipeArmed){wipeArmed=true;$("wipeWaves").textContent="Áno, vymazať vlny";setTimeout(()=>{wipeArmed=false;$("wipeWaves").textContent="Vymazať vlny"},4000);return}
- S.waves=0;S.waveEnd=0;S.waveLog=[];save();waveTick();renderHours();tick();toast("Vlny vymazané")});
 let resetArmed=false;
 $("resetGame").addEventListener("click",()=>{if(!resetArmed){resetArmed=true;$("resetGame").textContent="Áno, vymazať";setTimeout(()=>{resetArmed=false;$("resetGame").textContent="Reštartovať hru"},4000);return}
- S.seen=null;S.earned=null;S.eggAt={};S.startHide=false;S.eggSeen=[];eggQ=[];S.waves=0;S.waveEnd=0;S.waveLog=[];S.prevMs=0;S.resets=0;S.born=todayKey();S.series=[];S.slips=[];S.s72=[];$("startList").dataset.k="";$("badges").dataset.k="";$("medals").dataset.k="";save();$("eggs").innerHTML="";waveTick();renderHours();renderQuests();tick();toast("Hra je od nuly")});
+ S.seen=null;S.earned=null;S.eggAt={};S.startHide=false;S.eggSeen=[];eggQ=[];S.waves=0;S.waveEnd=0;S.waveLog=[];S.prevMs=0;S.resets=0;S.born=todayKey();S.series=[];S.slips=[];S.s72=[];$("startList").dataset.k="";$("badges").dataset.k="";$("medals").dataset.k="";save();$("eggs").innerHTML="";renderQuests();tick();toast("Hra je od nuly")});
 let delArmed=false;
 $("delCounter").addEventListener("click",()=>{if(ROOT.counters.length<2)return;
  if(!delArmed){delArmed=true;$("delCounter").textContent="Áno, odstrániť";setTimeout(()=>{delArmed=false;$("delCounter").textContent="Odstrániť počítadlo"},4000);return}
- const nm=S.name;ROOT.counters=ROOT.counters.filter(c=>c.id!==S.id);S=ROOT.counters[0];ROOT.active=S.id;save();waveTick();toGarden();toast("Odstránené: "+nm)});
+ const nm=S.name;ROOT.counters=ROOT.counters.filter(c=>c.id!==S.id);S=ROOT.counters[0];ROOT.active=S.id;save();toGarden();toast("Odstránené: "+nm)});
 function nowLocal(){const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+"T"+pad(d.getHours())+":"+pad(d.getMinutes())+":"+pad(d.getSeconds())}
 let addPlant="koka",addTouched=false;
 function openAdd(){const used=ROOT.counters.map(c=>c.plantMode),t=TYPES.find(x=>!used.includes(x[0]))||TYPES[0];addTouched=false;const pick=x=>{addPlant=x[0];if(!addTouched)$("addName").value=x[1]==="Iné"?"":x[1];$("addAlc").hidden=x[0]!=="vinic"};gallery($("galAdd"),t[0],pick);pick(t);$("addStart").value=nowLocal();$("addPer").value="";$("addModal").hidden=false;$("addModal").firstElementChild.scrollTop=0}
@@ -927,10 +846,9 @@ $("startHide").addEventListener("click",()=>{S.startHide=true;save();tick()});
 let wSel="all";
 const witem=c=>({id:c.id,start:c.start,per:Number(c.per)||0,prev:Math.round(c.prevMs||0),plant:c.plantMode||"cannabis"});
 function widgetSrc(){const all=wSel==="all",list=all?ROOT.counters:ROOT.counters.filter(c=>c.id===wSel);return $("widgetTpl").textContent.trim().replace("__ALL__",()=>String(all)).replace("__ITEMS__",()=>JSON.stringify(list.map(witem),null,1)).replace("__EGGS__",()=>all?"[]":JSON.stringify(EGGS)).replace("__STAGES__",()=>JSON.stringify(STAGES)).replace("__MILES__",()=>JSON.stringify(MILES)).replace("__DIG__",()=>JSON.stringify({24:PISMO[24],...(all?{}:{30:PISMO[30],60:PISMO[60]})}))}
-function renderPick(){if(wSel!=="all"&&!ROOT.counters.some(c=>c.id===wSel))wSel="all";const box=$("wPick");box.innerHTML="";[["all","Celá záhrada"],...ROOT.counters.map(c=>[c.id,c.name])].forEach(([id,n])=>{const b=document.createElement("button");b.type="button";b.textContent=n;b.setAttribute("aria-pressed",String(id===wSel));b.addEventListener("click",()=>{wSel=id;$("copyMsg").textContent="";renderPick()});box.appendChild(b)});$("wHint").textContent=wSel==="all"?"Všetky rastliny na jednej polici. Hodí sa na stredný alebo veľký widget.":"Jedna rastlina. Hodí sa na malý aj stredný widget.";$("code").value=widgetSrc();$("reasonsIn").value=ROOT.reasons!=null?ROOT.reasons:DEF_REASONS}
+function renderPick(){if(wSel!=="all"&&!ROOT.counters.some(c=>c.id===wSel))wSel="all";const box=$("wPick");box.innerHTML="";[["all","Celá záhrada"],...ROOT.counters.map(c=>[c.id,c.name])].forEach(([id,n])=>{const b=document.createElement("button");b.type="button";b.textContent=n;b.setAttribute("aria-pressed",String(id===wSel));b.addEventListener("click",()=>{wSel=id;$("copyMsg").textContent="";renderPick()});box.appendChild(b)});$("wHint").textContent=wSel==="all"?"Všetky rastliny na jednej polici. Hodí sa na stredný alebo veľký widget.":"Jedna rastlina. Hodí sa na malý aj stredný widget.";$("code").value=widgetSrc();}
 function copyFrom(ta,msg,ok){navigator.clipboard.writeText(ta.value).then(()=>{$(msg).textContent=ok}).catch(()=>{ta.focus();ta.select();$(msg).textContent="Označil som text, skopíruj ho podržaním."})}
 $("copy").addEventListener("click",()=>copyFrom($("code"),"copyMsg","Skopírované. Vlož ho do Scriptable."));
-$("saveR").addEventListener("click",()=>{ROOT.reasons=$("reasonsIn").value;save();toast("Dôvody uložené")});
 
 /* ---------- záloha ---------- */
 function refreshBak(){$("bak").value=JSON.stringify(exportObj())}
@@ -943,11 +861,11 @@ $("bakRestore").addEventListener("click",()=>{const txt=$("bakIn").value.trim();
  try{localStorage.setItem("ts",txt)}catch(e){$("restoreMsg").textContent="Nepodarilo sa uložiť.";return}
  Object.assign(ROOT,load());S=ROOT.counters.find(c=>c.id===ROOT.active);bakArmed=false;$("bakRestore").textContent="Obnoviť";$("bakIn").value="";go("garden");toast("Záloha obnovená")});
 
-go("garden");waveTick();if(!REDUCED)requestAnimationFrame(frame);
+go("garden");if(!REDUCED)requestAnimationFrame(frame);
 let lastDay=todayKey(),lastPh=phase(),rlN=0;
-function second(){setTimeout(second,1005-Date.now()%1000);waveTick();if(todayKey()!==lastDay){lastDay=todayKey();if(view==="plant")renderQuests()}if(++rlN%5===0&&view==="plant")rlWatch();
+function second(){setTimeout(second,1005-Date.now()%1000);if(todayKey()!==lastDay){lastDay=todayKey();if(view==="plant")renderQuests()}if(++rlN%5===0&&view==="plant")rlWatch();
  if(phase()!==lastPh){lastPh=phase();document.documentElement.dataset.ph=lastPh;titles();if(view==="garden")renderGarden();if(seg==="grow")paintGrow();repaint()}
- if(REDUCED&&waveShown())breathe();tick()}
+ tick()}
 setTimeout(second,1005-Date.now()%1000);
 </script>
 </body>

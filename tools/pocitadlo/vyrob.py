@@ -112,9 +112,14 @@ def pismo():
     for tb in t['cmap'].tables:
         for c in '0123456789':
             if ord(c) in tb.cmap:tb.cmap[ord(c)]=mp.get(tb.cmap[ord(c)],tb.cmap[ord(c)])
-    t.save('/tmp/lnum.ttf');f=ImageFont.truetype('/tmp/lnum.ttf',24);O['24n']={}
-    for ch in '0123456789':
-        im=Image.new('1',(72,48),0);d=ImageDraw.Draw(im);d.fontmode='1';d.text((24,30),ch,font=f,fill=1,anchor='ls');a=np.array(im);ys,xs=np.where(a);b=a[14:30,xs.min():xs.max()+1];w=b.shape[1];bits=''.join('1' if v else '0' for v in b.ravel());bits+='0'*(-len(bits)%4);O['24n'][ch]=[w,0,-16,w,'%0*x'%(len(bits)//4,int(bits,2))]
+    t.save('/tmp/lnum.ttf')
+    for size in(24,34):
+        f=ImageFont.truetype('/tmp/lnum.ttf',size);A=[]
+        for ch in '0123456789':
+            im=Image.new('1',(size*3,size*2),0);d=ImageDraw.Draw(im);d.fontmode='1';d.text((size,size+6),ch,font=f,fill=1,anchor='ls');A.append(np.array(im))
+        top=min(np.where(a)[0].min() for a in A);G=O[f'{size}n']={}
+        for ch,a in zip('0123456789',A):
+            xs=np.where(a)[1];b=a[top:size+6,xs.min():xs.max()+1];w=b.shape[1];bits=''.join('1' if v else '0' for v in b.ravel());bits+='0'*(-len(bits)%4);G[ch]=[w,0,int(top)-size-6,w,'%0*x'%(len(bits)//4,int(bits,2))]
     (OUT/'pismo.js').write_text('/* EB Garamond (OFL) na pixely, vyrába tools/pocitadlo/vyrob.py: znak → [posun, x, y, šírka, bity] */\nwindow.PISMO='+json.dumps(O,ensure_ascii=False,separators=(',',':'))+';\n')
 if __name__=='__main__':
     OBR.mkdir(exist_ok=True);WID.mkdir(exist_ok=True);T=sys.argv[1:] or['pozadia','medaily','pismo','rastliny']

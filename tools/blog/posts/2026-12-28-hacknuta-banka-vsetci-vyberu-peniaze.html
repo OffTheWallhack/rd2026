@@ -1,0 +1,128 @@
+<!--meta {
+  "title": "Hackeri vzali z účtov vo Fio banke pol milióna. Čo keby si všetci Slováci vybrali peniaze?",
+  "date": "2026-12-28",
+  "time": "12:30",
+  "slug": "hacknuta-banka-vsetci-vyberu-peniaze",
+  "lead": "Pred Vianocami padli pumpy, e-shop, rezort aj účty v banke. Spísal som, ktoré banky a firmy na Slovensku hackeri naozaj dostali. A spočítal som, čo by sa stalo, keby sme sa všetci naraz zľakli o svoje peniaze.",
+  "kratko": "Ktoré banky a firmy na Slovensku boli hacknuté a prečo by nás panika stála viac než hackeri.",
+  "tags": ["bezpečnosť", "banky", "peniaze", "Slovensko"],
+  "cover_alt": "3D scéna: rad bielych figúrok s jednou červenou na čele stojí pred otvoreným červeným trezorom, v ktorom ostala jediná euro minca",
+  "sources": [
+    ["Správy STVR: Hekeri zaútočili na známu banku. Klientom z účtov ukradli pol milióna eur", "https://spravy.stvr.sk/2026/12/hackeri-utocili-na-banku-aj-zname-obchody-fio-banka-prisla-o-pol-miliona-eur-muziker-hlasi-unik-dat/"],
+    ["TN Live: Útok na známu banku zasiahol desiatky Slovákov", "https://tnlive.sk/ekonomika/clanok/1069666-utok-na-znamu-banku-zasiahol-desiatky-slovakov-z-uctov-im-zmizlo-pol-miliona-eur"],
+    ["Techbyte: Fio banka hlási útok. Klientom ukradli 500-tisíc eur", "https://www.techbyte.sk/2026/12/fio-banka-hlasi-utok-klientom-ukradli-500-tisic-eur-skontrolujte-si-vypisy/"],
+    ["SmartArena: Útok na Fio banku a otázka, ako mohli odísť platby", "https://www.smartarena.sk/utok-na-fio-banku-30-klientov-skoda-500-tisic-eur-a-otazka-ako-mohli-odist-platby/"],
+    ["Denník N: Klientom Fio banky ukradli počas kybernetického útoku pol milióna eur", "https://dennikn.sk/minuta/6460137/"],
+    ["DSL.sk: Vírus útočiaci na internet bankingy reálne Slovákov okradol (2014)", "http://www.dsl.sk/article.php?article=15297"],
+    ["Peniaze.sk: Masívny výpadok služieb Tatra banky spôsobil kyberútok (2024)", "https://www.peniaze.sk/bezne-ucty/11451-obrovsky-vypadok-sluzieb-tatra-banky-uz-vedia-co-je-za-tym"],
+    ["NBÚ: Správa o kybernetickej bezpečnosti v Slovenskej republike v roku 2025", "https://rokovania.gov.sk/download.dat?id=73ECC499943C4A988FDB3767E88DD92E-120D11FAD2A1A1904A5C24E0706E4F53"],
+    ["Správy STVR: Orlen zatvoril všetky čerpacie stanice na Slovensku", "https://spravy.stvr.sk/2026/12/orlen-zatvoril-vsetky-cerpacie-stanice-na-slovensku-dovodom-je-kyberneticky-utok/"],
+    ["Novinky.cz: Orlen uzavřel všechny své čerpací stanice na Slovensku", "https://www.novinky.cz/clanek/zahranicni-evropa-orlen-uzavrel-cerpaci-stanice-na-slovensku-40614517"],
+    ["TA3: IKEA, Muziker a ďalšie dve známe firmy hlásia vážne bezpečnostné incidenty", "https://www.ta3.com/slovensko/clanok/1089677/pred-vianocami-udreli-hackeri-ikea-muziker-a-dalsie-dve-zname-firmy-hlasia-vazne-bezpecnostne-incidenty"],
+    ["Národná banka Slovenska: Makroprudenciálny komentár, december 2026", "https://nbs.sk/publikacie/makroprudencialny-komentar/makroprudencialny-komentar-december-2026/"],
+    ["Štandard: Peniaze na bežných účtoch Slovákov takmer nepribúdajú (údaje NBS)", "https://standard.sk/1394492/rast-uspor-na-beznych-uctoch-slovakov-sa-takmer-zastavuje"],
+    ["Noviny.sk: Bankomaty miznú aj z menších obcí (údaje NBS)", "https://www.noviny.sk/slovensko/1297390-bankomaty-slovensko-ubudaju-bezhotovostne-platby-hot-ovost-karty-mobily"],
+    ["Európska centrálna banka: Prechod Slovenska na euro (2. januára 2009)", "https://www.ecb.europa.eu/press/pr/date/2009/html/pr090102.sk.html"],
+    ["Slovenská sporiteľňa: Výber hotovosti nad 5 000 eur", "https://www.slsp.sk/sk/landing-pages/vyber-hotovosti"],
+    ["Peníze.cz: Když je ovládne panika, položí i banku (Sberbank CZ)", "https://www.penize.cz/bezne-ucty/447179-nepodcenujte-socialni-site-kdyz-je-ovladne-panika-polozi-i-banku"],
+    ["Měšec.cz: Zavřené pobočky a nefunkční bankovnictví (Sberbank CZ)", "https://www.mesec.cz/clanky/zavrene-pobocky-a-nefukcni-bankovnictvi-co-mohou-delat-klienti-sberbank/"],
+    ["Drbna: Historický pád, rekordní návrat. Klientům Sberbank se vrátily peníze", "https://tradeoff.drbna.cz/zpravy/finance/1887-historicky-pad-rekordni-navrat-klientum-sberbank-se-vratily-penize.html"],
+    ["Startitup: Čo robiť, ak skrachuje banka (koľko má Fond ochrany vkladov)", "https://www.startitup.sk/co-robit-ak-skrachuje-banka-slovaci-maju-garantovanych-100-tisic-eur-expert-radi-ci-rozdelit-uspory/"],
+    ["Prvá stavebná sporiteľňa: Fond ochrany vkladov", "https://www.pss.sk/bankove-pojmy/fond-ochrany-vkladov/"],
+    ["Kryptomagazín: Ochrana vkladov a pobočky zahraničných bánk", "https://kryptomagazin.sk/ochrana-vkladov-ak-banka-padne-dostanete-najviac-100-tisic-eur-niektorym-slovakom-ich-vyplati-cudzi-fond/"],
+    ["Techbyte: Koľko hotovosti odporúčajú mať doma", "https://www.techbyte.sk/2026/12/banky-urady-slovaci-mali-vybrat-hotovost-odporucaju-takuto-sumu/"]
+  ],
+  "fakty": [["500 000 €", "zmizlo z účtov vo Fio banke"], ["48 mld. €", "majú naše domácnosti v bankách"], ["25 dní", "by to nonstop vydávali všetky bankomaty"]],
+  "predmet": "zamok",
+  "veci": {"Boli hacknuté aj iné banky?": "zamok", "A čo firmy?": "koleso", "Čo keby si všetci vybrali peniaze?": "stopky"}
+} -->
+<p>Pondelok pred Vianocami. Podnikateľovi odíde z firemného účtu 10-tisíc eur na účet v Litve. Tvrdí, že nič nezadal a nič nepotvrdil, ani cez SMS, ani v appke. Ozval sa denníku SME. Na druhý deň jeho banka potvrdila, že v tom nie je sám.</p>
+<p>V tých istých dňoch stáli pumpy, e-shop rozosielal varovania a rezort v Šamoríne zavrel dvere. Tak som si to spísal na jedno miesto. Najviac ma zaujímali banky.</p>
+
+<h2>Čo sa stalo vo Fio banke</h2>
+<p>V pondelok 21. decembra 2026 niekto poslal podvodné platby z účtov asi 30&nbsp;klientov. Spolu odišlo približne 500-tisíc eur. Banka útok zastavila, zhruba na pol hodiny obmedzila prevádzku a peniaze podľa svojho hovorcu všetkým vrátila.</p>
+<ul>
+<li><b>Koho sa to týka.</b> 26&nbsp;klientov je zo Slovenska, zvyšok z Česka. Fio je česká banka, u nás má pobočku.</li>
+<li><b>Ako sa to stalo.</b> Banka hovorí, že útočník využil verejne známe čísla transparentných účtov. To sú účty, do ktorých vidí každý, napríklad pri zbierkach.</li>
+<li><b>Čo stále nevieme.</b> Ako sa útočník od čísla účtu dostal až k platbe. K 28. decembru som vysvetlenie od banky nenašiel.</li>
+<li><b>Unikli aj dáta?</b> Banka hovorí, že tomu nič nenasvedčuje.</li>
+</ul>
+<blockquote><p>Číslo účtu má stačiť na to, aby ti niekto peniaze poslal. Nie na to, aby ti ich zobral.</p></blockquote>
+
+<h2>Boli hacknuté aj iné banky?</h2>
+<p>Hľadal som prípad, keď sa útočníci dostali k peniazom cez banku, nie cez klienta. Verejne potvrdený som našiel jediný: Fio. Ostatné veľké prípady vyzerali inak.</p>
+<ul data-os="3">
+<li><b>2014:</b> Vírus v počítačoch klientov. Obišiel aj SMS kódy a Slovákom naozaj vzal peniaze. Varovali pred ním Slovenská sporiteľňa, VÚB aj ČSOB.</li>
+<li><b>2024:</b> Tatra banka čelila DDoS útoku. Od piatka do nedele vypadávali služby, peniaze klientov v ohrození neboli.</li>
+<li><b>2025:</b> Hackeri zamkli kataster. Banky neboli cieľom, ale pocítili to. Hypotéky sa schvaľovali pomalšie.</li>
+<li><b>2026:</b> Fio. Peniaze odišli z účtov bez súhlasu klientov.</li>
+</ul>
+<p>Pod slovom „hack“ sa totiž skrývajú tri rôzne veci:</p>
+<ul>
+<li><b>DDoS</b> – dav, ktorý zapchá dvere banky. Ty sa nedostaneš dnu, ale ani zlodej k trezoru. Podľa Národného bezpečnostného úradu ich na banky a úrady robia aktivisti z politických dôvodov.</li>
+<li><b>Phishing a vírusy</b> – zlodej cez falošnú správu alebo vírus ukradne kľúče tebe. Banka ostane celá.</li>
+<li><b>Skutočný hack</b> – zlodej prejde cez samotnú banku. Podľa toho, čo zatiaľ vieme, sem patrí Fio.</li>
+</ul>
+<p>To, že som iný prípad nenašiel, ešte neznamená, že sa nestal. Aj o Fio sa začalo písať až vtedy, keď sa novinárom ozval okradnutý klient.</p>
+
+<h2>A čo firmy?</h2>
+<ul>
+<li><b>Orlen (december 2026).</b> Zavrel všetkých asi 100&nbsp;púmp na Slovensku. Nešla karta, hotovosť ani stojany. Útok zasiahol poľský koncern a naše pumpy s ním.</li>
+<li><b>Muziker (december 2026).</b> Niekto sa dostal k menám, adresám a objednávkam. U časti ľudí aj k číslam bankových účtov a k heslám v nečitateľnej podobe.</li>
+<li><b>IKEA (december 2026).</b> Hacknutý nebol obchod, ale firma, ktorá mu spravuje recenzie. Unikli mená alebo prezývky a mailové adresy. Heslá a karty podľa IKEA nie.</li>
+<li><b>x-bionic sphere (december 2026).</b> Športový rezort v Šamoríne po útoku zavrel takmer všetky prevádzky.</li>
+<li><b>Jaguar Land Rover (august 2025).</b> Útok na automobilku zastavil aj závod v Nitre. Naplno sa rozbehol až v októbri.</li>
+<li><b>Kataster (január 2025).</b> Ransomvér (vírus, ktorý zamkne dáta a pýta výkupné) vypol skoro všetky služby úradu.</li>
+</ul>
+<p>Orlen, IKEA ani Jaguar nepadli cez slovenskú pobočku. Padli cez centrálu alebo cez dodávateľa.</p>
+<p>Národný bezpečnostný úrad má za rok 2025 spolu 1 650 nahlásených incidentov, o 40 % viac než rok predtým. Závažných bolo 75, predtým 23. Časť nárastu vysvetľuje nový zákon, podľa ktorého musí incidenty hlásiť viac firiem.</p>
+
+<h2>Čo keby si všetci vybrali peniaze?</h2>
+<p>Krátka odpoveď: nedalo by sa to. Ani keby nás nikto nehackol.</p>
+<p>Domácnosti mali koncom októbra v bankách asi 48&nbsp;miliárd eur. To je skoro 9-tisíc na každého z nás, aj na bábätká. Lenže tie peniaze neležia v trezore. Banky ich požičali ďalej, hlavne ľuďom na hypotéky a firmám. Na každých 100&nbsp;eur vkladov majú slovenské banky požičaných 103&nbsp;eur. Rozdiel si samy požičali inde, napríklad cez dlhopisy.</p>
+<p><b>Tvoje úspory teda bývajú v susedovom byte.</b></p>
+<!--viz {"typ": "stlpce", "cervena": 0, "rady": [["Úspory domácností v bankách", 48.1, "48,1 mld. €"], ["Hotovosť na prechod z korún na euro", 7.1, "7,1 mld. €"], ["Fond ochrany vkladov", 0.38, "0,38 mld. €"]], "popis": "Úspory sú z konca októbra 2026. Hotovosť na prechod na euro si Národná banka Slovenska požičala v roku 2009."}-->
+<p>V päťdesiatkach by to bolo asi 960&nbsp;miliónov bankoviek. Keď sme v roku 2009 prechádzali na euro, celej krajine ich na štart stačilo 188&nbsp;miliónov.</p>
+<p>A bankomaty? Máme ich 2 667. Keby každý vydal 500&nbsp;eur každú minútu, dňom aj nocou, a nikdy sa nevyprázdnil, trvalo by to 25&nbsp;dní.</p>
+
+<h2>Deň po dni</h2>
+<p>Toto je môj odhad. Vychádza z pravidiel, ktoré platia dnes, a z toho, čo sa už stalo inde.</p>
+<ul data-os="4">
+<li><b>Prvé hodiny:</b> Appky sa sekajú, pred bankomatmi stoja rady. Večer je veľa bankomatov prázdnych.</li>
+<li><b>Prvý deň:</b> Pobočky vydajú len to, čo majú v pokladni. Slovenská sporiteľňa už dnes chce výber nad 5 000&nbsp;eur nahlásiť vopred.</li>
+<li><b>Druhý deň:</b> Banky znížia limity na kartách. Centrálna banka začne zdravým bankám núdzovo požičiavať.</li>
+<li><b>Ďalšie dni:</b> Štát banky na čas zavrie a určí strop na výber. V Grécku to v roku 2015 bolo 60&nbsp;eur na deň.</li>
+<li><b>Ďalšie týždne:</b> Banky nepožičiavajú, firmám viaznu výplaty, hypotéky stoja. Ľudia majú doma tisíce eur a zlodeji to vedia.</li>
+</ul>
+<blockquote><p>Jeden človek pri bankomate nič nepokazí. Päť miliónov naraz položí aj zdravú banku.</p></blockquote>
+
+<h2>Stalo sa to hneď vedľa</h2>
+<p>Február 2022, Česko. Po útoku Ruska na Ukrajinu si ľudia začali vo veľkom vyberať peniaze zo Sberbank CZ. Za pár dní to bolo vyše 20&nbsp;miliárd korún, teda asi 800&nbsp;miliónov eur. Banka zavrela pobočky, na kartách nechala limit 10-tisíc korún na deň a skončila.</p>
+<p>Klienti dostali náhradu z českého garančného fondu. Ten neskôr získal späť 99 % toho, čo vyplatil. Inak povedané: <b>banka mala z čoho zaplatiť, len nie všetkým naraz.</b></p>
+<p>Porovnaj si to. Hackeri vzali klientom Fio pol milióna eur. Panika vzala jednej banke asi <span style="white-space:nowrap">1 600-krát</span> viac.</p>
+
+<h2>Prečo ťa to má zaujímať</h2>
+<p>Dobrá správa: bežný nápor by naše banky mali zvládnuť. Pravidlá od nich chcú dosť rýchlych peňazí na 30&nbsp;dní krízy. Podľa Národnej banky Slovenska ich majú 177 % z toho, čo musia. Tá kríza však ráta s tým, že si peniaze vyberie len časť ľudí. Nie všetci.</p>
+<!--viz {"typ": "vyber", "nadpis": "Čo keby padla práve tvoja banka?", "rady": [["Mám tam do 100 000 €", "Fond ochrany vkladov ti má vyplatiť všetko do 7&nbsp;pracovných dní. O nič nežiadaš. Limit platí na človeka a na banku."], ["Mám tam viac", "Čo je nad 100 000 €, isté nie je. Výnimkou sú na 12 mesiacov peniaze napríklad z predaja bytu alebo z dedičstva."], ["Mám Fio, UniCredit alebo mBank", "To sú pobočky zahraničných bánk. Fio a UniCredit chráni český fond, mBank poľský. Limit je rovnaký."]]}-->
+
+<h2>Háčik: záchranná sieť je malá</h2>
+<ul>
+<li><b>Fond nemá na všetkých.</b> Podľa Startitupu mal Fond ochrany vkladov asi 380&nbsp;miliónov eur. Na každé euro našich úspor je to necelý cent. Je stavaný na pád jednej menšej banky, nie všetkých naraz.</li>
+<li><b>Peniaze doma nechráni nikto.</b> Keď zhoria alebo ich niekto ukradne, žiadny fond ti ich nevráti.</li>
+<li><b>Počítam zjednodušene.</b> V číslach sú len úspory domácností, nie peniaze firiem. A nie som bankár, takže toto nie je finančná rada.</li>
+</ul>
+
+<h2>Čo môžeš spraviť</h2>
+<ul>
+<li><b>Nebež k bankomatu.</b> Keď to spravíme všetci, vyrobíme si problém, ktorý teraz nemáme.</li>
+<li><b>Maj doma hotovosť na pár dní.</b> EÚ radí zásoby na 72&nbsp;hodín vrátane hotovosti. Rakúsko hovorí o 100&nbsp;eurách na osobu, Slovensko oficiálnu sumu nemá.</li>
+<li><b>Maj účet v dvoch bankách.</b> Keď jedna vypadne, nakúpiš z druhej.</li>
+<li><b>Zapni si upozornenie na každú platbu.</b> A denný limit nastav tak nízko, ako ti stačí.</li>
+<li><b>Zmizli ti peniaze?</b> Volaj banke hneď. Platbu, ktorú si neschválil, ti má podľa európskych pravidiel vrátiť do konca ďalšieho pracovného dňa. Výnimka je, ak ťa podozrieva z podvodu.</li>
+<li><b>Máš účet v Muzikeri?</b> Zmeň heslo všade, kde máš rovnaké. A neklikaj na správy o balíkoch a vrátených peniazoch.</li>
+</ul>
+<p>Ako si zamknúť účty krok za krokom, mám v bezplatnom checkliste <a href="../../zabezpecil/">si/zabezpecil</a>.</p>
+
+<h2>Môj pohľad</h2>
+<p>Robím eventy, tak si to predstavujem cez dvere. Kým ľudia odchádzajú po jednom, stačia jedny. Keď sa pohnú všetci naraz, nestačí ich ani desať. A je jedno, či naozaj horí, alebo to len niekto zakričal. S bankou je to rovnaké.</p>
+<p>Fio peniaze vrátila a to je fér. Podľa mňa však ľuďom dlhuje ešte jednu vetu: ako sa to mohlo stať. Kým ju nepovie, každý si dôvod domyslí sám. A z domýšľania vzniká presne tá panika, ktorá je drahšia než celý hack.</p>

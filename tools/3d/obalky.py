@@ -55,6 +55,22 @@ def vlna(x,y,z,s=1,hs=(.26,.52,.86,.60,1.02,.44,.72,.30),rot=(0,0,0)): bars(G(x,
 def hviezdy(n=26):
     r=np.random.RandomState(7); m=NEON(s=5)
     for k in range(n): ball((r.uniform(-3.6,3.6),.35,r.uniform(.5,3.3)),r.uniform(.008,.022),m,None)
+def eur(p,m,loc=(0,0,0),s=1):   # znak eura z oblúka a dvoch priečok, čitateľnejší než z písma
+    e=sub(p,loc,(0,0,0),s); a=np.radians(np.linspace(48,312,25)); poly([(.30*math.cos(t),.34*math.sin(t)) for t in a]+[(.195*math.cos(t),.235*math.sin(t)) for t in a[::-1]],.07,m,e,(.04,0,0),bev=.014)
+    for z in (.055,-.055): box((-.115,-.004,z),(.42,.066,.058),m,e,.012,3)
+def trezor(p,uhol=-118):   # otvorený trezor, dvere vpravo
+    k=mat('oc',(.03,.03,.036,1),.32,coat=.7); r=LAK(); c=CHROM(); W=H=2.05; D_=1.25; t=.20
+    for x in (-1,1): box((x*(W/2-t/2),0,0),(t,D_,H),k,p,.05,5); box((0,0,x*(H/2-t/2)),(W,D_,t),k,p,.05,5); box((x*(W/2-.13),-D_/2-.005,0),(.15,.07,H-.12),r,p,.025,4); box((0,-D_/2-.005,x*(H/2-.13)),(W-.12,.07,.15),r,p,.025,4); box((x*.75,0,-H/2-.06),(.32,.9,.16),ink(),p,.03); cyl((W/2+.03,-D_/2-.02,x*.7),.06,.34,c,p,bev=.02)
+    box((0,D_/2-.06,0),(W-.1,.10,H-.1),mat('vn',(.055,.008,.008,1),.55),p,.02); box((0,.05,.02),(W-2*t+.02,D_-.35,.045),c,p,.012)
+    h=sub(p,(W/2-.02,-D_/2-.04,0),(0,0,uhol)); box((-W/2,-.10,0),(W-.06,.22,H-.06),k,h,.06,6); box((-W/2,.035,0),(W-.42,.10,H-.42),r,h,.05,5)
+    for z in (-.62,0,.62): cyl((-W-.01,-.08,z),.062,.22,c,h,rot=(0,90,0),bev=.02)
+    e=sub(h,(-W/2,.12,0),(0,0,180)); cyl((0,0,0),.20,.16,c,e,rot=(90,0,0),bev=.04); tor((0,-.12,0),.46,.048,c,e,rot=(90,0,0)); cyl((0,-.14,0),.13,.10,BIELA(),e,rot=(90,0,0),bev=.03); logoD(e,r,.075,(0,-.20,0),flat=.3)
+    for a in range(0,360,72): box((.25,0,0),(.44,.06,.07),c,sub(e,(0,-.12,0),(0,a,0)),.02)
+def figurka(p,m): lathe([(0,0),(.36,0),(.385,.03),(.385,.10),(.35,.15),(.30,.18),(.235,.30),(.175,.52),(.15,.72),(.165,.76),(.235,.80),(.235,.84),(.15,.88),(0,.90)],m,p); ball((0,0,1.08),.255,m,p)
+def rad_na_banku():   # figúrky v rade pred trezorom, v ktorom ostala jedna minca
+    trezor(G(.86,-.50,1.10,(0,0,-19),.96)); e=G(.64,-.70,.56,(0,0,-8),.86); cyl((0,0,0),.42,.10,CHROM(),e,rot=(90,0,0),bev=.03); cyl((0,-.035,0),.345,.06,LAK(),e,rot=(90,0,0),bev=.015); eur(e,BIELA(),(-.01,-.075,0),.74)
+    area((.55,-.75,1.75),(.8,-.2,.3),.5,16,(1,.10,.07)); area((.30,-1.9,1.3),(.66,-.6,.5),.35,9,(1,.93,.88))
+    for x,y,s,m in ((-.66,-1.30,.88,LAK()),(-1.32,-1.50,.92,BIELA()),(-2.02,-1.74,.96,BIELA()),(-2.76,-2.0,1.0,BIELA()),(-3.55,-2.28,1.04,BIELA())): figurka(G(x,y,0,s=s),m)
 # mood: b concrete, t dark, s light, c red wall ------------------------------------------------------------------------------------------------
 SC={'event-hub-appka-na-vlastnu-robotu':('t',lambda:(T('telefon',.05,-1.15,1.42,1.5,(2,-5,-14)),T('dokument',-1.72,-.65,1.42,.92,(4,-8,20)),T('vysielacka',1.80,-.75,1.10,.98,(4,8,-26)),bub(-1.05,-1.75,.52,.62,.42,BIELA(),LAK(),None,1,(0,0,8)))),
 'zabi-chaos-zachranis-usage':('c',lambda:(T('bateria',-1.0,-1.0,1.36,1.42,(6,0,-14)),T('dokument',1.18,-.9,1.34,1.22,(4,-6,-22)))),
@@ -92,6 +108,7 @@ SC={'event-hub-appka-na-vlastnu-robotu':('t',lambda:(T('telefon',.05,-1.15,1.42,
 'ai-je-odteraz-si':('s',lambda:(napis(G(.72,-1.05,1.16,(0,0,-10)),'SI',2.28,LAK(),.56),napis(G(-1.55,-.75,.76,(0,-13,14)),'AI',1.35,ink(),.38))),
 'co-ai-nikdy-nedavat':('c',lambda:(papier(G(-.82,-.75,1.30,(0,0,12),1.22),False),T('zamok',1.30,-1.35,.98,1.08))),
 'prvych-30-minut-s-ai':('b',lambda:(T('stopky',-.72,-1.0,1.36,1.44),T('robot',1.52,-.9,1.04,1.02,(4,-4,-26)))),
+'hacknuta-banka-vsetci-vyberu-peniaze':('t',rad_na_banku),
 'ai-remixovanie-hier':('t',lambda:(TD('stit',-.80,-.95,1.28,1.32),T('kocka',1.50,-1.1,1.00,.98))),
 }
 def scena(slug,w,n,out):

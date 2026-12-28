@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#0B0C0B}canvas{display:block}</style></head><body>
+<canvas id="c" width="1600" height="900"></canvas>
+<script src="_base.js"></script>
+<script>
+seed=1228;
+bg('#14151b','#0B0C0B');
+ascii(.18,560);
+// paper sheet
+x.save();x.translate(560,420);x.rotate(-.05);
+x.fillStyle='rgba(0,0,0,.35)';rr(-300+18,-340+18,600,720,16);x.fill();
+x.fillStyle='#F5F5F2';rr(-300,-340,600,720,16);x.fill();
+x.fillStyle='rgba(11,12,11,.75)';rr(-240,-290,300,24,10);x.fill();
+x.fillStyle='rgba(11,12,11,.3)';
+[[460],[400],[440],[300]].forEach(([w],i)=>{rr(-240,-220+i*44,w,14,7);x.fill();});
+// placeholder box
+x.fillStyle='rgba(230,6,8,.12)';rr(-250,-20,500,110,14);x.fill();
+x.setLineDash([16,12]);x.strokeStyle='#E60608';x.lineWidth=6;rr(-250,-20,500,110,14);x.stroke();x.setLineDash([]);
+x.font='700 46px monospace';x.fillStyle='#E60608';x.fillText('[ doplniť ]',-140,52);
+x.fillStyle='rgba(11,12,11,.3)';
+[[440],[380],[460],[260]].forEach(([w],i)=>{rr(-240,140+i*44,w,14,7);x.fill();});
+// signature
+x.strokeStyle='#0B0C0B';x.lineWidth=5;x.lineCap='round';x.beginPath();x.moveTo(40,340);x.bezierCurveTo(80,290,110,370,150,320);x.bezierCurveTo(180,290,200,350,240,320);x.stroke();
+x.restore();
+glitch(8,36);
+// magnifier
+x.strokeStyle='#F5F5F2';x.lineWidth=22;x.beginPath();x.arc(1150,360,150,0,7);x.stroke();
+x.fillStyle='rgba(31,191,98,.08)';x.beginPath();x.arc(1150,360,140,0,7);x.fill();
+x.lineWidth=40;x.lineCap='round';x.beginPath();x.moveTo(1260,470);x.lineTo(1400,610);x.stroke();
+x.font='800 120px monospace';x.fillStyle='#E60608';x.fillText('[ ]',1045,400);
+// checklist
+x.font='600 34px monospace';
+['zátvorky','čísla a dátumy','odkazy','prečítaj nahlas'].forEach((t,i)=>{
+  const y=600+i*46;x.strokeStyle='#1FBF62';x.lineWidth=6;x.beginPath();x.moveTo(980,y-12);x.lineTo(994,y);x.lineTo(1020,y-28);x.stroke();
+  x.fillStyle='rgba(245,245,242,.85)';x.fillText(t,1040,y);});
+vignette();
+tag('AI NAPÍŠE · TY PODPISUJEŠ · prečítaj pred odoslaním');
+x.fillStyle='#1FBF62';x.fillRect(0,812,W,6);
+</script></body></html>

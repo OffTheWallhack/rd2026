@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#0B0C0B}canvas{display:block}</style></head><body>
+<canvas id="c" width="1600" height="900"></canvas>
+<script src="_base.js"></script>
+<script>
+seed=1229;
+bg('#13151c','#0B0C0B');
+ascii(.18,620);
+// cloud sandbox cube (isometric)
+const cx=640,cy=420,s=260;
+function face(pts,fill,stroke){x.beginPath();x.moveTo(...pts[0]);pts.slice(1).forEach(p=>x.lineTo(...p));x.closePath();x.fillStyle=fill;x.fill();x.strokeStyle=stroke;x.lineWidth=4;x.stroke();}
+const T=[cx,cy-s],L=[cx-s*.95,cy-s*.45],R=[cx+s*.95,cy-s*.45],C=[cx,cy+s*.1],BL=[cx-s*.95,cy+s*.65],BR=[cx+s*.95,cy+s*.65],B=[cx,cy+s*1.2];
+face([L,C,B,BL],'rgba(245,245,242,.05)','rgba(245,245,242,.5)');
+face([C,R,BR,B],'rgba(245,245,242,.08)','rgba(245,245,242,.5)');
+face([T,R,C,L],'rgba(31,191,98,.10)','rgba(31,191,98,.8)');
+// code window inside left face
+x.save();x.translate(cx-200,cy+40);x.transform(1,.47,0,1,0,0);
+x.fillStyle='#0B0C0B';rr(-10,-10,190,150,10);x.fill();x.strokeStyle='rgba(245,245,242,.6)';x.lineWidth=3;rr(-10,-10,190,150,10);x.stroke();
+x.font='600 20px monospace';['<app>','  db.pass','  api_key','</app>'].forEach((t,i)=>{x.fillStyle=i==2?'#E60608':'rgba(245,245,242,.8)';x.fillText(t,4,22+i*32);});
+x.restore();
+// folder on right face
+x.save();x.translate(cx+60,cy+150);x.transform(1,-.47,0,1,0,0);
+x.fillStyle='#d9a83a';rr(0,0,150,100,10);x.fill();x.fillStyle='#e8bb4c';rr(0,-18,64,30,8);x.fill();x.fillStyle='#f0c85a';rr(0,12,150,88,10);x.fill();
+x.restore();
+// golden key floating above
+x.save();x.translate(cx-10,cy-140);x.rotate(-.3);
+x.strokeStyle='#F2C14E';x.lineWidth=18;x.beginPath();x.arc(0,0,42,0,7);x.stroke();
+x.fillStyle='#F2C14E';x.fillRect(38,-9,170,18);x.fillRect(160,9,16,30);x.fillRect(190,9,16,22);
+x.restore();
+// intruder dashed line
+x.setLineDash([18,14]);x.strokeStyle='#E60608';x.lineWidth=7;x.beginPath();x.moveTo(140,120);x.bezierCurveTo(260,140,330,250,cx-120,cy-150);x.stroke();x.setLineDash([]);
+x.fillStyle='#E60608';x.beginPath();x.arc(140,120,46,0,7);x.fill();
+x.font='800 64px monospace';x.fillStyle='#0B0C0B';x.fillText('?',121,143);
+glitch(9,40);
+// checklist
+x.font='700 40px monospace';x.fillStyle='#F5F5F2';x.fillText('kľúče k appke:',1060,300);
+x.font='600 34px monospace';
+['vymeň ich','nič tajné do chatu','len to, čo treba','s dátumom platnosti'].forEach((t,i)=>{
+  const y=380+i*62;x.strokeStyle='#1FBF62';x.lineWidth=6;x.beginPath();x.moveTo(1062,y-12);x.lineTo(1076,y);x.lineTo(1102,y-28);x.stroke();
+  x.fillStyle='rgba(245,245,242,.85)';x.fillText(t,1122,y);});
+vignette();
+tag('AI DIELŇA V CLOUDE · kľúče nenechávaj ležať');
+x.fillStyle='#1FBF62';x.fillRect(0,812,W,6);
+</script></body></html>

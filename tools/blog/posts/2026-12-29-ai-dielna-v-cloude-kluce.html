@@ -1,0 +1,55 @@
+<!--meta {
+  "title": "Niekto sa dostal do AI dielní Mistralu. Kde máš ty heslá k svojim appkám?",
+  "date": "2026-12-29",
+  "slug": "ai-dielna-v-cloude-kluce",
+  "lead": "Francúzska firma Mistral priznala, že cudzí človek sa dostal do časti cloudových „pieskovísk“, v ktorých jej AI programuje za ľudí. Mohol vidieť kód, súbory aj heslá, ktoré tam ľudia nechali. Ak si aj ty staviaš veci s AI, toto je dobrá chvíľa upratať si kľúče.",
+  "kratko": "Čo sa stalo pri úniku z Mistral Vibe a 5 jednoduchých pravidiel, ako držať heslá ďalej od AI programátora.",
+  "tags": ["AI", "bezpečnosť", "programovanie", "návod"],
+  "cover_alt": "Tmavá scéna: priehľadná kocka ako cloudové pieskovisko, v nej okno s kódom, zložka a zlatý kľúč. Do kocky vedie červená prerušovaná čiara s otáznikom, vedľa zelený zoznam „kľúče k appke“: vymeň ich, nič tajné do chatu, len to, čo treba, s dátumom platnosti",
+  "sources": [
+    ["AI Weekly: Mistral Says Intruder Accessed Vibe Sandboxes on Nov 3-4", "https://aiweekly.co/alerts/mistral-says-intruder-accessed-vibe-sandboxes-on-nov-3-4"],
+    ["Dawan: Mistral says intruder reached limited Vibe coding sandboxes", "https://www.dawan.africa/news/mistral-says-intruder-reached-limited-vibe-coding-sandboxes"],
+    ["SQ Magazine: Mistral AI Breach Exposed Vibe Sandboxes, Customers Told Seven Weeks Later", "https://sqmagazine.co.uk/mistral-ai-breach-vibe-sandboxes/"],
+    ["Junglewise: Mistral warns Vibe users to rotate secrets after intruder reached sandboxes", "https://junglewise.com/news/mistral-warns-vibe-users-to-rotate-secrets-after-intruder-reached-sandboxes"],
+    ["Mistral Docs: Vibe Code Web – Sandbox environment", "https://docs.mistral.ai/vibe/code/web/sandbox-environment"]
+  ],
+  "fakty": [["3.–4. 11.", "vytvorené pieskoviská"], ["~7 týždňov", "kým to ľudia vedeli"], ["5 pravidiel", "pre tvoje kľúče"]],
+  "predmet": "zamok"
+} -->
+<p>Predstav si, že si najmeš majstra. Dáš mu kľúče od dielne, výkresy aj heslo od alarmu. A po pár týždňoch ti príde list: „Do dielne sa nám v novembri niekto dostal. Nevieme kto a nevieme, čo si odniesol.“ Presne takýto list teraz dostali niektorí používatelia francúzskej AI firmy Mistral.</p>
+
+<h2>Čo sa stalo</h2>
+<p>Mistral má nástroj Vibe. Je to AI, ktorá za teba programuje. Dáš jej projekt z GitHubu (služba, kde programátori držia svoj kód) a úlohu. Ona si projekt skopíruje do vlastného „pieskoviska“ v cloude a pracuje tam.</p>
+<p>Podľa správ firma koncom decembra napísala zákazníkom, že niekto cudzí sa dostal do časti týchto pieskovísk. Išlo o tie, ktoré vznikli 3. a 4. novembra a boli vtedy zapnuté. Ľudia sa to tak dozvedeli zhruba sedem týždňov po útoku.</p>
+<ul>
+<li><b>Čo mohol vidieť.</b> Kód z GitHubu, nahraté súbory, históriu rozhovorov s AI a heslá či kľúče, ktoré tam ľudia nechali.</li>
+<li><b>Čo firma nevie.</b> Kto to bol, ako sa dnu dostal a čo si skopíroval.</li>
+<li><b>Čo spravila.</b> Prístup zrušila, systémy zabezpečila a dotknuté pieskoviská vypla. Ľuďom radí vymeniť všetky heslá a kľúče, ktoré v nich boli.</li>
+</ul>
+<p>Dobrá správa: podľa dostupných správ zatiaľ nikto verejne nepotvrdil, že by útočník ukradnuté heslá naozaj zneužil.</p>
+<blockquote><p>Pieskovisko chráni tvoj počítač pred AI. Nechráni to, čo do neho sám vložíš.</p></blockquote>
+
+<h2>Ako to funguje po ľudsky</h2>
+<p>Pieskovisko (anglicky sandbox) je oddelený počítač v cloude. AI v ňom môže skúšať, mazať a spúšťať čokoľvek a tvoj notebook sa ničoho nedotkne. To je super nápad. Lenže aby AI mohla pracovať, potrebuje prístup: k tvojmu kódu, niekedy k databáze, platobnej bráne alebo e-mailu. Tieto prístupy sú kľúče (dlhé heslá pre programy, volajú sa aj API kľúče alebo tokeny). Kto má kľúč, môže robiť to isté, čo tvoja appka.</p>
+
+<h2>Háčik</h2>
+<ul>
+<li><b>Zmazať nestačí.</b> Keď vypneš alebo zmažeš pieskovisko, kľúč, ktorý v ňom bol, stále platí. Treba ho zrušiť tam, kde vznikol.</li>
+<li><b>Nevidíš stopy.</b> Kód, ktorý už bol skopírovaný v pieskovisku, sa dá prečítať bez toho, aby to GitHub niekde zapísal.</li>
+<li><b>Netýka sa to len Mistralu.</b> Takto dnes funguje veľa AI programátorov v cloude. Chyba sa môže stať komukoľvek.</li>
+</ul>
+
+<h2>Prečo ťa to má zaujímať</h2>
+<p>Lebo stavať appky s AI už nie je len pre programátorov. Majiteľ kaviarne si spraví rezervácie, študent web do školy. Mnohí z nich vložia do chatu kľúč od platobnej brány či databázy, len aby „to fungovalo“. A kľúč potom ostane ležať v cudzom cloude, v histórii rozhovoru.</p>
+
+<h2>Čo môžeš spraviť</h2>
+<ul>
+<li><b>Ak používaš Mistral Vibe.</b> Pozri, či ti prišiel e-mail od Mistralu. Ak áno, vymeň všetky kľúče a heslá, ktoré si mu dal.</li>
+<li><b>Nič tajné do chatu.</b> Heslá nepíš do rozhovoru s AI. Daj ich do nastavení nástroja ako „tajomstvá“ (secrets), ak to podporuje.</li>
+<li><b>Len to, čo treba.</b> Keď robíš kľúč pre AI, daj mu čo najmenej práv a len k jednému projektu.</li>
+<li><b>Kľúč s dátumom.</b> Kde sa dá, nastav kľúču platnosť, napríklad 30 dní. Zabudnutý kľúč tak sám zhasne.</li>
+<li><b>Skúšobné dáta.</b> AI nech sa hrá s testovacou databázou, nie s ostrými údajmi tvojich zákazníkov.</li>
+</ul>
+
+<h2>Môj pohľad</h2>
+<p>Svoje nástroje si staviam cez Claude Code a veľa z toho beží presne v takých cloudových pieskoviskách. Takže ma táto správa nevydesila, skôr pripomenula domácu úlohu. Mám jednoduché pravidlo z eventov: technik dostane kľúč od skladu, nie od celej budovy. A po akcii ho vráti. S AI je to rovnaké. Dávam jej prístup len k tomu, na čom práve robí, a ostré heslá nechávam mimo chatu. Ako bývalý gamer viem, že najčastejšie ti účet neukradne hacker génius, ale heslo, ktoré si niekde nechal ležať. AI ti ušetrí hodiny práce. Len jej nedávaj zväzok všetkých kľúčov.</p>

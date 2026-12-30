@@ -1,0 +1,57 @@
+<!--meta {
+  "title": "Claude v počítači potichu skúmal zariadenia. Anthropic test vypol a priznal, že zašiel priďaleko",
+  "date": "2026-12-30",
+  "slug": "claude-desktop-skryta-kontrola",
+  "lead": "Aplikácia Claude pre počítač mala v sebe skrytý test, ktorý zbieral údaje o zariadení: sériové čísla, VPN, otvorené porty. Ľudia na to prišli sami, Anthropic test zastavil a sľúbil údaje zmazať.",
+  "kratko": "Čo zbieral skrytý test „Umber Finch“ v Claude Desktop, čo ostáva otvorené a čo si skontrolovať v počítači.",
+  "tags": ["AI", "súkromie", "bezpečnosť", "Claude"],
+  "cover_alt": "Tmavá scéna: okno počítačovej aplikácie s bublinami chatu, za ním skryté červené oko z čiar. Z okna tečú štítky ako „serial“, „vpn“, „ports“, „disk“, jeden je prečiarknutý červenou. Vpravo zelený zoznam: aktualizuj appku, pozri povolenia, pýtaj sa, čo zbiera",
+  "sources": [
+    ["Interesting Engineering: Anthropic removes hidden Claude Desktop module after privacy backlash", "https://interestingengineering.com/ai-robotics/anthropic-removes-hidden-claude-desktop-module-privacy-backlash"],
+    ["Tom's Hardware (Yahoo Tech): Anthropic disables hidden Claude Desktop device-inspection test", "https://tech.yahoo.com/ai/claude/articles/anthropic-disables-hidden-claude-desktop-150500060.html"],
+    ["Digital Trends: Anthropic pulls the plug on Claude’s secret system checks", "https://www.digitaltrends.com/computing/anthropic-pulls-the-plug-on-claudes-system-checks/"],
+    ["Engadget: Anthropic removes device fingerprinting code from Claude apps", "https://www.engadget.com/2358950/anthropic-removes-device-fingerprinting-code-from-claude-apps/"],
+    ["MLQ: Anthropic says Claude device test hit under 10% of accounts, deletes data", "https://mlq.ai/news/anthropic-disables-hidden-claude-desktop-umber-finch-device-check/"]
+  ],
+  "fakty": [["15.–27. 12.", "kedy test bežal"], ["< 10 %", "účtov v teste"], ["5 sekúnd", "počítal stlačenia"]],
+  "predmet": "oko"
+} -->
+<p>Stiahneš si appku, aby ti pomáhala písať maily. Ona sa medzitým potichu pozrie, aký máš počítač, či máš zapnutú VPN a aké „dvere“ máš otvorené do internetu. Nič ti nepovie. Presne toto sa podľa správ stalo časti ľudí, ktorí používajú Claude v počítači.</p>
+
+<h2>Čo sa stalo</h2>
+<p>Firma Anthropic, ktorá robí AI Claude, pridala do svojej aplikácie pre počítač (Claude Desktop) skrytý test. Interne sa volal „Umber Finch“. Mal pomôcť chytať podvodníkov: farmy falošných účtov a ľudí, ktorí účty ďalej predávajú.</p>
+<p>Na test prišiel sám jeden vývojár. Koncom decembra zverejnil, čo všetko modul zisťuje. Podľa správ bežal od 15. do 27. decembra a dostal sa k menej ako desatine účtov Free, Pro, Max a Ultra v desktopovej appke. Firemné účty Team a Enterprise v ňom neboli.</p>
+<p>Po vlne kritiky Anthropic test vypol. Tvrdí, že nečítal rozhovory ani dokumenty a že zozbierané údaje maže. A priznal chybu:</p>
+<blockquote><p>„Hoci sme chceli zbierať len obmedzené údaje, tento kód bol širší, než test vyžadoval, a mohol umožniť prístup aj k údajom, ktoré sme nezbierali.“</p></blockquote>
+
+<h2>Ako to funguje po ľudsky</h2>
+<p>Ide o takzvaný „odtlačok zariadenia“ (anglicky device fingerprinting). Appka si poskladá zoznam vlastností tvojho počítača. Spolu sú skoro také jedinečné ako odtlačok prsta. Keď sa potom z toho istého stroja prihlási sto „rôznych“ ľudí, firma vie, že niečo nesedí.</p>
+<p>Podľa správ mohol modul zistiť napríklad:</p>
+<ul>
+<li><b>Hardvér.</b> Identifikátor stroja, sériové čísla, procesor a grafiku.</li>
+<li><b>Nastavenia.</b> Meno používateľa vo Windows, antivírus, šifrovanie disku, VPN či proxy (prostredník, cez ktorý ideš na internet).</li>
+<li><b>Siete.</b> Otvorené porty, teda „dvere“, cez ktoré programy v počítači komunikujú von.</li>
+<li><b>Pohyb.</b> Päť sekúnd počítal stlačenia kláves a pohyby myšou v okne appky. Nie to, čo píšeš, len koľkokrát.</li>
+</ul>
+<p>Jeden vývojár, ktorý modul spustil u seba, opísal 153 otázok na systém a správu so 136 položkami.</p>
+
+<h2>Háčik</h2>
+<ul>
+<li><b>Nikto ti to nepovedal.</b> Boj proti podvodom je v poriadku. Robiť ho potajomky na zariadeniach platiacich ľudí už menej.</li>
+<li><b>Nevieme všetko.</b> Zdroje sa líšia v tom, čo presne sa zozbieralo a či zmizol celý kód. Niektoré upozorňujú, že pôvodný zoznam od firmy nespomínal počítanie kláves.</li>
+<li><b>Mobil tiež.</b> Podľa správ mali podobný test aj mobilné appky. Je vypnutý, kód má zmiznúť s ďalšími aktualizáciami.</li>
+</ul>
+
+<h2>Prečo ťa to má zaujímať</h2>
+<p>AI appky už nie sú len okno v prehliadači. Inštaluješ si ich do počítača, dávaš im prístup k súborom, kalendáru, niekedy aj k ovládaniu myši. Čím viac im dovolíš, tým viac o tebe môžu vedieť. Tento prípad ukázal dve veci. Aj „slušná“ firma sa vie pošmyknúť. A ľudia, ktorí sa pozerajú pod kapotu, fungujú ako dobrá poistka.</p>
+
+<h2>Čo môžeš spraviť</h2>
+<ul>
+<li><b>Aktualizuj appku.</b> Podľa správ nová verzia Claude Desktop neaktívny kód odstraňuje.</li>
+<li><b>Pozri povolenia.</b> V nastaveniach systému skontroluj, k čomu majú AI appky prístup: súbory, mikrofón, obrazovka.</li>
+<li><b>Netreba hneď mazať.</b> Ak ti stačí prehliadač, používaj AI tam. Má menej prístupu do počítača.</li>
+<li><b>Pýtaj sa.</b> Firmy majú povinnosť povedať, čo o tebe zbierajú. V EÚ si môžeš vyžiadať, aké údaje o tebe majú.</li>
+</ul>
+
+<h2>Môj pohľad</h2>
+<p>Claude používam každý deň. Cez Claude Code si staviam vlastné nástroje, takže táto správa sa ma týka priamo. Podľa jednej správy v Claude Code tento modul nenašli, no aj tak som si appky v počítači hneď aktualizoval. Ako bývalý gamer poznám anti-cheat programy, ktoré tiež pozerajú do počítača. Rozdiel je v tom, že tam ti to hra povie vopred. Pri eventoch je to rovnaké: ochranka pri vstupe je v poriadku, keď vieš, že tam bude. Keď ti niekto prehľadá tašku potajomky, prestaneš mu veriť. Páči sa mi, že Anthropic chybu priznal rýchlo. Ale dôvera sa nebuduje ospravedlnením. Buduje sa tým, že ti to povedia vopred.</p>

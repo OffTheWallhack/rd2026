@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add("js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Claude v počítači potichu skúmal zariadenia. Anthropic test vypol a priznal, že zašiel priďaleko | Robert Ďurica</title>
+<meta name="description" content="Aplikácia Claude pre počítač mala v sebe skrytý test, ktorý zbieral údaje o zariadení: sériové čísla, VPN, otvorené porty. Ľudia na to prišli sami, Anthropic test zastavil a sľúbil údaje zmazať.">
+<link rel="canonical" href="https://durica.si/blog/claude-desktop-skryta-kontrola/">
+<meta property="og:title" content="Claude v počítači potichu skúmal zariadenia. Anthropic test vypol a priznal, že zašiel priďaleko">
+<meta property="og:description" content="Aplikácia Claude pre počítač mala v sebe skrytý test, ktorý zbieral údaje o zariadení: sériové čísla, VPN, otvorené porty. Ľudia na to prišli sami, Anthropic test zastavil a sľúbil údaje zmazať.">
+<meta property="og:image" content="https://durica.si/img/blog/claude-desktop-skryta-kontrola-og.jpg">
+<meta property="og:url" content="https://durica.si/blog/claude-desktop-skryta-kontrola/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="sk_SK">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#09090E">
+<meta name="author" content="Robert Ďurica">
+<meta name="goatcounter" content="https://durica.goatcounter.com/count">
+<link rel="icon" type="image/png" sizes="192x192" href="../../img/icons/mark-192.png?v=3d">
+<link rel="icon" type="image/png" sizes="32x32" href="../../img/icons/favicon-32.png?v=3d">
+<link rel="apple-touch-icon" href="../../img/icons/apple-touch-icon.png?v=3d">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Robert Ďurica – blog" href="https://durica.si/blog/feed.xml">
+<link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/big-shoulders.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/barlow-400.woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/common.css">
+<link rel="stylesheet" href="../../assets/blog.css?v=3d">
+<link rel="stylesheet" href="../../appky/robos.css">
+<link rel="stylesheet" href="../../assets/brand.css">
+<link rel="stylesheet" href="../../assets/blog3d.css">
+<link rel="stylesheet" href="../../assets/clanok.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Claude v počítači potichu skúmal zariadenia. Anthropic test vypol a priznal, že zašiel priďaleko", "description": "Aplikácia Claude pre počítač mala v sebe skrytý test, ktorý zbieral údaje o zariadení: sériové čísla, VPN, otvorené porty. Ľudia na to prišli sami, Anthropic test zastavil a sľúbil údaje zmazať.", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "inLanguage": "sk", "url": "https://durica.si/blog/claude-desktop-skryta-kontrola/", "author": {"@type": "Person", "name": "Robert Ďurica", "url": "https://durica.si/kto-som/"}, "publisher": {"@type": "Person", "name": "Robert Ďurica"}, "image": "https://durica.si/img/blog/claude-desktop-skryta-kontrola-og.jpg"}</script>
+</head>
+<body class="dk">
+<a class="skip" href="#main">Preskočiť na obsah</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href="../../"><span class="dot" aria-hidden="true"></span><span class="bn-l">Robert Ďurica</span></a>
+    <div class="bar-r">
+      <a class="nav-link" href="../../blog/">Blog</a>
+      <a class="nav-link" href="../../kto-som/">Kto som</a>
+      <a class="btn btn-dark btn-sm" href="../../#cennik" data-en="Prices">Cenník</a>
+    </div>
+  </div>
+</header>
+<main id="main" class="blog">
+  <article class="post">
+    <header class="p-head"><span class="p-w" aria-hidden="true"></span><div class="wrap">
+    <p class="label"><a href="../">Blog</a> · <span data-en="Safety">Bezpečnosť</span> · <time datetime="2026-12-30">30. decembra 2026</time><span class="rt" data-en=" · 3 min read"> · 3 min čítania</span></p>
+    <h1>Claude v počítači potichu skúmal zariadenia. Anthropic test vypol a priznal, že zašiel priďaleko</h1>
+    <p class="lead">Aplikácia Claude pre počítač mala v sebe skrytý test, ktorý zbieral údaje o zariadení: sériové čísla, VPN, otvorené porty. Ľudia na to prišli sami, Anthropic test zastavil a sľúbil údaje zmazať.</p>
+    <p class="tags"><span class="chip">AI</span><span class="chip">súkromie</span><span class="chip">bezpečnosť</span><span class="chip">Claude</span></p>
+    <div class="post-tools"></div>
+    </div></header>
+    <div class="p-sheet"><div class="p-col">
+    <figure class="post-cover"><span class="pc-i"><span class="pc-w"><img class="ph" src="../../img/blog/claude-desktop-skryta-kontrola.webp" width="800" height="450" fetchpriority="high" alt="Tmavá scéna: okno počítačovej aplikácie s bublinami chatu, za ním skryté červené oko z čiar. Z okna tečú štítky ako „serial“, „vpn“, „ports“, „disk“, jeden je prečiarknutý červenou. Vpravo zelený zoznam: aktualizuj appku, pozri povolenia, pýtaj sa, čo zbiera"></span><span class="ob" aria-hidden="true"><img src="../../img/brand/3d/oko_a.webp" width="440" height="440" alt=""><img src="../../img/brand/3d/oko_b.webp" width="440" height="440" alt=""></span></span></figure>
+    <ul class="fk"><li><b class="m">15.–27. 12.</b><span>kedy test bežal</span></li><li><b class="l">&lt; 10 %</b><span>účtov v teste</span></li><li><b class="l">5 sekúnd</b><span>počítal stlačenia</span></li></ul><div class="prose">
+<p>Stiahneš si appku, aby ti pomáhala písať maily. Ona sa medzitým potichu pozrie, aký máš počítač, či máš zapnutú VPN a aké „dvere“ máš otvorené do internetu. Nič ti nepovie. Presne toto sa podľa správ stalo časti ľudí, ktorí používajú Claude v počítači.</p>
+
+<section class="s s-spravy">
+<header class="s-h"><h2 id="co-sa-stalo">Čo sa stalo</h2><span class="ob" aria-hidden="true"><img src="../../img/brand/3d/noviny_a.webp" width="440" height="440" loading="lazy" alt=""><img src="../../img/brand/3d/noviny_b.webp" width="440" height="440" loading="lazy" alt=""></span></header>
+<p>Firma Anthropic, ktorá robí AI Claude, pridala do svojej aplikácie pre počítač (Claude Desktop) skrytý test. Interne sa volal „Umber Finch“. Mal pomôcť chytať podvodníkov: farmy falošných účtov a ľudí, ktorí účty ďalej predávajú.</p>
+<p>Na test prišiel sám jeden vývojár. Koncom decembra zverejnil, čo všetko modul zisťuje. Podľa správ bežal od 15. do 27. decembra a dostal sa k menej ako desatine účtov Free, Pro, Max a Ultra v desktopovej appke. Firemné účty Team a Enterprise v ňom neboli.</p>
+<p>Po vlne kritiky Anthropic test vypol. Tvrdí, že nečítal rozhovory ani dokumenty a že zozbierané údaje maže. A priznal chybu:</p>
+<blockquote><p>„Hoci sme chceli zbierať len obmedzené údaje, tento kód bol širší, než test vyžadoval, a mohol umožniť prístup aj k údajom, ktoré sme nezbierali.“</p></blockquote>
+
+</section>
+<section class="s s-ako">
+<header class="s-h"><h2 id="ako-to-funguje-po-ludsky">Ako to funguje po ľudsky</h2><span class="ob" aria-hidden="true"><img src="../../img/brand/3d/zubac_a.webp" width="440" height="440" loading="lazy" alt=""><img src="../../img/brand/3d/zubac_b.webp" width="440" height="440" loading="lazy" alt=""></span></header>
+<p>Ide o takzvaný „odtlačok zariadenia“ (anglicky device fingerprinting). Appka si poskladá zoznam vlastností tvojho počítača. Spolu sú skoro také jedinečné ako odtlačok prsta. Keď sa potom z toho istého stroja prihlási sto „rôznych“ ľudí, firma vie, že niečo nesedí.</p>
+<p>Podľa správ mohol modul zistiť napríklad:</p>
+<ul class="r"><li><b>Hardvér</b> <span>Identifikátor stroja, sériové čísla, procesor a grafiku.</span></li><li><b>Nastavenia</b> <span>Meno používateľa vo Windows, antivírus, šifrovanie disku, VPN či proxy (prostredník, cez ktorý ideš na internet).</span></li><li><b>Siete</b> <span>Otvorené porty, teda „dvere“, cez ktoré programy v počítači komunikujú von.</span></li><li><b>Pohyb</b> <span>Päť sekúnd počítal stlačenia kláves a pohyby myšou v okne appky. Nie to, čo píšeš, len koľkokrát.</span></li></ul>
+<p>Jeden vývojár, ktorý modul spustil u seba, opísal 153 otázok na systém a správu so 136 položkami.</p>
+
+</section>
+<section class="s s-hacik">
+<header class="s-h"><h2 id="hacik">Háčik</h2><span class="ob" aria-hidden="true"><img src="../../img/brand/3d/hacik_a.webp" width="440" height="440" loading="lazy" alt=""><img src="../../img/brand/3d/hacik_b.webp" width="440" height="440" loading="lazy" alt=""></span></header>
+<ul class="r"><li><b>Nikto ti to nepovedal</b> <span>Boj proti podvodom je v poriadku. Robiť ho potajomky na zariadeniach platiacich ľudí už menej.</span></li><li><b>Nevieme všetko</b> <span>Zdroje sa líšia v tom, čo presne sa zozbieralo a či zmizol celý kód. Niektoré upozorňujú, že pôvodný zoznam od firmy nespomínal počítanie kláves.</span></li><li><b>Mobil tiež</b> <span>Podľa správ mali podobný test aj mobilné appky. Je vypnutý, kód má zmiznúť s ďalšími aktualizáciami.</span></li></ul>
+
+</section>
+<section class="s s-preco">
+<header class="s-h"><h2 id="preco-ta-to-ma-zaujimat">Prečo ťa to má zaujímať</h2><span class="ob" aria-hidden="true"><img src="../../img/brand/3d/otaznik_a.webp" width="440" height="440" loading="lazy" alt=""><img src="../../img/brand/3d/otaznik_b.webp" width="440" height="440" loading="lazy" alt=""></span></header>
+<p>AI appky už nie sú len okno v prehliadači. Inštaluješ si ich do počítača, dávaš im prístup k súborom, kalendáru, niekedy aj k ovládaniu myši. Čím viac im dovolíš, tým viac o tebe môžu vedieť. Tento prípad ukázal dve veci. Aj „slušná“ firma sa vie pošmyknúť. A ľudia, ktorí sa pozerajú pod kapotu, fungujú ako dobrá poistka.</p>
+
+</section>
+<section class="s s-urob">
+<header class="s-h"><h2 id="co-mozes-spravit">Čo môžeš spraviť</h2><span class="ob" aria-hidden="true"><img src="../../img/brand/3d/fajka_a.webp" width="440" height="440" loading="lazy" alt=""><img src="../../img/brand/3d/fajka_b.webp" width="440" height="440" loading="lazy" alt=""></span></header>
+<ul class="r"><li><b>Aktualizuj appku</b> <span>Podľa správ nová verzia Claude Desktop neaktívny kód odstraňuje.</span></li><li><b>Pozri povolenia</b> <span>V nastaveniach systému skontroluj, k čomu majú AI appky prístup: súbory, mikrofón, obrazovka.</span></li><li><b>Netreba hneď mazať</b> <span>Ak ti stačí prehliadač, používaj AI tam. Má menej prístupu do počítača.</span></li><li><b>Pýtaj sa</b> <span>Firmy majú povinnosť povedať, čo o tebe zbierajú. V EÚ si môžeš vyžiadať, aké údaje o tebe majú.</span></li></ul>
+
+</section>
+<section class="s s-ja">
+<header class="s-h"><h2 id="moj-pohlad">Môj pohľad</h2><p class="ja-m">Robert Ďurica <span>@duriica</span></p><img class="ja-f" src="../../img/brand/ja.webp" width="373" height="560" loading="lazy" alt=""></header>
+<p>Claude používam každý deň. Cez Claude Code si staviam vlastné nástroje, takže táto správa sa ma týka priamo. Podľa jednej správy v Claude Code tento modul nenašli, no aj tak som si appky v počítači hneď aktualizoval. Ako bývalý gamer poznám anti-cheat programy, ktoré tiež pozerajú do počítača. Rozdiel je v tom, že tam ti to hra povie vopred. Pri eventoch je to rovnaké: ochranka pri vstupe je v poriadku, keď vieš, že tam bude. Keď ti niekto prehľadá tašku potajomky, prestaneš mu veriť. Páči sa mi, že Anthropic chybu priznal rýchlo. Ale dôvera sa nebuduje ospravedlnením. Buduje sa tým, že ti to povedia vopred.</p></section>
+
+    </div>
+    <details class="sources"><summary><b data-en="Sources">Zdroje</b> <i>5</i></summary><ul><li><a href="https://interestingengineering.com/ai-robotics/anthropic-removes-hidden-claude-desktop-module-privacy-backlash" target="_blank" rel="noopener">Interesting Engineering: Anthropic removes hidden Claude Desktop module after privacy backlash</a></li><li><a href="https://tech.yahoo.com/ai/claude/articles/anthropic-disables-hidden-claude-desktop-150500060.html" target="_blank" rel="noopener">Tom&#x27;s Hardware (Yahoo Tech): Anthropic disables hidden Claude Desktop device-inspection test</a></li><li><a href="https://www.digitaltrends.com/computing/anthropic-pulls-the-plug-on-claudes-system-checks/" target="_blank" rel="noopener">Digital Trends: Anthropic pulls the plug on Claude’s secret system checks</a></li><li><a href="https://www.engadget.com/2358950/anthropic-removes-device-fingerprinting-code-from-claude-apps/" target="_blank" rel="noopener">Engadget: Anthropic removes device fingerprinting code from Claude apps</a></li><li><a href="https://mlq.ai/news/anthropic-disables-hidden-claude-desktop-umber-finch-device-check/" target="_blank" rel="noopener">MLQ: Anthropic says Claude device test hit under 10% of accounts, deletes data</a></li></ul></details>
+    <aside class="post-cta">
+      <span class="ob" aria-hidden="true"><img src="../../img/brand/3d/telefon_a.webp" width="440" height="440" loading="lazy" alt=""><img src="../../img/brand/3d/telefon_b.webp" width="440" height="440" loading="lazy" alt=""></span>
+      <p class="pc-k" data-en="Follow me">Sleduj ma</p>
+      <p data-en="New articles, videos and things I build land on Instagram first.">Nové články, videá a veci, ktoré staviam, dávam ako prvé na Instagram.</p>
+      <p class="cta"><a class="btn btn-red" href="https://www.instagram.com/duriica/" target="_blank" rel="noopener">@duriica</a> <a class="btn" href="../../#cennik" data-en="Want help with AI?">Chceš pomôcť s AI?</a></p>
+    </aside>
+    </div></div>
+    <section class="more-posts wrap" aria-labelledby="mp-h"><h2 id="mp-h" data-en="More articles">Čítaj ďalej</h2><div class="bl3"><a class="clr f" data-t="bezpecnost" href="../ai-hlada-diery-v-programoch/"><span class="clr-t"><small><i data-en="Safety">Bezpečnosť</i> <span>25. decembra · 3 min</span></small><b>AI nahlásila 85-tisíc chýb v programoch. Ľudia ich opravujú pomalšie, než ich nachádza</b><span class="clr-p">Čo ukázali prvé výsledky AI skenera chýb a prečo sa to týka aj tvojho mobilu.</span></span><img src="../../img/blog/ai-hlada-diery-v-programoch-sm.webp" width="800" height="450" loading="lazy" alt=""></a><a class="clr" data-t="bezpecnost" href="../anthropic-rychlostny-limit-ai/"><span class="clr-t"><small><i data-en="Safety">Bezpečnosť</i> <span>1. decembra · 3 min</span></small><b>Anthropic šliape na brzdu: prečo chce AI „rýchlostný limit“</b><span class="clr-p">Firma za Claudom odložila ďalší veľký model a chce pravidlá. Čo sa mení pre teba.</span></span></a><a class="clr f" data-t="bezpecnost" href="../ai-dielna-v-cloude-kluce/"><span class="clr-t"><small><i data-en="Safety">Bezpečnosť</i> <span>29. decembra · 3 min</span></small><b>Niekto sa dostal do AI dielní Mistralu. Kde máš ty heslá k svojim appkám?</b><span class="clr-p">Čo sa stalo pri úniku z Mistral Vibe a 5 jednoduchých pravidiel, ako držať heslá ďalej od AI programátora.</span></span><img src="../../img/blog/ai-dielna-v-cloude-kluce-sm.webp" width="800" height="450" loading="lazy" alt=""></a><a class="clr" data-t="bezpecnost" href="../hacknuta-banka-vsetci-vyberu-peniaze/"><span class="clr-t"><small><i data-en="Safety">Bezpečnosť</i> <span>28. decembra · 7 min</span></small><b>Hackeri vzali z účtov vo Fio banke pol milióna. Čo keby si všetci Slováci vybrali peniaze?</b><span class="clr-p">Ktoré banky a firmy na Slovensku boli hacknuté a prečo by nás panika stála viac než hackeri.</span></span></a></div><p class="mp-all"><a class="btn" href="../" data-en="All articles">Všetky články</a></p></section>
+  </article>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p>Služby fakturuje 142 design, s. r. o., Holíčska 3049/5, 851 05 Bratislava · IČO 53389662</p>
+    <p><a href="../../" data-en="Home">Domov</a> · <a href="../../blog/">Blog</a> · <a href="../../na-stiahnutie/" data-en="Downloads">Na stiahnutie</a> · <a href="../../ochrana-udajov/" data-en="Privacy">Ochrana údajov</a> · © 2026 Robert Ďurica</p>
+  </div>
+</footer>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Obrázok"><span class="lb-count"></span><button class="lb-x" type="button" aria-label="Zavrieť">✕</button><button class="lb-p" type="button" aria-label="Predchádzajúci">‹</button><div class="lb-stage"></div><button class="lb-n" type="button" aria-label="Ďalší">›</button><p class="lb-cap"></p></div>
+<script src="../../assets/common.js"></script>
+<script src="../../assets/clanok.js" defer></script>
+<script src="../../appky/robos.js" defer></script>
+<script src="/stats.js" defer></script>
+</body>
+</html>

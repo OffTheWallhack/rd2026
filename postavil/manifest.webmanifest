@@ -1,0 +1,26 @@
+{
+  "name": "si/postavil",
+  "short_name": "si/postavil",
+  "description": "25 vecí, ktoré si môžeš postaviť s AI, od textového editora po vlastný operačný systém. Pri každej je, na čo ti bude, čo k nej potrebuješ a prompt na skopírovanie.",
+  "lang": "sk",
+  "id": "/postavil/",
+  "start_url": "/postavil/",
+  "scope": "/postavil/",
+  "display": "standalone",
+  "background_color": "#17171C",
+  "theme_color": "#17171C",
+  "icons": [
+    {
+      "src": "ikony/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "ikony/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

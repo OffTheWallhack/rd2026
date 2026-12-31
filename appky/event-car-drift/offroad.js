@@ -4,10 +4,12 @@ window.OFFROAD = h => {
 'use strict';
 const T = THREE, { S, input, lerp, clamp, smooth } = h, U = GFX.U;
 const mulberry = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const shiny = [];                                          // čo zrkadlí oblohu; v noci sa odraz stlmí
 const V = (x, y, z) => new T.Vector3(x, y, z);
 
 /* ---------- 1. šum a textúry zeme ---------- */
-const NS = 256; let nTex = null, nDat = null;
+const NS = 256, SH = OFFROAD.sh || (OFFROAD.sh = {});     // textúry sú spoločné pre všetky mapy
+let nTex = SH.n || null, nDat = null;
 function noiseTex() {                                     // R veľké fľaky, G stredné, B jemné, A praskliny; dlaždica nadväzuje
   if (nTex) return nTex;
   const d = nDat = new Uint8Array(NS * NS * 4), rnd = mulberry(5), lat = p => { const a = new Float32Array(p * p); for (let i = 0; i < a.length; i++) a[i] = rnd(); return (u, v) => { u *= p; v *= p; const x = Math.floor(u), y = Math.floor(v), f = u - x, g = v - y, s = f * f * (3 - 2 * f), t = g * g * (3 - 2 * g), A = (i, j) => a[(j % p) * p + i % p]; return (A(x, y) * (1 - s) + A(x + 1, y) * s) * (1 - t) + (A(x, y + 1) * (1 - s) + A(x + 1, y + 1) * s) * t; }; };
@@ -18,7 +20,7 @@ function noiseTex() {                                     // R veľké fľaky, G
     for (const q of P) { let dx = Math.abs(pu - q[0]), dy = Math.abs(pv - q[1]); if (dx > .5) dx = 1 - dx; if (dy > .5) dy = 1 - dy; const e = Math.sqrt(dx * dx + dy * dy); if (e < m1) { m2 = m1; m1 = e; } else if (e < m2) m2 = e; }
     d[k] = 255 * (a1(u, v) * .5 + a2(u, v) * .3 + a3(u, v) * .2); d[k + 1] = 255 * (b1(u, v) * .6 + b2(u, v) * .4); d[k + 2] = 255 * (c1(u, v) * .5 + c2(u, v) * .5); d[k + 3] = 255 * clamp((m2 - m1) * 14, 0, 1);
   }
-  nTex = new T.DataTexture(d, NS, NS); nTex.wrapS = nTex.wrapT = T.RepeatWrapping; nTex.magFilter = T.LinearFilter; nTex.minFilter = T.LinearMipmapLinearFilter; nTex.generateMipmaps = true; nTex.needsUpdate = true; return nTex;
+  nTex = new T.DataTexture(d, NS, NS); nTex.wrapS = nTex.wrapT = T.RepeatWrapping; nTex.magFilter = T.LinearFilter; nTex.minFilter = T.LinearMipmapLinearFilter; nTex.generateMipmaps = true; nTex.needsUpdate = true; return SH.n = nTex;
 }
 const cv = (n, f) => { const c = document.createElement('canvas'); c.width = c.height = n; f(c.getContext('2d'), n); const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; return t; };
 function stones(g, n, R, cnt, r0, r1, hue, sat, l0, l1) {   // ostré kamienky so svetlou a tmavou stranou
@@ -34,10 +36,11 @@ function speck(g, n, R, cnt, cols, a) { for (let i = 0; i < cnt; i++) { g.global
 function blot(g, n, R, cnt, rad, cols, a) { for (let i = 0; i < cnt; i++) { const x = R() * n, y = R() * n, r = rad * (.4 + R() * .6), c = cols[R() * cols.length | 0]; for (const ox of [-n, 0, n]) for (const oy of [-n, 0, n]) { const X = x + ox, Y = y + oy; if (X < -r || X > n + r || Y < -r || Y > n + r) continue; const q = g.createRadialGradient(X, Y, 0, X, Y, r); q.addColorStop(0, `rgba(${c},${a})`); q.addColorStop(1, `rgba(${c},0)`); g.fillStyle = q; g.fillRect(X - r, Y - r, r * 2, r * 2); } } }
 let tG, tD, tR;
 function groundTex() {
-  if (tG) return; const N = 512;
+  if (SH.g) { [tG, tD, tR] = SH.g; return; } const N = 512;
   tG = cv(N, (g, n) => { GFX.grass(g, n, n); });
   tD = cv(N, (g, n) => { const R = mulberry(11); g.fillStyle = '#7d5f41'; g.fillRect(0, 0, n, n); blot(g, n, R, 70, 90, ['66,46,28', '150,118,82', '92,66,42'], .3); speck(g, n, R, 26000, ['#4a3420', '#a98a63', '#6b4e33', '#8f7150'], .5); stones(g, n, R, 420, 1.6, 9, 30, 14, 34, 62); speck(g, n, R, 5000, ['#3a2817', '#b89a72'], .35); });
   tR = cv(N, (g, n) => { const R = mulberry(23); g.fillStyle = '#6f6860'; g.fillRect(0, 0, n, n); blot(g, n, R, 50, 90, ['60,55,50', '140,130,118', '120,104,86'], .28); speck(g, n, R, 20000, ['#4b4641', '#a39a8e', '#7c736a'], .5); stones(g, n, R, 520, 3, 15, 30, 9, 36, 56); stones(g, n, R, 1800, 1.4, 5, 30, 9, 36, 62); });
+  SH.g = [tG, tD, tR];
 }
 
 /* ---------- 2. zem: výšková sieť delená na kusy, jemná okolo trate a hrubá ďalej ---------- */
@@ -72,7 +75,7 @@ const GMAIN = `
     if (mud > .01) { float m = smoothstep(.18, .55, mud + (n2.r - .5) * .7 + (n1.g - .5) * .3); vec3 cm = cd * vec3(.46, .4, .34) * (.75 + n2.g * .5); float pd = smoothstep(.52, .6, n2.r * .55 + n1.r * .3 + rut * .28 + mud * .12) * m;
       c = mix(c, cm, m); c = mix(c, cm * .42, pd); oR = mix(mix(oR, .5, m), .05, pd); oH = mix(oH + n2.g * .05 * m, 0., pd); }
     if (ice > .01) { float cr1 = 1. - smoothstep(.0, .16, texture2D(tN, p * .03 + n1.rg * .02).a), cr2 = 1. - smoothstep(.0, .22, texture2D(tN, p * .09 + .2).a), fr = smoothstep(.42, .74, n1.r * .6 + n2.r * .4);
-      vec3 ci = mix(vec3(.1, .27, .37), vec3(.24, .45, .56), n2.r); ci = mix(ci, vec3(.7, .82, .9), clamp(cr1 * .75 + cr2 * .3 + fr * .7, 0., 1.)); c = mix(c, ci, ice); oR = mix(oR, .06 + fr * .5 + cr1 * .2, ice); oH = mix(oH, -cr1 * .02 + fr * .012, ice); }
+      vec3 ci = mix(vec3(.07, .21, .3), vec3(.17, .36, .46), n2.r); ci = mix(ci, vec3(.46, .59, .68), clamp(cr1 * .75 + cr2 * .3 + fr * .7, 0., 1.)); c = mix(c, ci, ice); oR = mix(oR, .13 + fr * .5 + cr1 * .2, ice); oH = mix(oH, -cr1 * .02 + fr * .012, ice); }
     c *= 1. - deep * .86; oR = mix(oR, oR * .55, gK.y * vGN.w); c *= 1. - gK.y * .28;
     diffuseColor.rgb *= c; }`;
 function groundMat() {
@@ -82,7 +85,7 @@ function groundMat() {
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + GF).replace('#include <color_fragment>', '#include <color_fragment>\n' + GMAIN)
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = oR;')
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nif (oF > .01) normal = gBump(-vViewPosition, normal, oH * oF);'); };
-  return m;
+  shiny.push([m, .9]); return m;
 }
 function terrain(g) {
   const mat = groundMat(), lim = [], A = [0, 0, 0, 0, 0, 0, 0, 0];
@@ -95,7 +98,7 @@ function terrain(g) {
   for (let c = 0; c < CZ; c++) for (let b = 0; b < CX; b++) {
     const fine = isF(b, c), n = fine ? FN : CN, sp = FN / n, M = n + 1, ex = fine ? CN * 4 : 0, NV = M * M + ex, pos = new Float32Array(NV * 3), nor = new Float32Array(NV * 3), w = new Float32Array(NV * 4), x4 = new Float32Array(NV * 4);
     for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) {
-      const gi = b * FN + i * sp, gj = c * FN + j * sp, x = X0 + gi * ST, z = Z0 + gj * ST, k = j * M + i; pos[k * 3] = x; pos[k * 3 + 1] = hv(gi, gj); pos[k * 3 + 2] = z;
+      const gi = b * FN + i * sp, gj = c * FN + j * sp, x = X0 + gi * ST, z = Z0 + gj * ST, k = j * M + i; pos[k * 3] = x; pos[k * 3 + 1] = hv(gi, gj) - (h.sink ? h.sink(x, z) : 0); pos[k * 3 + 2] = z;
       const q = fine ? 1 : sp, nx = hv(gi - q, gj) - hv(gi + q, gj), nz = hv(gi, gj - q) - hv(gi, gj + q), ny = 2 * ST * q, L = Math.hypot(nx, ny, nz); nor[k * 3] = nx / L; nor[k * 3 + 1] = ny / L; nor[k * 3 + 2] = nz / L;
       h.mats(x, z, A); for (let e = 0; e < 4; e++) { w[k * 4 + e] = A[e]; x4[k * 4 + e] = A[e + 4]; }
     }
@@ -137,7 +140,7 @@ function rocks(g, list) {
     const small = rad < .5, sh = rockShape(n % 9, small ? 0 : rad > 1.1 ? 3 : 2), C = (small ? P : B).cell(r.x, r.z);
     _e.set((r.rx || 0) + (R() - .5) * .5, r.ry || 0, (r.rz || 0) + (R() - .5) * .5); _m.compose(_p.set(r.x, r.y, r.z), _q.setFromEuler(_e), _s.set(r.sx, r.sy, r.sz));
     const snowy = zn === 'D' || zn === 'E' || (zn === 'F' && R() < .5), col = rockCol(r.c, small ? null : snowy ? [.86, .91, .98] : zn === 'C' || zn === 'F' ? [.44, .4, .35] : [.24, .27, .13], R), q = []; for (let i = 0; i < sh.length; i += 3) { _v.set(sh[i], sh[i + 1], sh[i + 2]).applyMatrix4(_m); q.push([_v.x, _v.y, _v.z]); } for (let i = 0; i < q.length; i += 3) B.tri.call(B, C, q[i], q[i + 1], q[i + 2], col); }
-  const mat = new T.MeshStandardMaterial({ vertexColors: true, roughness: .93 }), im = new T.MeshStandardMaterial({ vertexColors: true, roughness: .12, emissive: 0x16303c, envMapIntensity: 1.4 }); im.defines.GFX_CLEAN = '';
+  const mat = new T.MeshStandardMaterial({ vertexColors: true, roughness: .93 }), im = new T.MeshStandardMaterial({ vertexColors: true, roughness: .12, emissive: 0x16303c, envMapIntensity: 1.4 }); im.defines.GFX_CLEAN = ''; shiny.push([im, 1.4]);
   return B.done(g, mat, true, 92) + I.done(g, im, true, 120) + P.done(g, mat, false, 42);
 }
 function crystal(B, r, R) {                                 // zhluk šesťbokých ľadových ihlanov
@@ -171,7 +174,7 @@ function water(g, list) {
   const p = [], ix = [], n = []; const push = (x, y, z) => { p.push(x, y, z); n.push(0, 1, 0); return p.length / 3 - 1; };
   for (const w of list) { const c = push(w.x, w.y, w.z); const E = []; if (w.r) for (let i = 0; i < 28; i++) { const a = i / 28 * 6.2832; E.push(push(w.x + Math.cos(a) * w.r, w.y, w.z + Math.sin(a) * w.r)); } else for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) E.push(push(w.x + a * w.hx * w.c - b * w.hz * w.s, w.y, w.z + a * w.hx * w.s + b * w.hz * w.c)); for (let i = 0; i < E.length; i++) ix.push(c, E[(i + 1) % E.length], E[i]); }
   if (!ix.length) return; const o = new T.BufferGeometry(); o.setAttribute('position', new T.Float32BufferAttribute(p, 3)); o.setAttribute('normal', new T.Float32BufferAttribute(n, 3)); o.setIndex(ix);
-  const m = new T.MeshStandardMaterial({ color: 0x2c3a31, roughness: .06, metalness: .05, transparent: true, opacity: .88, side: T.DoubleSide, envMapIntensity: 1.7 }); m.defines.GFX_CLEAN = '';
+  const m = new T.MeshStandardMaterial({ color: 0x2c3a31, roughness: .1, metalness: .05, transparent: true, opacity: .88, side: T.DoubleSide, envMapIntensity: 1.1 }); shiny.push([m, 1.1]); m.defines.GFX_CLEAN = '';
   m.onBeforeCompile = s => { s.uniforms.tN = { value: noiseTex() }; s.uniforms.uT = uT; s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D tN; uniform float uT;')
     .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n{ vec2 q = vGW.xz; vec4 a = texture2D(tN, q * .11 + uT * vec2(.012, .017)), b = texture2D(tN, q * .23 - uT * vec2(.021, .009)); vec3 wn = normalize(vec3((a.g + b.g - 1.) * .16, 1., (a.r + b.r - 1.) * .16)); normal = normalize((viewMatrix * vec4(wn, 0.)).xyz); }'); };
   const M = new T.Mesh(o, m); M.renderOrder = 1; M.receiveShadow = true; g.add(M);
@@ -181,20 +184,20 @@ function water(g, list) {
 const PN = 340, parts = []; let pI = 0, pMesh = null, pA = null;
 const LOOK = {   // farba prachu, sila prachu, farba hrudiek, počet hrudiek, farba stopy a jej sila
   0: { d: [.6, .52, .42], k: .1, c: null, n: 0, t: [.12, .09, .06], a: .22 }, 1: { d: [.56, .45, .32], k: .36, c: [.2, .135, .08], n: .8, t: [.13, .09, .05], a: .5 }, 2: { d: [.93, .96, 1], k: .5, c: [.86, .91, .98], n: .8, t: [.5, .58, .72], a: .5 },
-  3: { d: [.95, .97, 1], k: .8, c: [.93, .96, 1], n: 1.6, t: [.46, .55, .7], a: .72 }, 4: { d: [.94, .98, 1], k: .26, c: [.8, .92, 1], n: .5, t: [.92, .97, 1], a: .34 }, 5: { d: [.2, .14, .09], k: .2, c: [.105, .07, .042], n: 2.6, t: [.06, .042, .026], a: .85 },
-  6: { d: [.6, .54, .47], k: .4, c: [.36, .33, .3], n: .7, t: [.2, .175, .15], a: .36 }, 7: { d: [.66, .72, .74], k: .3, c: [.7, .78, .8], n: 3, t: [.1, .08, .06], a: 0 } };
+  3: { d: [.95, .97, 1], k: .8, c: [.93, .96, 1], n: 1.6, t: [.46, .55, .7], a: .72 }, 4: { d: [.94, .98, 1], k: .2, c: [.8, .92, 1], n: .5, t: [.92, .97, 1], a: .34 }, 5: { d: [.2, .14, .09], k: .2, c: [.105, .07, .042], n: 2.6, t: [.06, .042, .026], a: .85 },
+  6: { d: [.6, .54, .47], k: .4, c: [.36, .33, .3], n: .7, t: [.2, .175, .15], a: .36 }, 7: { d: [.6, .66, .68], k: .3, c: [.58, .67, .71], n: 2.4, t: [.1, .08, .06], a: 0 } };
 function fxInit() {
   if (pMesh) return; const geo = new T.InstancedBufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute([-.5, -.5, 0, .5, -.5, 0, .5, .5, 0, -.5, .5, 0], 3)); geo.setIndex([0, 1, 2, 0, 2, 3]);
   pA = { o: new T.InstancedBufferAttribute(new Float32Array(PN * 4), 4), c: new T.InstancedBufferAttribute(new Float32Array(PN * 4), 4), r: new T.InstancedBufferAttribute(new Float32Array(PN * 4), 4) }; for (const k in pA) { pA[k].setUsage(T.DynamicDrawUsage); geo.setAttribute('i' + k.toUpperCase(), pA[k]); } geo.instanceCount = PN;
   const mat = new T.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { tN: { value: noiseTex() }, uL: { value: 1 } },
-    vertexShader: 'attribute vec4 iO, iC, iR; varying vec4 vC; varying vec3 vR; varying vec2 vU; void main(){ vC = iC; vR = iR.yzw; vU = position.xy + .5; vec4 m = modelViewMatrix * vec4(iO.xyz, 1.); float c = cos(iR.x), s = sin(iR.x); vec2 q = vec2(position.x, position.y * iR.w); m.xy += mat2(c, s, -s, c) * q * iO.w; vC.a *= smoothstep(1.2, 4., -m.z); gl_Position = projectionMatrix * m; }',
+    vertexShader: 'attribute vec4 iO, iC, iR; varying vec4 vC; varying vec3 vR; varying vec2 vU; void main(){ vC = iC; vR = iR.yzw; vU = position.xy + .5; vec4 m = modelViewMatrix * vec4(iO.xyz, 1.); float c = cos(iR.x), s = sin(iR.x); vec2 q = vec2(position.x, position.y * iR.w); m.xy += mat2(c, s, -s, c) * q * iO.w; vC.a *= vR.x > .5 ? smoothstep(1.2, 4., -m.z) : smoothstep(3., 10., -m.z); gl_Position = projectionMatrix * m; }',
     fragmentShader: 'uniform sampler2D tN; uniform float uL; varying vec4 vC; varying vec3 vR; varying vec2 vU; void main(){ vec2 u = vU - .5; float d = length(u) * 2., n = texture2D(tN, vU * .22 + vR.y).r * .6 + texture2D(tN, vU * .5 + vR.y).g * .4, a = vR.x > .5 ? smoothstep(.95, .8, d + (n - .5) * 1.1) : pow(max(0., 1. - d), 1.1) * smoothstep(.2, .75, n + (1. - d) * .35) * 1.3; a *= vC.a; if (a < .01) discard; float sh = .82 + (vU.y - .5) * .4 + (n - .5) * .3; gl_FragColor = vec4(vC.rgb * sh * uL, a); #include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'.replace('a); #include', 'a);\n#include') });
   pMesh = new T.Mesh(geo, mat); pMesh.frustumCulled = false; pMesh.renderOrder = 4; h.scene.add(pMesh);
   for (let i = 0; i < PN; i++) parts.push({ l: 1, m: 1, x: 0, y: -99, z: 0, vx: 0, vy: 0, vz: 0, s: 0, g: 0, r: 0, w: 0, t: 0, a: 0, c: [1, 1, 1], sq: 1 });
 }
 function emit(t, x, y, z, vx, vy, vz, s, gr, life, a, c, sq) { const p = parts[pI]; pI = (pI + 1) % PN; p.t = t; p.x = x; p.y = y; p.z = z; p.vx = vx; p.vy = vy; p.vz = vz; p.s = s; p.g = gr; p.l = 0; p.m = life; p.a = a; p.c = c; p.r = Math.random() * 6.28; p.w = (Math.random() - .5) * (t ? 12 : 1.4); p.sq = sq || 1; p.o = Math.random(); }
 function fxTick(dt) {
-  if (!pMesh) return; let live = 0; pMesh.material.uniforms.uL.value = .14 + .86 * GFX.lum();
+  if (!pMesh) return; let live = 0; pMesh.material.uniforms.uL.value = .06 + .94 * GFX.lum() * GFX.lum();
   for (let i = 0; i < PN; i++) { const p = parts[i], k = i * 4; if (p.l >= p.m) { pA.o.array[k + 3] = 0; pA.c.array[k + 3] = 0; continue; } live++; p.l += dt; const t = p.l / p.m;
     if (p.t) { p.vy -= 11 * dt; } else { const f = Math.exp(-dt * 2.6); p.vx *= f; p.vz *= f; p.vy = p.vy * f + .15 * dt; } p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; p.r += p.w * dt; if (p.t && p.vy < 0 && p.y < hAt(p.x, p.z).h) p.l = p.m;
     pA.o.array[k] = p.x; pA.o.array[k + 1] = p.y; pA.o.array[k + 2] = p.z; pA.o.array[k + 3] = p.s + p.g * Math.sqrt(t); pA.c.array[k] = p.c[0]; pA.c.array[k + 1] = p.c[1]; pA.c.array[k + 2] = p.c[2]; pA.c.array[k + 3] = p.a * (p.t ? Math.min(1, (1 - t) * 5) : Math.min(1, t * 9) * (1 - t) * (1 - t * .3)); pA.r.array[k] = p.r; pA.r.array[k + 1] = p.t; pA.r.array[k + 2] = p.o; pA.r.array[k + 3] = p.sq; }
@@ -219,7 +222,8 @@ const SF = [ // grip, ostrosť, odpor stály, odpor s rýchlosťou, ťah
   { m: .98, b: 9, d: .1, v: .0, e: 1 }, { m: .82, b: 6.2, d: .35, v: .012, e: 1 }, { m: .56, b: 5.4, d: .3, v: .03, e: .9 }, { m: .5, b: 4.4, d: .9, v: .2, e: .85 }, { m: .33, b: 5.4, d: .04, v: .0, e: .8 }, { m: .5, b: 3.8, d: 1.1, v: .17, e: .95 }, { m: .84, b: 6.8, d: .25, v: .012, e: 1 }, { m: .55, b: 4, d: 1.6, v: .22, e: .9 } ];
 const TUNE = { sugga: { a: 6.4, p: 84, top: 17.5, st: .72 }, mini: { a: 6.4, p: 78, top: 18, st: .74 }, truck: { a: 4.8, p: 62, top: 15, st: .62 }, unimog: { a: 6, p: 66, top: 14.5, st: .66 }, jeep: { a: 6.6, p: 88, top: 18, st: .7 }, xbow: { a: 7.4, p: 100, top: 20, st: .62 }, buggy: { a: 7.4, p: 88, top: 18.5, st: .76 }, gt: { a: 7, p: 96, top: 19, st: .6 }, f1: { a: 7.4, p: 104, top: 20, st: .55 }, zubor: { a: 5.2, p: 78, top: 16, st: .64 } };
 const O = { on: false, vy: 0, pit: 0, pR: 0, rol: 0, rR: 0, st: 0, air: 0, cy: 0, lx: 1e9, lz: 0, dirt: 0, slip: 0, spin: 0, thr: 0, land: 0, wh: [0, 1, 2, 3].map(() => ({ x: 0, z: 0, y0: 0, wx: 0, wz: 0, hh: 0, gx: 0, gz: 0, on: false, sid: 1, c: 0, n: 0, sl: 0, sp: 0, wet: 0, dy: 0 })) };
-let mdl = null, wb = 2.9;
+let mdl = null, wb = 2.9, tnK = null, tnV = null;
+function tuneOf(k) { if (tnK === k) return tnV; const t = TUNE[k] || TUNE.sugga, q = h.tune || {}; tnK = k; return tnV = { a: t.a * (q.a || 1), p: t.p * (q.a || 1), top: t.top * (q.top || 1), st: t.st * (q.st || 1) }; }
 function setup() {
   const m = h.model; if (mdl === m) return; mdl = m; const W = m.wheels; if (W.length < 4) { [[.8, 1.45], [-.8, 1.45], [.8, -1.45], [-.8, -1.45]].forEach((q, i) => { O.wh[i].x = q[0]; O.wh[i].z = q[1]; O.wh[i].fr = i < 2; O.wh[i].pv = null; O.wh[i].k = 1; }); wb = 2.9; return; }
   let a = 0, b = 0; for (let i = 0; i < 4; i++) { const p = W[i].pivot.position, w = O.wh[i]; w.x = p.x; w.z = p.z; w.fr = !!W[i].front; w.pv = W[i].pivot; if (w.y0b === undefined || w.pvo !== W[i].pivot) { w.y0b = p.y; w.pvo = W[i].pivot; } if (w.fr) a += p.z / 2; else b += p.z / 2; } wb = Math.max(1.8, a - b); for (const w of O.wh) w.k = clamp(w.fr ? -2 * b / wb : 2 * a / wb, .5, 1.5);
@@ -229,7 +233,7 @@ function reset() { setup(); const f = [Math.sin(S.th), Math.cos(S.th)]; let y = 
   O.pit = Math.atan((fr - re) / wb); O.rol = Math.atan((l - r) / 1.6); O.st = 0; O.air = 0; O.slip = 0; O.thr = 0; O.cy = S.gy; O.lx = S.x; O.lz = S.z; tPrev[0] = tPrev[1] = null; S.air = false; S.vy = 0; }
 function step(dt) {
   if (mdl !== h.model || Math.hypot(S.x - O.lx, S.z - O.lz) > 2.5 || !O.on) { O.on = true; reset(); }
-  const P = h.P, tn = TUNE[h.carKey] || TUNE.sugga, fx = Math.sin(S.th), fz = Math.cos(S.th), lx = fz, lz = -fx;
+  const P = h.P, tn = tuneOf(h.carKey), fx = Math.sin(S.th), fz = Math.cos(S.th), lx = fz, lz = -fx;
   let vF = S.vx * fx + S.vz * fz, vL = S.vx * lx + S.vz * lz; const v = Math.hypot(S.vx, S.vz), wg = h.WX.grip, gm = !!input.gm;
   // plyn, spiatočka, brzda
   O.thr += (input.gas - O.thr) * (1 - Math.exp(-dt * (input.gas > O.thr ? 7 : 12))); S.thr = O.thr;
@@ -272,7 +276,8 @@ function step(dt) {
 /* raz za snímku: povrch pod kolesami, čiastočky, stopy, zablatenie */
 let acc = 0;
 function frame(dt, quiet) {
-  uT.value += dt; if (!O.on) { fxTick(dt); return; }
+  uT.value += dt; { const l = GFX.lum(), k = l * l * .92 + .08; for (const [m, e] of shiny) m.envMapIntensity = e * k; }
+  if (!O.on) { fxTick(dt); return; }
   const fx = Math.sin(S.th), fz = Math.cos(S.th), lx = fz, lz = -fx, v = S.speed; let wet = 0;
   for (let i = 0; i < 4; i++) { const w = O.wh[i], old = w.sid; w.sid = h.sid(w.wx, w.wz); const L = LOOK[w.sid], on = w.on && w.n > .3;
     if (on && w.sid === 7 && old !== 7 && v > 4 && !quiet) splash(w, v);
@@ -280,14 +285,15 @@ function frame(dt, quiet) {
     if (!w.fr) { const j = w.x > 0 ? 0 : 1; if (on && L.a > 0) track(j, w.wx, w.wz, lx, lz, .13 + clamp(w.sl * .02, 0, .1), L.t, L.a * clamp(.5 + w.sl * .14 + (w.sid === 5 || w.sid === 3 ? .4 : 0), 0, 1)); else tPrev[j] = null; }
     if (!on || quiet || v < 1.2 && w.sp < .1) continue;
     const act = clamp((w.sl - .7) / 5, 0, 1.2) + w.sp * .5 + clamp((v - 4) / 22, 0, .5), back = -fx, bz = -fz, sg = Math.sign(w.x), hy = w.hh + .1;
-    if (L.k && Math.random() < act * dt * 34) { const s = .5 + Math.random() * .4; emit(0, w.wx + back * .4, hy + .1, w.wz + bz * .4, S.vx * .32 + lx * sg * .7 + (Math.random() - .5), .7 + Math.random() * .9, S.vz * .32 + lz * sg * .7 + (Math.random() - .5), s, 1.5 + act * 1.6, .7 + Math.random() * .7, L.k * clamp(.3 + act, 0, .9), L.d); }
-    if (L.c) { const n = act * L.n * dt * 46; let k = Math.floor(n) + (Math.random() < n % 1 ? 1 : 0); while (k-- > 0) { const u = 1.5 + v * .22 + w.sp * 4, a = (Math.random() - .5) * .9; emit(1, w.wx + back * .3, hy + Math.random() * .2, w.wz + bz * .3, S.vx * .45 + (back * Math.cos(a) + lx * sg * (.35 + Math.random() * .5)) * u, 1.6 + Math.random() * 2.6 + v * .09, S.vz * .45 + (bz * Math.cos(a) + lz * sg * (.35 + Math.random() * .5)) * u, .05 + Math.random() * Math.random() * .17, 0, .9, 1, L.c, .6 + Math.random() * .4); } }
+    const dst = clamp((w.sl - .7) / 5, 0, 1.2) + w.sp * .5 + clamp((v - 5) / 40, 0, .2);          // pri obyčajnej jazde len ľahký závoj, poriadne sa práši až v šmyku
+    if (L.k && Math.random() < dst * dt * 34) { const s = .5 + Math.random() * .4; emit(0, w.wx + back * .4, hy + .1, w.wz + bz * .4, S.vx * .32 + lx * sg * .7 + (Math.random() - .5), .7 + Math.random() * .9, S.vz * .32 + lz * sg * .7 + (Math.random() - .5), s, 1.3 + dst * 1.7, .6 + Math.random() * .7, L.k * clamp(.22 + dst, 0, .85), L.d); }
+    if (L.c) { const n = act * L.n * dt * 46; let k = Math.floor(n) + (Math.random() < n % 1 ? 1 : 0); while (k-- > 0) { const u = 1.5 + v * .22 + w.sp * 4, a = (Math.random() - .5) * .9; emit(1, w.wx + back * .3, hy + Math.random() * .2, w.wz + bz * .3, S.vx * .45 + (back * Math.cos(a) + lx * sg * (.35 + Math.random() * .5)) * u, 1.6 + Math.random() * 2.6 + v * .09, S.vz * .45 + (bz * Math.cos(a) + lz * sg * (.35 + Math.random() * .5)) * u, (.05 + Math.random() * Math.random() * .17) * (w.sid === 7 ? .5 : 1), 0, .9, w.sid === 7 ? .6 : 1, L.c, .6 + Math.random() * .4); } }
   }
   O.dirt = clamp(O.dirt + wet * dt * clamp(v / 9, 0, 1) * .3, 0, 1); const s0 = O.wh[2].sid, tc = s0 === 3 || s0 === 2 ? [.82, .87, .94] : [.16, .11, .07], m = U.gMud, kk = 1 - Math.exp(-dt * .5); m.x += (tc[0] - m.x) * kk; m.y += (tc[1] - m.y) * kk; m.z += (tc[2] - m.z) * kk; m.w = O.dirt; U.gCarY.x = S.x; U.gCarY.y = S.gy; U.gCarY.z = S.z;
   O.cy += (S.gy - O.cy) * (1 - Math.exp(-dt * 9)); if (Math.abs(O.cy - S.gy) > 2.5) O.cy = S.gy;
   fxTick(dt); if (tDirty) { tMesh.geometry.attributes.position.needsUpdate = true; tMesh.geometry.attributes.color.needsUpdate = true; tDirty = false; }
 }
-function splash(w, v) { const L = LOOK[7], n = Math.min(26, 6 + v * 1.4), fx = Math.sin(S.th), fz = Math.cos(S.th), sg = Math.sign(w.x); for (let i = 0; i < n; i++) { const o = sg * (1.2 + Math.random() * v * .32), b = -Math.random() * .25 + .35; emit(1, w.wx, w.hh + .25, w.wz, S.vx * b + fz * o, 2 + Math.random() * v * .38, S.vz * b - fx * o, .05 + Math.random() * .16, 0, 1, .8, L.c, 1); } for (let i = 0; i < 4; i++) emit(0, w.wx, w.hh + .3, w.wz, S.vx * .4 + fz * sg * 2.4, 2.4, S.vz * .4 - fx * sg * 2.4, .5, 1.6, .6, .34, L.d); if (h.sound) h.sound.thud(.3); }
+function splash(w, v) { const L = LOOK[7], n = Math.min(34, 8 + v * 2), fx = Math.sin(S.th), fz = Math.cos(S.th), sg = Math.sign(w.x); for (let i = 0; i < n; i++) { const o = sg * (1.2 + Math.random() * v * .32), b = -Math.random() * .25 + .35; emit(1, w.wx, w.hh + .25, w.wz, S.vx * b + fz * o, 2 + Math.random() * v * .38, S.vz * b - fx * o, .025 + Math.random() * .085, 0, 1, .6, L.c, 1); } for (let i = 0; i < 4; i++) emit(0, w.wx, w.hh + .3, w.wz, S.vx * .4 + fz * sg * 2.4, 2.4, S.vz * .4 - fx * sg * 2.4, .5, 1.6, .6, .34, L.d); if (h.sound) h.sound.thud(.3); }
 function pose(dt) {                                         // karoséria podľa pružín, kolesá na zemi
   const m = h.model; m.car.rotation.order = 'YXZ'; m.car.rotation.x = -O.pit; m.car.rotation.z = O.rol; m.car.position.y = S.gy;
   for (const w of O.wh) if (w.pv && w.pvo === w.pv) { const t = clamp(w.hh - (S.gy + w.z * Math.sin(O.pit) + w.x * Math.sin(O.rol)), -.15, .24); w.dy += (t - w.dy) * (1 - Math.exp(-dt * 40)); w.pv.position.y = w.y0b + w.dy; }

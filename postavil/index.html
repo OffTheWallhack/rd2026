@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>si/postavil – 25 vecí, ktoré si postavíš s AI</title>
+<meta name="description" content="25 vecí, ktoré si môžeš postaviť s AI, od textového editora po vlastný operačný systém. Pri každej je, na čo ti bude, čo k nej potrebuješ a prompt na skopírovanie.">
+<link rel="canonical" href="https://durica.si/postavil/">
+<meta property="og:title" content="Čo si dnes postavil? 25 nápadov aj s promptom">
+<meta property="og:description" content="Od textového editora po vlastný operačný systém. Na 15 z nich stačí telefón.">
+<meta property="og:image" content="https://durica.si/postavil/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://durica.si/postavil/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sk_SK">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17171C">
+<link rel="icon" href="ikony/icon-192.png">
+<link rel="apple-touch-icon" href="ikony/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="si/postavil">
+<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/big-shoulders.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/barlow-400.woff2" crossorigin>
+<link rel="stylesheet" href="../assets/skin.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "si/postavil", "url": "https://durica.si/postavil/", "description": "25 vecí, ktoré si môžeš postaviť s AI, od textového editora po vlastný operačný systém. Pri každej je, na čo ti bude, čo k nej potrebuješ a prompt na skopírovanie.", "inLanguage": "sk", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Robert Ďurica", "url": "https://durica.si/"}, "mainEntity": {"@type": "ItemList", "numberOfItems": 25, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Textový editor", "url": "https://durica.si/postavil/#p1"}, {"@type": "ListItem", "position": 2, "name": "Blockchain", "url": "https://durica.si/postavil/#p2"}, {"@type": "ListItem", "position": 3, "name": "Šifra", "url": "https://durica.si/postavil/#p3"}, {"@type": "ListItem", "position": 4, "name": "Plánovač úloh", "url": "https://durica.si/postavil/#p4"}, {"@type": "ListItem", "position": 5, "name": "Správca okien", "url": "https://durica.si/postavil/#p5"}, {"@type": "ListItem", "position": 6, "name": "Herný engine", "url": "https://durica.si/postavil/#p6"}, {"@type": "ListItem", "position": 7, "name": "Tlačidlá a posuvníky od nuly", "url": "https://durica.si/postavil/#p7"}, {"@type": "ListItem", "position": 8, "name": "Správa pamäte", "url": "https://durica.si/postavil/#p8"}, {"@type": "ListItem", "position": 9, "name": "Správa verzií", "url": "https://durica.si/postavil/#p9"}, {"@type": "ListItem", "position": 10, "name": "Programovací jazyk", "url": "https://durica.si/postavil/#p10"}, {"@type": "ListItem", "position": 11, "name": "Virtuálny stroj", "url": "https://durica.si/postavil/#p11"}, {"@type": "ListItem", "position": 12, "name": "Emulátor procesora", "url": "https://durica.si/postavil/#p12"}, {"@type": "ListItem", "position": 13, "name": "Programátorské prostredie", "url": "https://durica.si/postavil/#p13"}, {"@type": "ListItem", "position": 14, "name": "Súborový systém", "url": "https://durica.si/postavil/#p14"}, {"@type": "ListItem", "position": 15, "name": "Prekladač kódu", "url": "https://durica.si/postavil/#p15"}, {"@type": "ListItem", "position": 16, "name": "Príkazový riadok", "url": "https://durica.si/postavil/#p16"}, {"@type": "ListItem", "position": 17, "name": "Webový server", "url": "https://durica.si/postavil/#p17"}, {"@type": "ListItem", "position": 18, "name": "Inštalátor balíčkov", "url": "https://durica.si/postavil/#p18"}, {"@type": "ListItem", "position": 19, "name": "Sieťový protokol", "url": "https://durica.si/postavil/#p19"}, {"@type": "ListItem", "position": 20, "name": "Databáza", "url": "https://durica.si/postavil/#p20"}, {"@type": "ListItem", "position": 21, "name": "Prehliadač", "url": "https://durica.si/postavil/#p21"}, {"@type": "ListItem", "position": 22, "name": "Jadro systému v assembleri", "url": "https://durica.si/postavil/#p22"}, {"@type": "ListItem", "position": 23, "name": "Operačný systém", "url": "https://durica.si/postavil/#p23"}, {"@type": "ListItem", "position": 24, "name": "Kontajnery", "url": "https://durica.si/postavil/#p24"}, {"@type": "ListItem", "position": 25, "name": "Hypervízor", "url": "https://durica.si/postavil/#p25"}]}}</script>
+<style>
+/* si/postavil: čo si postaviť s AI. Tabuľka, riadok sa rozbalí na popis a prompt. Farby a písma idú z assets/skin.css */
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;overflow-x:clip;overscroll-behavior:none;scroll-padding-top:4.4rem}
+body{margin:0;background:#17171C;color:#1C1B21;font:400 1rem/1.5 var(--sf);overflow-x:clip;overscroll-behavior:none;touch-action:pan-x pan-y;-webkit-tap-highlight-color:transparent}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;touch-action:manipulation}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #E30406;outline-offset:3px}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:68rem;margin:0 auto;padding-inline:max(5vw,1.25rem)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.top{position:fixed;z-index:20;top:calc(.65rem + env(safe-area-inset-top,0px));left:0;right:0;pointer-events:none}
+.top .wrap{display:flex;justify-content:space-between;gap:.6rem}
+.top a,.top button{pointer-events:auto;flex:none}
+.pill{display:flex;align-items:center;gap:.5rem;height:2.65rem;max-width:12.5rem;padding:0 1rem;border-radius:2rem;background:var(--skt);-webkit-backdrop-filter:blur(14px) saturate(1.9);backdrop-filter:blur(14px) saturate(1.9);box-shadow:var(--skr),0 7px 20px -6px #0009;color:#fff;font-size:.9rem;flex:0 1 auto!important}
+.pill b{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pill span{flex:none;color:#DEDDE3;font-variant-numeric:tabular-nums}
+
+.sk-h{padding:calc(4.6rem + env(safe-area-inset-top,0px)) 0 3.5rem}
+.sk-h .wrap{position:relative}
+.sk-h h1{max-width:calc(100% - 7rem)}
+.sk-h .lead{font-size:1rem;line-height:1.48;max-width:min(33rem,calc(100% - 7rem))}
+.sk-h .sk-o{right:max(3vw,.5rem);top:-1.1rem;width:8.2rem}
+
+.pap{position:relative;background:var(--pap);border-radius:1.9rem;margin-top:-1.9rem;padding:1.1rem 0 2.6rem}
+h2{font:750 1.6rem/1.05 var(--sh);color:#09090E;text-wrap:balance}
+.box{background:#fff;border-radius:1.4rem;padding:1.1rem}
+
+.chip{flex:none;display:inline-flex;align-items:center;gap:.45rem;min-height:2.75rem;padding:0 1rem;border-radius:2rem;background:var(--skv);box-shadow:var(--skw);font:600 .93rem/1 var(--sf);color:#1C1B21;white-space:nowrap;transition:transform .12s ease-out}
+.chip:active,.btn:active,.pill:active{transform:scale(.97)}
+.chip[aria-pressed=true]{background:#17171C;color:#fff;box-shadow:var(--skr)}
+
+.btns{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.95rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:2.75rem;padding:0 1.1rem;border-radius:2rem;background:var(--skv);box-shadow:var(--skw);color:#1C1B21;font:600 .95rem/1 var(--sf);text-decoration:none;transition:transform .12s ease-out}
+.btn.r{background:linear-gradient(170deg,#E30406,#B00204);color:#fff;box-shadow:inset 0 1px 0 #ffffff59,inset 0 -1px 0 #0003}
+.btn.d{background:var(--skt);color:#fff;box-shadow:var(--skr)}
+.btn.ok,.btn.r.ok{background:#17171C;color:#fff;box-shadow:var(--skr)}
+
+/* zoznam */
+.lh{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1.9rem}
+.lnk{flex:none;min-height:2.75rem;padding:0;font:600 .93rem var(--sf);text-decoration:underline;text-underline-offset:.22em;text-decoration-color:#A9A59B}
+.filt{display:flex;flex-wrap:wrap;gap:.4rem;margin:.7rem 0 0}
+.sec{padding-top:1.7rem}
+.sec>h2{display:flex;align-items:center;gap:.6rem;margin-bottom:.65rem}
+.sec>h2 img{width:3.2rem;height:3.2rem;margin:-.4rem 0;flex:none}
+.sec>h2 span{margin-left:auto;flex:none;font:400 .92rem/1 var(--sf);color:#5B5963;font-variant-numeric:tabular-nums}
+.it{background:#fff;border-radius:1.3rem;margin-bottom:.4rem}
+.ih{display:flex;align-items:stretch}
+.ck{flex:none;display:grid;place-items:center;width:3.4rem;cursor:pointer}
+.ck input{appearance:none;-webkit-appearance:none;width:1.65rem;height:1.65rem;margin:0;border:1.5px solid #8E8A80;border-radius:.5rem;background:#fff;display:grid;place-content:center;cursor:pointer;transition:transform .1s ease-out,background-color .15s,border-color .15s}
+.ck input::after{content:"";width:.42rem;height:.78rem;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px) scale(0);transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.ck input:checked{background:var(--r1);border-color:var(--r1)}
+.ck input:checked::after{transform:rotate(45deg) translate(-1px,-1px) scale(1)}
+.ck:active input{transform:scale(.88)}
+.it h3{flex:1;font:inherit}
+@keyframes in{from{opacity:0;transform:translateY(-4px)}}
+.ib p+p{margin-top:.55rem}
+.ib b{color:#09090E;font-weight:600}
+.txt{margin:.85rem 0 0;background:#F0EEE9;color:#1C1B21;border-radius:1.1rem;padding:.95rem 1.05rem;font:400 .97rem/1.5 var(--sf);white-space:pre-wrap;overflow-wrap:anywhere}
+
+footer{color:#B9B8C0;font-size:.95rem;padding:1.7rem 0 calc(3.4rem + env(safe-area-inset-bottom,0px))}
+footer a{color:#fff}
+footer .row{display:flex;flex-wrap:wrap;gap:.2rem 1.3rem}
+footer .row a{display:inline-flex;align-items:center;min-height:2.75rem;margin:0;padding:0;font-weight:600;text-decoration:underline;text-underline-offset:.22em;text-decoration-color:#ffffff66}
+footer p{margin-bottom:.4rem;max-width:36rem;line-height:1.5}
+
+.toast{position:fixed;z-index:60;top:calc(4rem + env(safe-area-inset-top,0px));left:50%;display:flex;align-items:center;gap:.9rem;max-width:calc(100% - 2rem);width:max-content;padding:.75rem 1.1rem;border-radius:1.4rem;background:#17171C;box-shadow:var(--skr),0 14px 34px -10px #000c;color:#fff;font-size:.95rem;line-height:1.35;transform:translate(-50%,-.8rem);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s cubic-bezier(.23,1,.32,1),visibility .2s}
+.toast.on{opacity:1;transform:translate(-50%,0);visibility:visible}
+.toast button{flex:none;min-height:2.75rem;margin:-.6rem -.3rem;padding:0 .3rem;font-weight:700;text-decoration:underline;text-underline-offset:.22em}
+
+@media (min-width:700px){
+  .sk-h{padding-block:6.4rem 5.2rem}
+  .sk-h h1{max-width:62%}
+  .sk-h .lead{font-size:1.1rem}
+  .sk-h .sk-o{width:16rem;top:-3.2rem;right:max(5vw,1.25rem)}
+  .pap{padding:1.8rem 0 3.6rem}
+  h2{font-size:1.9rem}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+@media (hover:hover) and (pointer:fine){.btn:hover,.chip:hover{filter:brightness(1.06)}.tt:hover b{text-decoration:underline;text-underline-offset:.2em;text-decoration-color:#A9A59B}}
+/* úvodná karta */
+.uv{position:relative;background:linear-gradient(165deg,#1B1B21E6,#0D0D11F5),var(--stena) 30% 20%/62rem;color:#DEDDE3;border-radius:1.4rem;padding:1.2rem 1.15rem 1.25rem}
+.uv h2{color:#fff;font-size:1.75rem}
+.uv p{margin-top:.4rem;max-width:40rem}
+.uv b{color:#fff;font-weight:600}
+/* tabuľka */
+.hl{display:none}
+.tt{display:grid;grid-template-columns:minmax(0,1fr) auto 1.1rem;align-items:center;gap:.1rem .7rem;width:100%;min-height:4rem;padding:.7rem 1.1rem .75rem 0;text-align:left;border-radius:1.3rem}
+.tt b{display:block;font-weight:600;font-size:1.05rem;line-height:1.25;color:#09090E;text-wrap:pretty}
+.tt small,.tt .dv{display:none}
+.tt .na{grid-column:1;grid-row:2;font-size:.92rem;line-height:1.35;color:#5B5963}
+.tt .lv{grid-column:2;grid-row:1/3;font-size:.88rem;font-weight:600;color:#5B5963}
+.tt .l1{color:#1C1B21}.tt .l3{color:#C00305}
+.tt svg{grid-column:3;grid-row:1/3;width:1.1rem;height:1.1rem;color:#6A6771;transition:transform .2s cubic-bezier(.23,1,.32,1)}
+.tt[aria-expanded=true] svg{transform:rotate(180deg)}
+.it{scroll-margin-top:4.2rem}
+.done{box-shadow:inset 0 0 0 2px #17171C}
+.ib{padding:.1rem 1.1rem 1.15rem}
+.js .ib{display:none}
+.js .open .ib{display:block;animation:in .2s cubic-bezier(.23,1,.32,1)}
+dl{margin:0 0 1.1rem;display:grid;align-content:start;gap:.75rem}
+dt{font-weight:600;color:#09090E}
+dd{margin:0;line-height:1.48}
+.ib .txt{font-size:.95rem;margin-top:.7rem}
+.pr .btn{width:100%}
+@media (min-width:860px){
+  .hl,.tt{grid-template-columns:minmax(0,1.15fr) minmax(0,1.3fr) 6.5rem 5rem 1.1rem;gap:0 1.2rem}
+  .hl{display:grid;padding:0 1.1rem .45rem 3.4rem;font-size:.9rem;color:#5B5963}
+  .tt small{display:block;font-size:.86rem;line-height:1.3;color:#6A6771}
+  .tt .dv{display:block;font-size:.95rem}
+  .tt .na,.tt .lv,.tt svg{grid-column:auto;grid-row:auto}
+  .tt .na{font-size:.98rem;color:#1C1B21}
+  .tt .lv{font-size:.95rem}
+  .js .open .ib{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:2rem;padding:.3rem 1.3rem 1.4rem 3.4rem}
+  .uv{padding:1.6rem 1.7rem}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{.top,.uv,.filt,.btns,.toast,footer{display:none!important}.sk-h{padding:0;background:none}.sk-h h1,.sk-h .lead{color:#000}.sk-o{display:none}.js .ib{display:block}.it{break-inside:avoid;border:1px solid #bbb}}
+</style>
+</head>
+<body class="s-pos">
+<div class="top"><div class="wrap"><a class="sk-back" href="/"><img src="../img/brand/duriica-D.svg" alt="">durica.si</a><button class="pill" id="pill" type="button">0 / 25 postavené</button></div></div>
+
+<header class="sk-h"><div class="wrap">
+  <span class="sk-o" aria-hidden="true"><img src="../img/brand/3d/kocka_a.webp" width="440" height="440" alt=""><img src="../img/brand/3d/kocka_b.webp" width="440" height="440" alt=""></span>
+  <h1>si/postavil</h1>
+  <p class="lead">25 vecí, ktoré si postavíš s AI. Vyber si jednu, skopíruj prompt a vlož ho do svojej AI.</p>
+</div></header>
+
+<main class="pap"><div class="wrap">
+<section class="uv"><h2>Nevieš, čo postaviť?</h2>
+  <p>Na <b>15</b> z nich stačí telefón, na <b>8</b> treba počítač a na <b>2</b> počítač s Linuxom. Vlastný server nepotrebuješ ani na jednu.</p>
+  <div class="btns"><button class="btn r" id="vyber" type="button">Vyber za mňa</button></div>
+</section>
+<div class="filt" id="filt" role="group" aria-label="Náročnosť"><button class="chip" type="button" data-f="all" aria-pressed="true">Všetky</button><button class="chip" type="button" data-f="1" aria-pressed="false">Ľahké</button><button class="chip" type="button" data-f="2" aria-pressed="false">Stredné</button><button class="chip" type="button" data-f="3" aria-pressed="false">Ťažké</button></div>
+<section class="sec" id="telefon"><h2><img src="../img/brand/3d/m/telefon.webp" width="192" height="192" alt="">Stačí ti telefón<span>15</span></h2>
+<div class="hl" aria-hidden="true"><span>Čo postavíš</span><span>Na čo ti to bude</span><span>Čo potrebuješ</span><span>Náročnosť</span></div>
+<article class="it" data-k="1" data-l="1" id="p1">
+<div class="ih"><label class="ck"><input type="checkbox" aria-label="Postavené: Textový editor"></label><h3><button class="tt" type="button" aria-expanded="false" aria-controls="v1"><span class="a"><b>Textový editor</b><small lang="en">text editor</small></span><span class="na">Písanie bez účtu a reklám</span><span class="dv">Telefón</span><span class="lv l1">Ľahké</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3></div>
+<div class="ib" id="v1"><dl><div><dt>Čo to je</dt><dd>Miesto na písanie, ktoré si pamätá text, vie krok späť, hľadanie a počíta slová.</dd></div><div><dt>Ako to využiješ</dt><dd>Poznámky, texty na Instagram, scenáre. Pridáš si presne tie tlačidlá, ktoré ti inde chýbajú.</dd></div><div><dt>Čo potrebuješ</dt><dd>Telefón a ľubovoľný AI chat, ktorý vie spraviť stránku. Pôjde to aj na počítači.</dd></div><div><dt>Čo spravíš ty</dt><dd>Vložíš prompt, chvíľu v editore píšeš a potom AI povieš, čo ti v ňom chýba.</dd></div></dl>
+<div class="pr"><button class="btn r cp" type="button">Skopírovať prompt</button>
+<pre class="txt">Postav mi vlastný textový editor. Chcem písať, vracať kroky späť aj dopredu, hľadať a nahrádzať, vidieť počet slov a znakov a mať viac dokumentov v zozname. Text sa má priebežne ukladať v prehliadači a musí sa dať stiahnuť ako súbor .txt aj znova otvoriť.
+
+Hotovo je to vtedy, keď keď stránku zavriem, znova otvorím a text je tam.
+
+Sprav to ako jednu stránku v jednom súbore index.html, bez cudzích knižníc a bez registrácie. Musí sa dobre ovládať prstom na telefóne aj myšou na počítači. Texty píš po slovensky. Na konci mi jednoducho vysvetli, ako to vnútri funguje, a daj mi tri veci, ktoré mám vyskúšať.</pre></div></div>
+</article>
+<article class="it" data-k="2" data-l="1" id="p2">
+<div class="ih"><label class="ck"><input type="checkbox" aria-label="Postavené: Blockchain"></label><h3><button class="tt" type="button" aria-expanded="false" aria-controls="v2"><span class="a"><b>Blockchain</b><small lang="en">blockchain</small></span><span class="na">Pochopíš, prečo sa nedá prepísať</span><span class="dv">Telefón</span><span class="lv l1">Ľahké</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3></div>
+<div class="ib" id="v2"><dl><div><dt>Čo to je</dt><dd>Reťaz blokov, kde každý nesie odtlačok toho predošlého. Zmeníš jeden a všetky za ním prestanú sedieť.</dd></div><div><dt>Ako to využiješ</dt><dd>Na pochopenie a na ukážku ostatným. Nie je to mena a nezarobíš na tom.</dd></div><div><dt>Čo potrebuješ</dt><dd>Telefón a ľubovoľný AI chat, ktorý vie spraviť stránku. Pôjde to aj na počítači.</dd></div><div><dt>Čo spravíš ty</dt><dd>Pridáš pár blokov, jeden prepíšeš a pozrieš sa, čo sa pokazí.</dd></div></dl>
+<div class="pr"><button class="btn r cp" type="button">Skopírovať prompt</button>
+<pre class="txt">Postav mi malý blockchain na ukážku. Bloky zobraz ako karty za sebou, každá má text, odtlačok SHA-256, odtlačok predošlého bloku a číslo, ktoré sa hľadá ťažením. Obtiažnosť ťaženia chcem meniť. Keď prepíšem starý blok, všetky pokazené bloky označ. SHA-256 napíš priamo do stránky. Žiadna mena, peňaženka ani pripojenie na skutočnú sieť.
+
+Hotovo je to vtedy, keď po prepísaní druhého bloku stránka ukáže, že reťaz od neho ďalej neplatí.
+
+Sprav to ako jednu stránku v jednom súbore index.html, bez cudzích knižníc a bez registrácie. Musí sa dobre ovládať prstom na telefóne aj myšou na počítači. Texty píš po slovensky. Na konci mi jednoducho vysvetli, ako to vnútri funguje, a daj mi tri veci, ktoré mám vyskúšať.</pre></div></div>
+</article>
+<article class="it" data-k="3" data-l="1" id="p3">
+<div class="ih"><label class="ck"><input type="checkbox" aria-label="Postavené: Šifra"></label><h3><button class="tt" type="button" aria-expanded="false" aria-controls="v3"><span class="a"><b>Šifra</b><small lang="en">encryption algorithm</small></span><span class="na">Tajné správy a ako sa lámu</span><span class="dv">Telefón</span><span class="lv l1">Ľahké</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3></div>
+<div class="ib" id="v3"><dl><div><dt>Čo to je</dt><dd>Pravidlo, ktoré z textu spraví nečitateľnú zmes a s kľúčom ho vráti späť.</dd></div><div><dt>Ako to využiješ</dt><dd>Hra na tajné správy s kamarátmi alebo deťmi. <b>Nepoužívaj ju na heslá ani nič dôležité</b>, vlastná šifra sa dá zlomiť skoro vždy.</dd></div><div><dt>Čo potrebuješ</dt><dd>Telefón a ľubovoľný AI chat, ktorý vie spraviť stránku. Pôjde to aj na počítači.</dd></div><div><dt>Čo spravíš ty</dt><dd>Zašifruješ správu, pošleš ju kamarátovi a potom skúsiš šifru zlomiť bez kľúča.</dd></div></dl>
+<div class="pr"><button class="btn r cp" type="button">Skopírovať prompt</button>
+<pre class="txt">Vymysli so mnou vlastnú šifru na hranie. Začni jednoduchým posunom písmen, potom pridaj heslo a miešanie poradia. Chcem pole na text, heslo, tlačidlá zašifrovať a rozlúštiť a zobrazenie, čo sa s textom deje krok za krokom. Pridaj aj časť Zlom to, ktorá skúsi správu rozlúštiť bez hesla. Na stránke jasne napíš, že na skutočné tajomstvá treba overenú šifru, napríklad AES.
+
+Hotovo je to vtedy, keď správu rozlúštim len so správnym heslom a časť Zlom to prelomí najjednoduchšiu verziu.
+
+Sprav to ako jednu stránku v jednom súbore index.html, bez cudzích knižníc a bez registrácie. Musí sa dobre ovládať prstom na telefóne aj myšou na počítači. Texty píš po slovensky. Na konci mi jednoducho vysvetli, ako to vnútri funguje, a daj mi tri veci, ktoré mám vyskúšať.</pre></div></div>
+</article>
+<article class="it" data-k="4" data-l="1" id="p4">
+<div class="ih"><label class="ck"><input type="checkbox" aria-label="Postavené: Plánovač úloh"></label><h3><button class="tt" type="button" aria-expanded="false" aria-controls="v4"><span class="a"><b>Plánovač úloh</b><small lang="en">scheduler</small></span><span class="na">Uvidíš, ako počítač stíha veľa naraz</span><span class="dv">Telefón</span><span class="lv l1">Ľahké</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3></div>
+<div class="ib" id="v4"><dl><div><dt>Čo to je</dt><dd>Časť systému, ktorá rozhoduje, ktorý program práve dostane procesor a na ako dlho.</dd></div><div><dt>Ako to využiješ</dt><dd>Pochopíš, prečo počítač seká. Rovnaké pravidlá sedia aj na poradie zákaziek alebo tvojich úloh.</dd></div><div><dt>Čo potrebuješ</dt><dd>Telefón a ľubovoľný AI chat, ktorý vie spraviť stránku. Pôjde to aj na počítači.</dd></div><div><dt>Čo spravíš ty</dt><dd>Pridáš pár úloh, prepneš pravidlo a porovnáš, ako dlho ktorá čakala.</dd></div></dl>
+<div class="pr"><button class="btn r cp" type="button">Skopírovať prompt</button>
+<pre class="txt">Postav mi simuláciu plánovača procesov. Pridávam úlohy s názvom, dĺžkou a dôležitosťou a na časovej osi vidím, ktorá práve beží. Chcem prepínať pravidlá: kto prv príde, najkratšia prvá, striedanie po kúskoch a podľa dôležitosti. Pri každom ukáž priemerné čakanie, nech ich viem porovnať. Pridaj spustenie, pauzu a rýchlosť.
+
+Hotovo je to vtedy, keď tie isté úlohy pri dvoch pravidlách ukážu iné poradie aj iné čakanie.
+
+Sprav to ako jednu stránku v jednom súbore index.html, bez cudzích knižníc a bez registrácie. Musí sa dobre ovládať prstom na telefóne aj myšou na počítači. Texty píš po slovensky. Na konci mi jednoducho vysvetli, ako to vnútri funguje, a daj mi tri veci, ktoré mám vyskúšať.</pre></div></div>
+</article>
+<article class="it" data-k="5" data-l="1" id="p5">
+<div class="ih"><label class="ck"><input type="checkbox" aria-label="Postavené: Správca okien"></label><h3><button class="tt" type="button" aria-expanded="false" aria-controls="v5"><span class="a"><b>Správca okien</b><small lang="en">window manager</small></span><span class="na">Vlastná plocha v prehliadači</span><span class="dv">Telefón</span><span class="lv l1">Ľahké</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3></div>
+<div class="ib" id="v5"><dl><div><dt>Čo to je</dt><dd>To, čo na počítači kreslí okná, hýbe nimi a rozhoduje, ktoré je navrchu. Toto je verzia do prehliadača, skutočný sa robí na Linuxe.</dd></div><div><dt>Ako to využiješ</dt><dd>Základ pre web, ktorý vyzerá ako počítač: portfólio, hra alebo rozcestník.</dd></div><div><dt>Čo potrebuješ</dt><dd>Telefón a ľubovoľný AI chat, ktorý vie spraviť stránku. Pôjde to aj na počítači.</dd></div><div><dt>Čo spravíš ty</dt><dd>Povieš AI, aké okná chceš mať na ploche a ako majú vyzerať.</dd></div></dl>
+<div class="pr"><button class="btn r cp" type="button">Skopírovať prompt</button>
+<pre class="txt">Postav mi plochu počítača s vlastným správcom okien. Okná sa dajú ťahať, meniť ich veľkosť, zmenšiť na lištu, zväčšiť a zavrieť. Kliknuté okno ide navrch. Pridaj ukladanie okien vedľa seba jedným tlačidlom, spodnú lištu a tri malé appky: poznámky, hodiny a kalkulačku. Na telefóne nech sa okno otvorí na celú obrazovku. Vymysli vlastný vzhľad, nekopíruj Windows ani macOS.
+
+Hotovo je to vtedy, keď mám otvorené tri okná, prekrývam ich a žiadne sa nestratí mimo obrazovky.
+
+Sprav to ako jednu stránku v jednom súbore index.html, bez cudzích knižníc a bez registrácie. Musí sa dobre ovládať prstom na telefóne aj myšou na počítači. Texty píš po slovensky. Na konci mi jednoducho vysvetli, ako to vnútri funguje, a daj mi tri veci, ktoré mám vyskúšať.</pre></div></div>
+</article>
+<article class="it" data-k="6" data-l="2" id="p6">
+<div class="ih"><label class="ck"><input type="checkbox" aria-label="Postavené: Herný engine"></label><h3><button class="tt" type="button" aria-expanded="false" aria-controls="v6"><span class="a"><b>Herný engine</b><small lang="en">game engine</small></span><span class="na">Základ pre tvoje vlastné hry</span><span class="dv">Telefón</span><span class="lv l2">Stredné</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3></div>
+<div class="ib" id="v6"><dl><div><dt>Čo to je</dt><dd>Motor, na ktorom hra beží: kreslí obraz, hýbe postavami, rieši nárazy, zvuk a ovládanie.</dd></div><div><dt>Ako to využiješ</dt><dd>Spravíš ho raz a ďalšie hry staviaš na ňom. Meníš len postavy, levely a pravidlá.</dd></div><div><dt>Čo potrebuješ</dt><dd>Telefón a ľubovoľný AI chat, ktorý vie spraviť stránku. Pôjde to aj na počítači.</dd></div><div><dt>Čo spravíš ty</dt><dd>Najprv si vyskúšaj ukážkovú hru, potom chci od AI ďalšiu na tom istom engine.</dd></div></dl>
+<div class="pr"><button class="btn r cp" type="button">Skopírovať prompt</button>
+<pre class="txt">Postav mi malý 2D herný engine a na ňom jednu ukážkovú skákačku. Engine má mať hernú slučku s rovnakou rýchlosťou na každom telefóne, objekty, gravitáciu, nárazy, kameru, zvuky a ovládanie dotykom aj klávesnicou. Kód enginu oddeľ od kódu hry, nech viem neskôr spraviť inú hru bez zásahu do enginu. Všetku grafiku nakresli kódom.
+
+Hotovo je to vtedy, keď ukážková hra ide plynule na telefóne a druhý level pridám len zmenou údajov, nie enginu.
+
+Sprav to ako jednu stránku v jednom súbore index.html, bez cudzích knižníc a bez registrácie. Musí sa dobre ovládať prstom na telefóne aj myšou na počítači. Texty píš po slovensky. Na konci mi jednoducho vysvetli, ako to vnútri funguje, a daj mi tri veci, ktoré mám vyskúšať.</pre></div></div>
+</article>
+<article class="it" data-k="7" data-l="2" id="p7">
+<div class="ih"><label class="ck"><input type="checkbox" aria-label="Postavené: Tlačidlá a posuvníky od nuly"></label><h3><button class="tt" type="button" aria-expanded="false" aria-controls="v7"><span class="a"><b>Tlačidlá a posuvníky od nuly</b><small lang="en">GUI toolkit</small></span><span class="na">Vlastný štýl pre všetky appky</span><span class="dv">Telefón</span><span class="lv l2">Stredné</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3></div>
+<div class="ib" id="v7"><dl><div><dt>Čo to je</dt><dd>Sada prvkov, z ktorých sa skladá každá appka: tlačidlo, posuvník, prepínač, textové pole, okno.</dd></div><div><dt>Ako to využiješ</dt><dd>Rovnaký vzhľad vo všetkých tvojich projektoch. A pochopíš, čo všetko musí obyčajné tlačidlo vedieť.</dd></div><div><dt>Čo potrebuješ</dt><dd>Telefón a ľubovoľný AI chat, ktorý vie spraviť stránku. Pôjde to aj na počítači.</dd></div><div><dt>Čo spravíš ty</dt><dd>Napíšeš AI, aký vzhľad chceš, a prejdeš prstom každý prvok.</dd></div></dl>
+<div class="pr"><button class="btn r cp" type="button">Skopírovať prompt</button>
+<pre class="txt">Postav mi vlastnú sadu ovládacích prvkov nakreslenú na canvas, bez hotových HTML tlačidiel: tlačidlo, prepínač, posuvník, zaškrtávacie políčko, záložky a posúvateľný zoznam. Každý prvok má stav pokoj, stlačený a vypnutý. Vzhľad (farby, zaoblenie, písmo) nech sa mení na jednom mieste. Na konci z nich poskladaj ukážkovú obrazovku nastavení a napíš, čo canvas verzii chýba pre nevidiacich.
+
+Hotovo je to vtedy, keď ukážková obrazovka sa ovláda prstom a zmena jednej farby prefarbí všetko.
+
+Sprav to ako jednu stránku v jednom súbore index.html, bez cudzích knižníc a bez registrácie. Musí sa dobre ovládať prstom na telefóne aj myšou na počítači. Texty píš po slovensky. Na konci mi jednoducho vysvetli, ako to vnútri funguje, a daj mi tri veci, ktoré mám vyskúšať.</pre></div></div>
+</article>
+<article class="it" data-k="8" data-l="2" id="p8">
+<div class="ih"><label class="ck"><input type="checkbox" aria-label="Postavené: Správa pamäte"></label><h3><button class="tt" type="button" aria-expanded="false" aria-controls="v8"><span class="a"><b>Správa pamäte</b><small lang="en">memory allocator</small></span><span class="na">Uvidíš, kam mizne pamäť</span><span class="dv">Telefón</span><span class="lv l2">Stredné</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3></div>
+<div class="ib" id="v8"><dl><div><dt>Čo to je</dt><dd>Rozdeľuje pamäť programom a po nich ju upratuje. Keď to robí zle, ostanú diery, do ktorých sa nič nezmestí.</dd></div><div><dt>Ako to využiješ</dt><dd>Na pochopenie, prečo appky padajú a prečo reštart pomáha. Dobrá pomôcka na školu.</dd></div><div><dt>Čo potrebuješ</dt><dd>Telefón a ľubovoľný AI chat, ktorý vie spraviť stránku. Pôjde to aj na počítači.</dd></div><div><dt>Čo spravíš ty</dt><dd>Pýtaš si a uvoľňuješ bloky, kým nevzniknú diery, a potom skúsiš iné pravidlo.</dd></div></dl>
+<div class="pr"><button class="btn r cp" type="button">Skopírovať prompt</button>
+<pre class="txt">Postav mi viditeľnú správu pamäte. Pamäť nakresli ako dlhý pás s 1024 políčkami. Tlačidlami si pýtam blok zvolenej veľkosti a klepnutím ho uvoľním. Chcem prepínať pravidlá prvé voľné miesto a najtesnejšie miesto, spájať susedné voľné bloky a vidieť, koľko pamäte je voľnej a aký najväčší blok sa ešte zmestí. Pridaj automatickú ukážku, ktorá pamäť rozdrobí.
+
+Hotovo je to vtedy, keď viem ukázať stav, keď je voľnej pamäte dosť, ale veľký blok sa aj tak nezmestí.
+
+Sprav to ako jednu stránku v jednom súbore index.html, bez cudzích knižníc a bez registrácie. Musí sa dobre ovládať prstom na telefóne aj myšou na počítači. Texty píš po slovensky. Na konci mi jednoducho vysvetli, ako to vnútri funguje, a daj mi tri veci, ktoré mám vyskúšať.</pre></div></div>
+</article>
+<article class="it" data-k="9" data-l="2" id="p9">
+<div class="ih"><label class="ck"><input type="checkbox" aria-label="Postavené: Správa verzií"></label><h3><button class="tt" type="button" aria-expanded="false" aria-controls="v9"><span class="a"><b>Správa verzií</b><small lang="en">version control system</small></span><span class="na">Vrátiš sa k staršej verzii textu</span><span class="dv">Telefón</span><span class="lv l2">Stredné</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3></div>
+<div class="ib" id="v9"><dl><div><dt>Čo to je</dt><dd>Malý Git. Pamätá si každú uloženú verziu a ukáže, čo sa medzi nimi zmenilo.</dd></div><div><dt>Ako to využiješ</dt><dd>Texty, zmluvy, scenáre, kde sa chceš vrátiť k tomu, čo bolo včera. A konečne pochopíš GitHub.</dd></div><div><dt>Čo potrebuješ</dt><dd>Telefón a ľubovoľný AI chat, ktorý vie spraviť stránku. Pôjde to aj na počítači.</dd></div><div><dt>Čo spravíš ty</dt><dd>Napíšeš text, uložíš tri verzie a vrátiš sa k prvej.</dd></div></dl>
+<div class="pr"><button class="btn r cp" type="button">Skopírovať prompt</button>
+<pre class="txt">Postav mi jednoduchú správu verzií pre texty, ako malý Git. Píšem text, uložím verziu s krátkou poznámkou a vidím históriu. Dve verzie viem porovnať, pridané a zmazané riadky označ farbou aj znakom. Viem sa vrátiť k staršej verzii bez straty novších, spraviť vetvu a spojiť ju späť. Keď sa zmeny bijú, opýtaj sa ma, ktorú nechať. Históriu ukladaj v prehliadači a daj ju stiahnuť aj nahrať ako súbor.
+
+Hotovo je to vtedy, keď vrátim sa k prvej verzii a tá posledná je stále v histórii.
+
+Sprav to ako jednu stránku v jednom súbore index.html, bez cudzích knižníc a bez registrácie. Musí sa dobre ovládať prstom na telefóne aj myšou na počítači. Texty píš po slovensky. Na konci mi jednoducho vysvetli, ako to vnútri funguje, a daj mi tri veci, ktoré mám vyskúšať.</pre></div></div>
+</article>
+<article class="it" data-k="10" data-l="2" id="p10">
+<div class="ih"><label class="ck"><input type="checkbox" aria-label="Postavené: Programovací jazyk"></label><h3><button class="tt" type="button" aria-expanded="false" aria-controls="v10"><span class="a"><b>Programovací jazyk</b><small lang="en">programming language</small></span><span class="na">Jazyk so slovenskými príkazmi</span><span class="dv">Telefón</span><span class="lv l2">Stredné</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3></div>
+<div class="ib" id="v10"><dl><div><dt>Čo to je</dt><dd>Vlastné slová a pravidlá, ktorým počítač rozumie. Napríklad <b>opakuj 5 krát</b> alebo <b>ak skóre je viac ako 10</b>.</dd></div><div><dt>Ako to využiješ</dt><dd>Učenie detí a začiatočníkov, alebo vlastné príkazy do hry a appky.</dd></div><div><dt>Čo potrebuješ</dt><dd>Telefón a ľubovoľný AI chat, ktorý vie spraviť stránku. Pôjde to aj na počítači.</dd></div><div><dt>Čo spravíš ty</dt><dd>Vymyslíš si slová, ktoré sa ti páčia, a napíšeš v nich prvý program.</dd></div></dl>
+<div class="pr"><button class="btn r cp" type="button">Skopírovať prompt</button>
+<pre class="txt">Postav mi vlastný programovací jazyk so slovenskými príkazmi, ktorý beží priamo na stránke. Má vedieť premenné, počítanie, podmienky, opakovanie, vlastné funkcie, výpis textu a kreslenie korytnačkou. Napíš ho poctivo: rozdelenie na slová, strom a jeho vykonanie, bez použitia eval. Chyby píš po ľudsky aj s číslom riadku. Pridaj editor, tlačidlo Spustiť, Zastaviť a päť ukážkových programov.
+
+Hotovo je to vtedy, keď napíšem program, ktorý nakreslí hviezdu, a pri preklepe mi stránka povie, na ktorom riadku je.
+
+Sprav to ako jednu stránku v jednom súbore index.html, bez cudzích knižníc a bez registrácie. Musí sa dobre ovládať prstom na telefóne aj myšou na počítači. Texty píš po slovensky. Na konci mi jednoducho vysvetli, ako to vnútri funguje, a daj mi tri veci, ktoré mám vyskúšať.</pre></div></div>
+</article>
+<article class="it" data-k="11" data-l="2" id="p11">
+<div class="ih"><label class="ck"><input type="checkbox" aria-label="Postavené: Virtuálny stroj"></label><h3><button class="tt" type="button" aria-expanded="false" aria-controls="v11"><span class="a"><b>Virtuálny stroj</b><small lang="en">virtual machine</small></span><span class="na">Počítač v počítači, krok za krokom</span><span class="dv">Telefón</span><span class="lv l2">Stredné</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3></div>
+<div class="ib" id="v11"><dl><div><dt>Čo to je</dt><dd>Vymyslený malý počítač, ktorý existuje len v kóde. Má pár príkazov, pamäť a vykonáva ich po jednom.</dd></div><div><dt>Ako to využiješ</dt><dd>Pochopíš, čo robí procesor. Dá sa z neho spraviť aj logická hra, kde hráč píše príkazy.</dd></div><div><dt>Čo potrebuješ</dt><dd>Telefón a ľubovoľný AI chat, ktorý vie spraviť stránku. Pôjde to aj na počítači.</dd></div><div><dt>Čo spravíš ty</dt><dd>Spustíš ukážkový program po krokoch a potom v ňom zmeníš jedno číslo.</dd></div></dl>
+<div class="pr"><button class="btn r cp" type="button">Skopírovať prompt</button>
+<pre class="txt">Postav mi jednoduchý virtuálny stroj. Má mať zásobník, malú pamäť a asi 15 príkazov: vlož číslo, sčítaj, porovnaj, skoč, ulož, vypíš a podobne. Program píšem ako text, stroj ho preloží na čísla a vykoná. Chcem tlačidlá krok, spustiť, zastaviť a reset a vidieť zásobník, pamäť aj práve vykonávaný príkaz. Nekonečnú slučku zastav po pevnom počte krokov. Pridaj tri ukážkové programy.
+
+Hotovo je to vtedy, keď program odpočíta od 10 po 0 a pri krokovaní vidím, ako sa mení zásobník.
+
+Sprav to ako jednu stránku v jednom súbore index.html, bez cudzích knižníc a bez registrácie. Musí sa dobre ovládať prstom na telefóne aj myšou na počítači. Texty píš po slovensky. Na konci mi jednoducho vysvetli, ako to vnútri funguje, a daj mi tri veci, ktoré mám vyskúšať.</pre></div></div>
+</article>
+<article class="it" data-k="12" data-l="2" id="p12">
+<div class="ih"><label class="ck"><input type="checkbox" aria-label="Postavené: Emulátor procesora"></label><h3><button class="tt" type="button" aria-expanded="false" aria-controls="v12"><span class="a"><b>Emulátor procesora</b><small lang="en">CPU emulator</small></span><span class="na">Staré hry z roku 1977 v mobile</span><span class="dv">Telefón</span><span class="lv l2">Stredné</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3></div>
+<div class="ib" id="v12"><dl><div><dt>Čo to je</dt><dd>Program, ktorý sa tvári ako iný počítač. Najlepší na začiatok je CHIP-8, má len 35 príkazov.</dd></div><div><dt>Ako to využiješ</dt><dd>Zahráš si naň napísané hry a rovnakým spôsobom fungujú aj emulátory Game Boya. Hry sťahuj len tie, ktoré ich autor dal voľne.</dd></div><div><dt>Čo potrebuješ</dt><dd>Telefón a ľubovoľný AI chat, ktorý vie spraviť stránku. Pôjde to aj na počítači.</dd></div><div><dt>Čo spravíš ty</dt><dd>Spustíš zabudovanú ukážku a potom nahráš vlastný súbor .ch8.</dd></div></dl>
+<div class="pr"><button class="btn r cp" type="button">Skopírovať prompt</button>
+<pre class="txt">Postav mi emulátor CHIP-8. Má podporovať všetkých 35 príkazov, 4 kB pamäte, obraz 64 × 32 bodov, oba časovače, zvuk a klávesnicu so 16 tlačidlami na dotyk. Chcem nahrať súbor .ch8 z telefónu, pauzu, reset, rýchlosť a pohľad, kde vidím registre. Zabuduj jednu malú ukážku, ktorú napíšeš sám, žiadne cudzie hry. Rozdiely medzi verziami CHIP-8 daj ako prepínače.
+
+Hotovo je to vtedy, keď zabudovaná ukážka beží a voľne šíriteľný testovací súbor pre CHIP-8 neukáže chybu.
+
+Sprav to ako jednu stránku v jednom súbore index.html, bez cudzích knižníc a bez registrácie. Musí sa dobre ovládať prstom na telefóne aj myšou na počítači. Texty píš po slovensky. Na konci mi jednoducho vysvetli, ako to vnútri funguje, a daj mi tri veci, ktoré mám vyskúšať.</pre></div></div>
+</article>
+<article class="it" data-k="13" data-l="2" id="p13">
+<div class="ih"><label class="ck"><input type="checkbox" aria-label="Postavené: Programátorské prostredie"></label><h3><button class="tt" type="button" aria-expanded="false" aria-controls="v13"><span class="a"><b>Programátorské prostredie</b><small lang="en">IDE</small></span><span class="na">Píšeš kód a hneď vidíš výsledok</span><span class="dv">Telefón</span><span class="lv l2">Stredné</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3></div>
+<div class="ib" id="v13"><dl><div><dt>Čo to je</dt><dd>Editor na kód, zoznam súborov a náhľad na jednej obrazovke.</dd></div><div><dt>Ako to využiješ</dt><dd>Malé úpravy webu z mobilu a skúšanie kódu, ktorý ti dala AI.</dd></div><div><dt>Čo potrebuješ</dt><dd>Telefón a ľubovoľný AI chat, ktorý vie spraviť stránku. Pôjde to aj na počítači.</dd></div><div><dt>Čo spravíš ty</dt><dd>Vložíš doň kód z AI, zmeníš farbu a hneď vidíš, čo to spravilo.</dd></div></dl>
+<div class="pr"><button class="btn r cp" type="button">Skopírovať prompt</button>
+<pre class="txt">Postav mi malé programátorské prostredie na weby. Vľavo súbory HTML, CSS a JS, v strede editor s číslami riadkov a zafarbením kódu, vpravo živý náhľad v oddelenom iframe so sandboxom. Pod náhľadom ukáž chyby a výpisy. Na telefóne z toho sprav tri záložky. Projekty ukladaj v prehliadači a daj ich stiahnuť ako jeden súbor HTML aj znova nahrať.
+
+Hotovo je to vtedy, keď zmením nadpis v kóde, náhľad sa sám obnoví a chyba v JS sa ukáže s číslom riadku.
+
+Sprav to ako jednu stránku v jednom súbore index.html, bez cudzích knižníc a bez registrácie. Musí sa dobre ovládať prstom na telefóne aj myšou na počítači. Texty píš po slovensky. Na konci mi jednoducho vysvetli, ako to vnútri funguje, a daj mi tri veci, ktoré mám vyskúšať.</pre></div></div>
+</article>
+<article class="it" data-k="14" data-l="2" id="p14">
+<div class="ih"><label class="ck"><input type="checkbox" aria-label="Postavené: Súborový systém"></label><h3><button class="tt" type="button" aria-expanded="false" aria-controls="v14"><span class="a"><b>Súborový systém</b><small lang="en">file system</small></span><span class="na">Uvidíš, čo sa stane po zmazaní</span><span class="dv">Telefón</span><span class="lv l2">Stredné</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3></div>
+<div class="ib" id="v14"><dl><div><dt>Čo to je</dt><dd>Pravidlá, podľa ktorých disk vie, kde ktorý súbor začína a končí.</dd></div><div><dt>Ako to využiješ</dt><dd>Pochopíš, prečo sa zmazaná fotka dá niekedy zachrániť a prečo USB kľúč treba odpojiť bezpečne.</dd></div><div><dt>Čo potrebuješ</dt><dd>Telefón a ľubovoľný AI chat, ktorý vie spraviť stránku. Pôjde to aj na počítači.</dd></div><div><dt>Čo spravíš ty</dt><dd>Uložíš súbor, zmažeš ho a skúsiš ho obnoviť.</dd></div></dl>
+<div class="pr"><button class="btn r cp" type="button">Skopírovať prompt</button>
+<pre class="txt">Postav mi vlastný súborový systém na virtuálnom disku s veľkosťou 1 MB, ktorý žije len v prehliadači. Disk ukáž ako mriežku blokov. Viem robiť priečinky, nahrať malý súbor, otvoriť ho, premenovať a zmazať a vidím, ktoré bloky zaberá. Zmazanie má len uvoľniť bloky, nech sa dá súbor obnoviť, kým ho niečo neprepíše. Pridaj kontrolu disku a stiahnutie celého disku ako jeden súbor, ktorý viem nahrať späť.
+
+Hotovo je to vtedy, keď súbor zmažem, obnovím a otvorí sa rovnaký ako predtým.
+
+Sprav to ako jednu stránku v jednom súbore index.html, bez cudzích knižníc a bez registrácie. Musí sa dobre ovládať prstom na telefóne aj myšou na počítači. Texty píš po slovensky. Na konci mi jednoducho vysvetli, ako to vnútri funguje, a daj mi tri veci, ktoré mám vyskúšať.</pre></div></div>
+</article>
+<article class="it" data-k="15" data-l="3" id="p15">
+<div class="ih"><label class="ck"><input type="checkbox" aria-label="Postavené: Prekladač kódu"></label><h3><button class="tt" type="button" aria-expanded="false" aria-controls="v15"><span class="a"><b>Prekladač kódu</b><small lang="en">compiler</small></span><span class="na">Z tvojho jazyka spraví rýchly program</span><span class="dv">Telefón</span><span class="lv l3">Ťažké</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3></div>
+<div class="ib" id="v15"><dl><div><dt>Čo to je</dt><dd>Zoberie celý program naraz a preloží ho do reči, ktorú stroj vykoná priamo. Tu do WebAssembly, ktorému rozumie každý prehliadač.</dd></div><div><dt>Ako to využiješ</dt><dd>Ďalší krok po vlastnom jazyku. Výpočty v hre alebo appke pobežia rýchlejšie.</dd></div><div><dt>Čo potrebuješ</dt><dd>Telefón a ľubovoľný AI chat, ktorý vie spraviť stránku. Pôjde to aj na počítači. Ak náhľad v AI preklad nepustí, zverejni stránku a otvor ju v Safari alebo Chrome.</dd></div><div><dt>Čo spravíš ty</dt><dd>Napíšeš krátky výpočet a pozrieš sa, na čo sa premenil.</dd></div></dl>
+<div class="pr"><button class="btn r cp" type="button">Skopírovať prompt</button>
+<pre class="txt">Postav mi malý prekladač, ktorý môj jednoduchý jazyk preloží do WebAssembly a spustí ho v prehliadači. Stačia celé čísla, premenné, podmienky, cyklus while a funkcie. Binárny súbor WebAssembly skladaj sám, bez knižníc. Na stránke ukáž štyri kroky vedľa seba: slová, strom, preložené príkazy a výsledok. Chyby píš po ľudsky s číslom riadku. Pridaj ukážku, ktorá počíta prvočísla, a porovnaj jej rýchlosť s vykonaním bez prekladu.
+
+Hotovo je to vtedy, keď ukážka vypíše správne prvočísla a vidím oba časy vedľa seba.
+
+Sprav to ako jednu stránku v jednom súbore index.html, bez cudzích knižníc a bez registrácie. Musí sa dobre ovládať prstom na telefóne aj myšou na počítači. Texty píš po slovensky. Na konci mi jednoducho vysvetli, ako to vnútri funguje, a daj mi tri veci, ktoré mám vyskúšať.</pre></div></div>
+</article>
+</section>
+<section class="sec" id="pocitac"><h2><img src="../img/brand/3d/m/okno.webp" width="192" height="192" alt="">Treba počítač<span>8</span></h2>
+<div class="hl" aria-hidden="true"><span>Čo postavíš</span><span>Na čo ti to bude</span><span>Čo potrebuješ</span><span>Náročnosť</span></div>
+<article class="it" data-k="16" data-l="1" id="p16">
+<div class="ih"><label class="ck"><input type="checkbox" aria-label="Postavené: Príkazový riadok"></label><h3><button class="tt" type="button" aria-expanded="false" aria-controls="v16"><span class="a"><b>Príkazový riadok</b><small lang="en">shell</small></span><span class="na">Vlastné skratky na nudné úlohy</span><span class="dv">Počítač</span><span class="lv l1">Ľahké</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3></div>
+<div class="ib" id="v16"><dl><div><dt>Čo to je</dt><dd>Čierne okno, do ktorého píšeš príkazy a ono spúšťa programy.</dd></div><div><dt>Ako to využiješ</dt><dd>Jedným slovom otvoríš projekt, premenuješ sto fotiek alebo spravíš zálohu.</dd></div><div><dt>Čo potrebuješ</dt><dd>Windows, Mac alebo Linux a AI, ktorá vie robiť so súbormi, napríklad Claude Code alebo Cursor.</dd></div><div><dt>Čo spravíš ty</dt><dd>Zapíšeš si tri veci, ktoré na počítači robíš stále dookola, a dáš z nich spraviť príkazy.</dd></div></dl>
+<div class="pr"><button class="btn r cp" type="button">Skopírovať prompt</button>
+<pre class="txt">Postav mi vlastný príkazový riadok v Pythone. Má spúšťať bežné programy, meniť priečinok, pamätať si históriu, dopĺňať názvy tabulátorom, posielať výstup jedného príkazu do druhého a ukladať ho do súboru. Pridaj vlastné skratky v jednom textovom súbore a tri na ukážku: otvor projekt, premenuj fotky podľa dátumu a zálohuj priečinok. Pri mazaní a prepisovaní sa vždy najprv opýtaj.
+
+Hotovo je to vtedy, keď vlastná skratka spraví zálohu priečinka a preklep v príkaze okno nezhodí.
+
+Som začiatočník. Najprv zisti, aký mám počítač a čo na ňom chýba, a než čokoľvek nainštaluješ, opýtaj sa ma. Všetko drž v jednom novom priečinku a nemeň nastavenia počítača. Postupuj po malých krokoch a po každom mi napíš, ako si vyskúšam, že funguje. Na konci mi jednoducho vysvetli, ako to vnútri funguje a ako to spustím nabudúce.</pre></div></div>
+</article>
+<article class="it" data-k="17" data-l="1" id="p17">
+<div class="ih"><label class="ck"><input type="checkbox" aria-label="Postavené: Webový server"></label><h3><button class="tt" type="button" aria-expanded="false" aria-controls="v17"><span class="a"><b>Webový server</b><small lang="en">web server</small></span><span class="na">Pošleš si súbory do mobilu cez wifi</span><span class="dv">Počítač</span><span class="lv l1">Ľahké</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3></div>
+<div class="ib" id="v17"><dl><div><dt>Čo to je</dt><dd>Program, ktorý čaká, kým si niekto vypýta stránku, a pošle mu ju. Presne to robí každý web na svete.</dd></div><div><dt>Ako to využiješ</dt><dd>Súbory a fotky v domácej wifi bez kábla, alebo skúšanie webu na telefóne skôr, ako ho dáš von.</dd></div><div><dt>Čo potrebuješ</dt><dd>Windows, Mac alebo Linux a AI, ktorá vie robiť so súbormi, napríklad Claude Code alebo Cursor. Telefón v tej istej wifi. Platený server až vtedy, keď má web bežať nonstop pre všetkých.</dd></div><div><dt>Čo spravíš ty</dt><dd>Spustíš ho a na telefóne v tej istej wifi otvoríš adresu, ktorú ti vypíše.</dd></div></dl>
+<div class="pr"><button class="btn r cp" type="button">Skopírovať prompt</button>
+<pre class="txt">Postav mi vlastný webový server v Pythone priamo nad sieťovými socketmi, bez hotového servera. Má posielať stránky, obrázky a súbory z jedného priečinka, zvládnuť viac ľudí naraz, vrátiť peknú stránku 404 a zapisovať návštevy. Nikdy nesmie pustiť nikoho mimo toho priečinka. Pri štarte vypíš adresu, ktorú otvorím z telefónu v tej istej wifi. Je len na domácu sieť, do internetu ho neotváraj.
+
+Hotovo je to vtedy, keď fotku z počítača otvorím na telefóne a adresa s ../ sa von z priečinka nedostane.
+
+Som začiatočník. Najprv zisti, aký mám počítač a čo na ňom chýba, a než čokoľvek nainštaluješ, opýtaj sa ma. Všetko drž v jednom novom priečinku a nemeň nastavenia počítača. Postupuj po malých krokoch a po každom mi napíš, ako si vyskúšam, že funguje. Na konci mi jednoducho vysvetli, ako to vnútri funguje a ako to spustím nabudúce.</pre></div></div>
+</article>
+<article class="it" data-k="18" data-l="2" id="p18">
+<div class="ih"><label class="ck"><input type="checkbox" aria-label="Postavené: Inštalátor balíčkov"></label><h3><button class="tt" type="button" aria-expanded="false" aria-controls="v18"><span class="a"><b>Inštalátor balíčkov</b><small lang="en">package manager</small></span><span class="na">Nový počítač nastavíš jedným príkazom</span><span class="dv">Počítač</span><span class="lv l2">Stredné</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3></div>
+<div class="ib" id="v18"><dl><div><dt>Čo to je</dt><dd>Stiahne program, overí ho, doplní všetko, čo k nemu treba, a vie ho aj čisto odstrániť. Ako App Store bez obrázkov.</dd></div><div><dt>Ako to využiješ</dt><dd>Tvoje skripty, šablóny a nastavenia na každom počítači rovnako.</dd></div><div><dt>Čo potrebuješ</dt><dd>Windows, Mac alebo Linux a AI, ktorá vie robiť so súbormi, napríklad Claude Code alebo Cursor.</dd></div><div><dt>Čo spravíš ty</dt><dd>Pripravíš si zoznam vlastných vecí, ktoré chceš mať na každom počítači.</dd></div></dl>
+<div class="pr"><button class="btn r cp" type="button">Skopírovať prompt</button>
+<pre class="txt">Postav mi malý správca balíčkov v Pythone. Balíček je zip so súborom, kde je názov, verzia a čo ďalšie potrebuje. Príkazy: nainštaluj, odstráň, aktualizuj, zoznam a hľadaj. Pred inštaláciou over odtlačok SHA-256 a vyrieš závislosti v správnom poradí. Všetko inštaluj len do priečinka projektu, nikdy nie do systému a bez práv správcu. Priprav tri skúšobné balíčky, z ktorých jeden potrebuje druhý.
+
+Hotovo je to vtedy, keď nainštalujem balíček, sám si doplní druhý, a poškodený súbor sa odmietne nainštalovať.
+
+Som začiatočník. Najprv zisti, aký mám počítač a čo na ňom chýba, a než čokoľvek nainštaluješ, opýtaj sa ma. Všetko drž v jednom novom priečinku a nemeň nastavenia počítača. Postupuj po malých krokoch a po každom mi napíš, ako si vyskúšam, že funguje. Na konci mi jednoducho vysvetli, ako to vnútri funguje a ako to spustím nabudúce.</pre></div></div>
+</article>
+<article class="it" data-k="19" data-l="2" id="p19">
+<div class="ih"><label class="ck"><input type="checkbox" aria-label="Postavené: Sieťový protokol"></label><h3><button class="tt" type="button" aria-expanded="false" aria-controls="v19"><span class="a"><b>Sieťový protokol</b><small lang="en">network protocol</small></span><span class="na">Dve zariadenia sa dohodnú po tvojom</span><span class="dv">Počítač</span><span class="lv l2">Stredné</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3></div>
+<div class="ib" id="v19"><dl><div><dt>Čo to je</dt><dd>Dohoda, ako si dva programy posielajú správy a čo spravia, keď sa niektorá po ceste stratí.</dd></div><div><dt>Ako to využiješ</dt><dd>Základ pre hru po sieti, vlastný chat alebo ovládanie svetiel a obrazoviek na akcii.</dd></div><div><dt>Čo potrebuješ</dt><dd>Windows, Mac alebo Linux a AI, ktorá vie robiť so súbormi, napríklad Claude Code alebo Cursor. Stačí jeden počítač s dvoma oknami.</dd></div><div><dt>Čo spravíš ty</dt><dd>Otvoríš dve okná, píšeš si medzi nimi a potom zapneš stratu správ.</dd></div></dl>
+<div class="pr"><button class="btn r cp" type="button">Skopírovať prompt</button>
+<pre class="txt">Navrhni a postav so mnou vlastný sieťový protokol nad UDP v Pythone a na ňom malý chat. Každá správa má číslo, potvrdenie a kontrolný súčet, stratené sa pošlú znova a dvojité sa zahodia. Pridaj prepínač, ktorý naschvál stratí každú tretiu správu, a výpis, čo sa práve deje. Napíš aj krátky popis protokolu na jednu stranu. Funguje bez šifrovania, preto len v domácej sieti a upozorni na to.
+
+Hotovo je to vtedy, keď so zapnutým strácaním dorazia všetky správy a v správnom poradí.
+
+Som začiatočník. Najprv zisti, aký mám počítač a čo na ňom chýba, a než čokoľvek nainštaluješ, opýtaj sa ma. Všetko drž v jednom novom priečinku a nemeň nastavenia počítača. Postupuj po malých krokoch a po každom mi napíš, ako si vyskúšam, že funguje. Na konci mi jednoducho vysvetli, ako to vnútri funguje a ako to spustím nabudúce.</pre></div></div>
+</article>
+<article class="it" data-k="20" data-l="2" id="p20">
+<div class="ih"><label class="ck"><input type="checkbox" aria-label="Postavené: Databáza"></label><h3><button class="tt" type="button" aria-expanded="false" aria-controls="v20"><span class="a"><b>Databáza</b><small lang="en">database</small></span><span class="na">Pochopíš, kde appky držia dáta</span><span class="dv">Počítač</span><span class="lv l2">Stredné</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3></div>
+<div class="ib" id="v20"><dl><div><dt>Čo to je</dt><dd>Ukladá údaje tak, aby sa dali rýchlo nájsť a neprišiel si o ne pri páde.</dd></div><div><dt>Ako to využiješ</dt><dd>Lepšie porozumieš Supabase a tomu, prečo je appka pomalá. Na ostré dáta zákazníkov použi hotovú, napríklad PostgreSQL.</dd></div><div><dt>Čo potrebuješ</dt><dd>Windows, Mac alebo Linux a AI, ktorá vie robiť so súbormi, napríklad Claude Code alebo Cursor.</dd></div><div><dt>Čo spravíš ty</dt><dd>Vložíš tisíce riadkov, vypneš program uprostred zápisu a skontroluješ, čo prežilo.</dd></div></dl>
+<div class="pr"><button class="btn r cp" type="button">Skopírovať prompt</button>
+<pre class="txt">Postav mi malú databázu v Pythone bez hotovej databázy. Má vedieť príkazy CREATE TABLE, INSERT, SELECT s WHERE, UPDATE a DELETE, ukladať na disk a mať index, ktorý zrýchli hľadanie. Každú zmenu najprv zapíš do denníka, nech po páde nič potvrdené nechýba. Pridaj skúšku, ktorá vloží 100 000 riadkov, porovná hľadanie s indexom a bez neho a potom program násilne ukončí uprostred zápisu.
+
+Hotovo je to vtedy, keď po násilnom ukončení sú všetky potvrdené riadky na mieste a s indexom je hľadanie rýchlejšie.
+
+Som začiatočník. Najprv zisti, aký mám počítač a čo na ňom chýba, a než čokoľvek nainštaluješ, opýtaj sa ma. Všetko drž v jednom novom priečinku a nemeň nastavenia počítača. Postupuj po malých krokoch a po každom mi napíš, ako si vyskúšam, že funguje. Na konci mi jednoducho vysvetli, ako to vnútri funguje a ako to spustím nabudúce.</pre></div></div>
+</article>
+<article class="it" data-k="21" data-l="3" id="p21">
+<div class="ih"><label class="ck"><input type="checkbox" aria-label="Postavené: Prehliadač"></label><h3><button class="tt" type="button" aria-expanded="false" aria-controls="v21"><span class="a"><b>Prehliadač</b><small lang="en">browser</small></span><span class="na">Uvidíš, ako z kódu vznikne stránka</span><span class="dv">Počítač</span><span class="lv l3">Ťažké</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3></div>
+<div class="ib" id="v21"><dl><div><dt>Čo to je</dt><dd>Stiahne stránku, prečíta HTML a CSS, spočíta, kde má čo byť, a nakreslí to.</dd></div><div><dt>Ako to využiješ</dt><dd>Pochopíš, prečo sa weby rozpadajú. Dá sa z neho spraviť čítačka článkov bez reklám. <b>Neprihlasuj sa v ňom nikam</b>, nemá ochranu ako Chrome alebo Safari.</dd></div><div><dt>Čo potrebuješ</dt><dd>Windows, Mac alebo Linux a AI, ktorá vie robiť so súbormi, napríklad Claude Code alebo Cursor.</dd></div><div><dt>Čo spravíš ty</dt><dd>Otvoríš jednoduchú stránku, potom zložitejšiu a pozrieš sa, čo chýba.</dd></div></dl>
+<div class="pr"><button class="btn r cp" type="button">Skopírovať prompt</button>
+<pre class="txt">Postav mi jednoduchý webový prehliadač v Pythone s oknom cez tkinter. Má stiahnuť stránku cez https, rozobrať HTML a základné CSS, rozložiť text do riadkov, zobraziť nadpisy, odkazy, farby a obrázky PNG, posúvať stránku a mať adresný riadok a tlačidlo späť. JavaScript, prihlasovanie a cookies vynechaj. Certifikáty stránok vždy kontroluj. Pridaj čítací režim, ktorý ukáže len článok.
+
+Hotovo je to vtedy, keď otvorím example.com, kliknem na odkaz a tlačidlom späť sa vrátim.
+
+Som začiatočník. Najprv zisti, aký mám počítač a čo na ňom chýba, a než čokoľvek nainštaluješ, opýtaj sa ma. Všetko drž v jednom novom priečinku a nemeň nastavenia počítača. Postupuj po malých krokoch a po každom mi napíš, ako si vyskúšam, že funguje. Na konci mi jednoducho vysvetli, ako to vnútri funguje a ako to spustím nabudúce.</pre></div></div>
+</article>
+<article class="it" data-k="22" data-l="3" id="p22">
+<div class="ih"><label class="ck"><input type="checkbox" aria-label="Postavené: Jadro systému v assembleri"></label><h3><button class="tt" type="button" aria-expanded="false" aria-controls="v22"><span class="a"><b>Jadro systému v assembleri</b><small lang="en">operating system kernel in assembly</small></span><span class="na">Prvý kód, ktorý počítač spustí</span><span class="dv">Počítač</span><span class="lv l3">Ťažké</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3></div>
+<div class="ib" id="v22"><dl><div><dt>Čo to je</dt><dd>Úplne najnižšia vrstva. Tvoj kód beží skôr ako čokoľvek iné, bez Windowsu aj Linuxu pod ním.</dd></div><div><dt>Ako to využiješ</dt><dd>Na pochopenie, čo sa deje po stlačení tlačidla zapnúť. Prakticky ho nevyužiješ, ale je to dobrý príbeh.</dd></div><div><dt>Čo potrebuješ</dt><dd>Windows, Mac alebo Linux a AI, ktorá vie robiť so súbormi, napríklad Claude Code alebo Cursor. Zadarmo programy QEMU a NASM. Fungujú na Windowse, Macu aj Linuxe.</dd></div><div><dt>Čo spravíš ty</dt><dd>Spustíš ho v QEMU, čo je počítač v okne, a zmeníš text, ktorý vypíše.</dd></div></dl>
+<div class="pr"><button class="btn r cp" type="button">Skopírovať prompt</button>
+<pre class="txt">Postav so mnou malé jadro pre x86 v assembleri NASM, ktoré beží v emulátore QEMU. Prvý krok: zavádzač s veľkosťou 512 bajtov vypíše môj text. Druhý: načíta z disku zvyšok jadra. Tretí: prepne procesor do 32-bitového režimu. Štvrtý: číta klávesnicu a vypisuje, čo píšem. Každý riadok okomentuj po slovensky. Spúšťaj ho výhradne v QEMU z obrazu v súbore, nikdy nezapisuj na skutočný disk ani USB.
+
+Hotovo je to vtedy, keď v okne QEMU vidím svoj text a písmená, ktoré ťukám na klávesnici.
+
+Som začiatočník. Najprv zisti, aký mám počítač a čo na ňom chýba, a než čokoľvek nainštaluješ, opýtaj sa ma. Všetko drž v jednom novom priečinku a nemeň nastavenia počítača. Postupuj po malých krokoch a po každom mi napíš, ako si vyskúšam, že funguje. Na konci mi jednoducho vysvetli, ako to vnútri funguje a ako to spustím nabudúce.</pre></div></div>
+</article>
+<article class="it" data-k="23" data-l="3" id="p23">
+<div class="ih"><label class="ck"><input type="checkbox" aria-label="Postavené: Operačný systém"></label><h3><button class="tt" type="button" aria-expanded="false" aria-controls="v23"><span class="a"><b>Operačný systém</b><small lang="en">operating system</small></span><span class="na">Vlastný systém s tvojím menom</span><span class="dv">Počítač</span><span class="lv l3">Ťažké</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3></div>
+<div class="ib" id="v23"><dl><div><dt>Čo to je</dt><dd>Jadro, príkazový riadok, súbory a pár programov dokopy. Vlastný malý Windows, len bez okien.</dd></div><div><dt>Ako to využiješ</dt><dd>Najväčší projekt zo zoznamu. Naučí ťa všetko ostatné naraz a v portfóliu vyzerá výborne.</dd></div><div><dt>Čo potrebuješ</dt><dd>Windows, Mac alebo Linux a AI, ktorá vie robiť so súbormi, napríklad Claude Code alebo Cursor. Zadarmo program QEMU a prekladač jazyka C. Na Windowse je najjednoduchšie ísť cez WSL.</dd></div><div><dt>Čo spravíš ty</dt><dd>Ideš po jednej časti. Ďalšiu začni, až keď tá predošlá naozaj beží.</dd></div></dl>
+<div class="pr"><button class="btn r cp" type="button">Skopírovať prompt</button>
+<pre class="txt">Postav so mnou malý operačný systém pre x86-64 v jazyku C, ktorý beží v emulátore QEMU a štartuje cez zavádzač Limine. Najprv mi napíš plán po etapách: výpis na obrazovku, klávesnica, správa pamäte, prepínanie úloh, jednoduché súbory v pamäti, príkazový riadok a jedna hra. Potom rob vždy len jednu etapu a počkaj, kým ju vyskúšam. Systém spúšťaj výhradne v QEMU z obrazu v súbore, nikdy nezapisuj na skutočný disk ani USB.
+
+Hotovo je to vtedy, keď systém naštartuje, napíšem príkaz a spustí sa hra.
+
+Som začiatočník. Najprv zisti, aký mám počítač a čo na ňom chýba, a než čokoľvek nainštaluješ, opýtaj sa ma. Všetko drž v jednom novom priečinku a nemeň nastavenia počítača. Postupuj po malých krokoch a po každom mi napíš, ako si vyskúšam, že funguje. Na konci mi jednoducho vysvetli, ako to vnútri funguje a ako to spustím nabudúce.</pre></div></div>
+</article>
+</section>
+<section class="sec" id="linux"><h2><img src="../img/brand/3d/m/cip.webp" width="192" height="192" alt="">Treba počítač s Linuxom<span>2</span></h2>
+<div class="hl" aria-hidden="true"><span>Čo postavíš</span><span>Na čo ti to bude</span><span>Čo potrebuješ</span><span>Náročnosť</span></div>
+<article class="it" data-k="24" data-l="3" id="p24">
+<div class="ih"><label class="ck"><input type="checkbox" aria-label="Postavené: Kontajnery"></label><h3><button class="tt" type="button" aria-expanded="false" aria-controls="v24"><span class="a"><b>Kontajnery</b><small lang="en">container runtime</small></span><span class="na">Pochopíš Docker zvnútra</span><span class="dv">Linux</span><span class="lv l3">Ťažké</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3></div>
+<div class="ib" id="v24"><dl><div><dt>Čo to je</dt><dd>Zavrie program do vlastnej škatule, kde vidí len svoje súbory a procesy. Presne na tomto stojí Docker.</dd></div><div><dt>Ako to využiješ</dt><dd>Skúšanie programov bez neporiadku v systéme. Podozrivé programy v ňom nespúšťaj, na to je hotový Docker alebo Podman.</dd></div><div><dt>Čo potrebuješ</dt><dd>Počítač s Linuxom a AI, ktorá vie robiť so súbormi, napríklad Claude Code alebo Cursor. Na Windowse stačí WSL 2, na Macu virtuálny Linux.</dd></div><div><dt>Čo spravíš ty</dt><dd>Spustíš v škatuli príkazový riadok a overíš, že z nej nevidí tvoje súbory.</dd></div></dl>
+<div class="pr"><button class="btn r cp" type="button">Skopírovať prompt</button>
+<pre class="txt">Postav mi malý kontajnerový nástroj pre Linux v jazyku Go, ktorý používa priamo namespaces a cgroups v2, bez Dockera. Príkaz spusti má vytvoriť oddelené procesy, názov počítača, pripojené disky a vlastný koreňový priečinok s Alpine Linuxom a nastaviť limit pamäte aj počtu procesov. Pracuj bez práv správcu, ak to ide, inak mi najprv vysvetli prečo. Po skončení všetko uprac. Na konci porovnaj, čo oproti Dockeru chýba.
+
+Hotovo je to vtedy, keď v kontajneri vidím len jeho procesy a program, ktorý prekročí limit pamäte, sa ukončí.
+
+Som začiatočník. Najprv zisti, aký mám počítač a čo na ňom chýba, a než čokoľvek nainštaluješ, opýtaj sa ma. Všetko drž v jednom novom priečinku a nemeň nastavenia počítača. Postupuj po malých krokoch a po každom mi napíš, ako si vyskúšam, že funguje. Na konci mi jednoducho vysvetli, ako to vnútri funguje a ako to spustím nabudúce.</pre></div></div>
+</article>
+<article class="it" data-k="25" data-l="3" id="p25">
+<div class="ih"><label class="ck"><input type="checkbox" aria-label="Postavené: Hypervízor"></label><h3><button class="tt" type="button" aria-expanded="false" aria-controls="v25"><span class="a"><b>Hypervízor</b><small lang="en">hypervisor</small></span><span class="na">Pochopíš, ako bežia virtuálne počítače</span><span class="dv">Linux</span><span class="lv l3">Ťažké</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3></div>
+<div class="ib" id="v25"><dl><div><dt>Čo to je</dt><dd>Rozdelí jeden skutočný počítač na viac virtuálnych. Takto fungujú VirtualBox aj prenajaté servery.</dd></div><div><dt>Ako to využiješ</dt><dd>Na pochopenie, čo vlastne kupuješ, keď si platíš server. Na bežné používanie je hotový VirtualBox alebo UTM.</dd></div><div><dt>Čo potrebuješ</dt><dd>Počítač s Linuxom a AI, ktorá vie robiť so súbormi, napríklad Claude Code alebo Cursor. Procesor Intel alebo AMD so zapnutou virtualizáciou v BIOSe.</dd></div><div><dt>Čo spravíš ty</dt><dd>Skontroluješ, či tvoj procesor vie virtualizáciu, a spustíš v ňom prvých pár príkazov.</dd></div></dl>
+<div class="pr"><button class="btn r cp" type="button">Skopírovať prompt</button>
+<pre class="txt">Postav mi čo najmenší hypervízor pre Linux na x86-64 v jazyku C cez rozhranie /dev/kvm. Najprv over, či je KVM dostupné, a ak nie, povedz mi, čo zapnúť. Potom vytvor virtuálny počítač s jedným procesorom a malou pamäťou, nahraj doň krátky program, ktorý cez sériový port vypíše text, a zachyť jeho výstup. V ďalšom kroku pridaj vstup z klávesnice. Každé volanie KVM vysvetli jednou vetou v komentári.
+
+Hotovo je to vtedy, keď virtuálny počítač vypíše môj text a program sa čisto ukončí.
+
+Som začiatočník. Najprv zisti, aký mám počítač a čo na ňom chýba, a než čokoľvek nainštaluješ, opýtaj sa ma. Všetko drž v jednom novom priečinku a nemeň nastavenia počítača. Postupuj po malých krokoch a po každom mi napíš, ako si vyskúšam, že funguje. Na konci mi jednoducho vysvetli, ako to vnútri funguje a ako to spustím nabudúce.</pre></div></div>
+</article>
+</section>
+</div></main>
+
+<footer><div class="wrap">
+  <p>Čo máš postavené, sa ukladá len v tvojom prehliadači.</p>
+  <div class="row"><a href="../vibecodoval/">Dotiahni appku do konca</a><a href="../dizajnoval/">Prompty na krajší dizajn</a></div>
+</div></footer>
+
+<div class="toast" id="toast" role="status"><span></span></div>
+<div class="vh" id="live" aria-live="polite"></div>
+<script>
+(function () {
+  'use strict';
+  var KEY = 'postavil-hotove', RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  document.documentElement.classList.add('js');
+  var V = $$('.it'), D = [], filter = 'all', posl = -1;
+
+  /* čo má človek postavené, ostáva len v jeho prehliadači */
+  function nacitaj(x) { try { var j = JSON.parse(x); D = Array.isArray(j) ? j.filter(function (n, i, a) { return V[n - 1] && a.indexOf(n) === i; }) : []; } catch (e) { D = []; } }
+  try { nacitaj(localStorage.getItem(KEY)); } catch (e) {}
+  function kresli() {
+    V.forEach(function (el) {
+      var h = D.indexOf(+el.dataset.k) >= 0;
+      el.classList.toggle('done', h); $('input', el).checked = h;
+      el.hidden = filter !== 'all' && el.dataset.l !== filter;
+    });
+    $$('.sec').forEach(function (s) { var n = $$('.it', s).filter(function (el) { return !el.hidden; }).length; s.hidden = !n; $('h2 span', s).textContent = n; });
+    $$('#filt .chip').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.f === filter)); });
+    $('#pill').textContent = D.length + ' / ' + V.length + ' postavené';
+  }
+  function otvor(el, o) { el.classList.toggle('open', o); $('.tt', el).setAttribute('aria-expanded', String(o)); }
+  function ukaz(el) { otvor(el, true); el.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }); }
+
+  /* kopírovanie */
+  function rucne(t) {
+    return new Promise(function (ok, zle) {
+      var a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', '');
+      a.style.cssText = 'position:fixed;opacity:0;font-size:16px'; document.body.appendChild(a); a.select();
+      var r = false; try { r = document.execCommand('copy'); } catch (e) {} a.remove(); r ? ok() : zle();
+    });
+  }
+  function doSchranky(t) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t).catch(function () { return rucne(t); });
+    return rucne(t);
+  }
+  var tT;
+  function toast(t) { var e = $('#toast'); $('span', e).textContent = t; e.classList.add('on'); clearTimeout(tT); tT = setTimeout(function () { e.classList.remove('on'); }, 3200); }
+  V.forEach(function (el) {
+    $('.tt', el).addEventListener('click', function () { otvor(el, !el.classList.contains('open')); });
+    $('input', el).addEventListener('change', function (e) {
+      var k = +el.dataset.k; D = D.filter(function (n) { return n !== k; }); if (e.target.checked) D.push(k);
+      try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (x) {} kresli();
+    });
+    $('.cp', el).addEventListener('click', function (e) {
+      var b = e.currentTarget;
+      doSchranky($('.txt', el).textContent.trim()).then(function () {
+        b.classList.add('ok'); b.textContent = 'Skopírované'; $('#live').textContent = 'Skopírované do schránky';
+        clearTimeout(b._t); b._t = setTimeout(function () { b.classList.remove('ok'); b.textContent = 'Skopírovať prompt'; $('#live').textContent = ''; }, 1700);
+      }, function () { toast('Kopírovanie zlyhalo. Označ text ručne.'); });
+    });
+  });
+  $$('#filt .chip').forEach(function (b) { b.addEventListener('click', function () { filter = b.dataset.f; kresli(); }); });
+  $('#pill').addEventListener('click', function () { $('#filt').scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }); });
+
+  /* náhodný výber z toho, čo je vidno a ešte nie je postavené */
+  $('#vyber').addEventListener('click', function () {
+    var m = V.filter(function (el) { return !el.hidden && !el.classList.contains('done'); });
+    if (!m.length) { toast('Tu už máš postavené všetko.'); return; }
+    if (m.length > 1) m = m.filter(function (el) { return +el.dataset.k !== posl; });
+    var el = m[Math.floor(Math.random() * m.length)];
+    if (posl > 0) otvor(V[posl - 1], false);
+    posl = +el.dataset.k; ukaz(el); $('#live').textContent = 'Vybrané: ' + $('.tt b', el).textContent;
+  });
+
+  /* odkaz na jednu vec: durica.si/postavil/#p7 */
+  function zAdresy() { var m = location.hash.match(/^#p(\d+)$/), el = m && V[m[1] - 1]; if (el) { filter = 'all'; kresli(); otvor(el, true); el.scrollIntoView({ block: 'start' }); } }
+  kresli(); zAdresy();
+  addEventListener('hashchange', zAdresy);
+  addEventListener('storage', function (e) { if (e.key === KEY) { nacitaj(e.newValue); kresli(); } });
+})();
+</script>
+<script src="/stats.js" defer></script>
+<script src="/cta.js" defer data-app="si/postavil"></script>
+</body>
+</html>

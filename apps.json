@@ -52,6 +52,38 @@
   ],
   "apps": [
     {
+      "id": "postavil",
+      "name": "si/postavil",
+      "short": "si/postavil",
+      "group": "nastroje",
+      "url": "postavil/",
+      "icon": "postavil/ikony/icon-192.png",
+      "desc": {
+        "sk": "25 vecí, ktoré si postavíš s AI: od textového editora po vlastný operačný systém. Pri každej prompt a čo k nej treba.",
+        "en": "25 things to build with AI, from a text editor to your own operating system. Each with a prompt and what you need."
+      },
+      "visibility": "public",
+      "embed": true,
+      "away": true,
+      "allow": "clipboard-write",
+      "win": [
+        1000,
+        760
+      ],
+      "sitemap": {
+        "priority": 0.7
+      },
+      "status": "new",
+      "linky": {
+        "section": "nove",
+        "order": -3,
+        "banner": "t-postavil.webp",
+        "title": "si/postavil",
+        "line": "25 vecí, ktoré si postavíš s AI",
+        "gc": "postavil"
+      }
+    },
+    {
       "id": "vibecodoval",
       "name": "si/vibecodoval",
       "short": "si/vibecodoval",

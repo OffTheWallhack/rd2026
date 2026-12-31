@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#0B0C0B}canvas{display:block}</style></head><body>
+<canvas id="c" width="1600" height="900"></canvas>
+<script src="_base.js"></script>
+<script>
+seed=1231;
+bg('#14161b','#0B0C0B');
+ascii(.18,620);
+// big boulder "2027" cracking
+x.save();x.translate(330,360);
+x.fillStyle='rgba(60,62,70,.95)';x.beginPath();
+[[-220,-40],[-150,-170],[20,-200],[180,-140],[230,10],[170,170],[-40,200],[-200,140]].forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath();x.fill();
+x.strokeStyle='rgba(245,245,242,.35)';x.lineWidth=4;x.stroke();
+x.strokeStyle='rgba(11,12,11,.9)';x.lineWidth=5;
+[[[20,-200],[0,-80],[60,10],[30,200]],[[-150,-170],[-80,-40],[0,-80]],[[60,10],[230,10]]].forEach(l=>{x.beginPath();l.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke();});
+x.fillStyle='#F5F5F2';x.font='900 120px monospace';x.textAlign='center';x.fillText('2027',0,40);x.textAlign='left';
+x.restore();
+glitch(8,40);
+// small green cubes as stairs
+for(let i=0;i<7;i++){const s=54,bx=600+i*78,by=640-i*58;
+  for(let j=0;j<=i;j++){x.fillStyle=`rgba(31,191,98,${.55+.06*i})`;x.fillRect(bx,by+j*58,s,s);x.strokeStyle='rgba(11,12,11,.8)';x.lineWidth=3;x.strokeRect(bx,by+j*58,s,s);}}
+// flying debris cubes from boulder
+[[540,300],[580,420],[520,520],[610,230]].forEach(([a,b],i)=>{x.save();x.translate(a,b);x.rotate(.3*i+.2);x.fillStyle='rgba(31,191,98,.75)';x.fillRect(-16,-16,32,32);x.restore();});
+// little figure-free flag at top
+x.strokeStyle='#F5F5F2';x.lineWidth=5;x.beginPath();x.moveTo(1095,292);x.lineTo(1095,190);x.stroke();
+x.fillStyle='#E60608';x.beginPath();x.moveTo(1095,190);x.lineTo(1160,210);x.lineTo(1095,232);x.fill();
+// chat window
+x.fillStyle='rgba(22,24,30,.94)';rr(1190,120,360,250,20);x.fill();
+x.strokeStyle='rgba(245,245,242,.6)';x.lineWidth=3;rr(1190,120,360,250,20);x.stroke();
+x.fillStyle='rgba(245,245,242,.85)';rr(1215,160,230,48,16);x.fill();
+x.fillStyle='rgba(31,191,98,.85)';rr(1295,225,230,48,16);x.fill();
+x.fillStyle='rgba(245,245,242,.85)';rr(1215,290,180,48,16);x.fill();
+x.fillStyle='#0B0C0B';x.font='600 22px monospace';x.fillText('rozbi to…',1232,191);x.fillText('krok 1 / 10 min',1305,256);
+// checklist
+x.font='700 34px monospace';x.fillStyle='#F5F5F2';x.fillText('plán:',1200,450);
+x.font='600 27px monospace';
+['jeden krok','10 minút','kontrola v nedeľu'].forEach((t,i)=>{const y=515+i*58;
+  x.strokeStyle='#1FBF62';x.lineWidth=6;x.beginPath();x.moveTo(1202,y-12);x.lineTo(1216,y);x.lineTo(1242,y-28);x.stroke();
+  x.fillStyle='rgba(245,245,242,.88)';x.fillText(t,1258,y);});
+vignette();
+tag('PREDSAVZATIA 2027 · veľká vec → malé kroky s AI');
+x.fillStyle='#1FBF62';x.fillRect(0,812,W,6);
+</script></body></html>

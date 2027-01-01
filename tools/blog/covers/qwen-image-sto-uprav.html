@@ -1,0 +1,52 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#0B0C0B}canvas{display:block}</style></head><body>
+<canvas id="c" width="1600" height="900"></canvas>
+<script src="_base.js"></script>
+<script>
+seed=1011;
+bg('#14161b','#0B0C0B');
+ascii(.16,560);
+// little house picture in a frame
+function pic(cx,cy,s,door,decay){
+  x.save();x.translate(cx,cy);
+  x.fillStyle='rgba(22,24,30,.96)';rr(-s*.6,-s*.5,s*1.2,s,14);x.fill();
+  x.strokeStyle='rgba(245,245,242,.55)';x.lineWidth=3;rr(-s*.6,-s*.5,s*1.2,s,14);x.stroke();
+  const u=s/100;
+  // sun
+  x.fillStyle='rgba(245,245,242,.8)';x.beginPath();x.arc(36*u,-28*u,9*u,0,7);x.fill();
+  // ground
+  x.fillStyle='rgba(31,191,98,.35)';x.fillRect(-58*u,28*u,116*u,20*u);
+  // house
+  x.fillStyle='rgba(245,245,242,.88)';x.fillRect(-30*u,-4*u,40*u,32*u);
+  x.fillStyle='rgba(120,124,134,1)';x.beginPath();x.moveTo(-36*u,-4*u);x.lineTo(-10*u,-26*u);x.lineTo(16*u,-4*u);x.fill();
+  x.fillStyle=door;x.fillRect(-16*u,10*u,12*u,18*u);
+  // tree
+  x.fillStyle='rgba(120,90,60,1)';x.fillRect(28*u,8*u,5*u,20*u);
+  x.fillStyle='rgba(31,191,98,.85)';x.beginPath();x.arc(30.5*u,2*u,11*u,0,7);x.fill();
+  // decay: red pixel noise
+  for(let i=0;i<decay*90;i++){x.fillStyle=`rgba(230,6,8,${.3+r()*.6})`;const q=(3+r()*6)*u;x.fillRect((r()-.5)*112*u,(r()-.5)*92*u,q,q);}
+  x.restore();
+}
+// top row: broken chain
+x.font='700 30px monospace';x.fillStyle='rgba(245,245,242,.7)';x.fillText('bežný editor',80,150);
+const dc=['#E60608','#2f6fe0','#E60608','#2f6fe0','#E60608'];
+for(let i=0;i<5;i++){pic(170+i*250,270,170,dc[i],i*i*.35);
+  if(i<4){x.fillStyle='rgba(245,245,242,.45)';x.font='700 34px monospace';x.fillText('→',262+i*250,282);}}
+glitch(6,50);
+// bottom row: stable chain
+x.font='700 30px monospace';x.fillStyle='rgba(245,245,242,.85)';x.fillText('režim „nemeň nič iné“',80,490);
+const dd=['#E60608','#2f6fe0','#f2b233','#1FBF62','#b04fe0'];
+for(let i=0;i<5;i++){pic(170+i*250,610,170,dd[i],0);
+  if(i<4){x.fillStyle='#1FBF62';x.font='700 34px monospace';x.fillText('→',262+i*250,622);}}
+// counters
+x.font='600 24px monospace';
+['#1','#2','#3','#4','#5'].forEach((t,i)=>{x.fillStyle='rgba(245,245,242,.55)';x.fillText(t,155+i*250,378);});
+['#1','#2','#50','#99','#100'].forEach((t,i)=>{x.fillStyle=i==4?'#1FBF62':'rgba(245,245,242,.7)';x.fillText(t,150+i*250,718);});
+// big counter right
+x.fillStyle='#F5F5F2';x.font='900 110px monospace';x.fillText('100+',1300,320);
+x.font='600 30px monospace';x.fillStyle='rgba(245,245,242,.8)';x.fillText('úprav za sebou',1310,380);
+x.fillStyle='rgba(31,191,98,.9)';rr(1310,560,250,60,18);x.fill();
+x.fillStyle='#0B0C0B';x.font='700 24px monospace';x.fillText('sľub, nie fakt?',1330,598);
+vignette();
+tag('QWEN-IMAGE-3.5 · obrázok, ktorý sa pri úpravách nerozsype');
+x.fillStyle='#1FBF62';x.fillRect(0,812,W,6);
+</script></body></html>

@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#0B0C0B}canvas{display:block}</style></head><body>
+<canvas id="c" width="1600" height="900"></canvas>
+<script src="_base.js"></script>
+<script>
+seed=2027;
+bg('#14161b','#0B0C0B');
+ascii(.16,560);
+// text prompt bubble on the left
+x.fillStyle='rgba(22,24,30,.96)';rr(80,150,560,200,22);x.fill();
+x.strokeStyle='rgba(245,245,242,.5)';x.lineWidth=3;rr(80,150,560,200,22);x.stroke();
+x.font='600 24px monospace';x.fillStyle='rgba(245,245,242,.55)';x.fillText('ty píšeš:',110,195);
+x.font='700 32px monospace';x.fillStyle='#F5F5F2';
+x.fillText('„dážď na plechovej',110,250);x.fillText(' streche, v diaľke',110,292);x.fillText(' hrmí“',110,334);
+// arrow
+x.fillStyle='#1FBF62';x.font='900 70px monospace';x.fillText('→',665,275);
+// three layered waveform tracks
+const tracks=[['atmosféra','rgba(245,245,242,.8)',.35,60],['efekt','#E60608',.9,9],['hudba','#1FBF62',.6,22]];
+tracks.forEach((t,i)=>{
+  const y0=170+i*120;
+  x.fillStyle='rgba(22,24,30,.9)';rr(780,y0-45,740,95,16);x.fill();
+  x.font='600 22px monospace';x.fillStyle='rgba(245,245,242,.6)';x.fillText(t[0],800,y0-18);
+  x.fillStyle=t[1];
+  for(let k=0;k<150;k++){
+    const xx=800+k*4.7;let a=(Math.sin(k/t[3]*3)*.5+.5)*t[2]+r()*.35;
+    if(i==1){a=(k%38<6)?.9+r()*.1:r()*.08;}
+    const h=Math.max(2,a*34);x.fillRect(xx,y0+12-h/2,3,h);
+  }
+});
+// stereo L/R
+x.font='700 26px monospace';x.fillStyle='rgba(245,245,242,.7)';x.fillText('L',1540,200);x.fillText('R',1540,440);
+glitch(5,40);
+tracks.forEach((t,i)=>{const y0=170+i*120;x.fillStyle='rgba(22,24,30,1)';x.fillRect(790,y0-42,180,32);x.font='600 22px monospace';x.fillStyle='rgba(245,245,242,.6)';x.fillText(t[0],800,y0-18);});
+// big label bottom left
+x.fillStyle='#F5F5F2';x.font='900 92px monospace';x.fillText('text → zvuk',80,520);
+x.font='600 30px monospace';x.fillStyle='rgba(245,245,242,.8)';x.fillText('efekty · atmosféra · hudba bez spevu · reč',84,580);
+// speaker icon
+x.save();x.translate(1300,650);x.fillStyle='rgba(245,245,242,.85)';
+x.fillRect(-60,-22,30,44);x.beginPath();x.moveTo(-30,-22);x.lineTo(5,-50);x.lineTo(5,50);x.lineTo(-30,22);x.fill();
+x.strokeStyle='#1FBF62';x.lineWidth=7;[30,55,80].forEach(rad=>{x.beginPath();x.arc(5,0,rad,-.7,.7);x.stroke();});
+x.restore();
+x.fillStyle='rgba(31,191,98,.9)';rr(80,650,330,60,18);x.fill();
+x.fillStyle='#0B0C0B';x.font='700 24px monospace';x.fillText('len platené plány',105,688);
+vignette();
+tag('CHATGPT · zvuky, ktoré si opíšeš vetou');
+x.fillStyle='#1FBF62';x.fillRect(0,812,W,6);
+</script></body></html>
